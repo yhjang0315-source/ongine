@@ -53,6 +53,8 @@ globalThis.CARE = {
   water: { health: 3, energy: 4 },
   ball: { weight: -3, energy: -14, clean: -6, mood: 12 },
   nap: { energy: 100, health: 4 },
+  belly: { mood: 8 },
+  zoom: { weight: -0.5, energy: -6, mood: 10 },
   drill: { energy: -3, mood: 4 },
   run: { weight: -1.2, energy: -5, clean: -2, health: 1.5, mood: 9 },
   walk: { weight: -0.6, energy: -3, clean: -2, health: 1, mood: 7 },
@@ -69,6 +71,15 @@ globalThis.CARE = {
   pollack: { weight: 0.5, health: 4, energy: 4, mood: 5 },
   melon: { weight: 0.5, energy: 3, mood: 7 },
   bday: { weight: 4, mood: 14 },
+  // eaten by the other animals, whose condition is not tracked
+  kibble: {},
+  tuna: {},
+  hay: {},
+  seed: {},
+  greens: {},
+  link: {},
+  carrot: {},
+  millet: {},
 };
 // What time alone does, in hours. Two meals a day keep the weight. It is gentle on purpose: however long the player is away, nobody comes back ill, starved or filthy.
 const drift = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by));
@@ -124,6 +135,8 @@ const GAIN = (globalThis.GAINS = {
     train: 5,
     greet: 2,
     play: 5,
+    belly: 5,
+    zoom: 6,
     tussle: 6,
     rest: 3,
     chat: 3,
@@ -228,12 +241,36 @@ globalThis.tell = (t, a, b) =>
     const n = k == '2' ? b : a;
     return p ? jo(n, p, { 은: '는', 이: '가', 을: '를', 과: '와', 도: '도' }[p]) : n;
   });
-globalThis.tieText = (r) =>
-  `이제 ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}! 온기 ${r.up * 20} 받았어요.`;
+globalThis.tieText = (r) => `이제 ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}!`;
+// One bag of food holds this many servings.
+globalThis.BAG = 3;
+globalThis.cleanFood = (q) =>
+  Object.fromEntries(
+    Object.entries(q || {})
+      .filter(([k, n]) => CARE[k] && Number.isInteger(n) && n > 0)
+      .map(([k, n]) => [k, Math.min(n, 999)]),
+  );
+globalThis.cleanMore = (l) =>
+  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,3}x\d{1,5}$/.test(id)).slice(0, 500);
+// a newcomer's age and the shape it arrives in, both settled by the number in its id
+const numOf = (id) => +id.split('x')[1];
+globalThis.yearsOf = (id) => 1 + (numOf(id) % (id[0] == 'd' ? 13 : 8));
+globalThis.newState = (id, n = numOf(id)) => ({
+  age: yearsOf(id),
+  weight: 84 + (n % 33),
+  clean: 35 + (n % 41),
+  energy: 60 + (n % 31),
+  health: 72 + (n % 23),
+  mood: 35 + (n % 27),
+  bond: 0,
+});
 // What the player owns. Kept in this browser only.
 globalThis.G = {
+  // earned only by helping neighbours (work.js); affection is counted apart and never pays
   coin: 120,
   own: [],
+  // servings left; everybody starts with one plain bag for each kind of animal
+  food: { dry: 3, jerky: 3, kibble: 3, hay: 3, seed: 3, greens: 3, link: 3 },
   st: {
     bori: { age: 3, weight: 97, clean: 72, energy: 80, health: 90, mood: 50, bond: 0 },
     dubu: { age: 6, weight: 95, clean: 80, energy: 70, health: 84, mood: 40, bond: 0 },
@@ -246,6 +283,8 @@ globalThis.G = {
   hex: {},
   // the dogs living with the player. Nobody at first: the first one is whoever the player takes in
   kin: [],
+  // everyone taken in from the shelter's daily newcomers, by id (newcomers.js)
+  more: [],
   take(id) {
     if (!this.kin.includes(id)) this.kin.push(id);
   },
@@ -260,7 +299,7 @@ globalThis.G = {
   read(id) {
     return readDog(this.st[id], this.KG[id]);
   },
-  // affection from one act; a new level also pays 온기
+  // affection from one act
   ways: {},
   lively(id) {
     return AWAKE[this.ways.home[id][0]][AIR.mood];
@@ -273,9 +312,7 @@ globalThis.G = {
     return feelOf(this.nature[id], act, bondOf((this.st[id] || this.tieOf('a:' + id)).bond).i > 1);
   },
   tie(id, act) {
-    const r = befriend(this.st[id], act, new Date().toDateString(), BOND, this.feel(id, act).mul);
-    if (r.up) this.coin += r.up * 20;
-    return r;
+    return befriend(this.st[id], act, new Date().toDateString(), BOND, this.feel(id, act).mul);
   },
   // ties other than the player's own with a dog: kept apart, so older saves stay as they are
   ties: (() => {
@@ -296,7 +333,6 @@ globalThis.G = {
       T,
       k.startsWith('a:') ? this.feel(k.slice(2), act).mul : 1,
     );
-    if (r.up) this.coin += r.up * 10;
     try {
       localStorage['ongine-ties'] = JSON.stringify(this.ties);
     } catch {}
@@ -304,7 +340,17 @@ globalThis.G = {
   },
   change() {
     try {
-      localStorage.ongine = JSON.stringify([this.coin, this.own, this.st, this.home, this.built, this.kin, this.tint]);
+      localStorage.ongine = JSON.stringify([
+        this.coin,
+        this.own,
+        this.st,
+        this.home,
+        this.built,
+        this.kin,
+        this.tint,
+        this.food,
+        this.more,
+      ]);
     } catch {}
     this.fn.forEach((f) => f());
   },
@@ -336,7 +382,7 @@ G.setTaste = (q) => {
   } catch {}
 };
 // 1 liked, 0 neither, -1 not wanted
-G.likes = (id) => G.taste[TASTE.find((t) => t[2].includes(id))[0]] || 0;
+G.likes = (id) => G.taste[TASTE.find((t) => t[2].includes(id))?.[0]] || 0;
 // House colours the player can pick, and the answers of the four setup pages. Both are checked when loaded.
 globalThis.HUES = {
   wall: ['#ecdfc2', '#f5efe0', '#f0c9b0', '#cfe0d2', '#c9d9e6', '#b5705a'],
@@ -382,9 +428,12 @@ G.setWho = (w) => {
 globalThis.birthday = (w, t = new Date()) => w?.m == t.getMonth() + 1 && w.d == t.getDate();
 globalThis.callOf = (w) => (w.age < 20 ? jo(w.name, '아', '야') : w.name + ' 씨');
 try {
-  const [a, b, c, h, u, k, q] = JSON.parse(localStorage.ongine);
+  const [a, b, c, h, u, k, q, f, m] = JSON.parse(localStorage.ongine);
+  G.more = cleanMore(m);
+  for (const id of G.more) if (id[0] == 'd') G.st[id] = newState(id);
   if (Array.isArray(k)) G.kin = Object.keys(G.st).filter((d) => k.includes(d));
   G.tint = cleanTint(q);
+  if (f) G.food = cleanFood(f);
   if (h?.hill && u?.cottage >= 0) Object.assign(G, { home: h, built: u });
   /* age was once a slider, so the saved one is not kept */ if (b.map && c.bori && c.kong && a >= 0)
     Object.assign(G, {

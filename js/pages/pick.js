@@ -16,6 +16,45 @@ const KINDS = {
     bug: ['곤충·거미', '곤충이나 거미', [0.005, 0.015, 0.03]],
   },
   sizeOf = (kg, k = 'dog') => ['소형', '중형', '대형', '초대형'][KINDS[k][2].filter((m) => kg >= m).length];
+// the newcomers: a fresh handful as often as the player likes, and each of them can move in
+function shelter(N, { $, seg, meet, family }) {
+  const SHOWN = 10;
+  let kind = '',
+    L = [];
+  const paint = () => {
+      const home = family();
+      $('newc').innerHTML = L.map((id) => {
+        const a = G.known(id);
+        return `<button type="button" data-k="${id}"${home.includes(id) ? ' class="ours"' : ''}><i style="${G.pic(id)}" role="img" aria-label="${a.kind}"></i><b data-who="${id}">${a.name}</b><span>${home.includes(id) ? '우리 식구' : `${a.kind == a.name ? '' : a.kind + ', '}${a.age}`}</span><span>${G.nature[id].is}</span></button>`;
+      }).join('');
+      $('newn').textContent = home.length ? `지금 식구 ${home.length}` : '';
+    },
+    roll = () => {
+      L = rollNew(N, kind, SHOWN, G.taste);
+      paint();
+    };
+  seg('newk', [['', '모두'], ...Object.keys(N.past).map((k) => [k, KINDS[k][0]])], '', (k) => {
+    kind = k;
+    roll();
+  });
+  $('newr').onclick = roll;
+  // after a move-in the list stays, so the next one can be picked right away
+  $('newc').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b)
+      meet(b.dataset.k, () => {
+        paint();
+        $('newc').querySelector(`[data-k=${b.dataset.k}]`)?.focus({ preventScroll: true });
+      });
+  };
+  G.fn.push(() => {
+    if (G.at == 'pick') paint();
+  });
+  roll();
+  // the few that sit in the shelter building today
+  G.waiting = rollNew(N, '', 5, G.taste);
+  G.meet = meet;
+}
 async function picker(W, { $, seg }, choose) {
   const L = (globalThis.TEXTS?.['data/breeds.json'] ?? (await (await fetch('data/breeds.json')).json())).flatMap(
     ([g, c, r, l, k = 'dog'], s) =>
@@ -115,37 +154,52 @@ async function picker(W, { $, seg }, choose) {
   ).observe($('pick'));
   return { L, draw };
 }
+const FEEDS = { dog: '강아지', cat: '고양이', rabbit: '토끼', bird: '새', lizard: '도마뱀', snake: '뱀' };
 function shop(W, { $, seg }, dog) {
-  const S = W.shop,
-    by = Object.fromEntries(S.map((s) => [s[0], s]));
-  let cat = '옷',
+  // food runs out and is bought again and again, goods are bought once
+  const S = [...W.foods, ...W.shop],
+    by = Object.fromEntries(S.map((s) => [s[0], s])),
+    isFood = (s) => W.foods.includes(s),
+    cost = (s) => (isFood(s) ? s[5] : s[3]);
+  let cat = '사료',
     cur = S.find((s) => s[2] == cat),
     gift = '';
-  const g = (s) => cellCss('img/goods.webp', 8, 7, s[5]);
+  const icon = (s, more = '') =>
+    isFood(s)
+      ? `<i class="tool" style="${toolAt(s[7])}"${more}></i>`
+      : `<i style="${cellCss('img/goods.webp', 8, 7, s[5])}"${more}></i>`;
   const list = () => {
     $('goods').innerHTML = S.filter((s) => s[2] == cat)
       .map(
         (s) =>
-          `<button type="button" data-k="${s[0]}" aria-pressed="${s == cur}"><i style="${g(s)}"></i><b>${s[1]}</b><span>${G.own.includes(s[0]) ? '샀음' : s[3] + ' 온기'}</span></button>`,
+          `<button type="button" data-k="${s[0]}" aria-pressed="${s == cur}">${icon(s)}<b>${s[1]}</b><span>${G.own.includes(s[0]) ? '샀음' : `${cost(s)}코인`}</span>${G.food[s[0]] ? `<span>${G.food[s[0]]}번 남음</span>` : ''}</button>`,
       )
       .join('');
   };
   const show = () => {
     const s = cur,
+      food = isFood(s),
+      c = cost(s),
       own = G.own.includes(s[0]),
       id = dog(),
-      d = W.dogs.find((d) => d.id == id),
+      d = G.all.find((d) => d.id == id),
       st = G.st[id],
       r = id && G.read(id),
-      can = s.length > 6,
+      can = !food && s.length > 6,
       on = id && st.wear == s[0],
       w = id && by[st.wear];
     $('coin').textContent = G.coin;
     $('item').innerHTML =
-      `<i style="${g(s)}" role="img" aria-label="${s[1]}"></i><h3>${s[1]}</h3><p>${s[4]}.</p><p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>벌써 샀어요.</span>' : can ? `<button type="button" data-a="wear">${on ? '벗기기' : d.name + '에게 입히기'}</button>` : '<span>집이랑 산책에서 쓰고 있어요.</span>') : `<button type="button" data-a="buy"${G.coin < s[3] ? ' disabled' : ''}>온기 ${s[3]}에 사기</button>${G.coin < s[3] ? `<span>온기 ${s[3] - G.coin} 모자라요.</span>` : ''}`}</div>`;
-    $('model').hidden = !id;
-    if (!id) return;
+      `${icon(s, ` role="img" aria-label="${s[1]}"`)}<h3>${s[1]}</h3><p>${food ? `${s[6].map((k) => FEEDS[k]).join(', ')} 먹이. ${s[3]}` : s[4]}.</p>${food ? `<p>${G.food[s[0]] || 0}번 먹일 만큼 있어요.</p>` : ''}<p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>벌써 샀어요.</span>' : can ? `<button type="button" data-a="wear">${on ? '벗기기' : d.name + '에게 입히기'}</button>` : '<span>집이랑 산책에서 쓰고 있어요.</span>') : `<button type="button" data-a="buy"${G.coin < c ? ' disabled' : ''}>${c}코인에 사기</button>${G.coin < c ? `<span>${c - G.coin}코인 모자라요.</span><button type="button" data-a="work">일하러 가기</button>` : ''}`}</div>`;
+    $('model').hidden = !id || food;
+    if (!id || food) return;
     const i = can ? s[6] : w ? w[6] : -1;
+    // the shelter's newcomers have one picture each, without clothes: theirs show in the village
+    if (d.more >= 0) {
+      $('model').innerHTML =
+        `<i style="${G.pic(id)}" role="img" aria-label="${d.name}"></i><p>${can && !r.fits ? `${d.name}, 지금은 안 맞아요. 몸이 나으면 입혀요.` : `${d.name}. 입은 모습은 마을에서 보여요.`}</p>`;
+      return;
+    }
     $('model').innerHTML =
       `<canvas width="96" height="96" role="img" aria-label="${d.name}"></canvas><p>${can && !r.fits ? `${d.name}, 지금은 안 맞아요. 몸이 나으면 입혀요.` : i < 0 ? `${d.name}, 지금 모습` : `${d.name}${on || !can ? ', 입은 모습' : '에게 대 본 모습'}`}</p>`;
     // the photograph is drawn small and shown enlarged, like the close-up
@@ -185,20 +239,32 @@ function shop(W, { $, seg }, dog) {
   $('item').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
+    if (a == 'work') return G.work();
     if (a == 'buy') {
-      if (G.coin < cur[3] || G.own.includes(cur[0])) return;
-      G.coin -= cur[3];
-      G.own.push(cur[0]);
-      const r = dog() && G.tie(dog(), 'gift');
-      gift = !r
-        ? '샀어요. 식구가 생기면 쓸 수 있어요.'
-        : `${W.dogs.find((d) => d.id == dog()).name}에게 줬어요. ${r.add ? `호감도 +${r.add}.` : '오늘은 선물 그만 줘도 되겠어요.'}${r.up ? ' ' + tieText(r) : ''}`;
+      if (G.coin < cost(cur) || G.own.includes(cur[0])) return;
+      G.coin -= cost(cur);
+      if (isFood(cur)) G.food[cur[0]] = (G.food[cur[0]] || 0) + BAG;
+      else G.own.push(cur[0]);
+      const r = !isFood(cur) && dog() && G.tie(dog(), 'gift');
+      gift = isFood(cur)
+        ? '한 봉지 샀어요.'
+        : !r
+          ? '샀어요. 식구가 생기면 쓸 수 있어요.'
+          : `${G.all.find((d) => d.id == dog()).name}에게 줬어요. ${r.add ? `호감도 +${r.add}.` : '오늘은 선물 그만 줘도 되겠어요.'}${r.up ? ' ' + tieText(r) : ''}`;
     } else {
       const st = G.st[dog()];
       st.wear = st.wear == cur[0] ? null : cur[0];
     }
     G.change();
     gift = '';
+  };
+  // straight to one thing in the shop
+  G.shop = (id) => {
+    cur = by[id];
+    cat = cur[2];
+    for (const b of $('scat').children) b.setAttribute('aria-pressed', b.dataset.k == cat);
+    G.page('shop');
+    all();
   };
   G.fn.push(all);
   all();

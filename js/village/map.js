@@ -40,7 +40,7 @@ globalThis.placesOf = (W, k, doors) => {
 };
 function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   const box = $('wmap'),
-    all = [...W.dogs, ...X.pets],
+    all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     who = (id) => X.folk.find((f) => f[0] == id),
     here = () => wk.rid();
@@ -101,10 +101,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
       const h = on && wk.nav() ? rows(todoShort(quests(here()), metOf)) : '';
       if (h == was) return;
       was = h;
-      $('wtodo').innerHTML =
-        h &&
-        `<div><b>할 일</b><button type="button" data-a="all">모두 보기</button><button type="button" data-a="off" aria-label="할 일 목록 끄기">끄기</button></div>` +
-          h;
+      $('wtodo').innerHTML = h && `<div><b>할 일</b><button type="button" data-a="all">모두 보기</button></div>` + h;
     },
     flip = (v) => {
       on = v;
@@ -119,8 +116,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   $('todoon').onclick = () => flip(!on);
   $('wtodo').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
-    if (a == 'off') flip(false);
-    else if (a == 'all') open();
+    if (a == 'all') open();
     else goQuest(e);
   };
   const old = wk.job.paint;
@@ -142,6 +138,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     setTimeout(() => {
       mp.scene = scene(k);
       mp.t = [V.w / 2, 0, V.d / 2];
+      mp.rad = Math.hypot(V.w, V.d) / 2 + 4;
       mp.need = true;
       P = placesOf(W, k, doorsOf(k));
       const pets = tale.live().filter((t) => !metOf(t.id).e),
@@ -191,7 +188,9 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     wk.menu(false);
     seg(
       'mreg',
-      Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+      Object.entries(W.regions)
+        .filter(([k, r]) => !r.trip || k == here())
+        .map(([k, r]) => [k, r.name]),
       here(),
       show,
     );

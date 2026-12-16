@@ -259,7 +259,7 @@ const SND = (globalThis.SND = {
   },
   where() {
     const w = globalThis.book?.wk;
-    return w?.nav() ? w.rid() : G.who?.region || 'hill';
+    return w?.nav() ? w.like() : G.who?.region || 'hill';
   },
   // the place: rain, sea, birds, crickets or a street, softer when a page is open and from under the roof at home
   place() {

@@ -1,6 +1,6 @@
 // The page of the player's own animals with everyone's affection, and outings: a walk or a run with one of the dogs.
-// metres to go and the 온기 at the end; stopping early costs nothing
-globalThis.TRIPS = { walk: ['산책', 150, 15], run: ['달리기', 120, 20] };
+// metres to go; stopping early costs nothing
+globalThis.TRIPS = { walk: ['산책', 150], run: ['달리기', 120] };
 // how far an animal without a family trusts the player, up to TRUST
 globalThis.STRAY = [
   ['처음 보는 사이', 0],
@@ -18,7 +18,7 @@ globalThis.tripStep = (t, m, run) => {
   return t.m >= TRIPS[t.k][1];
 };
 function kinRoom(W, X, { $, wk, tale, care, family }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     bond = (id) => (G.st[id] || G.tieOf('a:' + id)).bond,
     left = (b, u) => (b.next ? `다음 단계까지 ${b.next - b.p}` : u);
@@ -116,13 +116,12 @@ function kinRoom(W, X, { $, wk, tale, care, family }) {
       return draw();
     }
     if (!tripStep(t, m, run)) return draw();
-    const [n, far, pay] = TRIPS[t.k],
+    const [n, far] = TRIPS[t.k],
       me = name();
     t = null;
     pace(false);
     draw();
-    G.coin += pay;
-    say(`${jo(me, '과', '와')} ${far} m ${jo(n, '을', '를')} 끝! 온기 ${pay} 벌었어요.` + wk.tie('trip'));
+    say(`${jo(me, '과', '와')} ${far} m ${jo(n, '을', '를')} 끝!` + wk.tie('trip'));
     G.change();
   };
   wk.tired = (id) => {

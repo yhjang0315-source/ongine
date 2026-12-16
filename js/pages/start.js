@@ -9,6 +9,7 @@ const PAGES = [
     ['craft', '용품 그리기'],
     ['pick', '보호소와 도감'],
     ['notes', '수첩'],
+    ['photos', '사진첩'],
     ['mine', '내 캐릭터'],
     ['set', '설정'],
     ['sound', '소리'],
@@ -81,7 +82,7 @@ function setup(W, { $, view, seg, scene, street, roomOf, enter }) {
   const ho = houseView(view, $('shouse')),
     hi = roomView(view, $('sroom'));
   const town = () => {
-    $('stowns').innerHTML = Object.entries(W.regions)
+    $('stowns').innerHTML = Plan.towns(W)
       .map(
         ([k, r]) =>
           `<button type="button" class="card" data-k="${k}" aria-pressed="${k == d.region}"><b>${r.name}</b><span>${r.intro}</span></button>`,
@@ -396,7 +397,8 @@ function doors({ $, seg, wk, enter }) {
   $('anewno').onclick = () => $('anew').close();
   $('anewok').onclick = () => {
     for (const k of Object.keys(localStorage))
-      if (k.startsWith('ongine') && (all || !/city|live|sound|todo|art|lang/.test(k))) localStorage.removeItem(k);
+      if (k.startsWith('ongine') && (all || SAVE.includes(k))) localStorage.removeItem(k);
+    if (all) indexedDB.deleteDatabase('ongine.photos');
     location.reload();
   };
   // the look of the world is read while loading, so a change starts the page again

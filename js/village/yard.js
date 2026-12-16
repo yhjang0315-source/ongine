@@ -71,7 +71,7 @@ function herd(X, name, Z) {
     Z.paid(
       mingleSay(X.mingle, act, a, b, count++, name) +
         (r.up
-          ? ` ${jo(name(a.id), '과', '와')} ${jo(name(b.id), '은', '는')} 이제 ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}! 온기 ${r.up * 10} 받았어요.`
+          ? ` ${jo(name(a.id), '과', '와')} ${jo(name(b.id), '은', '는')} 이제 ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}!`
           : ''),
       r,
       meet,
@@ -138,7 +138,7 @@ function herd(X, name, Z) {
   const put = (a, x, z) => a.o.root.position.set(x, Z.N.y(x, z), z);
   const walkOn = (a, dt) => {
     const r = a.o.root.position;
-    let s = (PACE[kindOf(a.id)] || 1.15) * (0.55 + 0.15 * G.mind(a.id)[0]) * (meet ? 1.5 : 1) * dt;
+    let s = (PACE[kindOf(a.id)] || 1.15) * (0.55 + 0.15 * G.mind(a.id)[0]) * (a.rush ? 2.8 : meet ? 1.5 : 1) * dt;
     a.late += dt;
     while (a.path.length && s > 0) {
       const [x, z] = a.path[0],
@@ -204,6 +204,16 @@ function herd(X, name, Z) {
       .map((c) => [k == 'near' ? far(f, c) : -Math.hypot(c[0] - Z.T0[0], c[1] - Z.T0[2]), c])
       .sort((a, b) => a[0] - b[0]);
     return r[(Math.random() * Math.min(5, r.length)) | 0]?.[1];
+  };
+  // off at a run to a spot across the yard
+  const dash = (a) => {
+    const c = spot(a, Z.here(), 'far');
+    if (c) route(a, ...c);
+  };
+  const tattle = (a, line) => {
+    if (now - heard < 9) return;
+    heard = now;
+    Z.say?.(tell(line, name(a.id)));
   };
   const start = (a, b, act, mine) => {
     Z.ready?.();
@@ -292,7 +302,12 @@ function herd(X, name, Z) {
       const busy = meet && (meet.a == a || meet.b == a),
         run = busy && meet.t && meet.act == 'play' && !apart(meet.a.id, meet.b.id) && meet.t < 4.4;
       if (a.path.length) walkOn(a, dt);
-      a.body().gait = a.path.length || run ? (kindOf(a.id) == 'dog' || run ? 1 : 0.75) : 0;
+      if (a.rush && !busy && a.path.length < 3) {
+        if (a.rush--) dash(a);
+        else a.path = [];
+      }
+      if (busy) a.rush = 0;
+      a.body().gait = a.path.length || run ? (a.rush ? 1.35 : kindOf(a.id) == 'dog' || run ? 1 : 0.75) : 0;
       if (a.path.length) pose(a, 'stand');
       if (busy) a.do = null;
       else if (!a.path.length) {
@@ -312,6 +327,20 @@ function herd(X, name, Z) {
           const up = G.lively(a.id);
           const [vim, soc] = G.mind(a.id);
           a.wait = (6 + Math.random() * 12) / (0.4 + 0.6 * up) / (0.4 + 0.2 * vim);
+          if (['dog', 'cat', 'rabbit'].includes(kindOf(a.id))) {
+            const p = Math.random();
+            if (p < 0.03 * vim * up) {
+              a.rush = 4;
+              dash(a);
+              tattle(a, '{이} 갑자기 우다다 뛰기 시작했어요.');
+              continue;
+            }
+            if (p > 0.93) {
+              a.body().act('roll', t);
+              tattle(a, '{이} 바닥에 등을 대고 이리저리 비벼요.');
+              continue;
+            }
+          }
           if (Math.random() < 0.6) {
             a.do = habitOf(G.ways.yard, a.id, up, Math.random(), Math.random(), AIR.kind, AIR.mood);
             const to = spot(a, L, a.do[0]);
@@ -355,7 +384,7 @@ const MINGLE = [
   ['rest', '같이 쉬기'],
 ];
 function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     acts = {},
     say = $('palsay');
@@ -395,7 +424,7 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
   };
   // everyone to their place: called when the yard moves to another region, and for a newcomer
   const seat = (o) => {
-    if (rid == 'hill') {
+    if (rid == 'hill' && HOMEAT[o.id]) {
       const [x, z, r] = HOMEAT[o.id];
       o.root.position.set(x, 2, z);
       o.root.rotation.y = r;

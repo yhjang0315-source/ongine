@@ -354,7 +354,8 @@ function mat(key) {
   if (PAPER) t.anisotropy = 4;
   t.colorSpace = T.SRGBColorSpace;
   t.repeat.set(16 / S, 16 / S);
-  if (kind == 'water') waters.push(t);
+  // ice looks like water but carries
+  if (kind == 'water' && c3 != 'ice') waters.push(t);
   if (own)
     drawn.push(() => {
       put();
@@ -1072,6 +1073,13 @@ class View {
     c.far = 180;
     c.updateProjectionMatrix();
     for (const l of this.lamps) l.visible = dark;
+    // a wide village has more lamp posts than lights: the nearest ones shine
+    const at = S.userData.posts;
+    if (at && dark) {
+      const [x, , z] = this.t,
+        l = at.map((p) => [Math.hypot(p[0] - x, p[2] - z), p]).sort((a, b) => a[0] - b[0]);
+      this.lamps.forEach((q, i) => l[i] && q.position.set(...l[i][1]));
+    }
     for (const g of glass) g.color.set(dark ? g.night : m.glass);
     S.updateMatrixWorld();
     S.matrixWorldAutoUpdate = false;

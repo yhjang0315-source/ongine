@@ -5,9 +5,14 @@ globalThis.INSIDE = {
   clinic: [3, '간호사', '어디 아파요? 아니면 체중만 재고 가요. 공짜예요.', ['건강 살피기', 'closeup']],
   bath: [0, '목욕탕 주인', '물은 손목에 대 보고 미지근하면 돼요. 손바닥은 못 믿어요.', ['씻기러 가기', 'closeup']],
   wood: [4, '목수', '이 의자 다리 하나가 짧아. 세 번 깎았는데 계속 하나가 짧아.', ['집 꾸미기', 'home']],
-  store: [2, '가게 아들', '어머니 밖에 계세요. 콩은 됫박으로 퍼 가시면 돼요. 제가 계산을 잘 못해서요.'],
+  store: [
+    2,
+    '가게 아들',
+    '어머니 밖에 계세요. 콩은 됫박으로 퍼 가시면 돼요. 제가 계산을 잘 못해서요.',
+    ['물건 보기', 'shop'],
+  ],
   photo: [1, '사진관 조수', '여기 앉으면 빛이 제일 예뻐요. 턱 조금만 내리시고요.'],
-  conv: [2, '편의점 직원', '강아지 간식은 아래 칸이요. 애들이 직접 골라요.'],
+  conv: [2, '편의점 직원', '강아지 간식은 아래 칸이요. 애들이 직접 골라요.', ['물건 보기', 'shop']],
   cafe: [0, '카페 주인', '모래 묻은 발은 안쪽에서 씻으세요. 물값 안 받아요.'],
   hall: [3, '마을 어르신', '신발 벗고 들어와. 방금 고구마 쪘어.'],
   mill: [4, '방앗간 견습생', '쿵, 쿵 하죠? 저는 이제 이거 없으면 잠이 안 와요.'],
@@ -36,7 +41,7 @@ globalThis.freeSpots = (N, [x, z], n, off = [], gap = 1.5) => {
   return out;
 };
 function indoors(W, X, { $, wk, tale, family, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id);
   let memo = null;
   // every door of a town, on the nearest ground one can stand on; b.id + door number
@@ -163,10 +168,9 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         verb: '이야기하기',
         go() {
           me.root.rotation.y = Math.atan2(wk.P.x - p[0], wk.P.z - p[2]);
-          const none = b.id == 'shelter' && !X.tales.some((t) => tale.denOf(t) == k);
           tale.speak(
             'in-' + b.id,
-            [none ? '지금은 여기 기다리는 애가 없어요. 다 집 찾아갔어요!' : I[2]],
+            [I[2]],
             [
               ...(I[3]
                 ? [
@@ -194,6 +198,27 @@ function indoors(W, X, { $, wk, tale, family, still }) {
             .filter((t) => tale.denOf(t) == k)
             .sort((a, b) => G.likes(b.id) - G.likes(a.id))
             .map((t) => [t.id, { stray: 1, verb: '다가가기', on: () => tale.denOf(t) == k, go: () => tale.soft(t) }])
+            .concat(
+              G.waiting
+                .filter((id) => G.known(id) && !family().includes(id))
+                .map((id) => [
+                  id,
+                  {
+                    stray: 1,
+                    verb: '만나 보기',
+                    on: () => !family().includes(id),
+                    go: () =>
+                      G.meet(
+                        id,
+                        () =>
+                          ($('wsay').textContent = tell(
+                            '{이} 우리 식구가 됐어요. 먼저 집에 가서 기다린대요.',
+                            who(id).name,
+                          )),
+                      ),
+                  },
+                ]),
+            )
         : b.id == 'home'
           ? family()
               .filter((a, i) => i % F.length == f)

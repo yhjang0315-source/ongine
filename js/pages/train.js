@@ -106,7 +106,7 @@ globalThis.stepOf = (p) => Math.min(3, (p / 3) | 0);
 // when the click came, against the moment it should name
 globalThis.judge = (e, T, win) => (e < T - 0.05 ? 'early' : e <= T + win ? 'good' : 'late');
 function training(W, { $, view, live, seg, still, wk }) {
-  const ids = W.dogs.map((d) => d.id),
+  const ids = Object.keys(G.st),
     by = Object.fromEntries(CUES.map((c) => [c.id, c]));
   let raw = null;
   try {
@@ -154,9 +154,9 @@ function training(W, { $, view, live, seg, still, wk }) {
   bun.root.rotation.y = 0.5;
   S.add(ground.done(), mat2, me.root, bun.root);
   const pet = () => (dogs[id] ||= live(id, 'stand', S, () => {})),
-    name = () => W.dogs.find((d) => d.id == id).name,
+    name = () => G.all.find((d) => d.id == id).name,
     now = () => performance.now() / 1000,
-    pts = () => skill[id][c.id],
+    pts = () => (skill[id] ||= cleanSkill(null, [id])[id])[c.id],
     step = () => stepOf(pts());
   const v = view(
     $('trainc'),
@@ -369,7 +369,7 @@ function training(W, { $, view, live, seg, still, wk }) {
     bun.root.visible = (c.id != 'noise' && st == 3 && c.steps == LURE) || (c.id == 'paw' && st == 3);
     mat2.visible = c.id == 'bed';
     for (const b of $('tcue').children) {
-      const q = skill[id][b.dataset.k];
+      const q = skill[id]?.[b.dataset.k] || 0;
       b.setAttribute('aria-pressed', b.dataset.k == c.id);
       b.innerHTML = `${by[b.dataset.k].n} <small>${q >= CUE_FULL ? '익힘' : `${q}/${CUE_FULL}`}</small>`;
     }

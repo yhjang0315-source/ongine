@@ -35,7 +35,7 @@ globalThis.sceneDue = (list, seen, n, level) => {
   return i >= 0 ? i : n >= (seen.length ? 5 : 2) ? list.findIndex((s, i) => !s.at && !seen.includes(i)) : -1;
 };
 function scenes(W, X, SC, { $, wk, tale, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     touch = wk.touch,
     P = wk.P,
@@ -233,7 +233,7 @@ function scenes(W, X, SC, { $, wk, tale, still }) {
   };
   // the album on the family page
   const paint = () => {
-    const l = all.filter((a) => metOf(a.id).sc?.length),
+    const l = all.filter((a) => MET[a.id]?.sc?.length),
       n = l.reduce((n, a) => n + metOf(a.id).sc.length, 0);
     $('albn').textContent = `${n} / ${Object.values(SC).flat().length}`;
     $('album').innerHTML = l.length

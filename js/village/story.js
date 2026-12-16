@@ -36,7 +36,7 @@ globalThis.onward = (t, gain = 0) => {
 };
 const TAGC = ['#b3303c', '#2f6f5e', '#8a4a1f', '#3b5f94', '#7a4a86'];
 function story(W, X, { $, scene, wk, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     F = Object.fromEntries(
       X.folk.map((f) => [f[0], { id: f[0], n: f[1], k: f[2], at: f[3], look: f[4], idle: f[5], i: 0, ...f[6] }]),
@@ -239,7 +239,6 @@ function story(W, X, { $, scene, wk, still }) {
     if (dogId(t.id)) e == 'home' ? G.take(t.id) : G.part(t.id);
     if (first) {
       m.paid = 1;
-      G.coin += 30;
       if (e == 'home' && dogId(t.id)) G.st[t.id].bond = Math.min(BOND.at(-1)[1], bondOf(G.st[t.id].bond).p + m.b);
     }
     save();
@@ -251,7 +250,7 @@ function story(W, X, { $, scene, wk, still }) {
         [
           ...(q ? [] : [t[e][1]]),
           ...(t[e][2] ? [`>며칠 뒤 편지가 왔어요. “${t[e][2]}”`] : []),
-          `>${e == 'home' ? `${jo(a.name, '과', '와')} 식구가 됐어요.` : `${a.name} 소식은 만남 수첩에 붙여 뒀어요.`}${first ? ' 온기 30 받았어요.' : ''}`,
+          `>${e == 'home' ? `${jo(a.name, '과', '와')} 식구가 됐어요.` : `${a.name} 소식은 만남 수첩에 붙여 뒀어요.`}`,
         ],
         [],
         () => {
@@ -270,9 +269,7 @@ function story(W, X, { $, scene, wk, still }) {
       return {
         r,
         end: r.up
-          ? [
-              `>${jo(f.n, '과', '와')} ‘${r.name}’ 사이가 됐어요. 온기 ${r.up * 10} 받았어요.${r.name == '친구' ? ' 마당에 놀러 온대요.' : ''}`,
-            ]
+          ? [`>${jo(f.n, '과', '와')} ‘${r.name}’ 사이가 됐어요.${r.name == '친구' ? ' 마당에 놀러 온대요.' : ''}`]
           : [],
         done: () => {
           pop(host, r);
@@ -292,10 +289,10 @@ function story(W, X, { $, scene, wk, still }) {
         const can = X.gifts.filter((g) => g[2] <= G.coin);
         speak(
           f.id,
-          [can.length ? `>뭘 줄까요? 온기 ${G.coin} 있어요.` : '>온기가 모자라요. 산책하면 모여요.'],
+          [can.length ? `>뭘 줄까요? ${G.coin}코인 있어요.` : '>코인이 모자라요. 이웃 일을 도우면 벌 수 있어요.'],
           [
             ...can.map(([k, n, c]) => [
-              `${n}, ${c} 온기`,
+              `${n}, ${c}코인`,
               () => {
                 G.coin -= c;
                 const hit = k == f.fav;
@@ -317,15 +314,12 @@ function story(W, X, { $, scene, wk, still }) {
       cake = birthday(w) && w.cake != new Date().getFullYear();
     if (cake) {
       G.setWho({ ...w, cake: new Date().getFullYear() });
-      G.coin += 50;
       G.change();
     }
     speak(
       f.id,
       [
-        ...(cake
-          ? [`>오늘 ${w.name} 생일이죠! ${jo(f.n, '이', '가')} 먼저 알고 축하해 줬어요. 온기 50 받았어요.`]
-          : []),
+        ...(cake ? [`>오늘 ${w.name} 생일이죠! ${jo(f.n, '이', '가')} 먼저 알고 축하해 줬어요.`] : []),
         (w && (!kid || w.age < 20) && f.i % 2 == 0 ? callOf(w) + ', ' : '') + f.idle[f.i % f.idle.length],
       ],
       [
@@ -610,17 +604,7 @@ function story(W, X, { $, scene, wk, still }) {
     };
   const face = (id, dark) => {
     if (dark) return '<i class="dim" role="img" aria-label="아직 만나지 못한 동물">?</i>';
-    const i = W.dogs.findIndex((d) => d.id == id);
-    return `<i style="${
-      i >= 0
-        ? cellCss('img/dog/px.webp', 3, 2, i)
-        : cellCss(
-            'img/pets-px.webp',
-            2,
-            3,
-            X.pets.findIndex((p) => p.id == id),
-          )
-    }" role="img" aria-label="${who(id).name}"></i>`;
+    return `<i style="${G.pic(id)}" role="img" aria-label="${who(id).name}"></i>`;
   };
   const paint = () => {
     for (const k in reg) if (reg[k]?.put) for (const t of L) if (t.region == k) reg[k].put(t);

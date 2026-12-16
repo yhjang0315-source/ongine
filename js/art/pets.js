@@ -104,21 +104,29 @@ const PETS = {
 };
 Object.assign(DOGS, PETS);
 // Cockatiel, 32 cm from crest to tail. Same calls as dog().
-function bird() {
+// p: colours of another parrot, without the crest
+function bird(p = {}) {
   const per = 60,
     V = (f, c, lo, hi, sd) => vox(f, c, lo, hi, per, sd),
     root = new T.Group(),
     body = new T.Group(),
     head = new T.Group(),
-    g = '#9aa0a6',
-    dk = '#7b8188',
-    ye = '#f6dd6a';
+    {
+      g = '#9aa0a6',
+      dk = '#7b8188',
+      ye = '#f6dd6a',
+      li = '#b4b9bd',
+      bar = '#fbf9f3',
+      cheek = '#ee8236',
+      tip = '#c9c6a0',
+      beak: bk = '#8d8a86',
+    } = p;
   root.add(body);
   body.add(head);
   body.add(
     V(
       (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.7, 5.2, 3.6), ell(x, y, z, 0, 3.6, 1.2, 2.9, 3.2, 2.9), 2),
-      (x, y, z) => (z > 1.6 && y < 0 ? '#b4b9bd' : g),
+      (x, y, z) => (z > 1.6 && y < 0 ? li : g),
       [-6, -7, -6],
       [6, 9, 7],
       31,
@@ -126,7 +134,7 @@ function bird() {
   );
   const tail = V(
     (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -8, -7.5], 1.9, 0.7), Math.abs(x) - 1.7),
-    (x, y) => (y < -6 ? '#c9c6a0' : dk),
+    (x, y) => (y < -6 ? tip : dk),
     [-4, -11, -11],
     [4, 3, 3],
     32,
@@ -136,7 +144,7 @@ function bird() {
   const wings = [-1, 1].map((s) => {
     const w = V(
       (x, y, z) => ell(x, y, z, 0, -3.6, -0.6, 1, 5.6, 3),
-      (x, y, z) => (z > 0.5 && y < -0.5 ? '#fbf9f3' : dk),
+      (x, y, z) => (z > 0.5 && y < -0.5 ? bar : dk),
       [-3, -11, -5],
       [3, 3, 4],
       33,
@@ -149,7 +157,7 @@ function bird() {
   head.add(
     V(
       (x, y, z) => ell(x, y, z, 0, 0, 0, 3.2, 3.1, 3.2),
-      (x, y, z) => (Math.hypot(z - 0.1, y + 0.9) < 1.35 && Math.abs(x) > 1.8 ? '#ee8236' : z > -1.2 || y > 1 ? ye : g),
+      (x, y, z) => (Math.hypot(z - 0.1, y + 0.9) < 1.35 && Math.abs(x) > 1.8 ? cheek : z > -1.2 || y > 1 ? ye : g),
       [-5, -5, -5],
       [5, 5, 5],
       34,
@@ -164,10 +172,10 @@ function bird() {
     35,
   );
   crest.position.set(0, 2.4 / per, 0);
-  head.add(crest);
+  if (p.crest !== 0) head.add(crest);
   const beak = V(
     (x, y, z) => Math.max(ell(x, y, z, 0, 0, 0, 1.1, 1.6, 1.5), -z - 0.8),
-    () => '#8d8a86',
+    () => bk,
     [-3, -3, -3],
     [3, 3, 3],
     36,
@@ -223,15 +231,23 @@ function bird() {
   };
 }
 // Bearded dragon, 50 cm with its tail. It nods, and lifts one front foot to wave: that is how the real ones say they mean no harm.
-function lizard() {
+// p: colours of another lizard; spike 0 has smooth sides
+function lizard(p = {}) {
   const per = 60,
     V = (f, c, lo, hi, sd) => vox(f, c, lo, hi, per, sd),
     root = new T.Group(),
     rig = new T.Group(),
     head = new T.Group(),
-    g = '#d9a05a',
-    dk = '#a8693a',
-    li = '#f3dcb0';
+    {
+      g = '#d9a05a',
+      dk = '#a8693a',
+      li = '#f3dcb0',
+      top = '#e9bd7c',
+      beard = '#8a5a38',
+      spike: thorn = 1,
+      s: size = 1,
+    } = p;
+  rig.scale.setScalar(size);
   root.add(rig);
   rig.add(head);
   const spike = (x, y, z, s) =>
@@ -241,10 +257,9 @@ function lizard() {
       (x, y, z) =>
         Math.min(
           smin(ell(x, y, z, 0, 0, 0, 4.1, 2.1, 6.4), ell(x, y, z, 0, 0.3, 5.6, 2.3, 1.6, 2.6), 1.6),
-          Math.abs(z) < 5 ? spike(x, y + 0.1, z, x < 0 ? -1 : 1) : 9,
+          thorn && Math.abs(z) < 5 ? spike(x, y + 0.1, z, x < 0 ? -1 : 1) : 9,
         ),
-      (x, y, z) =>
-        y < -0.7 ? li : Math.abs(x) > 3.7 ? li : S3(z * 1.35) > 0.45 ? dk : Math.abs(x) < 0.8 ? '#e9bd7c' : g,
+      (x, y, z) => (y < -0.7 ? li : Math.abs(x) > 3.7 ? li : S3(z * 1.35) > 0.45 ? dk : Math.abs(x) < 0.8 ? top : g),
       [-7, -4, -8],
       [7, 4, 10],
       41,
@@ -257,7 +272,7 @@ function lizard() {
           smin(ell(x, y, z, 0, 0.5, 1.4, 2.7, 1.9, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.2),
           Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.4, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
         ),
-      (x, y, z) => (y < -1.2 && z < 3.4 ? '#8a5a38' : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : '#e0ab66'),
+      (x, y, z) => (y < -1.2 && z < 3.4 ? beard : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : top),
       [-5, -4, -3],
       [5, 4, 7],
       42,
@@ -285,7 +300,7 @@ function lizard() {
             cap(x, y, w, [s * 3.2, -0.2, i < 2 ? 0.6 : -0.8], [s * 3.6, -2.2, i < 2 ? 2 : 0.8], 0.9, 0.7),
             ell(x, y, w, s * 3.7, -2.3, i < 2 ? 2.8 : 1.6, 1.1, 0.6, 1.5),
           ),
-        (x, y) => (y < -1.9 ? '#8a5a38' : S3(x * 2) > 0.4 ? dk : g),
+        (x, y) => (y < -1.9 ? dk : S3(x * 2) > 0.4 ? dk : g),
         [-6, -4, -4],
         [6, 3, 6],
         43 + i,
@@ -348,30 +363,21 @@ function lizard() {
   };
 }
 // Corn snake, about 90 cm. The body is a chain laid on a curve: a coil at rest, a wave on the move.
-function snake() {
+// c: colours of another snake
+function snake(c = {}) {
   const per = 60,
     N = 34,
     GAP = 2.1,
     root = new T.Group(),
     head = new T.Group(),
-    or = '#e0813a',
-    rd = '#b23a24',
-    bk = '#3a211c';
+    { base: or = '#e0813a', mark: rd = '#b23a24', edge: bk = '#3a211c', li = '#f6e6cf' } = c;
   let k = 0,
     last = 0;
   const link = [or, rd].map((c, j) =>
       vox(
         (x, y, z) => ell(x, y, z, 0, 0, 0, 1.7, 1.6, 2.3),
         (x, y, z) =>
-          y < -0.6
-            ? Math.abs(x) < 1 && (z | 0) % 2
-              ? bk
-              : '#f6e6cf'
-            : j && y > -0.2
-              ? Math.abs(z) > 1
-                ? bk
-                : rd
-              : or,
+          y < -0.6 ? (Math.abs(x) < 1 && (z | 0) % 2 ? bk : li) : j && y > -0.2 ? (Math.abs(z) > 1 ? bk : rd) : or,
         [-3, -3, -3],
         [3, 3, 3],
         per,
@@ -389,7 +395,7 @@ function snake() {
   head.add(
     vox(
       (x, y, z) => Math.min(ell(x, y, z, 0, 0, 0, 1.75, 1.2, 2.3), ell(x, y, z, 0, -0.1, 1.9, 1.2, 0.9, 1.6)),
-      (x, y, z) => (y < -0.5 ? '#f6e6cf' : y > 0.7 && Math.abs(Math.abs(x) - 0.9) < 0.5 && z < 0.6 ? rd : or),
+      (x, y, z) => (y < -0.5 ? li : y > 0.7 && Math.abs(Math.abs(x) - 0.9) < 0.5 && z < 0.6 ? rd : or),
       [-3, -3, -4],
       [3, 3, 5],
       per,

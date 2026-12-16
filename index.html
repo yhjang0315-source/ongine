@@ -51,7 +51,8 @@
           <button type="button" id="go1" disabled>시작하기</button
           ><button type="button" id="go2" hidden>새로 시작</button
           ><button type="button" id="appin" hidden>앱으로 설치</button
-          ><button type="button" data-go="sound">소리</button><button type="button" data-go="info">안내</button>
+          ><button type="button" data-carry>기록 옮기기</button><button type="button" data-go="sound">소리</button
+          ><button type="button" data-go="info">안내</button>
         </div>
         <div class="seg" data-art role="group" aria-label="그림체"></div>
         <div class="seg" data-lang role="group" aria-label="언어"></div>
@@ -112,13 +113,14 @@
           id="walkc"
           tabindex="0"
           role="application"
-          aria-label="산책 화면. 방향키나 W A S D로 걷고 Shift를 누르면 달려요. 바닥을 누르면 그곳으로 가요. 손가락으로는 대고 끄는 쪽으로 걷고, 멀리 끌면 달려요."
+          aria-label="산책 화면. 방향키나 W A S D로 걷고 Shift를 누르면 달려요. 바닥을 누르면 그곳으로 가고, E로 말을 걸고 숫자로 골라요. 손가락으로는 대고 끄는 쪽으로 걷고, 멀리 끌면 달려요."
         ></canvas
         ><button type="button" class="lab" id="wtag" title="이름 바꾸기"></button>
         <div id="over">
           <div id="whud">
-            <b class="px" style="white-space: nowrap">온기 <span id="wc"></span></b
-            ><button type="button" data-go="kin">가족</button><button type="button" id="wmapb">지도</button
+            <b class="px" style="white-space: nowrap">코인 <span id="wc"></span></b
+            ><button type="button" data-go="kin">가족</button><button type="button" id="wphoto">사진</button
+            ><button type="button" id="wmapb">지도</button
             ><button type="button" id="wmenu" aria-expanded="false" aria-controls="wbar">메뉴</button>
           </div>
           <div id="wjob" role="status"></div>
@@ -130,6 +132,14 @@
         <div class="chat" id="chat" aria-live="polite"></div>
         <button type="button" id="wrun" aria-pressed="false">달리기</button>
         <div id="stick" aria-hidden="true"><i></i></div>
+        <div id="cam">
+          <p id="phsay" role="status"></p>
+          <div class="seg">
+            <button type="button" id="phpose">포즈</button><button type="button" id="phlook">여기 봐</button
+            ><button type="button" id="phsnap">찍기</button><button type="button" id="phturn">돌려 보기</button
+            ><button type="button" id="phout">그만</button>
+          </div>
+        </div>
       </div>
       <div id="wbar">
         <div>
@@ -152,7 +162,7 @@
           </div>
         </div>
         <div>
-          <h3>일 돕기 <small>끝내면 온기 32</small></h3>
+          <h3>일 돕기 <small>끝내면 32코인</small></h3>
           <div class="seg" id="wjobs" role="group" aria-label="이 동네 일거리"></div>
         </div>
         <div>
@@ -163,6 +173,10 @@
             ><button type="button" id="mute">소리 끄기</button><button type="button" id="wfull">전체 화면</button>
           </div>
         </div>
+        <p class="how mouse">
+          마우스를 누르고 있으면 그쪽으로 걸어요. 방향키나 WASD도 돼요. E는 말 걸기, 숫자는 고르기, 휠은 확대예요.
+        </p>
+        <p class="how touch">화면을 대고 끌면 걷고, 더 멀리 끌면 뛰어요. 두 손가락으로 벌리면 가까이 보여요.</p>
         <p class="px">걸은 거리 <span id="wd">0 m</span>, 맡은 냄새 <span id="wf">0</span></p>
       </div>
     </section>
@@ -184,6 +198,11 @@
           <p>얘기하고 선물하면 친해져요. 친구가 되면 마당에 놀러 와요.</p>
         </div>
         <div class="tales folks" id="folks"></div>
+        <div class="head" style="margin: 44px 0 18px">
+          <h3>채집 수첩 <span class="px" id="findn"></span></h3>
+          <p>줍고 낚은 것들이에요. 물고기는 이름만 적고 놔줬어요.</p>
+        </div>
+        <div id="finds"></div>
       </div>
     </section>
 
@@ -197,6 +216,16 @@
         <div class="rows wide" id="kmeet"></div>
       </div>
     </section>
+    <section class="band" id="photos">
+      <div class="in">
+        <div class="head">
+          <h2>사진첩 <span class="px" id="phn"></span></h2>
+          <p>이 기기에만 있어요. 누르면 크게 보고 파일로 받을 수 있어요.</p>
+        </div>
+        <p id="phnone" hidden>아직 한 장도 없어요. 마을에서 위쪽 ‘사진’을 눌러 보세요.</p>
+        <div id="phgrid"></div>
+      </div>
+    </section>
     <section class="band" id="mine">
       <div class="in">
         <div class="head"><h2>내 캐릭터</h2></div>
@@ -205,6 +234,7 @@
         <div id="metaste" style="margin-top: 30px"><h3 style="margin-bottom: 12px">좋아하는 동물</h3></div>
       </div>
     </section>
+    <div id="flash" aria-hidden="true"></div>
     <div hidden>
       <div class="prev" id="meprev">
         <canvas id="mec" role="img" aria-label="내 캐릭터. 좌우로 끌면 돌아봐요"></canvas>
@@ -242,6 +272,13 @@
           <p>누르면 어떤 애인지 들려줘요.</p>
         </div>
         <div class="five" id="five"></div>
+        <h3 style="margin: 38px 0 6px">오늘 새로 온 동물</h3>
+        <p style="margin-bottom: 14px">몇 마리든 데려와도 돼요. <span id="newn" aria-live="polite"></span></p>
+        <div class="bar">
+          <div class="seg" id="newk" role="group" aria-label="동물"></div>
+          <div class="seg"><button type="button" id="newr">다른 애들 만나기</button></div>
+        </div>
+        <div class="five" id="newc"></div>
         <h3 style="margin: 38px 0 6px">마을에서 만나는 동물</h3>
         <p style="margin-bottom: 14px">누르면 그 동물을 아는 이웃한테 가요.</p>
         <div class="five four" id="four"></div>
@@ -294,11 +331,12 @@
               <h3>같이 놀기</h3>
               <div class="seg" id="cact"></div>
               <p class="lead">그림을 문지르면 쓰다듬어요.</p>
+              <div class="seg"><button type="button" id="clphoto">사진 찍기</button></div>
               <div class="dogonly">
                 <h3>돌보기</h3>
                 <div class="seg" id="ccare"></div>
               </div>
-              <div class="dogonly foods" id="foods"></div>
+              <div class="foods" id="foods"></div>
             </div>
           </div>
           <div class="dogonly">
@@ -430,7 +468,7 @@
             <p id="hnote"></p>
             <div class="bar" style="align-items: center">
               <div class="seg" id="hact" style="align-items: center; gap: 12px"></div>
-              <b class="px">가진 온기 <span id="hcoin"></span></b>
+              <b class="px">가진 코인 <span id="hcoin"></span></b>
             </div>
             <div class="tint" id="htint"></div>
           </div>
@@ -445,12 +483,12 @@
     <section class="band" id="shop">
       <div class="in">
         <div class="head">
-          <h2>강아지 용품점</h2>
-          <p>산 옷은 바로 입혀요.</p>
+          <h2>용품점</h2>
+          <p>먹이는 한 봉지에 세 번 먹일 양이에요. 산 옷은 바로 입혀요.</p>
         </div>
         <div class="bar">
           <div class="seg" id="scat" role="group" aria-label="용품 종류"></div>
-          <b class="px" style="align-self: center">가진 온기 <span id="coin"></span></b>
+          <b class="px" style="align-self: center">가진 코인 <span id="coin"></span></b>
         </div>
         <div class="mall">
           <div class="item" id="item"></div>
@@ -464,7 +502,7 @@
       <div class="in">
         <div class="head">
           <h2>용품 직접 그리기</h2>
-          <p>칸을 칠하면 물건이 바로 바뀌어요. 온기는 안 들어요.</p>
+          <p>칸을 칠하면 물건이 바로 바뀌어요. 코인은 안 들어요.</p>
         </div>
         <div class="bar"><div class="seg" id="thing" role="group" aria-label="만들 물건"></div></div>
         <p id="thingsay" style="margin-bottom: 14px"></p>
@@ -510,6 +548,8 @@
         <h3>언어</h3>
         <div class="seg" data-lang role="group" aria-label="언어"></div>
         <p>바꾸면 마을을 새로 지어요. 기록은 그대로예요.</p>
+        <h3>기록</h3>
+        <div class="seg"><button type="button" data-carry>기록 옮기기</button></div>
         <div class="head" style="margin: 34px 0 18px">
           <h3>날씨</h3>
           <p>고른 도시의 지금 날씨가 마을에도 와요.</p>
@@ -566,8 +606,13 @@
         <div class="doc">
           <h3>개인정보</h3>
           <p>
-            회원 가입, 광고, 결제, 방문 분석이 없어요. 이름, 나이, 생일, 집 이름, 게임 기록은 이 브라우저에만 저장하고
-            만든 사람에게 보내지 않아요. 나이는 이웃이 부르는 말에, 생일은 축하할 때만 써요. 생일은 안 적어도 돼요.
+            광고, 결제, 방문 분석이 없어요. 이름, 나이, 생일, 집 이름, 게임 기록은 이 브라우저에 저장해요. 로그인하지
+            않으면 밖으로 보내지 않아요. 나이는 이웃이 부르는 말에, 생일은 축하할 때만 써요. 생일은 안 적어도 돼요.
+          </p>
+          <p data-cloud hidden>
+            구글로 로그인하면 구글이 알려 주는 이메일, 이름, 프로필 사진 주소와 게임 기록이
+            <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> 서버에 저장돼요. 다른
+            기기에서 이어 하는 데만 써요. 첫 화면의 ‘로그인과 기록’에서 ‘계정 지우기’를 누르면 서버에서 지워져요.
           </p>
           <p>
             ‘실제 날씨 받기’를 켜 두면 고른 도시의 좌표로
@@ -583,7 +628,8 @@
           <p>
             웹 주소로 열면 폰이나 PC에 앱처럼 설치할 수 있어요. 첫 화면에 ‘앱으로 설치’가 보이면 누르세요. 아이폰은
             사파리 공유 단추에서 ‘홈 화면에 추가’를 고르세요. 설치하면 인터넷 없이도 열려요. 게임 파일은 약 11MB예요.
-            기록은 기기와 브라우저마다 따로 저장돼요.
+            기록은 기기와 브라우저마다 따로 저장돼요. 첫 화면의 ‘기록 옮기기’에서 파일로 받아 다른 기기에 넣을 수
+            있어요.
           </p>
           <h3>돌봄과 훈련 정보</h3>
           <p>게임에 나오는 먹이, 돌봄, 훈련 이야기는 재미와 참고용이에요. 진짜 동물이 아프면 수의사에게 물어보세요.</p>
@@ -739,6 +785,7 @@
       <div class="mtop">
         <h3 id="maph">지도</h3>
         <div class="seg" id="mreg" role="group" aria-label="마을"></div>
+        <button type="button" id="mtrip">여행 가기</button>
         <button type="button" id="mapno">닫기</button>
       </div>
       <div class="mgrid">
@@ -762,12 +809,53 @@
         </div>
       </div>
     </dialog>
+    <dialog id="trip" aria-labelledby="triph">
+      <div class="mtop">
+        <h3 id="triph">어디로 갈까요?</h3>
+        <span class="px" id="tripc"></span>
+        <button type="button" id="triphome">집에 가기</button>
+        <button type="button" id="tripno">닫기</button>
+      </div>
+      <div id="tripl"></div>
+      <p>돌아오는 차비는 안 받아요. 산책 나온 동물도 같이 타요.</p>
+    </dialog>
     <dialog id="anew" aria-labelledby="anewq">
       <h3 id="anewq">처음부터 다시 할까요?</h3>
-      <p>캐릭터, 집, 동물, 온기가 전부 지워져요. 되돌릴 수 없어요.</p>
+      <p>캐릭터, 집, 동물, 코인이 전부 지워져요. 되돌릴 수 없어요.</p>
       <div class="seg">
         <button type="button" id="anewno">아니요</button><button type="button" id="anewok">지우고 시작</button>
       </div>
+    </dialog>
+    <dialog id="carry" aria-labelledby="carryq">
+      <h3 id="carryq">기록 옮기기</h3>
+      <div id="acc" hidden>
+        <p id="accp"></p>
+        <div class="seg">
+          <button type="button" id="accin">구글로 로그인</button><button type="button" id="accout">로그아웃</button
+          ><button type="button" id="accdel">계정 지우기</button>
+        </div>
+      </div>
+      <p>하던 게임을 파일로 받아서 다른 폰이나 PC에 넣으면 이어서 할 수 있어요.</p>
+      <div class="seg">
+        <button type="button" id="saveout">기록 받기</button><button type="button" id="savein">기록 넣기</button
+        ><button type="button" id="carryno">닫기</button>
+      </div>
+      <input type="file" id="savefile" accept=".json,application/json" aria-label="기록 파일" hidden />
+      <p id="carrysay" role="status"></p>
+    </dialog>
+    <dialog id="photo" aria-label="사진 크게 보기">
+      <img id="phimg" alt="" />
+      <p id="phcap"></p>
+      <div class="seg">
+        <button type="button" id="phprev">이전</button><button type="button" id="phnext">다음</button
+        ><button type="button" id="phsave">파일로 받기</button><button type="button" id="phdel">지우기</button
+        ><button type="button" id="phclose">닫기</button>
+      </div>
+    </dialog>
+    <dialog id="which" aria-labelledby="whichq" aria-describedby="whichp">
+      <h3 id="whichq"></h3>
+      <p id="whichp"></p>
+      <div class="seg"><button type="button" id="whicha"></button><button type="button" id="whichb"></button></div>
     </dialog>
     <dialog id="namer" aria-labelledby="nameq">
       <h3 id="nameq"></h3>
@@ -795,8 +883,11 @@
         'js/art/dogs',
         'js/art/pets',
         'js/art/town',
+        'js/art/newcomers',
         'js/art/models',
         'js/art/regions',
+        'js/art/lands',
+        'js/art/trips',
         'js/pages/home',
         'js/pages/make',
         'js/sound/songs',
@@ -811,9 +902,12 @@
         'js/pages/close',
         'js/pages/pick',
         'js/pages/start',
+        'js/pages/save',
         'js/pages/family',
         'js/village/inside',
         'js/village/map',
+        'js/village/photo',
+        'js/village/fun',
         'js/app',
       ];
       // the other languages are one file with every script in it

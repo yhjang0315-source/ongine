@@ -391,7 +391,7 @@ function town(W, { scene, nav, still }) {
     keys = Object.keys(KIN),
     regs = Object.keys(W.regions);
   const here = (k) => {
-    const n = AIR.kind == 'rain' ? 2 : AIR.mood == 'night' || AIR.kind == 'snow' ? 3 : 5;
+    const n = AIR.kind == 'rain' ? 3 : AIR.mood == 'night' || AIR.kind == 'snow' ? 4 : 8;
     return (out[k]?.l || []).filter((w, i) => (w.root.visible = i < n));
   };
   // a smoothed way along free cells from where the owner stands to a random spot on a road
@@ -518,11 +518,11 @@ function town(W, { scene, nav, still }) {
         if (V.roads.some((r) => inb(r, x, z, p - 0.4)) && !(p && V.roads.some((r) => inb(r, x, z, 0.2))))
           R.road.push(i);
       }
-    const off = day * 5 + regs.indexOf(k) * 5,
+    const off = day * 5 + regs.indexOf(k) * 8,
       one = () => {
         const j = R.l.length,
           id = keys[(off + j) % keys.length],
-          [x, z] = N.at(R.road[(((j + 0.5) / 5 + 0.07 * S3(day + j)) * R.road.length) | 0]),
+          [x, z] = N.at(R.road[(((j + 0.5) / 8 + 0.04 * S3(day + j)) * R.road.length) | 0]),
           root = new T.Group(),
           way = G.ways.street[id],
           w = {
@@ -552,7 +552,7 @@ function town(W, { scene, nav, still }) {
         scene(k).add(root);
         here(k);
         put(w, 0);
-        if (j < 4) setTimeout(one, 120);
+        if (j < 7) setTimeout(one, 120);
       };
     setTimeout(one, 120);
   };

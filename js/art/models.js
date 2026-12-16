@@ -1558,6 +1558,7 @@ function placeHome(W, r, S) {
   const V = W.regions[r],
     b = V.buildings.find((b) => b.id == 'home'),
     k = new Kit();
+  if (!b) return S;
   if (S.userData.house) S.remove(S.userData.house);
   homeOn(k, W, b, V);
   S.add((S.userData.house = k.done()));
@@ -1861,5 +1862,6 @@ function village(W) {
   }
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.hill(W, V, S);
   return S;
 }

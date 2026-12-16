@@ -9,6 +9,10 @@ const TRICK = [
   ['sniff', '킁킁'],
   ['play', '놀자'],
 ];
+// pictures in img/tools.webp that show a bowl or a can; the rest is eaten from the hand
+const BOWLS = [0, 1, 2, 3, 4, 9, 23],
+  toolAt = (i) => `--x:${i % 5};--y:${(i / 5) | 0}`,
+  foodsOf = (globalThis.foodsOf = (W, kind) => W.foods.filter((f) => f[6].includes(kind)));
 const DID = {
   tilt: '고개를 갸우뚱. 뭐라고 했는지 궁금한가 봐요.',
   bow: '고개를 푹 숙였다 들어요.',
@@ -23,14 +27,14 @@ const DID = {
   nap: '곯아떨어졌어요.',
   water: '찹찹찹 물을 마셔요.',
 };
-// The other animals: one picture each in img/pets.webp. m = eyes, nose, tail root and tip in percent of its cell; in a side view one eye is only a helper point and eye says which lids exist. Snakes have none.
+// The other animals: eyes, nose, tail root and tip in percent of the picture. In a side view one eye is only a helper point; the last two numbers then say which lids exist. The shelter's newcomers have theirs in data/new.json.
 const PETPIC = {
-  gyul: { m: [44.6, 39, 56.7, 39, 50.6, 46, 72, 87, 85.6, 81.7] },
-  bam: { m: [37.7, 40.4, 50, 40.4, 44, 47.5, 61, 87.5, 68.5, 86.5] },
-  chorong: { m: [51.6, 28.7, 59.6, 28.7, 66.3, 31.7, 32.7, 67.3, 16.3, 77.3], eye: [0, 1] },
-  mochi: { m: [38.5, 36.2, 52.1, 36.2, 45.2, 42.5, 62, 86, 66, 84] },
-  draco: { m: [25.8, 24, 35.8, 24, 11.5, 23, 76.9, 84.6, 41.3, 87.5], eye: [1, 0] },
-  corn: { m: [31.2, 27.3, 39.2, 27.3, 20.8, 25.4, 70, 70, 74, 68], eye: [0, 0], still: 1 },
+  gyul: [12.5, 20.5, 21.2, 20.5, 14.2, 25.8, 78, 53.8, 88.8, 73.2],
+  bam: [12.5, 34.2, 21.5, 34.2, 14.5, 38.8, 75, 59.5, 95, 32],
+  chorong: [13, 28.5, 23, 28.5, 14.5, 33.8, 62.5, 76.2, 86.2, 87.5, 0, 1],
+  mochi: [20, 33.2, 32, 33.2, 20.5, 41.2, 79.5, 77.5, 82, 79.5, 0, 1],
+  draco: [13, 16.2, 23, 16.2, 7.5, 17.5, 82.5, 53.8, 42.5, 87.5, 0, 1],
+  corn: [18, 18.2, 28, 18.2, 16.5, 17, 70, 70, 74, 68, 0, 0],
 };
 const PETACT = {
   cat: [
@@ -266,7 +270,7 @@ const pic = (u) =>
     i.onerror = n;
     i.src = u;
   });
-async function closeup(W, X, { $, view, seg, still, family }) {
+async function closeup(W, X, N, { $, view, seg, still, family }) {
   const marks = await (await fetch('img/dog/marks.json')).json(),
     cv = $('close'),
     ctx = cv.getContext('2d'),
@@ -290,7 +294,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     love = -9,
     bub = [];
   const P = { tilt: 0, x: 0, y: 0, wag: 0, l: 0, r: 0, ear: 0 },
-    all = [...W.dogs, ...X.pets],
+    all = G.all,
     who = (k) => all.find((d) => d.id == k),
     info = () => who(id),
     isDog = (k = id) => !!G.st[k],
@@ -328,7 +332,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     dotT.needsUpdate = true;
   };
   const worn = () => {
-    if (!isDog()) return -1;
+    if (!isDog() || who(id).more >= 0) return -1;
     const r = G.read(id),
       i = W.shop.find((s) => s[0] == (st().wear == 'mine' ? 'cool' : st().wear));
     return i && r.fits ? i[6] : -1;
@@ -336,18 +340,21 @@ async function closeup(W, X, { $, view, seg, still, family }) {
   // pick the picture that fits the state, then cross-fade to it
   const pts = (m) => [0, 1, 2, 3, 4].map((i) => new T.Vector2(m[2 * i] / 100, m[2 * i + 1] / 100)),
     petPic = async (k) => {
-      const i = X.pets.findIndex((p) => p.id == k),
-        p = PETPIC[k];
+      const n = who(k).more ?? -1,
+        i = n < 0 ? X.pets.findIndex((p) => p.id == k) : n,
+        [cols, rows] = n < 0 ? [2, 3] : [8, 7],
+        p = n < 0 ? PETPIC[k] : N.marks[n];
       return {
         id: k,
-        t: await tex('img/pets.webp'),
+        t: await tex(n < 0 ? 'img/pets.webp' : 'img/new.webp'),
         look: 'adult',
         w: -1,
         own: 0,
-        c: [(i % 2) / 2, ((i / 2) | 0) / 3, 0.5, 1 / 3],
-        m: pts(p.m),
-        eye: p.eye || [1, 1],
-        still: p.still,
+        c: [(i % cols) / cols, ((i / cols) | 0) / rows, 1 / cols, 1 / rows],
+        m: pts(p),
+        eye: p[11] == null ? [1, 1] : p.slice(10),
+        still: /lizard|snake|rabbit/.test(kindOf(k)),
+        near: 0.64, // any closer and a dot of the picture is larger than a dot of the canvas
       };
     };
   const refresh = async () => {
@@ -372,8 +379,18 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     if (own) cloth();
     show(r);
     if (B?.key == key) return;
-    const me = ++run,
-      t = await tex(`img/dog/${id}-${w < 0 ? r.look : 'wear'}.webp`);
+    const me = ++run;
+    if (who(id).more >= 0) {
+      const n = { ...(await petPic(id)), key };
+      if (me != run) return;
+      A = B;
+      B = n;
+      mix = A && !still ? 0 : 1;
+      $('brew').hidden = true;
+      v.need = true;
+      return;
+    }
+    const t = await tex(`img/dog/${id}-${w < 0 ? r.look : 'wear'}.webp`);
     if (me != run) return;
     const m = w < 0 ? marks[id][r.look] : marks[id].wear[w],
       n = {
@@ -443,10 +460,11 @@ async function closeup(W, X, { $, view, seg, still, family }) {
       d = info(),
       dg = isDog();
     for (const e of document.querySelectorAll('#closeup .dogonly')) e.hidden = !dg;
+    larder();
     if (dg) for (const k of ['weight', 'clean', 'energy', 'health', 'mood']) $('v-' + k).value = s[k];
     $('bond').innerHTML =
       `${hearts(b.p)}<b>${b.name}</b><i style="--f:${b.part * 100}%"></i><span>${b.next ? `다음까지 ${b.next - b.p}` : '다 친해졌어요'}</span>`;
-    $('ties').innerHTML = LEARN.filter(([, k]) => dg || (k != 'fav' && k != 'bond'))
+    $('ties').innerHTML = LEARN.filter(([, k]) => dg || k != 'bond')
       .map(([t, k], i) => {
         const on = i <= b.i,
           v = k == 'fav' ? W.foods.find((f) => f[0] == d.fav)[1] : k == 'bond' ? d.line.bond[4] : d[k];
@@ -503,12 +521,24 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     } else start(n, does ?? DID[n]);
   };
   const feed = (f) => {
-    food = W.foods.indexOf(f);
+    if (act == 'eat') return;
+    if (!G.food[f[0]]) return G.shop(f[0]);
+    G.food[f[0]]--;
+    food = f[7];
     const fav = info().fav == f[0],
-      me = id;
+      me = id,
+      l = info().line;
     if (fav) love = now + 2.6;
-    care(st(), f[0], G.mind(id));
-    start('eat', fav ? info().line.fav : info().line.eat);
+    if (isDog()) care(st(), f[0], G.mind(id));
+    start(
+      'eat',
+      l
+        ? fav
+          ? l.fav
+          : l.eat
+        : tell(fav ? '{이} 그릇 앞에 먼저 와 있어요. 이건 못 참죠.' : '{이} 남기지 않고 다 먹었어요.', info().name),
+    );
+    G.change();
     setTimeout(
       () => {
         tie(fav ? 'fav' : f[2] == '사료' ? 'meal' : 'snack', me);
@@ -525,12 +555,23 @@ async function closeup(W, X, { $, view, seg, still, family }) {
       const b = e.target.closest('button');
       if (b && B) doAct(b.dataset.k);
     };
-  $('foods').innerHTML = ['사료', '간식']
-    .map(
-      (t) =>
-        `<div><h3>${t}</h3><div class="fgrid">${W.foods.map((f, i) => (f[2] == t ? `<button type="button" data-k="${f[0]}"><i class="tool" style="--x:${i % 5};--y:${(i / 5) | 0}"></i><b>${f[1]}</b><span>${f[3]}</span><span>${f[4]}</span></button>` : '')).join('')}</div></div>`,
-    )
-    .join('');
+  // what this animal can eat, with the servings left
+  const larder = () => {
+    const l = foodsOf(W, kindOf(id));
+    $('foods').innerHTML = ['사료', '간식']
+      .filter((t) => l.some((f) => f[2] == t))
+      .map(
+        (t) =>
+          `<div><h3>${t}</h3><div class="fgrid">${l
+            .filter((f) => f[2] == t)
+            .map(
+              (f) =>
+                `<button type="button" data-k="${f[0]}"><i class="tool" style="${toolAt(f[7])}"></i><b>${f[1]}</b><span>${f[3]}</span><span>${G.food[f[0]] ? `${G.food[f[0]]}번 남음` : '사러 가기'}</span></button>`,
+            )
+            .join('')}</div></div>`,
+      )
+      .join('');
+  };
   $('foods').onclick = (e) => {
     const b = e.target.closest('button');
     if (b && B) feed(W.foods.find((f) => f[0] == b.dataset.k));
@@ -606,7 +647,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         asp = w / h;
       const wide = n == 'play' || n == 'bath' || n == 'brush' || n == 'ball' || n == 'shake',
         full = Math.max(1.22, (Math.abs(tb.x - hx) + d * 5) / asp),
-        near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp),
+        near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp, B.near || 0),
         vh = wide ? full : near,
         k = (x) => (still ? 1 : 1 - Math.exp(-dt * x));
       const C = wide
@@ -705,7 +746,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
           wag = 0.3 * S3(t * 17);
         }
         if (n == 'eat' || n == 'water') {
-          const b = n == 'water' || food < 5 || food == 9;
+          const b = n == 'water' || BOWLS.includes(food);
           y = f * (b ? 0.028 + 0.007 * S3(t * 9) : 0.008 + 0.006 * S3(t * 9));
           chew = f * (0.5 + 0.5 * S3(t * (b ? 9 : 13)));
           l = rr = b ? f * 0.55 : q > 0.75 ? f : 0;
@@ -785,7 +826,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         [nx, ny] = at(no.x + P.x * 0.45, no.y + P.y * 0.2);
       if (n == 'eat' || n == 'water') {
         const i = n == 'water' ? 19 : food,
-          b = n == 'water' || food < 5 || food == 9,
+          b = n == 'water' || BOWLS.includes(food),
           S = D * (food == 3 && n == 'eat' ? 3.2 : 4.3),
           up = 1 - f;
         if (b) {
@@ -976,7 +1017,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
   let M = null,
     mt = 0,
     mrun = 0;
-  view(mini, null, {}, (t) => (mt = t), {
+  const mv = view(mini, null, {}, (t) => (mt = t), {
     cv: mini,
     fast: true,
     need: true,
@@ -987,7 +1028,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         [el, er] = M.m,
         d = el.distanceTo(er),
         hy = (el.y + er.y) / 2 + d * 0.7,
-        vh = d * 6.4,
+        vh = Math.max(d * 6.4, M.near ? 0.44 : 0),
         b = S3(t * 0.83) > 0.985 || S3(t * 1.31 + 2) > 0.993 ? 1 : 0,
         talk = mini.closest('[aria-busy]') ? 1 : 0;
       if (mini.width != s) mini.width = mini.height = s;
@@ -1021,13 +1062,16 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     if (!host) return;
     const me = ++mrun;
     if (M?.id == k) return void host.append(mini);
-    const r = isDog(k) && G.read(k),
+    const r = isDog(k) && !(who(k).more >= 0) && G.read(k),
       n = r
         ? { id: k, t: await tex(`img/dog/${k}-${r.look}.webp`), c: [0, 0, 1, 1], m: pts(marks[k][r.look]), eye: [1, 1] }
         : await petPic(k);
     if (me != mrun) return;
     M = n;
     host.append(mini);
+    // the canvas still holds the animal before this one
+    mv.draw();
+    mv.need = true;
   };
   // the row of animals to choose from: whoever lives here now
   const crew = () => {

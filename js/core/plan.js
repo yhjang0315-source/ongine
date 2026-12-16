@@ -1,5 +1,7 @@
 // Shared by the page and check.mjs: derives walls and footprints from world.json.
 globalThis.Plan = {
+  // the villages one can live in; the other regions are for trips
+  towns: (W) => Object.entries(W.regions).filter(([, r]) => !r.trip),
   stage(int, s) {
     const on = (a, b) => s >= (a ?? 1) && s <= (b ?? 9);
     return {

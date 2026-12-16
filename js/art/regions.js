@@ -866,7 +866,7 @@ function seaside(W) {
     const a = 43 + S3(i * 0.7) * 0.5 + S3(i * 0.31) * 0.6;
     k.box(i * 2, -1.6, 43, 2, 1.45, Math.max(0.1, a - 42), 'dirt:#c9b27c');
   }
-  k.box(0, -1.6, 43, V.w, 1.3, 15, 'plain:#3f7f92', 'water:#4fa3b8');
+  k.box(-12, -1.6, 43, V.w + 24, 1.3, 27, 'plain:#3f7f92', 'water:#4fa3b8');
   for (let i = 0; i < 64; i++) {
     const a = 44.2 + S3(i * 0.35) * 0.5 + S3(i * 0.155) * 0.6;
     if (i > 16 && (i < 56 || i > 62)) {
@@ -1044,6 +1044,7 @@ function seaside(W) {
   ]);
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.sea(W, V, S);
   return S;
 }
 function cityMap(W) {
@@ -1054,8 +1055,8 @@ function cityMap(W) {
     z = Object.fromEntries(V.zones.map((q) => [q.id, q])),
     O = (t, x, q, s = 1, y = 0.14) => k.add(tree(t, s), x, y, q, r() * 6),
     G = 'grass:#86ad57';
-  k.box(0, -1.6, 0, V.w, 1.6, V.d, 'stone:#8f8a7e', PV);
-  for (const q of [17, 58]) k.box(0, 0, q, V.w, 0.03, 6, AS);
+  k.box(0, -1.6, 0, 68, 1.6, V.d, 'stone:#8f8a7e', PV);
+  for (const q of [17, 58]) k.box(0, 0, q, 68, 0.03, 6, AS);
   k.box(29, 0, 0, 6, 0.035, V.d, AS);
   const cb = (x, q, w, d) => k.box(x, 0, q, w, 0.14, d, CC);
   cb(0, 16.8, 29, 0.2);
@@ -1325,6 +1326,7 @@ function cityMap(W) {
   ]);
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.city(W, V, S);
   return S;
 }
 const REGION = { hill: village, sea: seaside, city: cityMap };

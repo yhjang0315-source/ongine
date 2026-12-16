@@ -1,14 +1,16 @@
 // Being with an animal right where it stands. Walk up, pick what to do, and the person does it with their own hands: kneels, strokes, throws, pours. Stroking also follows the finger or the mouse.
 const TOUCH = (globalThis.TOUCH = {
-    dog: ['pet', 'snack', 'ball', 'brush', 'meal', 'water', 'bath', 'nap', 'sit'],
-    cat: ['pet', 'wand', 'snack', 'brush', 'nap', 'sit'],
-    rabbit: ['pet', 'snack', 'brush', 'sit'],
-    bird: ['pet', 'snack', 'perch', 'sit'],
-    lizard: ['pet', 'snack', 'perch', 'sit'],
-    snake: ['pet', 'perch', 'sit'],
+    dog: ['pet', 'belly', 'zoom', 'ball', 'snack', 'meal', 'brush', 'water', 'bath', 'nap', 'sit'],
+    cat: ['pet', 'belly', 'zoom', 'wand', 'snack', 'meal', 'brush', 'nap', 'sit'],
+    rabbit: ['pet', 'belly', 'zoom', 'snack', 'meal', 'brush', 'sit'],
+    bird: ['pet', 'perch', 'zoom', 'snack', 'meal', 'sit'],
+    lizard: ['pet', 'snack', 'meal', 'perch', 'sit'],
+    snake: ['pet', 'meal', 'perch', 'sit'],
   }),
   TOUCHNAME = (globalThis.TOUCHNAME = {
     pet: '쓰다듬기',
+    belly: '배 만지기',
+    zoom: '우다다',
     snack: '간식 주기',
     ball: '공 던지기',
     brush: '빗질하기',
@@ -24,6 +26,8 @@ const TOUCH = (globalThis.TOUCH = {
   TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play' }),
   TOUCHTIME = (globalThis.TOUCHTIME = {
     pet: 3.6,
+    belly: 7,
+    zoom: 8,
     snack: 3,
     ball: 14,
     brush: 5,
@@ -38,6 +42,8 @@ const TOUCH = (globalThis.TOUCH = {
   }),
   TOUCHSAY = (globalThis.TOUCHSAY = {
     pet: '{이} 손바닥에 머리를 꾹 밀어요.',
+    belly: '{이} 발라당 누워서 뒷발을 휘적거려요. 거기래요, 거기.',
+    zoom: '{이} 주위를 정신없이 돌다가 급정거했어요. 왜 뛰었는지는 본인도 몰라요.',
     snack: '{이} 다 먹고 손가락까지 확인해요.',
     ball: '{이} 공을 물고 와서 발 앞에 툭 놔요.',
     brush: '{이} 빗 지나가는 쪽으로 몸을 기울여요.',
@@ -55,6 +61,18 @@ const TOUCH = (globalThis.TOUCH = {
     lizard: '{이} 손등 위로 기어 올라와요. 따뜻한가 봐요.',
     snake: '{이} 손목을 스르르 감고 가만히 있어요.',
   },
+  // some kinds do the same thing in their own way
+  KINDSAY = {
+    perch: PERCH,
+    belly: {
+      cat: '{이} 배를 보여 주고는 손을 덥석 잡아요. 보라고 했지 만지라곤 안 했대요.',
+      rabbit: '{이} 옆으로 풀썩 쓰러졌어요. 토끼는 마음이 놓이면 이래요.',
+    },
+    zoom: {
+      rabbit: '{이} 뛰다가 공중에서 몸을 휙 틀었어요. 기분이 아주 좋다는 거예요.',
+      bird: '{이} 머리 위를 빙빙 돌다가 제자리에 내려앉았어요.',
+    },
+  },
   TREATS = { cat: '#c98a5a', rabbit: '#a9b86a', bird: '#4a4038', lizard: '#7fae5a', dog: '#a8693a' };
 // small cubes that fly, fall and fade: crumbs, foam, drops, loose fur, dust
 function bits(S) {
@@ -66,6 +84,7 @@ function bits(S) {
       for (let i = 0; i < n; i++) {
         const m = new T.Mesh(geo, (mats[c] ||= new T.MeshToonMaterial({ color: c, gradientMap: ramp })));
         m.position.set(x, y, z);
+        m.scale.setScalar(0.001); // until the next tick: a full cube is a metre wide
         m.userData.walker = 1;
         S().add(m);
         l.push({
@@ -197,7 +216,7 @@ const THING = {
   rod: () => new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshToonMaterial({ color: '#7a4c2e', gradientMap: ramp })),
 };
 function hands(W, X, { $, wk, tale, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     P = wk.P,
     D = wk.D,
@@ -277,12 +296,15 @@ function hands(W, X, { $, wk, tale, still }) {
           },
         ],
       ];
-    if (page == 'snack' || page == 'meal')
+    if (page == 'snack' || page == 'meal') {
+      const l = foodsOf(W, k).filter((f) => (f[2] == '사료') == (page == 'meal'));
       return [
-        ...W.foods.filter((f) => (f[2] == '사료') == (page == 'meal')).map((f) => [f[1], to(page, f)]),
+        ...l.filter((f) => G.food[f[0]]).map((f) => [`${f[1]} ${G.food[f[0]]}`, to(page, f)]),
+        ['사러 가기', () => G.shop(l.find((f) => !G.food[f[0]])?.[0] || l[0][0])],
         ['뒤로', turn('')],
       ];
-    const b = (a) => [TOUCHNAME[a], (a == 'snack' || a == 'meal') && k == 'dog' ? turn(a) : to(a)],
+    }
+    const b = (a) => [TOUCHNAME[a], a == 'snack' || a == 'meal' ? turn(a) : to(a)],
       n = 4;
     return page == 'more'
       ? [...L.slice(n).map(b), ['뒤로', turn('')]]
@@ -446,6 +468,8 @@ function hands(W, X, { $, wk, tale, still }) {
       s = G.st[id];
     if (s && readDog(s, G.KG[id]).look == 'ill' && act == 'ball')
       return say(tell('{이} 아파요. 오늘은 공놀이 말고 쉬게 해 줘요.', who(id).name));
+    if (s && act == 'zoom' && (weary(s) || readDog(s, G.KG[id]).look == 'ill'))
+      return say(tell('{은} 오늘 뛸 기운이 없어요. 재우고 나서 놀아요.', who(id).name));
     if (s && act == 'ball' && weary(s)) return say(tell('{이} 지쳤어요. 재우고 나서 던져 줘요.', who(id).name));
     const y = (v.yaw * Math.PI) / 180,
       R = [Math.cos(y), -S3(y)],
@@ -453,7 +477,7 @@ function hands(W, X, { $, wk, tale, still }) {
       [ax, ay, az] = o.p,
       h = o.body().headY(),
       hl = Math.min(0.6, Math.max(0.06, Math.hypot(h.x - ax, h.z - az))),
-      side = act == 'brush' || act == 'bath',
+      side = act == 'brush' || act == 'bath' || act == 'belly',
       flank = act == 'sit' || act == 'nap';
     // in front of its nose, or at its far side so that the animal stays in view
     let best = null;
@@ -499,7 +523,7 @@ function hands(W, X, { $, wk, tale, still }) {
       phase: 0,
       dur: TOUCHTIME[act],
       pose:
-        act == 'nap'
+        act == 'nap' || act == 'belly'
           ? 'lie'
           : act == 'sit' || act == 'pet' || act == 'snack' || act == 'perch' || act == 'paw'
             ? 'sit'
@@ -522,9 +546,18 @@ function hands(W, X, { $, wk, tale, still }) {
       finish();
     }
   };
+  // a pleased animal that knows the player sometimes goes on by itself: over on its back, or off at a run
+  const joyOf = (id, act, p, q) => {
+    const k = kindOf(id),
+      s = G.st[id];
+    if (!['pet', 'brush', 'snack'].includes(act) || !TOUCH[k].includes('belly') || p > 0.35) return '';
+    if (bondOf((s || G.tieOf('a:' + id)).bond).i < 1 || (s && readDog(s, G.KG[id]).look == 'ill')) return '';
+    return q < G.mind(id)[0] / 6 && !(s && weary(s)) ? 'zoom' : 'belly';
+  };
   const finish = () => {
     const o = pl.o,
-      b = o.body();
+      b = o.body(),
+      joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
     wk.me.p.low = wk.me.p.lean = 0;
     b.gait = 0;
@@ -541,6 +574,7 @@ function hands(W, X, { $, wk, tale, still }) {
     v.cv.parentNode.classList.remove('hands');
     v.need = true;
     tale.hush(null);
+    if (joy) run(o, joy);
   };
   const award = () => {
     if (pl.paid) return;
@@ -551,6 +585,7 @@ function hands(W, X, { $, wk, tale, still }) {
       own = G.feel(id, n),
       fav = f && who(id).fav == f[0],
       name = who(id).name;
+    if (f) G.food[f[0]]--;
     if (s) {
       if (f) care(s, f[0], G.mind(id));
       else if (CARE[act]) care(s, act, G.mind(id));
@@ -563,10 +598,8 @@ function hands(W, X, { $, wk, tale, still }) {
     say(
       (line
         ? `${name}: “${line}”`
-        : tell(
-            (own.line && own.line.replace(/^>/, '')) || (act == 'perch' && PERCH[kindOf(id)]) || TOUCHSAY[act],
-            name,
-          )) + (r.up ? ' ' + tieText(r) : ''),
+        : tell((own.line && own.line.replace(/^>/, '')) || KINDSAY[act]?.[kindOf(id)] || TOUCHSAY[act], name)) +
+        (r.up ? ' ' + tieText(r) : ''),
     );
     wk.scenes?.count(id);
     G.change();
@@ -620,6 +653,108 @@ function hands(W, X, { $, wk, tale, still }) {
       wk.me.p.at = [V3(x, y, z), null];
       kneel(H.y);
     },
+    // over on its back, with a hand on the belly
+    belly(e, now) {
+      const { o, hl, mem: m } = pl,
+        b = o.body(),
+        H = b.headY(),
+        [ax, ay, az] = o.p,
+        a = o.a;
+      if (!m.on) {
+        m.on = 1;
+        b.act('belly', now);
+        SND.act('pet', o.id);
+      }
+      const g = ease2((e - 1) / 0.5) * (1 - ease2((e - 5.6) / 0.4)),
+        s = hl * (0.3 * S3(e * 5) - 0.1),
+        x = ax + S3(a) * s,
+        z = az + Math.cos(a) * s,
+        y = (skin(x, z, ay + 0.2) ?? ay + 0.2) + 0.015;
+      wk.me.p.at = [g > 0.1 ? V3(x, y + (1 - g) * 0.25, z) : null, null];
+      kneel(y);
+      if (e > 1.6 && e > (m.h || 0)) {
+        m.h = e + 0.9;
+        navigator.vibrate?.(6);
+        dust.at(ax, y + 0.12, az, '#e8788a', 1, 0.3, 2, 0.05);
+        if (kindOf(o.id) == 'dog') dust.at(H.x, H.y, H.z, '#f2c94c', 1, 0.3, 2, 0.04);
+      }
+    },
+    // round and round the player as fast as it can; where something is in the way it turns back
+    zoom(e, now, dt) {
+      const { o, mem: m } = pl,
+        b = o.body(),
+        k = kindOf(o.id),
+        fly = k == 'bird',
+        [ax, , az] = o.p,
+        n = 20,
+        at = (i, r = m.r) => [P.x + S3((i / n) * 6.2832) * r, P.z + Math.cos((i / n) * 6.2832) * r];
+      if (!m.ok) {
+        // the widest circle with the longest free stretch
+        for (const r of fly ? [0.8] : wk.room() ? [1.1, 0.8] : [1.9, 1.5, 1.1]) {
+          const ok = Array.from({ length: n }, (_, i) => fly || wk.free(...at(i, r), pl.from[1]));
+          if (!m.ok || ok.filter(Boolean).length > m.ok.filter(Boolean).length + 2) {
+            m.ok = ok;
+            m.r = r;
+          }
+        }
+        const d = (i) => Math.hypot(at(i)[0] - ax, at(i)[1] - az);
+        m.i = m.ok
+          .map((q, i) => (q ? i : -1))
+          .filter((i) => i >= 0)
+          .sort((i, j) => d(i) - d(j))[0];
+        m.d = 1;
+        m.v = 2.9 + 0.45 * G.mind(o.id)[0];
+        b.act('bow', now);
+        SND.cry(o.id, 0.4);
+      }
+      wk.me.p.at = [null, null];
+      wk.me.p.low += (0.25 - wk.me.p.low) * Math.min(1, dt * 5);
+      P.a = turnTo(P.a, Math.atan2(ax - P.x, az - P.z), Math.min(1, dt * 7));
+      const back = e > pl.dur - 2.4,
+        t = back ? [pl.from[0], pl.from[2]] : m.i == null ? [ax, az] : at(m.i),
+        d = Math.hypot(t[0] - ax, t[1] - az);
+      if (e < 0.7) return;
+      if (!m.go) {
+        m.go = 1;
+        b.act(null, 0);
+      }
+      m.up = (m.up || 0) + ((fly && !m.end ? 1 : 0) - (m.up || 0)) * Math.min(1, dt * 3);
+      const lift = fly
+        ? m.up * (0.95 + 0.08 * S3(e * 5))
+        : k == 'rabbit'
+          ? Math.abs(S3(e * 6)) * 0.16
+          : Math.abs(S3(e * 9)) * 0.04;
+      if (m.end || (back && d < 0.08)) {
+        if (!m.end) {
+          m.end = 1;
+          o.gait(0);
+          b.act('hop', now);
+        }
+        o.put(t[0], t[1], turnTo(o.a, pl.look, Math.min(1, dt * 9)), fly ? lift : 0);
+        return;
+      }
+      const s = Math.min(d, m.v * dt);
+      if (d < 0.25 && !back && m.i != null) {
+        let j = (m.i + m.d + n) % n;
+        if (!m.ok[j]) {
+          m.d = -m.d;
+          j = (m.i + m.d + n) % n;
+        }
+        if (m.ok[j]) m.i = j;
+      }
+      o.put(
+        ax + ((t[0] - ax) / (d || 1)) * s,
+        az + ((t[1] - az) / (d || 1)) * s,
+        d > 0.02 ? turnTo(o.a, Math.atan2(t[0] - ax, t[1] - az), Math.min(1, dt * 14)) : null,
+        lift,
+      );
+      o.gait(fly ? 0 : 1.35);
+      if (fly && !(e * 2 - (m.f || 0) < 1)) {
+        m.f = e * 2;
+        b.act('hop', now);
+      }
+      if (!fly && Math.random() < 0.3) dust.at(ax, o.p[1] + 0.03, az, '#c9b08a', 2, 0.5);
+    },
     paw(e, now) {
       const { o, mem: m } = pl,
         b = o.body(),
@@ -648,8 +783,15 @@ function hands(W, X, { $, wk, tale, still }) {
       if (!m.t) {
         m.t = THING.treat(
           pl.f?.[2] == '간식'
-            ? { melon: '#e0604c', cheese: '#f0c94a', sweet: '#d98a3a', pollack: '#e8d9b0', bday: '#f4c6d0' }[pl.f[0]] ||
-                TREATS.dog
+            ? {
+                melon: '#e0604c',
+                cheese: '#f0c94a',
+                sweet: '#d98a3a',
+                pollack: '#e8d9b0',
+                bday: '#f4c6d0',
+                carrot: '#e8843a',
+                millet: '#d9c07a',
+              }[pl.f[0]] || TREATS.dog
             : TREATS[k] || TREATS.dog,
         );
         wk.me.p.grip[0].add(m.t);
@@ -720,7 +862,17 @@ function hands(W, X, { $, wk, tale, still }) {
       DO.dish(
         e,
         now,
-        { fish: '#e0937a', senior: '#f0e2c0', can: '#8a4a38', fresh: '#c9b25a' }[pl.f?.[0]] || '#a8693a',
+        {
+          fish: '#e0937a',
+          senior: '#f0e2c0',
+          can: '#8a4a38',
+          fresh: '#c9b25a',
+          tuna: '#e0b8a0',
+          hay: '#c9c070',
+          seed: '#d8b878',
+          greens: '#6f9a4a',
+          link: '#8a4038',
+        }[pl.f?.[0]] || '#a8693a',
         'eat',
       );
     },

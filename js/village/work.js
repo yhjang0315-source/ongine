@@ -302,7 +302,7 @@ function work(W, X, { $, scene, wk, tale }) {
       }, 9000);
       G.coin += JOB_PAY;
       G.change();
-      tale.told(f, [J[6], `>온기 ${JOB_PAY} 받았어요.`], 'help');
+      tale.told(f, [J[6], `>${JOB_PAY}코인 받았어요.`], 'help');
     }
     paint();
     wk.v.need = true;
@@ -341,6 +341,13 @@ function work(W, X, { $, scene, wk, tale }) {
       start(b.dataset.k);
       wk.menu?.(false);
     }
+  };
+  // from a page where the coins fall short to the jobs in the menu
+  G.work = () => {
+    if (!wk.nav()) wk.open(G.who.region);
+    G.page('play');
+    wk.menu(true);
+    $('wjobs').parentNode.scrollIntoView();
   };
   wk.job = { start, act, paint, stops: (r) => (j?.r == r ? j.left : []), verb: () => j.J[4], now: () => j };
   paint();
@@ -382,13 +389,89 @@ function bigPlay({ $, wk }) {
       knob(0, 0);
       st.style.left = st.style.top = '';
     };
+  // two fingers or the wheel bring the camera closer
+  const look = (k) => {
+      wk.look = Math.min(1.9, Math.max(0.65, k));
+      wk.v.need = true;
+    },
+    fingers = new Map(),
+    span = () => {
+      const [a, b] = [...fingers.values()];
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    };
+  let pinch = null;
+  cv.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      look(wk.look * Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
+    },
+    { passive: false },
+  );
+  for (const n of ['pointerup', 'pointercancel'])
+    cv.addEventListener(n, (e) => {
+      fingers.delete(e.pointerId);
+      if (pinch && fingers.size < 2) {
+        pinch = null;
+        wk.slid = performance.now();
+      }
+    });
+  // the mouse held down leads the way; a click still walks to the spot
+  let lead = null;
+  const led = (e) => {
+    const [x, y] = wk.v.project(wk.P.x, wk.nav().y(wk.P.x, wk.P.z) + 0.5, wk.P.z),
+      b = cv.getBoundingClientRect(),
+      dx = e.clientX - b.left - x,
+      dy = e.clientY - b.top - y,
+      d = Math.hypot(dx, dy);
+    wk.stick = d < 20 ? [0, 0] : [dx / d, dy / d];
+    wk.dash = d > 260;
+    wk.v.need = true;
+  };
+  const unled = () => {
+    if (!lead) return;
+    clearTimeout(lead.t);
+    cancelAnimationFrame(lead.r);
+    if (lead.on) {
+      wk.slid = performance.now();
+      wk.stick = [0, 0];
+      wk.dash = false;
+    }
+    lead = null;
+  };
+  addEventListener('pointerup', unled);
+  addEventListener('blur', unled);
   cv.addEventListener('pointerdown', (e) => {
     menu(false);
-    if (f || e.pointerType == 'mouse' || wk.grab?.(e)) return;
+    if (e.pointerType == 'mouse') {
+      if (e.button || !wk.nav() || wk.hold || wk.play || cv.style.cursor == 'grab') return;
+      unled();
+      const l = (lead = { e });
+      l.t = setTimeout(() => {
+        l.on = 1;
+        const go = () => {
+          if (wk.hold) return unled();
+          led(l.e);
+          l.r = requestAnimationFrame(go);
+        };
+        go();
+      }, 220);
+      return;
+    }
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size == 2) {
+      if (f) end({ pointerId: f.id });
+      pinch = { d: span(), k: wk.look };
+      return;
+    }
+    if (f || pinch || wk.grab?.(e)) return;
     f = { id: e.pointerId, x: e.clientX, y: e.clientY };
     cv.setPointerCapture(e.pointerId);
   });
   cv.addEventListener('pointermove', (e) => {
+    if (lead) lead.e = e;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && fingers.size == 2) return look((pinch.k * span()) / Math.max(20, pinch.d));
     if (f?.id != e.pointerId) return;
     const x = e.clientX - f.x,
       y = e.clientY - f.y,
@@ -400,7 +483,7 @@ function bigPlay({ $, wk }) {
       st.style.top = f.y - 55 + 'px';
     }
     const r = Math.max(d, 48);
-    /* pushed well past the ring: run */ wk.dash = d > (wk.dash ? 70 : 84);
+    /* pushed to the ring: run */ wk.dash = d > (wk.dash ? 46 : 58);
     st.classList.toggle('dash', wk.dash);
     wk.stick = [x / r, y / r];
     knob(x / r, y / r);

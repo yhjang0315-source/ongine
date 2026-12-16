@@ -1,7 +1,7 @@
 (async () => {
   const $ = (id) => document.getElementById(id),
-    [W, X, ways, SC] = await Promise.all(
-      ['data/world.json', 'data/tales.json', 'data/ways.json', 'data/scenes.json'].map(
+    [W, X, ways, SC, N] = await Promise.all(
+      ['data/world.json', 'data/tales.json', 'data/ways.json', 'data/scenes.json', 'data/new.json'].map(
         async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json(),
       ),
     ),
@@ -9,14 +9,17 @@
   G.nature = X.nature;
   G.ways = ways;
   // until the player names an animal it goes by what it looks like (the name in the data)
-  for (const a of [...W.dogs, ...X.pets]) {
+  G.all = [...W.dogs, ...X.pets];
+  for (const a of G.all) {
     const call = a.name;
     Object.defineProperty(a, 'name', { get: () => NAMES[a.id] || call });
   }
+  // from here on G.all has every animal the game knows, also those that come to the shelter later
+  newcomers(W, X, N);
   G.ask = (id, done) => {
     const d = $('namer'),
       i = $('namein'),
-      a = [...W.dogs, ...X.pets].find((a) => a.id == id),
+      a = G.all.find((a) => a.id == id),
       set = () => {
         const n = cleanName(i.value);
         if (!n) return i.focus();
@@ -40,7 +43,7 @@
   };
   G.fn.push(() => {
     for (const e of document.querySelectorAll('[data-who]'))
-      e.textContent = [...W.dogs, ...X.pets].find((a) => a.id == e.dataset.who).name;
+      e.textContent = G.all.find((a) => a.id == e.dataset.who).name;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-name]');
@@ -96,7 +99,7 @@
 
   await document.fonts.load('bold 12px Galmuri11', '온기역').catch(() => {});
   // the dogs living here, in the order they came
-  G.dogs = () => G.kin.map((k) => W.dogs.find((d) => d.id == k));
+  G.dogs = () => G.kin.map((k) => G.all.find((d) => d.id == k));
   for (const t of X.tales) if (G.st[t.id] && metOf(t.id).e == 'home') G.take(t.id);
   let rid = G.who?.region || 'hill';
   const regs = {},
@@ -170,24 +173,41 @@
   bigPlay({ $, wk });
   // animals taken in through a story join the yard
   const guests = {},
-    family = () => [...G.kin, ...X.pets.filter((p) => metOf(p.id).e == 'home').map((p) => p.id)],
+    family = () => [
+      ...G.kin,
+      ...X.pets.filter((p) => metOf(p.id).e == 'home').map((p) => p.id),
+      ...G.more.filter((id) => id[0] == 'p'),
+    ],
+    // shortcut: at most 14 are outside at once, another set each day; raise it once the animals are drawn as one mesh
+    YARD = 14,
     yd = yard(W, X, { $, view, scene, wk, cast, guests, still });
   const settle = () => {
     const L = family(),
       k = L + '';
     if (settle.k == k) return;
+    // whoever came last is always there
+    const from = L.length > YARD ? (Math.floor(Date.now() / 864e5) * 5) % L.length : 0,
+      fresh = settle.l ? L.filter((id) => !settle.l.includes(id)) : [],
+      out = [...new Set([...fresh, ...L.slice(from), ...L])].slice(0, YARD);
     settle.k = k;
-    for (const p of X.pets) {
-      const home = L.includes(p.id);
-      if (home && !guests[p.id]) {
-        const g = (guests[p.id] = animal(p.id, 'sit'));
-        g.id = p.id;
+    settle.l = L;
+    for (const id of new Set([...Object.keys(guests), ...out])) {
+      const home = out.includes(id);
+      if (home && G.st[id] && !cast.some((c) => c.id == id)) {
+        const c = live(id, 'sit', vs, () => {}, false);
+        yd.join(c);
+        cast.push(c);
+      }
+      if (G.st[id]) continue;
+      if (home && !guests[id]) {
+        const g = (guests[id] = animal(id, 'sit'));
+        g.id = id;
         yd.join(g);
       }
-      if (guests[p.id]) guests[p.id].root.visible = home;
+      if (guests[id]) guests[id].root.visible = home;
     }
     for (const c of cast) {
-      const on = G.kin.includes(c.id);
+      const on = out.includes(c.id);
       if (on && !c.root.visible) {
         c.root.visible = true;
         c.make();
@@ -269,6 +289,7 @@
     V = W.regions[k];
     const S = scene(k);
     mv.scene = S;
+    mv.rad = Math.hypot(V.w, V.d) / 2 + 4;
     mv.lamps = S.userData.lamps;
     spots = [
       ...V.buildings.map((b) => {
@@ -404,7 +425,7 @@
   };
   seg(
     'regs',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     (k) => {
       $('map').classList.add('busy');
@@ -720,7 +741,7 @@
   };
   seg(
     'itabs',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     inner,
   );
@@ -735,7 +756,7 @@
     .map(([n, t, w]) => `<div><span class="px">${n}</span><i style="width:${w / 38.4}%">${t}</i></div>`)
     .join('');
 
-  const cl = await closeup(W, X, { $, view, seg, still, family }),
+  const cl = await closeup(W, X, N, { $, view, seg, still, family }),
     sh = shop(W, { $, seg }, cl.dog);
   $('cdog').addEventListener('click', () => sh.all());
   let tr;
@@ -763,21 +784,23 @@
     sh.all();
     G.page('closeup');
   };
-  await picker(W, { $, seg }, (k) => {
-    if (G.kin.includes(k)) return care2(k);
-    const a = W.dogs.find((d) => d.id == k);
+  const meet = (k, then = care2) => {
+    if (family().includes(k)) return care2(k);
+    const a = G.all.find((d) => d.id == k);
     $('adname').textContent = a.name;
     $('adkind').textContent = `${a.kind}, ${a.age}, ${a.size}`;
     $('adpast').textContent = a.past;
     $('adfirst').textContent = a.first;
     $('adneed').textContent = a.need;
+    $('adpic').style = '';
     cl.portrait($('adpic'), k);
     $('adopt').showModal();
     $('adok').onclick = () => {
       $('adopt').close();
-      G.take(k);
       SND.fx('family', { v: 0.5, at: 0.2 });
-      const m = metOf(k);
+      if (a.more >= 0) G.join(k);
+      else G.take(k);
+      const m = a.more >= 0 ? { e: 'home' } : metOf(k);
       if (m.e != 'home') {
         const t = X.tales.find((t) => t.id == k);
         Object.assign(m, { s: t.steps.length - 1, e: 'home', q: 1 });
@@ -788,11 +811,13 @@
       }
       G.ask(k, () => {
         G.change();
-        wk.with(k);
-        care2(k);
+        if (G.st[k] && then == care2) wk.with(k);
+        then(k);
       });
     };
-  });
+  };
+  await picker(W, { $, seg }, meet);
+  shelter(N, { $, seg, meet, family });
   $('adno').onclick = () => $('adopt').close();
   const enter = (r) => {
     scene(r);
@@ -806,12 +831,15 @@
   setup(W, { $, view, seg, scene, street, roomOf, enter });
   webapp($);
   doors({ $, seg, wk, enter });
+  carry({ $ });
   tastes(W, X, { $, view });
   const kr = kinRoom(W, X, { $, wk, tale, care: care2, family }),
     ins = indoors(W, X, { $, wk, tale, family, still }),
     touch = hands(W, X, { $, wk, tale, still }),
+    outing = fun(W, { $, scene, wk, tale, still }),
     acts = scenes(W, X, SC, { $, wk, tale, still }),
-    map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf });
+    map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf }),
+    snaps = album(W, { $, seg, wk, cl, family });
   let rz;
   const ro = new ResizeObserver(() => {
     heroFit();
@@ -823,6 +851,7 @@
   ro.observe(document.body);
   addEventListener('resize', heroFit);
   const wx = sky({ $, apply: air });
+  wk.sky = wx.set;
   $('wait').remove();
   setInterval(() => {
     G.pass();
@@ -868,6 +897,8 @@
     kr,
     ins,
     map,
+    snaps,
+    outing,
     hm,
     family,
     rooms,

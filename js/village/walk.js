@@ -1,4 +1,4 @@
-// Walk: steer a person with a leashed dog through the region scenes. Sniff spots give 온기, distance improves the dog's state.
+// Walk: steer a person with a leashed dog through the region scenes. Sniff spots bring them closer, distance improves the dog's state.
 const CELL = 0.25,
   STEP = 0.36;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
@@ -140,6 +140,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     trail = [],
     order = null,
     bent = 0,
+    posed = false,
     room = null;
   const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
   const leash = new T.Mesh(new T.BufferGeometry(), new T.MeshToonMaterial({ color: '#c43c35', gradientMap: ramp }));
@@ -156,7 +157,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         ppm: 40,
         minTh: 0.1,
         roll: 0.8,
-        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1),
+        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
       },
       () => {
         const t = performance.now() / 1000;
@@ -170,6 +171,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       },
     ),
     tags = street.tags(cv.parentNode);
+  // on a boat, a swing or a wheel the height is not that of the ground
+  const yo = (o) => o.y ?? nav.y(o.x, o.z);
   const draw = v.draw.bind(v);
   // the walkers live in the shared region scene but show only in this view
   v.draw = () => {
@@ -188,7 +191,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     draw();
     team.visible = false;
     for (const m of cut) m.visible = true;
-    const p = v.project(D.x, nav.y(D.x, D.z) + 1.15, D.z);
+    const p = v.project(D.x, yo(D) + 1.15, D.z);
     $('wtag').style.transform = `translate(${p[0] | 0}px,${p[1] | 0}px) translate(-50%,-100%)`;
     const used = self.folk?.label(v, rid) || [];
     if (!room) tags(v, rid, [...(solo ? [] : [[p[0], p[1] - 11, $('wtag').offsetWidth / 2, 11]]), ...used]);
@@ -196,11 +199,11 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   // what the last act did for the bond, shown above the dog
   const tie = (act) => {
       const r = G.tie(id, act),
-        p = v.project(D.x, nav.y(D.x, D.z) + 1.6, D.z);
+        p = v.project(D.x, yo(D) + 1.6, D.z);
       pop(cv.parentNode, r, p[0], p[1]);
       return r.up ? ' ' + tieText(r) : '';
     },
-    nm = () => W.dogs.find((d) => d.id == id).name;
+    nm = () => G.all.find((d) => d.id == id).name;
   const navFor = (k) => {
     if (!navs[k]) {
       const p = team.parent;
@@ -291,7 +294,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       mk.clear();
       spots = [];
       if (!room) for (let i = 0; i < 6; i++) drop();
-      v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+      v.t = [P.x, yo(P) + 0.8, P.z];
       for (const n in dogs) dogs[n].root.visible = !solo && n == id;
       leash.visible = mk.visible = !solo;
       last = 0;
@@ -299,6 +302,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       hud();
     },
     leave = () => {
+      self.halt?.();
       const r = room;
       room = null;
       if (r) {
@@ -317,8 +321,13 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         if (o.userData.tree) crowns.push(o.children.at(-1));
       });
       const h = V.buildings.find((b) => b.id == 'home'),
-        dr = Plan.out(Plan.bint(W, h))[0];
-      stand(...(at || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+        dr = h && Plan.out(Plan.bint(W, h))[0];
+      stand(...(at || V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+      // a place far away has a sky of its own
+      if (AIR.over != V.sky) {
+        AIR.over = V.sky;
+        self.sky?.();
+      }
     },
     // r: {S, w, d, at, tick, things, done}. The town around it stays the current one
     into = (r) => {
@@ -367,6 +376,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     if (pl && ([...'udlr'].some((k) => keys.has(k)) || self.stick[0] || self.stick[1])) pl.stop = 1;
     const busyHands = self.touch?.tick(now, dt);
     if (busyHands) v.need = true;
+    self.fun?.tick(now, dt);
     if (self.hold) {
       path = [];
       keys.clear();
@@ -395,7 +405,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       }
     }
     const l = Math.hypot(dx, dz);
-    const rush = self.run || keys.has('s') || self.dash,
+    // a far tap is run, unless the dog is too tired for it
+    const long = path.length > 24 && !room && (solo || !weary(G.st[id])),
+      rush = self.run || keys.has('s') || self.dash || long,
       worn = rush && !room && !solo && weary(G.st[id]);
     if (worn && l > 0.01 && worn != was.w) self.tired(id);
     was.w = worn;
@@ -462,13 +474,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       G.change();
     }
     // dog: pulled by the leash, drawn to a near smell
-    if (self.play) busy = now + 0.1;
+    if (mv || !self.shoot) posed = false;
+    if (self.play || posed) busy = now + 0.1;
     const told = order && now < order.until ? order.k : '';
     const [ahead, aside, nose] = G.ways.walk[id] || [0.5, 0.75, 2.4];
-    let s = !solo && told != 'come' && spots.find((s) => Math.hypot(s.x - P.x, s.z - P.z) < nose),
+    let s = !solo && !self.shoot && told != 'come' && spots.find((s) => Math.hypot(s.x - P.x, s.z - P.z) < nose),
       tx = P.x + S3(P.a) * ahead + Math.cos(P.a) * aside,
       tz = P.z + Math.cos(P.a) * ahead - S3(P.a) * aside;
-    if (!free(tx, tz, nav.y(P.x, P.z))) {
+    if (!free(tx, tz, yo(P))) {
       tx = P.x;
       tz = P.z;
     }
@@ -506,21 +519,20 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       spots = spots.filter((x) => x != s);
       mk.remove(s.g);
       found++;
-      G.coin += 5;
       d.act('bow', 1);
-      $('wsay').textContent = `${nm()} 코가 바빠요. 온기 5 벌었어요.` + tie('sniff');
+      $('wsay').textContent = `${nm()} 코가 바빠요.` + tie('sniff');
       drop();
       G.change();
       hud();
     }
     const act = self.play,
       own2 = act?.o.mate && act;
-    pp.root.position.set(D.x, nav.y(D.x, D.z) + (own2 ? own2.lift : 0), D.z);
+    pp.root.position.set(D.x, yo(D) + (own2 ? own2.lift : 0), D.z);
     pp.root.rotation.y = D.a;
     d.gait = own2 ? own2.gait : gait;
     me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
     leash.visible = !solo && !own2;
-    me.root.position.set(P.x, nav.y(P.x, P.z), P.z);
+    me.root.position.set(P.x, yo(P), P.z);
     me.root.rotation.y = P.a;
     me.p.indoor = !!room;
     if (!act && !self.touch?.handing?.()) {
@@ -532,7 +544,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
             (s) =>
               new T.Vector3(
                 P.x + S3(P.a) * 0.34 - Math.cos(P.a) * 0.07 * s,
-                nav.y(P.x, P.z) + 0.06,
+                yo(P) + 0.06,
                 P.z + Math.cos(P.a) * 0.34 + S3(P.a) * 0.07 * s,
               ),
           )
@@ -540,7 +552,10 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     }
     if (gait || now < busy) rest = now;
     const ps =
-      own2?.pose || { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] || (now - rest > 3 ? 'sit' : 'stand');
+      own2?.pose ||
+      self.still ||
+      { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] ||
+      (now - rest > 3 ? 'sit' : 'stand');
     if (pp.p != ps) pp.pose(ps);
     me.tick(now);
     pp.tick(now);
@@ -549,7 +564,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       s.g.rotation.y = now * 1.4 + i;
       s.g.position.y = nav.y(s.x, s.z) + 0.08 * S3(now * 3 + i);
     });
-    const hy = nav.y(P.x, P.z) + 0.62,
+    const hy = yo(P) + 0.62,
       H = [P.x + Math.cos(P.a) * 0.24 + S3(P.a) * 0.12, hy, P.z - S3(P.a) * 0.24 + Math.cos(P.a) * 0.12],
       n = d.headY(),
       C = [n.x, n.y - 0.1, n.z],
@@ -568,7 +583,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     );
     const c = Math.min(1, dt * 6);
     v.yaw += (yaw - v.yaw) * c;
-    const aim = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+    const aim = [P.x, yo(P) + 0.8, P.z];
     if (room) {
       const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
       aim[0] = V.w / 2 + (P.x - V.w / 2) * f;
@@ -591,28 +606,55 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     ShiftRight: 's',
   };
   let tap = {};
-  cv.onkeydown = (e) => {
+  // the keys work wherever the focus is, as long as the game is what is on the screen
+  addEventListener('keydown', (e) => {
+    if (
+      G.at != 'play' ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) ||
+      document.querySelector('dialog[open]')
+    )
+      return;
     const k = KEY[e.code];
+    if (self.shoot && !k) {
+      if ((e.code == 'Space' || e.code == 'Enter') && e.target.tagName != 'BUTTON') self.shoot();
+      return;
+    }
     if (k) {
+      if (self.hold) {
+        if (self.play?.fun && k != 's') self.play.stop = 1;
+        return;
+      }
       if (!e.repeat && k != 's') {
         if (tap.k == k && e.timeStamp - tap.t < 280) self.dash = true;
         tap = { k, t: e.timeStamp };
       }
       keys.add(k);
       e.preventDefault();
-    } else if ((e.code == 'Enter' || e.code == 'Space') && self.folk?.key()) e.preventDefault();
-  };
-  cv.onkeyup = (e) => {
+      v.need = true;
+    } else if (/^Digit[1-9]$/.test(e.code)) $('chat').querySelectorAll('button')[e.code[5] - 1]?.click();
+    else if (e.code == 'KeyE' || ((e.code == 'Enter' || e.code == 'Space') && e.target.tagName != 'BUTTON')) {
+      const b = $('chat').querySelector('button');
+      if (b) {
+        b.click();
+        e.preventDefault();
+      }
+    }
+  });
+  addEventListener('keyup', (e) => {
     keys.delete(KEY[e.code]);
-    if (![...'udlr'].some((k) => keys.has(k))) self.dash = false;
-  };
-  cv.onblur = () => {
+    if (KEY[e.code] && ![...'udlr'].some((k) => keys.has(k))) self.dash = false;
+  });
+  addEventListener('blur', () => {
     keys.clear();
     self.dash = false;
-  };
+  });
   cv.onclick = (e) => {
     if (self.play) {
-      self.play.stop = 1;
+      if (self.play.tap) self.play.tap();
+      else self.play.stop = 1;
       return;
     }
     if (self.hold || performance.now() - self.slid < 150) return;
@@ -622,7 +664,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       X = e.clientX - b.left,
       Y = e.clientY - b.top;
     let g = null;
-    for (const y of [2, 1, 0.5, 0.1, 0]) {
+    for (const y of [4, 3, 2, 1, 0.5, 0.1, 0]) {
       const [x, z] = v.ground(X, Y, y),
         i = nav.I(x, z);
       if (i >= 0 && Math.abs(nav.H[i] - y) < 0.3) {
@@ -639,7 +681,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   };
   seg(
     'wreg',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     (k) => {
       if (self.hold) return void mark();
@@ -697,12 +739,32 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const was = {},
     self = {
       stick: [0, 0],
+      look: 1, // how near the player has pulled the camera
       dash: false,
       slid: -999,
       // lean over a spot, hands on the work
       bend([x, , z]) {
         P.a = Math.atan2(x - P.x, z - P.z);
         bent = performance.now() / 1000 + 0.7;
+      },
+      // for a photo: no smells to follow, and both look into the camera
+      quiet(on) {
+        mk.visible = !on && !solo;
+      },
+      face() {
+        const a = (v.yaw * Math.PI) / 180;
+        path = [];
+        posed = true;
+        const x = P.x + Math.cos(a) * 0.75,
+          z = P.z - S3(a) * 0.75;
+        if (!solo && free(x, z, yo(P))) {
+          D.x = x;
+          D.z = z;
+        }
+        P.a = a + 0.12;
+        D.a = a - 0.12;
+        me.p.wave = performance.now() / 1000 + 1.6;
+        v.need = true;
       },
       // a learned cue: the dog leaves what it is doing
       cue(k) {
@@ -741,6 +803,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       with: mate,
       mate: () => (solo ? '' : id),
       rid: () => rid,
+      like: () => W.regions[rid].like || rid,
       room: () => room,
       into,
       things: () => [],
@@ -751,13 +814,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       },
       // far targets: cut to about seven metres before them, then walk
       jump(x, z) {
+        self.halt?.();
         path = route(x, z);
         if (path.length > 30) {
           [P.x, P.z] = path[path.length - 28];
           [D.x, D.z] = path[path.length - 30];
           trail = [];
           path = path.slice(-28);
-          v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+          v.t = [P.x, yo(P) + 0.8, P.z];
         }
         v.need = true;
       },

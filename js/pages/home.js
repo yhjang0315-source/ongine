@@ -1,5 +1,5 @@
 // Our house: five types on any of the three lots, each extended step by step, in the player's colours, with the furniture where the player puts it.
-// Looking is free; moving in and extending cost 온기. The first house, chosen on the setup pages, is free.
+// Looking is free; moving in and extending cost coins. The first house, chosen on the setup pages, is free.
 const FLAT = { levels: [[-9, 99, 0]] };
 // how tall a house is
 const hiOf = (h) =>
@@ -125,7 +125,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
       go = own != null && !here && n <= own;
     $('hact').innerHTML =
       buy || go
-        ? `<button type="button" data-a="${go ? 'go' : 'buy'}"${buy && G.coin < p ? ' disabled' : ''}>${go ? '여기에 이 집 세우기' : `${p} 온기에 ${n ? '증축하기' : '짓기'}`}</button>${buy && G.coin < p ? `<span>온기 ${p - G.coin} 모자라요. 일 돕거나 산책하면 벌 수 있어요.</span>` : ''}`
+        ? `<button type="button" data-a="${go ? 'go' : 'buy'}"${buy && G.coin < p ? ' disabled' : ''}>${go ? '여기에 이 집 세우기' : `${p}코인에 ${n ? '증축하기' : '짓기'}`}</button>${buy && G.coin < p ? `<span>${p - G.coin}코인 모자라요. 이웃 일을 도우면 벌 수 있어요.</span><button type="button" data-a="work">일하러 가기</button>` : ''}`
         : `<span>${own == null || n > own ? '앞 단계부터 지어야 해요.' : n == own ? '지금 사는 집이에요.' : '벌써 지었어요.'}</span>`;
     $('hcoin').textContent = G.coin;
     $('hdeco').hidden = !mine();
@@ -194,7 +194,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
     n = G.built[t.id] ?? 0;
     seg(
       'hreg',
-      Object.entries(W.regions).map(([k, q]) => [k, q.name]),
+      Plan.towns(W).map(([k, q]) => [k, q.name]),
       r,
       at,
     );
@@ -215,6 +215,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
   $('hact').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
+    if (a == 'work') return G.work();
     if (a == 'buy') {
       const p = t.steps[n][1];
       if (G.coin < p) return;

@@ -196,6 +196,7 @@ const ACTS = {
   pet: [3.2],
   paw: [2.6, 'sit'],
   roll: [4, 'lie'],
+  belly: [6.6, 'lie'],
   spin: [1.8, 'stand'],
   bow: [2.6, 'stand'],
   tilt: [2.2],
@@ -583,10 +584,13 @@ function dog(id, pose = 'stand', st) {
         l.position.z += (h * (d.skirt ? 2.5 : 0)) / per;
         head.rotation.z = -h * 0.16;
       }
-      if (n == 'roll') {
-        const g = ease(pr / 0.22) * ease((1 - pr) / 0.22);
-        rig.rotation.z = g * Math.PI;
-        rig.position.y = (g * R * 1.9 + S3(g * Math.PI) * R * 0.5) / per;
+      if (n == 'roll' || n == 'belly') {
+        const edge = 0.88 / c[0],
+          g = ease(pr / edge) * ease((1 - pr) / edge),
+          // a rabbit only flops over on its side
+          side = d.ear == 'bunny' || d.bun;
+        rig.rotation.z = g * (side ? 1.4 : Math.PI);
+        rig.position.y = (g * R * (side ? 0.9 : 1.9) + S3(g * Math.PI) * R * (side ? 0 : 0.5)) / per;
         head.position.y += (g * (R - hr * 0.85 - hy)) / per;
         head.position.z += (g * 3) / per;
         legs.forEach((l, i) => {

@@ -379,7 +379,7 @@ canvas[width='72'] {
   width: 100%;
   max-width: 120px;
   aspect-ratio: 1;
-  background: url(../img/tools.webp) calc(var(--x) * 25%) calc(var(--y) * 33.333%) / 500% 400%;
+  background: url(../img/tools.webp) calc(var(--x) * 25%) calc(var(--y) * 25%) / 500% 500%;
   margin: -6px auto -10px;
 }
 .fgrid span {
@@ -606,6 +606,18 @@ dialog input {
 dialog p {
   margin: 8px 0 16px;
   font-size: 14px;
+}
+#acc {
+  margin-bottom: 20px;
+}
+#carrysay {
+  margin: 14px 0 0;
+}
+#whichp {
+  white-space: pre-line;
+}
+#carrysay:empty {
+  display: none;
 }
 dialog button {
   border-color: #4a2d25;
@@ -869,6 +881,15 @@ dialog #nameok {
 }
 .mall .item {
   align-self: start;
+}
+.item .tool {
+  width: 60%;
+  max-width: 200px;
+  margin: 0 auto;
+  background-color: transparent;
+}
+#model[hidden] + .goods {
+  grid-column: 2/-1;
 }
 .item {
   background: #f3eee3;
@@ -1397,7 +1418,8 @@ th {
   .mall {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .goods {
+  .goods,
+  #model[hidden] + .goods {
     grid-column: 1/-1;
   }
   .state {
@@ -2187,8 +2209,81 @@ body:is(:not([data-at]), [data-at='title'], [data-at='setup'], [data-at='play'])
   margin: 0;
   font-size: 22px;
 }
-#mapno {
+#mtrip,
+#tripc {
   margin-left: auto;
+}
+#trip {
+  width: min(1080px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 18px 20px 22px;
+  overscroll-behavior: contain;
+}
+#tripl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+#tripl article {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--pale);
+}
+#tripl img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8/5;
+  object-fit: cover;
+}
+#tripl div {
+  padding: 12px 14px 14px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+#tripl div.seg {
+  padding: 4px 0 0;
+  display: flex;
+  align-items: center;
+}
+#tripl :is(h4, p) {
+  margin: 0;
+}
+#tripl h4 {
+  font-size: 19px;
+}
+#tripl small {
+  color: var(--soft);
+  font-size: 14px;
+}
+#finds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+#finds div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 6px 12px;
+  text-align: center;
+  background: var(--pale);
+}
+#finds img {
+  image-rendering: pixelated;
+  margin-bottom: 4px;
+}
+#finds .dim img {
+  filter: brightness(0);
+  opacity: 0.22;
+}
+#finds small {
+  font-size: 14px;
+  color: var(--soft);
 }
 .mgrid {
   display: grid;
@@ -2308,7 +2403,14 @@ body:is(:not([data-at]), [data-at='title'], [data-at='setup'], [data-at='play'])
   display: none;
 }
 @media (max-width: 700px) {
-  #wtodo > button:nth-of-type(n + 3) {
+  #wtodo {
+    width: min(250px, 64vw);
+  }
+  #wtodo div button {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  #wtodo > button:nth-of-type(n + 2) {
     display: none;
   }
 }
@@ -2614,4 +2716,163 @@ i[style*='img/'],
 [data-art],
 [data-lang] {
   margin: 8px 0;
+}
+/* a big family: the row of names stays two lines high and scrolls */
+#cdog,
+#tdog,
+#craftfor,
+#palpick {
+  max-height: 100px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* with a keyboard: the number that picks a choice */
+@media (hover: hover) and (pointer: fine) {
+  .full .chat .seg {
+    counter-reset: pick;
+  }
+  .full .chat .seg button::before {
+    counter-increment: pick;
+    content: counter(pick);
+    margin-right: 7px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+}
+.how {
+  margin: 0;
+  font-size: 15px;
+}
+@media (pointer: coarse) {
+  .how.mouse {
+    display: none;
+  }
+}
+@media (pointer: fine) {
+  .how.touch {
+    display: none;
+  }
+}
+#cam {
+  display: none;
+  position: absolute;
+  inset: auto 0 calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.shoot #cam {
+  display: grid;
+}
+.shoot :is(#over, .folk, #wtag, #chat, #wrun, #stick, #wbar, .dogtag) {
+  display: none !important;
+}
+#cam .seg {
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+}
+#cam button {
+  background: #fffaf0;
+  color: #2d2a33;
+  border-color: #4a2d25;
+}
+#cam #phsnap {
+  min-width: 76px;
+  min-height: 76px;
+  border-radius: 50%;
+  background: #c9440f;
+  border-color: #fffaf0;
+  color: #fff;
+}
+#phsay {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #17302c;
+  color: #fff;
+  font-size: 15px;
+}
+#phsay:empty {
+  display: none;
+}
+#flash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+#flash.on {
+  animation: flash 0.35s ease-out;
+}
+@keyframes flash {
+  from {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flash.on {
+    animation: none;
+  }
+}
+#phgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 46%), 1fr));
+  gap: 12px;
+}
+#phgrid button {
+  display: grid;
+  gap: 6px;
+  padding: 8px 8px 10px;
+  background: #fffaf0;
+  color: #2d2a33;
+  text-align: center;
+}
+#phgrid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #e8dcc6;
+}
+#phgrid span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+#photo {
+  width: fit-content;
+  max-width: min(960px, calc(100vw - 24px));
+}
+#phimg {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 240px);
+  margin: 0 auto;
+  border-radius: 4px;
+}
+@media (max-width: 480px) {
+  #whud button {
+    padding-inline: 11px;
+  }
+  #whud b {
+    padding-inline: 10px;
+  }
+  #cam button {
+    padding-inline: 10px;
+  }
+}
+.shoot.dark .walk canvas {
+  filter: brightness(1.4);
+}
+@media (max-width: 480px) {
+  #tripc {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
 }

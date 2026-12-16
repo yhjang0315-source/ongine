@@ -88,6 +88,7 @@ function rainOver(v) {
   };
   return {
     v,
+    c,
     draw(t) {
       const b = v.cv.getBoundingClientRect(),
         w = Math.max(2, (b.width / 2) | 0),
@@ -150,7 +151,13 @@ function sky({ $, apply }) {
     key = '';
   const set = () => {
     const n = cityNow(AIR.city),
-      [k, a] = pick.wx == 'now' ? (live ? skyOf(live.code, live.cloud) : ['clear', 1]) : [pick.wx, 1],
+      [k, a] = AIR.over
+        ? [AIR.over, 1]
+        : pick.wx == 'now'
+          ? live
+            ? skyOf(live.code, live.cloud)
+            : ['clear', 1]
+          : [pick.wx, 1],
       o = {
         kind: k,
         amt: a,

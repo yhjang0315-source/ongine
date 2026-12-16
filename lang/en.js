@@ -1,7 +1,9 @@
 // made by tools/lang.mjs from the Korean sources and lang/en.json: change those and run it again
-globalThis.TEXTS={"data/world.json":{"rules":{"tile_m":1,"texel_per_m":16,"snap_m":0.5,"animal_voxel_per_m":48,"walk_width_m":1,"front":"r: 0=south(+z) 1=east(+x) 2=north(-z) 3=west(-x)","item":"[type, x, z, r, fromStage?, toStage?] x/z = footprint min corner, metres","door":"[h|v, x, z, length] h = wall along x, v = wall along z"},"catalog":{"bed":[1.5,2,"Bed"],"night":[0.5,0.5,"Bedside table"],"ward":[1.5,0.5,"Wardrobe"],"sofa":[2,1,"Sofa"],"lowt":[1,1,"Low table"],"tv":[1.5,0.5,"TV stand"],"rug":[2,1.5,"Rug",0],"lamp":[0.5,0.5,"Floor lamp"],"plant":[0.5,0.5,"Potted plant"],"book":[1.5,0.5,"Bookcase"],"kit":[2,0.5,"Sink unit"],"stove":[1,0.5,"Gas hob"],"fridge":[1,1,"Fridge"],"table":[1.5,1,"Dining table"],"chair":[0.5,0.5,"Chair"],"dogbed":[1,1,"Dog bed"],"bowls":[1,0.5,"Food bowls"],"toy":[1,0.5,"Toy box"],"tub":[2,1,"Bathtub"],"toilet":[0.5,0.5,"Toilet"],"sink":[1,0.5,"Washbasin"],"shoe":[1,0.5,"Shoe cabinet"],"seat":[2,0.5,"Window bench"],"desk":[1.5,1,"Desk"],"counter":[2,1,"Counter"],"bench":[2,0.5,"Waiting bench"],"pen":[2,2,"Kennel"],"mat":[2,2,"Play mat",0],"washer":[1,1,"Washing machine"],"sacks":[1,1,"Sacks of food"],"med":[1.5,0.5,"Medicine cabinet"],"boxes":[1,1,"Parcels"],"exam":[1.5,1,"Exam table"],"scale":[1,1,"Scales",0],"xray":[1,1,"X-ray"],"cage":[1.5,1,"Recovery cage"],"groom":[1,1,"Grooming table"],"dryer":[0.5,0.5,"Dryer"],"goods":[2,0.5,"Display shelf"],"gond":[2,1,"Centre display"],"freezer":[1.5,0.5,"Treat fridge"],"wbench":[2,1,"Workbench"],"saw":[1.5,1,"Saw bench"],"lumber":[2,0.5,"Timber"],"backdrop":[3,0.5,"Photo backdrop"],"softbox":[0.5,0.5,"Studio light"],"camera":[0.5,0.5,"Camera"],"stool":[0.5,0.5,"Round stool"],"drinks":[2,0.5,"Drinks fridge"],"chill":[2,0.5,"Lunchbox chiller"],"icebox":[1.5,1,"Ice cream freezer"],"eatbar":[2,0.5,"Window counter"],"coffee":[1,0.5,"Coffee machine"],"atm":[0.5,0.5,"Cash machine"],"bar":[2,1,"Coffee bar"],"cake":[1.5,0.5,"Cake display"],"ctable":[1,1,"Café table"],"leash":[1,0.5,"Lead hooks"],"kennel":[1.5,2,"Double kennel"],"trench":[2,0.5,"Floor drain",0],"board":[1.5,0.5,"Notice board"],"carrier":[1,1,"Pet carriers"],"surg":[2,1,"Operating table"],"lab":[2,0.5,"Lab bench"],"monitor":[0.5,0.5,"Patient monitor"],"dtub":[1.5,1,"Dog bath"],"dbox":[1,1,"Drying room"],"vanity":[1.5,0.5,"Dressing table"],"rackc":[2,0.5,"Clothes rail"],"print":[1.5,0.5,"Photo printer"],"frames":[2,0.5,"Wall of frames"],"tools":[2,0.5,"Tool wall"],"planer":[1.5,1,"Planer"],"dust":[1,1,"Dust extractor"],"band":[1,1,"Band saw"],"finish":[1.5,1,"Paint table"],"rackp":[1.5,0.5,"Drying rack"],"vent":[1,0.5,"Extractor fan"],"bins":[1.5,0.5,"Grain bins"],"jang":[1.5,0.5,"Bedding chest"],"ondol":[2,1.5,"Floor mattress",0],"mass":[1,1,"Massage chair"],"boiler":[1,0.5,"Boiler"],"shower":[1,1,"Shower"],"netp":[1.5,1,"Pile of nets"],"waders":[1,0.5,"Boot rack"],"fishbox":[1,1,"Fish crates"],"hscale":[0.5,0.5,"Dial scales"],"sdesk":[1,1,"School desk"],"black":[3,0.5,"Blackboard"],"podium":[1,0.5,"Teacher's desk"],"organ":[1.5,0.5,"Pump organ"],"lockers":[2,0.5,"Lockers"],"tank":[2,1,"Live fish tank"],"icest":[2,1,"Ice counter"],"cold":[2,1,"Cold store"],"icem":[1,1,"Ice machine"],"mail":[1.5,0.5,"Letterboxes"],"elev":[1.5,1.5,"Lift"],"stair":[1,2.5,"Stairs"],"oven":[1,1,"Bread oven"],"flower":[1,1,"Flower buckets"],"sew":[1,0.5,"Sewing machine"],"press":[1.5,0.5,"Ironing board"],"pound":[2.5,2,"Twin grain pounders"],"shaft":[1,2,"Waterwheel shaft"],"sieve":[0.5,0.5,"Sieves and baskets"],"cooler":[3,0.5,"Wall of drinks"],"hot":[1,0.5,"Hot water and microwave"],"hurdle":[1.5,0.5,"Hurdles"],"tunnel":[2.5,1,"Tunnel"],"pool":[1.5,1.5,"Ball pit"],"steps":[1,1,"Climbing steps"],"cctv":[1,0.5,"CCTV screens"],"wstair":[1,2.5,"Stairs up"],"well":[1,2.5,"Stairs down"]},"interiors":{"home":{"name":"Cottage","stages":3,"rooms":[[0,0,3,2.5,"Bathroom","tile:#a9ccd0",1],[0,2.5,8,4.5,"Living room","floor:#c08a56",1],[3,0,5,2.5,"Kitchen","floor:#c08a56",1],[8,0,5,4.5,"Bedroom","floor:#a9744a",2],[8,4.5,5,6.5,"Sunroom","floor:#d3a46c",3]],"open":[["h",3,2.5,5]],"doors":[["v",3,1,1],["h",5,7,1],["v",8,3,1,2],["v",8,6,1,3],["h",10,11,1,3]],"wall":"paper:#eadfc4","items":[["tub",0,0,0],["toilet",2.5,0,0],["sink",0,2,2],["fridge",3.5,0,0],["kit",4.5,0,0],["stove",6.5,0,0],["plant",7.5,0,0],["table",5,2.5,0],["chair",4.5,3,1],["chair",6.5,3,3],["bed",0,3,1,1,1],["night",0,2.5,1,1,1],["book",0,2.5,1,2],["plant",0,4,0,2],["sofa",0,5,1],["rug",2.5,4,0],["lowt",3,4,0],["dogbed",2,6,0],["bowls",3,6.5,2],["shoe",4,6.5,2],["tv",7.5,4.5,3],["bed",10,0,0,2],["ward",8,0,0,2],["night",9.5,0,0,2],["lamp",11.5,0,0,2],["dogbed",12,0,0,2],["desk",12,3,3,2],["chair",11.5,3.5,1,2],["rug",9.5,2,0,2],["seat",12.5,5,3,3],["lamp",12.5,4.5,0,3],["mat",9.5,6.5,0,3],["dogbed",8,8,0,3],["dogbed",8,9.5,0,3],["bowls",9,4.5,0,3],["toy",12.5,8,3,3],["plant",12.5,10.5,0,3],["plant",8,10.5,0,3]],"spot":["bori","sit",3.4,3.6]},"shelter":{"name":"Ongi Shelter","note":"Visitors and new arrivals have separate doors. Visitors meet the animals in the Bonding room, away from the kennels. Quarantine is across from the laundry, so it shares no wall with the kennels.","spot":["meok","sit",8.2,7.4],"rooms":[[0,0,8,5.5,"Kennel","tile:#c9d3cf"],[8,0,3,2.5,"Laundry","tile:#d9d3c2"],[11,0,3,2.5,"Quarantine","tile:#e3cfc4"],[8,2.5,6,3,"Staff corridor","tile:#c3cdc9"],[0,5.5,6,4.5,"Lobby","floor:#c99a62"],[6,5.5,4,4.5,"Bonding room","floor:#d3a46c"],[10,5.5,4,4.5,"Intake and check-up","tile:#cfdad2"]],"doors":[["h",2.5,10,1],["h",12,10,1],["v",6,7,1],["h",8.5,5.5,1],["h",11,5.5,1],["v",8,2.5,1],["h",9,2.5,1],["h",12,2.5,1],["v",14,4,1]],"wall":"plain:#dfe6cf","items":[["kennel",0,0,0],["kennel",1.5,0,0],["kennel",3,0,0],["kennel",4.5,0,0],["kennel",6,0,0],["kennel",0,3.5,2],["kennel",1.5,3.5,2],["kennel",3,3.5,2],["kennel",4.5,3.5,2],["kennel",6,3.5,2],["trench",1,2.5,0],["trench",3,2.5,0],["trench",5,2.5,0],["washer",8,0,0],["kit",9,0,0],["sacks",10,1,3],["cage",11,0,0],["cage",12.5,0,0],["sink",13.5,1,3],["leash",10,5,2],["counter",0,6,1],["board",1.5,5.5,0],["board",3,5.5,0],["lamp",5.5,5.5,0],["bench",4,9.5,2],["plant",0,9.5,0],["dogbed",6,5.5,0],["rug",7,6.5,0],["sofa",9,7,3],["toy",6,9.5,2],["lamp",9.5,9.5,0],["exam",12.5,5.5,0],["med",10,6.5,1],["scale",11,8,0],["desk",13,7,3],["carrier",10,9,1]]},"clinic":{"name":"Village vet's","note":"The back doors of the consulting rooms lead to the treatment room. Surgery and the ward are on either side of it, so nobody has to carry a sick animal through the waiting room.","spot":["kong","stand",6.8,6.9],"rooms":[[0,0,2,3,"Ward","tile:#bcd3cc"],[2,0,5,3,"Treatment room","tile:#b4cbd0"],[7,0,4,3,"Surgery","tile:#bcd6c4"],[0,3,3.5,2.5,"Consulting room 1","tile:#cfdad2"],[3.5,3,3.5,2.5,"Consulting room 2","tile:#d8dcc8"],[7,3,4,2.5,"X-ray and lab","tile:#a9b8c0"],[0,5.5,11,2.5,"Reception, waiting room","floor:#c99a62"]],"doors":[["h",5.5,8,1],["h",1,5.5,1],["h",4.5,5.5,1],["h",8,5.5,1],["h",2,3,1],["h",5,3,1],["v",2,1,1],["v",7,1,1]],"wall":"plain:#d8e8e2","items":[["cage",0,0,1],["cage",0,1.5,1],["med",2.5,0,0],["lab",4,0,0],["exam",3.5,1,0],["monitor",8,0,0],["surg",9,1.5,0],["med",9.5,0,0],["exam",0,3,1],["sink",2.5,5,2],["exam",3.5,3,1],["desk",6,4,3],["lab",7.5,3,0],["xray",10,3,0],["med",10.5,4,3],["counter",2,5.5,0],["bench",0,7.5,2],["bench",2.5,7.5,2],["plant",7,7.5,0],["bench",8,7.5,2],["scale",6.5,5.5,0],["plant",10.5,5.5,0]]},"bath":{"name":"Woof Woof Bathhouse","note":"Waiting pens, bathroom, drying room and grooming room, all in a row. If a wet one shakes next to a dry one, there's trouble. You can watch the grooming through the glass.","spot":["dubu","stand",6.3,2.5],"rooms":[[0,0,5,2.5,"Bathing room","tile:#a9cbd6"],[0,2.5,2.5,2.5,"Waiting pens","tile:#cbd6d0"],[2.5,2.5,2.5,2.5,"Drying room","tile:#dcd2c0"],[0,5,5,3,"Reception","floor:#c99a62"],[5,0,4,8,"Grooming room","tile:#d9dfe0"]],"doors":[["h",2,8,1],["h",1,5,1],["h",1,2.5,1],["h",3,2.5,1],["v",5,3.5,1],["v",5,6,1]],"glass":[["v",5,5,3]],"wall":"tile:#d5ecec","items":[["dtub",0,0,0],["dtub",1.5,0,0],["dtub",3.5,0,0],["trench",1.5,1,0],["cage",0,3,1],["dbox",2.5,4,0],["dryer",4.5,4.5,0],["dryer",2.5,3,0],["groom",7,1,0],["groom",7,3.5,0],["groom",7,6,0],["vanity",8.5,3,3],["sink",8.5,0,3],["bench",6,7.5,2],["counter",2.5,5,0],["bench",3,7.5,2],["goods",0,6,1]]},"wood":{"name":"Woodgrain Workshop","note":"Timber comes in through the east door. It's cut in the machine room, put together in the assembly room and painted in the paint room. The paint room has its own walls to keep the dust out.","spot":["bori","stand",3.5,6.8],"rooms":[[0,0,4,4,"Paint room","tile:#c9ccc2"],[4,0,8,4,"Machine room","stone:#b3ab9c"],[0,4,5,4,"Showroom and orders","floor:#d3a46c"],[5,4,7,4,"Assembly room","floor:#b98552"]],"doors":[["h",1.5,8,1],["h",9.5,8,1.5],["v",5,5.5,1],["h",9,4,1],["v",4,2,1],["h",2,4,1]],"wall":"plank:#d9b98a","items":[["vent",0,0,0],["goods",2,0,0],["finish",1,1,0],["rackp",0,3.5,2],["lumber",4.5,0,0],["lumber",6.5,0,0],["lumber",8.5,0,0],["saw",5.5,1.5,0],["planer",7.5,1.5,0],["dust",11,0,0],["band",11,2,0],["book",3,4,0],["shoe",0,4,0],["table",1,5.5,0],["chair",0.5,5.5,1],["chair",2.5,5.5,3],["bowls",3,7.5,2],["plant",4.5,7.5,0],["lumber",5,4,0],["tools",7,4,0],["wbench",6.5,5.5,0],["wbench",9,5.5,0],["boxes",11,7,0]]},"store":{"name":"Alley General Store","note":"The owner lives in a room with a heated floor behind the shop. Rice and beans are scooped out of wooden bins. From the till you can see both the shop door and the bedroom door.","spot":["kong","sit",5,6.6],"rooms":[[0,0,4,2.5,"Storeroom","stone:#b3ab9c"],[4,0,6,2.5,"Owner's room","paper:#e6cf9a"],[0,2.5,10,5.5,"Shop","floor:#c08a56"]],"doors":[["h",4.5,8,1],["h",1.5,2.5,1],["h",6,2.5,1]],"wall":"plank:#e4cf9f","items":[["boxes",0,0,0],["boxes",1,0,0],["sacks",3,0,0],["tv",4.5,0,0],["jang",8.5,0,0],["lowt",9,1,0],["ondol",7,1,0],["drinks",2.5,2.5,0],["freezer",7.5,2.5,0],["goods",0,3,1],["goods",0,5,1],["gond",2,4.5,0],["gond",5.5,4.5,0],["counter",9,5,3],["bins",0.5,7.5,2],["bins",2,7.5,2],["leash",9,7.5,2]]},"photo":{"name":"Cloud Photo Studio","note":"Look at the wall of frames, tidy your fur in the dressing room, then on to the studio. Photos are printed next door. This is where Black Dog has a first photo taken.","spot":["meok","sit",5.9,2.3],"rooms":[[0,0,3,2.5,"Dressing room","floor:#d9b08a"],[3,0,5,5,"Studio","floor:#a98a6c"],[0,2.5,3,2.5,"Print room","tile:#8f9aa0"],[0,5,8,2,"Reception, wall of frames","floor:#c99a62"]],"doors":[["h",4,7,1],["h",4.5,5,1],["h",1,5,1],["v",3,1,1]],"wall":"plain:#c9d6d8","items":[["vanity",0,0,0],["stool",1.5,0,0],["rackc",0,0.5,1],["backdrop",4.5,0,0],["stool",5.5,1,0],["softbox",4,2,0],["softbox",7.5,2,0],["camera",5.5,3,2],["toy",7,4.5,2],["desk",0,2.5,1],["print",1.5,2.5,0],["counter",2,5,0],["frames",6,5,0],["bench",5.5,6.5,2],["plant",0,6.5,0],["plant",7.5,6.5,0]]},"conv":{"name":"Ongi24 Convenience Store","note":"The whole back wall is a drinks fridge. Staff go in behind it to fill up the bottles. There's chocolate by the till. Be careful.","spot":["kong","sit",7,5.5],"rooms":[[0,0,6,1.5,"Cold room","tile:#b4cbd0"],[6,0,4,2.5,"Storeroom","stone:#b3ab9c"],[0,1.5,6,5.5,"Shop floor","tile:#e3e0d4"],[6,2.5,4,4.5,"Till","tile:#e3e0d4"]],"doors":[["h",6.5,7,1],["v",6,0.5,1],["h",8,2.5,1]],"open":[["v",6,2.5,4.5]],"wall":"plain:#eef0e6","items":[["goods",0,0,0],["goods",2,0,0],["sink",7,0,0],["boxes",8,0,0],["boxes",9,0,0],["sacks",9,1,3],["cooler",0,1.5,0],["cooler",3,1.5,0],["gond",1,3,0],["gond",3,3,0],["gond",1,5,0],["gond",3,5,0],["eatbar",4,6.5,2],["chill",6,2.5,0],["atm",9.5,2.5,0],["counter",8,4,3],["hot",9.5,4,3],["hot",9,6.5,2]]},"cafe":{"name":"Wave Café","note":"Sandy paws get washed on the north side as soon as you come in. Sit by the south window and you can see the sea.","spot":["haru","lie",6.9,6.6],"rooms":[[0,0,7,2.5,"Kitchen","tile:#c9d6d8"],[7,0,3,2.5,"Paw wash","tile:#a9cbd6"],[0,2.5,10,5.5,"Seating area","floor:#d3a46c"]],"doors":[["h",4.5,8,2],["h",5.5,2.5,1],["h",8,2.5,1]],"wall":"plank:#e6ecec","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["oven",4,0,0],["sink",7,0,0],["dtub",8.5,0,0],["bar",0,3.5,0],["bar",2,3.5,0],["cake",4,3.5,0],["ctable",1,5.5,0],["chair",0.5,5.5,1],["chair",2,6,3],["ctable",7,4.5,0],["chair",6.5,4.5,1],["chair",8,5,3],["dogbed",9,3,0],["bowls",9.5,4.5,3],["seat",2,7.5,2],["plant",0,7.5,0],["leash",7,7.5,2],["seat",8,7.5,2]]},"hall":{"name":"Village hall","note":"Take your shoes off and you're in the living room. The kitchen is between the grannies' room and the grandads' room. The toilet and boiler room are on the east side.","spot":["haru","lie",3.2,5.2],"rooms":[[0,0,3.5,3,"Grannies' room","paper:#e9cfa0"],[3.5,0,2.5,3,"Kitchen","tile:#d9d3c2"],[6,0,3,3,"Grandads' room","paper:#dfcf9c"],[0,3,7,4,"Living room","floor:#c99a62"],[7,3,2,2,"Toilet","tile:#b4cbd0"],[7,5,2,2,"Boiler room","stone:#b3ab9c"]],"doors":[["h",3,7,1],["h",1.5,3,1],["h",4.5,3,1],["h",6,3,1],["v",7,4,1],["v",7,5.5,1]],"wall":"plain:#efe3c8","items":[["jang",0,0,0],["tv",2,0,0],["lowt",0,1,0],["ondol",1,0.5,0],["kit",3.5,0,0],["fridge",3.5,1,1],["tv",6,0,0],["mass",8,0,0],["lowt",8,2,0],["sofa",0,4,1],["lowt",1.5,4.5,0],["lowt",4.5,5,0],["shoe",1.5,6.5,2],["board",4.5,6.5,2],["plant",0,6.5,0],["sink",7,3,0],["toilet",8.5,3,0],["boiler",8,5,0],["boxes",8,6,0]]},"mill":{"name":"Watermill","note":"When the wheel turns, pegs on the shaft push down the two beams in turn. The two pestles go thud, thud, one after the other, and pound the grain.","spot":["kong","stand",1.2,2.9],"rooms":[[0,0,4,3.5,"Mill room","dirt:#c2a071"]],"doors":[["h",1.5,3.5,1]],"wall":"plank:#a8784a","items":[["pound",0.5,0,0],["shaft",3,0,0],["sacks",3,2.5,0],["sieve",0,3,0]]},"inn":{"name":"Blue Roof guesthouse","note":"The living room and kitchen are shared. The bathroom sits between the two bedrooms, so you hear less of the snoring. The second room has a dog bed.","spot":["dubu","sit",5.4,4.6],"rooms":[[0,0,3,3,"Guest room 1","floor:#d9b483"],[3,0,2,3,"Bathroom","tile:#a9cbd6"],[5,0,3,3,"Dog-friendly room","floor:#d9b483"],[0,3,8,3,"Living room, kitchen","floor:#c08a56"]],"doors":[["h",3.5,6,1],["h",1,3,1],["h",3.5,3,1],["h",5.5,3,1]],"wall":"plank:#e8dcc0","items":[["bed",0,0,0],["night",1.5,0,0],["ward",2.5,0,3],["toilet",3,0,0],["sink",4,0,0],["shower",3,1,0],["night",6,0,0],["bed",6.5,0,0],["dogbed",7,2,0],["table",0.5,4.5,0],["chair",0,4.5,1],["chair",2,4.5,3],["plant",0,3,0],["shoe",4.5,5.5,2],["fridge",7,3,3],["kit",6,5.5,2]]},"net":{"name":"Fisherman's house","note":"You walk straight into where the nets are mended. Wet boots and fish crates stop here. The main bedroom and kitchen are further in.","spot":["bori","sit",3.6,4.4],"rooms":[[0,0,3,3,"Main bedroom","paper:#e6cf9a"],[3,0,4,3,"Kitchen","tile:#d9d3c2"],[0,3,7,3,"Net-mending room","stone:#b3ab9c"]],"doors":[["h",3,6,1],["h",1,3,1],["h",4.5,3,1]],"wall":"plain:#f0d4b0","items":[["jang",0,0,0],["tv",1.5,0,0],["lowt",2,1,0],["ondol",0,0.5,0],["kit",3,0,0],["stove",5,0,0],["fridge",6,0,0],["table",5.5,1.5,0],["netp",0.5,4.5,0],["stool",2,5,0],["stool",2,4.5,0],["stool",0,5,0],["waders",6.5,3,3],["fishbox",5,5,0],["fishbox",6,5,0]]},"school":{"name":"Seaside school","note":"One corridor with the classroom, the library and the staff room in a row. The desks all face the blackboard. All three of them.","spot":["kong","sit",6.8,5.8],"rooms":[[0,0,6,4.5,"Classroom","floor:#c99a62"],[6,0,3,4.5,"Library","floor:#b98552"],[9,0,3,4.5,"Staff room","floor:#d3a46c"],[0,4.5,12,2.5,"Corridor","floor:#a97646"]],"doors":[["h",5.5,7,2],["h",5,4.5,1],["h",7,4.5,1],["h",10,4.5,1]],"wall":"plank:#f2ead2","items":[["black",0,0.5,1],["podium",1,1.5,1],["sdesk",2.5,0,3],["sdesk",2.5,1.5,3],["sdesk",4.5,0,3],["sdesk",4.5,1.5,3],["organ",0.5,4,2],["book",6,0,0],["book",7.5,0,0],["table",7.5,2,0],["stool",6,3,0],["desk",9,0.5,1],["desk",11,0.5,3],["plant",11.5,4,0],["lockers",0.5,4.5,0],["lockers",2.5,4.5,0],["sink",8.5,4.5,0],["shoe",3,6.5,2],["shoe",4,6.5,2],["bench",9,6.5,2],["board",1,6.5,2]]},"market":{"name":"Morning fish market","note":"At dawn the crates are laid out on the south floor for the auction. From morning on, the stalls on the north side are selling. Tanks at the back, ice at the front. The floor is wet.","spot":["bori","stand",4.5,5.9],"rooms":[[0,0,9,4,"Stall alley","tile:#a9b8bc"],[0,4,9,3,"Auction floor","stone:#a3a39a"],[9,0,3,3.5,"Cold store, ice room","tile:#b4cbd0"],[9,3.5,3,3.5,"Packing room","tile:#cfd6d2"]],"doors":[["h",3.5,7,2],["v",9,2,1],["v",9,5,1]],"open":[["h",0,4,9]],"wall":"plain:#b9d3d8","items":[["tank",0,0,0],["tank",2,0,0],["tank",4,0,0],["tank",6,0,0],["icest",1,2.5,2],["icest",3,2.5,2],["icest",5,2.5,2],["trench",1,1.5,0],["trench",3,1.5,0],["trench",5,1.5,0],["fishbox",1,5,0],["fishbox",2,5,0],["fishbox",5.5,5,0],["fishbox",6.5,5,0],["hscale",0,6.5,0],["cold",10,0,0],["icem",11,2,3],["counter",10,3.5,0],["boxes",11,6,0]]},"apt":{"name":"Sunlight Flats, floor 1","note":"Go in, pass the letterboxes, and there are the lift and the stairs. No. 101 on the left is the neighbour who asked for help with the walks.","spot":["dubu","sit",4.8,6.6],"rooms":[[0,0,3.5,3.5,"Bedroom","floor:#d9b483"],[3.5,0,2.5,3.5,"Bathroom","tile:#a9cbd6"],[0,3.5,6,5.5,"No. 101, living room","floor:#c99a62"],[6,0,4,4,"Lift lobby","tile:#cdc6b4"],[6,4,4,5,"Main entrance","tile:#d6cfbe"]],"doors":[["h",7.5,9,1],["v",6,6,1],["h",1,3.5,1],["h",4.5,3.5,1]],"open":[["h",6,4,4]],"wall":"plain:#e6dcc8","items":[["bed",0,0,0],["ward",2,0,0],["tub",3.5,0,0],["toilet",3.5,1.5,1],["sink",5.5,1,3],["kit",0,4,1],["fridge",0,6,1],["tv",2.5,3.5,0],["table",2,5,0],["chair",1.5,5,1],["chair",3.5,5.5,3],["sofa",1,8,2],["dogbed",4,8,0],["shoe",5,8.5,2],["elev",6,0,0],["elev",7.5,0,0],["stair",9,0,0],["mail",9.5,5,3],["mail",9.5,6.5,3],["bench",6,7,1],["plant",9.5,8.5,0]]},"shops":{"name":"Alley shops","note":"A florist, a bakery and a tailor, with one door each. The passage at the back and the washbasin are shared by all three.","spot":["kong","sit",5.2,5.4],"rooms":[[0,0,11,1.5,"Shared passage","stone:#b3ab9c"],[0,1.5,3.5,5.5,"Florist","tile:#c7d6bd"],[3.5,1.5,4,5.5,"Bakery","floor:#d3a46c"],[7.5,1.5,3.5,5.5,"Tailor","floor:#b98f6c"]],"doors":[["h",5,7,1],["h",1,7,1],["h",9,7,1],["h",1,1.5,1],["h",4,1.5,1],["h",8,1.5,1]],"wall":"plain:#e9dcc2","items":[["goods",2,0,0],["sink",6,0,0],["mail",9.5,0,0],["freezer",2,1.5,0],["flower",0,3,0],["flower",0,4,0],["counter",2.5,3,3],["flower",2.5,6,0],["plant",0,6.5,0],["plant",0,5.5,0],["oven",5.5,1.5,0],["oven",6.5,1.5,0],["table",6,3,0],["cake",6,4,0],["goods",3.5,4,1],["rackc",9,1.5,0],["press",10.5,2.5,3],["sew",7.5,3,1],["rackc",7.5,4.5,1],["counter",10,4.5,3]]},"villa":{"name":"Red-brick Flats, floor 1","note":"One home on each side of the stairs. On the left, a granny who lives alone. On the right, a home with a dog.","spot":["meok","lie",7.1,3.4],"rooms":[[0,0,4,2.5,"No. 101, bedroom","paper:#e6cf9a"],[0,2.5,4,3.5,"No. 101, living room","floor:#c99a62"],[4,0,2,6,"Stairwell","tile:#cdc6b4"],[6,0,4,2.5,"No. 102, bedroom","floor:#d9b483"],[6,2.5,4,3.5,"No. 102, living room","floor:#c08a56"]],"doors":[["h",4.5,6,1],["v",4,3.5,1],["v",6,3.5,1],["h",1.5,2.5,1],["h",7.5,2.5,1]],"wall":"plain:#efe3c8","items":[["bed",0,0,0],["jang",2.5,0,0],["tv",0,2.5,1],["lowt",1,4,0],["kit",0,5.5,2],["stair",5,0,0],["mail",4,0,1],["desk",6,0,0],["bed",8.5,0,0],["sofa",9,3,3],["lowt",7.5,4,0],["dogbed",6,5,0],["bowls",7.5,5.5,2]]},"dogcafe":{"name":"Tails Dog Café","note":"There are two doors. One has to close before the next one opens. A glass wall separates the big dogs' playroom from the small dogs'. The floor is non-slip rubber.","spot":["dubu","stand",9.3,7.2],"rooms":[[0,0,4,3,"Kitchen","tile:#c9d6d8"],[4,0,2.5,3,"Toilet","tile:#b4cbd0"],[0,3,6.5,4,"Seating area","floor:#d3a46c"],[0,7,4.5,2,"Window seats","floor:#c99a62"],[4.5,7,2,2,"Double doors","tile:#cdc6b4"],[6.5,0,5.5,5,"Big dogs' playroom","plain:#8fb59a"],[6.5,5,5.5,4,"Small dogs' playroom","plain:#e3b98a"]],"doors":[["h",5,9,1],["h",5,7,1],["h",2.5,3,1],["h",4.5,3,1],["v",6.5,3.5,1],["v",6.5,5.5,1]],"open":[["h",0,7,4.5]],"glass":[["v",6.5,3,6],["h",6.5,5,5.5],["v",4.5,7,2],["h",4.5,7,2]],"wall":"plain:#f2e3c6","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["sink",4,0,0],["toilet",6,0,0],["bar",0,3,0],["leash",3.5,3,0],["ctable",1,5,0],["chair",0.5,5,1],["chair",2,5.5,3],["ctable",3,5,0],["chair",4,5,3],["seat",0,8.5,2],["seat",2,8.5,2],["lowt",1,7.5,0],["tunnel",9,0,0],["hurdle",8.5,2.5,0],["bench",11.5,1.5,3],["bowls",11,4.5,2],["mat",8,5.5,0],["mat",10,5.5,0],["steps",8,8,2],["dogbed",9,8,2],["sofa",10,8,2],["toy",6.5,8.5,2]]},"daycare":{"name":"Sunny Puppy School","note":"By day the big ones and the small ones play apart, with a glass wall between them. The room at the end is for staying the night. The east door leads to the training yard.","spot":["kong","stand",7.6,3.6],"rooms":[[0,0,5.5,5,"Big dogs' class","plain:#8fb59a"],[5.5,0,4,5,"Small dogs' class","plain:#e3b98a"],[9.5,0,4.5,5,"Overnight room","floor:#d3a46c"],[0,5,14,1.5,"Corridor","tile:#d6cfbe"],[0,6.5,5,2.5,"Enquiries, drop-off","floor:#c99a62"],[5,6.5,2.5,2.5,"Nurse's room","tile:#e3cfc4"],[7.5,6.5,3,2.5,"Food prep room","tile:#d9d3c2"],[10.5,6.5,3.5,2.5,"Bath and laundry","tile:#a9cbd6"]],"doors":[["h",1.5,9,1],["h",3,6.5,1],["h",2,5,1],["h",7,5,1],["h",11,5,1],["h",5.5,6.5,1],["h",8.5,6.5,1],["h",12,6.5,1],["v",14,5.5,1]],"glass":[["h",0,5,9.5],["v",5.5,0,5]],"wall":"plain:#f2ecd6","items":[["tunnel",0,0,0],["bowls",4.5,0,0],["hurdle",3.5,1.5,0],["pool",0,2,0],["steps",5.5,0,0],["dogbed",8.5,0,0],["dogbed",8.5,1,0],["mat",6.5,1.5,0],["toy",5.5,4.5,2],["kennel",9.5,0,0],["kennel",11,0,0],["kennel",12.5,0,0],["kennel",9.5,3,2],["kennel",12.5,3,2],["counter",0,6.5,0],["cctv",0,7.5,1],["plant",0,8.5,0],["bench",3,8.5,2],["cage",6,8,2],["sink",5,8.5,2],["fridge",7.5,8,2],["stove",8.5,8.5,2],["sacks",9.5,8,2],["dtub",10.5,8,2],["dbox",12,8,2],["washer",13,8,2]]},"petshop":{"name":"Trot-trot Pet Shop","note":"Leads and clothes are on the left. The heavy food is on the right, close to the till. At the back you can try things on and even give a bath.","spot":["bori","stand",5,6.9],"rooms":[[0,0,3.5,2.5,"Storeroom","stone:#b3ab9c"],[3.5,0,6.5,2.5,"Fitting, self-service bath","tile:#d3dcd6"],[0,2.5,10,5.5,"Shop floor","floor:#d9b483"]],"doors":[["h",4.5,8,1],["h",1.5,2.5,1],["h",6,2.5,1]],"wall":"plain:#f2ead2","items":[["boxes",0,0,0],["sacks",1,0,0],["boxes",2.5,0,0],["vanity",3.5,0,0],["rackc",5,0,0],["dtub",8.5,0,0],["scale",7.5,1.5,0],["leash",0,3,1],["leash",0,4,1],["goods",0,5,1],["rackc",3,2.5,0],["gond",2,4.5,0],["gond",5.5,4.5,0],["sacks",8,2.5,0],["sacks",9,2.5,0],["counter",9,5,3],["bins",0.5,7.5,2],["toy",2,7.5,2],["toy",3,7.5,2],["dogbed",6.5,7,2],["dogbed",7.5,7,2]]},"country1":{"name":"Country house, floor 1","spot":["haru","lie",3.4,6.2],"stages":3,"rooms":[[0,0,4,3,"Kitchen","tile:#d9d3c2"],[4,0,2.5,3,"Bathroom","tile:#a9cbd6"],[6.5,0,2.5,3,"Guest room","floor:#d9b483"],[0,3,5.5,5,"Living room","floor:#c99a62"],[5.5,3,3.5,5,"Hallway","floor:#b98552"],[9,0,4,4,"Sunroom","floor:#e0bd8a",2],[9,4,4,4,"Paw-washing room","tile:#cfd6d2",2]],"doors":[["h",7,8,1],["v",5.5,5,1],["h",2.5,3,1],["h",5.5,3,1],["h",7.5,3,1],["v",9,5.5,1,2],["h",10,4,1,2]],"wall":"plain:#f3ead6","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["table",0.5,1.5,0],["tub",4,0,0],["toilet",6,0,0],["sink",4,1.5,1],["bed",6.5,0,0],["night",8.5,0,0],["book",0.5,3,0],["lamp",0,3.5,0],["sofa",0,4.5,1],["rug",1.5,4.5,0],["lowt",1.5,4.5,0],["toy",4.5,3,0],["tv",1,7.5,2],["plant",0,7.5,0],["dogbed",4.5,7,2],["shoe",5.5,7.5,2],["wstair",6.5,4,0,3],["seat",9,0,0,2],["dogbed",12,0,0,2],["mat",10.5,1,0,2],["plant",12.5,3.5,0,2],["plant",9,3.5,0,2],["dtub",11.5,4,0,2],["washer",12,6,3,2],["sacks",12,7,3,2],["leash",9,7.5,2,2]]},"country2":{"name":"Country house, floor 2","spot":["bori","sit",3.2,2.6],"start":[5.5,6.5],"stages":2,"rooms":[[0,0,5,4,"Main bedroom","floor:#d9b483"],[0,4,5,4,"Study","floor:#b98552"],[5,0,4,3,"Bathroom","tile:#a9cbd6"],[5,3,4,5,"Corridor","floor:#c99a62"]],"doors":[["v",5,3,1],["v",5,5.5,1],["h",7.5,3,1]],"wall":"plain:#f3ead6","items":[["bed",0,0,0],["night",1.5,0,0],["plant",2.5,0,0],["ward",3.5,0,0],["dogbed",1.5,3,0],["desk",0,4,0],["chair",0.5,5,2],["book",2,4,0],["book",3.5,4,0],["rug",1.5,5.5,0],["sofa",0.5,7,2],["plant",4.5,7.5,0],["tub",5,0,0],["sink",7,0,0],["toilet",8.5,0,0],["well",6.5,4,0],["wstair",8,4,0,2],["seat",5,7.5,2],["plant",8.5,7.5,0]]},"country3":{"name":"Country house, floor 3","spot":["dubu","stand",6.3,2.3],"start":[6,5.5],"glass":[["h",0,0,5],["v",0,0,8],["h",0,8,5]],"rooms":[[0,0,5,8,"Roof terrace","floor:#c9a878"],[5,0,4,8,"Attic playroom","floor:#e0bd8a"]],"doors":[["v",5,3,1]],"wall":"plain:#f3ead6","items":[["mat",5,0,0],["pool",7.5,0,0],["dogbed",5,7,2],["toy",6,7.5,2],["book",8.5,1.5,3],["lamp",5,4.5,0],["well",8,4,0],["flower",0,0,0],["flower",1,0,0],["flower",0,1,0],["bench",2.5,0,0],["ctable",1.5,4,0],["chair",1,4,1],["chair",2.5,4.5,3],["dogbed",3.5,6.5,2],["plant",0,7.5,0],["plant",4.5,7.5,0],["steps",0,6,0]]},"hanok":{"name":"Hanok","spot":["meok","sit",6.4,2.9],"stages":3,"rooms":[[0,0,4,4,"Main bedroom","paper:#e6cf9a"],[4,0,5,4,"Open wooden hall","floor:#b07a48"],[9,0,2.5,4,"Kitchen","tile:#d9d3c2"],[11.5,0,1.5,4,"Bathroom","tile:#a9cbd6"],[0,4,4,5,"Sarangbang","paper:#dfcf9c",2],[9,4,4,5,"Glazed porch room","floor:#c99a62",3]],"doors":[["h",6,4,1],["v",4,1.5,1],["v",9,1.5,1],["v",11.5,1.5,1],["h",1.5,4,1,2],["h",10,4,1,3]],"wall":"plain:#f5efe0","items":[["jang",0,0,0],["jang",1.5,0,0],["ondol",0.5,1.5,0],["lamp",3.5,0,0],["lowt",6,1.5,0],["seat",5,0,0],["bins",7.5,0,0],["plant",4,3.5,0],["dogbed",8,3,0],["kit",9,0,0],["fridge",9,3,1],["shower",11.5,0,0],["toilet",12.5,0,0],["sink",12.5,3,3],["book",2.5,4,0,2],["lowt",2,5.5,0,2],["ondol",0,5.5,0,2],["dogbed",0,8,1,2],["bowls",1.5,8.5,2,2],["lamp",3.5,8.5,0,2],["plant",11.5,4,0,3],["plant",12.5,4,0,3],["mat",10,5.5,0,3],["seat",12.5,5,3,3],["flower",9,8,0,3],["flower",10,8,0,3],["dogbed",12,8,3,3]]},"beach1":{"name":"Seaside house, floor 1","spot":["haru","lie",6.2,5.4],"stages":3,"glass":[["h",0,10,10],["v",0,7.5,2.5],["v",10,7.5,2.5]],"rooms":[[0,0,4,3.5,"Bedroom","floor:#d9b483"],[4,0,2.5,3.5,"Bathroom","tile:#a9cbd6"],[6.5,0,3.5,3.5,"Sand-off room","tile:#cfd6d2"],[0,3.5,10,4,"Living room, kitchen","floor:#d3b48c"],[0,7.5,10,2.5,"Sea deck","floor:#c9a878",2]],"doors":[["h",4.5,7.5,1],["h",1.5,3.5,1],["h",5,3.5,1],["h",7.5,3.5,1],["h",4.5,10,1,2]],"wall":"plank:#e9f0ee","items":[["bed",0,0,0],["night",1.5,0,0],["ward",2.5,0,0],["tub",4,0,0],["toilet",6,0,0],["sink",4,1.5,1],["dtub",6.5,0,0],["waders",9,0,0],["washer",9,2.5,3],["kit",0,4.5,1],["fridge",0,6.5,1],["table",1.5,5.5,0],["wstair",2.5,3.5,1,3],["sofa",9,5,3],["rug",7,5,0],["lowt",7.5,5.5,0],["dogbed",6,6.5,2],["plant",9.5,3.5,0],["bench",1,7.5,0,2],["dogbed",0,9,0,2],["ctable",7,8,0,2],["chair",6.5,8,1,2],["chair",8,8.5,3,2],["flower",9,9,0,2]]},"beach2":{"name":"Seaside house, floor 2","spot":["kong","sit",4.8,2.3],"start":[3,4.5],"glass":[["h",6,0,4],["h",6,6,4],["v",10,0,6]],"rooms":[[0,0,6,6,"Sea-view room","floor:#d9b483"],[6,0,4,6,"Roof deck","floor:#c9a878"]],"doors":[["v",6,2,1]],"wall":"plank:#e9f0ee","items":[["bed",0,0,0],["night",1.5,0,0],["desk",2.5,0,0],["ward",4.5,0,0],["well",2.5,3.5,1],["book",0,3,1],["seat",0.5,5.5,2],["lamp",2.5,5.5,0],["dogbed",5,4,3],["bench",6.5,0,0],["ctable",8,2.5,0],["chair",7.5,2.5,1],["chair",9,3,3],["flower",9,5,0],["plant",6,5.5,0],["dogbed",7,5,2]]},"loft1":{"name":"Duplex flat, lower floor","spot":["bori","sit",3.6,7.2],"stages":3,"rooms":[[0,0,3,3,"Bathroom","tile:#a9cbd6"],[3,0,4,3,"Kitchen","tile:#d9d3c2"],[0,3,7,8,"Room","floor:#c99a62"],[7,0,6,5,"Bedroom","floor:#d9b483",2],[7,5,6,6,"Large living room","floor:#c08a56",2]],"doors":[["h",3.5,11,1],["h",1,3,1],["h",4.5,3,1],["v",7,7,1,2],["h",9.5,5,1,2]],"wall":"brick:#d9c2ae","items":[["shower",0,0,0],["toilet",1.5,0,0],["sink",2.5,0.5,3],["kit",3,0,0],["stove",5,0,0],["fridge",6,0,0],["bed",0,4,0,1,1],["night",1.5,4,0,1,1],["desk",0,4,0,2],["chair",0.5,5,2,2],["sofa",0,7,1],["rug",1.5,7,0],["lowt",1.5,7.5,0],["tv",6.5,8.5,3],["dogbed",0,9.5,1],["plant",0,10.5,0],["shoe",5,10.5,2],["wstair",5.5,4,0,3],["bed",8,0,0,2],["night",7.5,0,0,2],["ward",10,0,0,2],["dogbed",12,3.5,3,2],["lamp",12.5,0,0,2],["sofa",9,10,2,2],["lowt",9.5,8,0,2],["mat",11,5.5,0,2],["book",12.5,8,3,2],["toy",7.5,10.5,2,2],["plant",12.5,10.5,0,2]]},"loft2":{"name":"Duplex flat, upper floor","spot":["dubu","sit",3.2,3.4],"start":[4.5,5],"glass":[["h",7,0,6],["h",7,7,6],["v",13,0,7]],"rooms":[[0,0,7,7,"Upstairs workroom","floor:#d9b483"],[7,0,6,7,"Roof garden","grass:#86ad57"]],"doors":[["v",7,1.5,1]],"wall":"brick:#d9c2ae","items":[["desk",0,0,0],["chair",0.5,1,2],["book",2,0,0],["book",3.5,0,0],["well",5.5,4,0],["sofa",0,4,1],["rug",1,4,0],["lowt",1.5,4.5,0],["dogbed",0,6,1],["plant",3,6.5,0],["steps",5,0,0],["flower",7.5,0,0],["flower",8.5,0,0],["flower",9.5,0,0],["bench",11,0,0],["ctable",10,3,0],["chair",9.5,3,1],["chair",11,3.5,3],["dogbed",12,5,3],["tunnel",7.5,5.5,0],["plant",12.5,6.5,0]]}},"dogs":[{"id":"bori","name":"Yellow Dog","kind":"Yellow dog mix","age":"3 years old","size":"Medium","room":"1 m","past":"Grew up tied to a 1-metre rope in the middle of a field. Has never once been on a walk.","first":"Even off the rope, keeps circling inside the same 1 metre.","need":"Move the bed a little further out each time","change":"Walks alone all the way to the persimmon tree at the end of the yard.","fav":"sweet","line":{"hi":"Can I step here? And over there?","pet":"Nobody's done behind my ears before. Do it a bit more.","fav":"That's what the field used to smell like!","eat":"I finished eating and the rope didn't pull. Weird.","bond":["You came yesterday and you came today. I've been counting.","I just came all the way over here. Did you see?","Shall we go to the persimmon tree? See if one's fallen.","I went as far as the gate today. Didn't like the smell of it.","We went round the whole village. Let's go round again."],"rain":"It's raining and I'm not wet. Roofs are good.","snow":"Look at those paw prints. All mine."}},{"id":"dubu","name":"White Maltese","kind":"Maltese","age":"6 years old","size":"Small","room":"1 m","past":"Lived on the wire floor of a breeding farm and nowhere else. First stood on flat ground the day of the rescue.","first":"Freezes when put down on a bare floor.","need":"Lay rugs end to end to make a path","change":"Takes one step off the end of the rug, then runs all the way to the Sunroom.","fav":"cheese","line":{"hi":"It's soft here. I'm not moving.","pet":"Your hand's warm. Can I put my paw on it too?","fav":"Just one more piece. I'll give you my ribbon.","eat":"Nobody's going to take it? Then I'll eat slowly.","bond":["I know your footsteps. You're the one who stomps.","I walked to the end of the rug. Why does it stop here?","Pick me up. It's because the floor's cold. Honest.","I do walk on bare floors. If there's a treat over there.","I can run now. I'm good at skidding on the floorboards too."],"rain":"Something's going tap tap. That's the roof, right?","snow":"The ground's all white and soft. It got on my ribbon."}},{"id":"meok","name":"Black Dog","kind":"Black Jindo mix","age":"5 years old","size":"Medium","room":"1 m","past":"Lived at the shelter for 4 years. The photos came out all black, so everyone walked past.","first":"When visitors come, moves into the corner before anyone asks.","need":"Put a lamp in the dark corner","change":"Has a first photo taken at the studio, with the whole face bright and clear.","fav":"jerky","line":{"hi":"Did you call me? The black thing over here is me.","pet":"The light was off. How did you find me?","fav":"Can I eat this here? Not in the corner?","eat":"That's good. Give me this tomorrow too.","bond":["You called me again. Me, right? Not the one next door?","I tried sitting by your feet, not in the corner. They smell of socks.","Do I have to put my tongue in for the photo? I like it out.","By the time you open the door, I'll already be sitting there.","You can turn the light off. I like it when nobody can see me at night."],"rain":"It's raining. Let's both stay in today.","snow":"You can see me really well on the snow, right? Take it now."}},{"id":"haru","name":"Old Retriever","kind":"Golden Retriever","age":"12 years old","size":"Large","room":"1 m","past":"The granny at home moved to a care home. Still remembers the footsteps that came at 6 every evening.","first":"At 6 in the evening, sits at the front door.","need":"Make a place to rest by the front door and the window","change":"At 6 o'clock, comes to lie down next to you and leaves the front door alone.","fav":"pollack","line":{"hi":"It's not six yet, is it? I'll just sit here for a bit.","pet":"Granny always scratched right there too.","fav":"I know the smell of this broth. It's from our kitchen at home.","eat":"My teeth aren't up to much, but I can manage this.","bond":["I've learnt your footsteps. You drag your left foot a bit.","It's six. It was a bit cold by the door today, so I came here.","Granny used to slip me ham on the quiet. It's a secret.","Is it six already? I was asleep. Missed it.","Off you go. If there's ham on the way back, good."],"rain":"That sounds like Granny's umbrella. I'll listen a bit longer.","snow":"It's snowed. My knees ache, so let's go out slowly."}},{"id":"kong","name":"Dachshund","kind":"Dachshund mix","age":"2 years old","size":"Small","room":"1 m","past":"Left behind at a motorway service station. Stayed in the same parking space for three days.","first":"Hides at the sound of a car, and carries food off to stash in corners.","need":"Leave places to hide under the furniture and in corners","change":"Digs out a hidden treat and puts it down at your feet.","fav":"gum","line":{"hi":"That car just now, it isn't coming this way, is it?","pet":"You can touch my belly. Today only.","fav":"I'm not hiding this one. I'm eating it now.","eat":"I'll eat half and put half under the sofa. Don't look.","bond":["Want to know where I hid the treats? Not telling.","There was a car and I didn't hide. You saw, right?","There's room under the sofa. For you, just the head.","I got out everything I'd hidden. This one's a bit old.","I can ride in a car now. Leave the window open."],"rain":"Cars go slowly in the rain. That's nice.","snow":"I could hide things in the snow. Hang on, where did I hide them?"}}],"regions":{"hill":{"w":84,"d":56,"levels":[[0,24,2],[24,38,1],[38,56,0]],"roads":[[0,21,84,3],[0,35,84,3],[31,24,3,11],[31,38,3,18],[63,38,3,14],[0,52,84,2],[13,16,2,5],[40,15,2,6]],"stream":[0,40,84,3],"buildings":[{"id":"home","x":6,"z":4,"wall":"plain:#ecdfc2","roof":"roof:#4c6470","open":0,"use":"Pick a cottage, country house or hanok, then extend it","r":"hill","name":"Home"},{"id":"shelter","x":38,"z":5,"wall":"plank:#d7dcb8","roof":"roof:#c4552f","open":0,"use":"Hear their stories, bond, adopt"},{"id":"clinic","x":2,"z":26,"wall":"plain:#e3efe9","roof":"roof:#3f8a86","open":1,"use":"Check-ups, treatment, recovery"},{"id":"bath","x":15,"z":26,"wall":"tile:#cfe6ea","roof":"roof:#5f86b5","open":1,"use":"Baths and grooming"},{"id":"wood","x":36,"z":26,"wall":"plank:#b98552","roof":"roof:#59636b","open":2,"use":"Furniture making, house extensions"},{"id":"store","x":51,"z":26,"wall":"plain:#efd79b","roof":"roof:#b8452d","open":1,"use":"Food, treats, bits and bobs"},{"id":"photo","x":4,"z":44,"wall":"plank:#c3d3d6","roof":"roof:#4c6470","open":3,"use":"Photos and a memory album"},{"id":"hall","name":"Village hall","x":65,"z":26,"wall":"brick:#c98a6a","roof":"roof:#3f8a86","open":2,"use":"Village feasts, favours for neighbours"},{"id":"mill","name":"Watermill","x":67.5,"z":43.5,"wall":"plank:#a8784a","roof":"roof:#7a5a3a","open":3,"use":"Grind grain to make your own pet food"}],"zones":[{"id":"yard","name":"Your yard","x":2,"z":2,"w":27,"d":19,"open":0,"use":"A wooden deck, a vegetable patch, a persimmon tree. You can decorate the yard too"},{"id":"run","name":"Shelter run","x":53,"z":4,"w":9,"d":13,"open":0,"use":"First meetings and walking practice"},{"id":"bus","name":"Bus stop","x":25,"z":32,"w":5,"d":3,"open":0,"use":"Where new animals and visitors arrive"},{"id":"play","name":"Dog playground","x":15,"z":44,"w":14,"d":8,"open":2,"use":"Obstacle games, making friends"},{"id":"tree","name":"Zelkova hill","x":37,"z":44,"w":12,"d":8,"open":1,"use":"The end of the walk. Where stories have their last scene"},{"id":"lot","name":"Empty lot","x":51,"z":44,"w":11,"d":8,"open":9,"use":"Room for the next animal"},{"id":"farm","name":"Fields and greenhouse","x":65,"z":2,"w":18,"d":17,"open":1,"use":"Grow sweet potatoes, carrots, watermelons"},{"id":"pavil","name":"Pavilion","x":76,"z":26,"w":7,"d":7,"open":1,"use":"Keep out of the rain, meet neighbours"},{"id":"park","name":"Streamside park","x":73,"z":44,"w":10,"d":7.5,"open":1,"use":"A pond, swings, frisbee"}],"name":"Hillside village","intro":"A village cut into the hill in three steps. At the top, home, the shelter and the fields. In the middle, the shops. Cross the stream and you're in the park.","bridges":[[31,39.5,3,4],[63,39.5,3,4]],"stairs":[[31,24,2],[31,38,1],[63,38,1]]},"sea":{"name":"Seaside town","intro":"You can see the sea from the house on the hill. The café and the fish market are on the middle road, and further down are the beach, the pier and the lighthouse.","w":64,"d":58,"levels":[[0,16,2],[16,32,1],[32,58,0]],"roads":[[0,13,64,3],[31,16,3,11],[0,27,64,3]],"stairs":[[31,16,2],[31,32,1]],"buildings":[{"id":"home","x":4,"z":1,"wall":"plain:#f2ecdd","roof":"roof:#3f7fa6","open":0,"use":"A house with a sand-off room and a sea deck","r":"sea","name":"Home"},{"id":"inn","name":"Blue Roof guesthouse","x":21,"z":4,"wall":"plank:#e8dcc0","roof":"roof:#4f9fb5","open":2,"use":"Look after a guest's dog for the night"},{"id":"net","name":"Fisherman's house","x":36,"z":4,"wall":"plain:#f0c8a0","roof":"roof:#c4552f","open":1,"use":"Help tidy the nets, get dried pollack"},{"id":"school","name":"Seaside school","x":48,"z":3,"wall":"plank:#f2ead2","roof":"roof:#5b8f6a","open":3,"use":"Dog-walking lessons with the children"},{"id":"market","name":"Morning fish market","x":2,"z":18,"wall":"plain:#b9d3d8","roof":"roof:#3f6f8c","open":1,"use":"Dried pollack, salmon food, ice"},{"id":"cafe","x":17,"z":17,"wall":"plank:#f2f5ee","fl":1,"trim":"#3f8a86","roofs":"terrace","open":1,"use":"Dog-friendly café, first meetings"},{"id":"clinic","x":36,"z":17,"wall":"plain:#e3efe9","roof":"roof:#3f8a86","open":1,"use":"Same inside as the village vet's. Treats beach injuries"}],"zones":[{"id":"seapark","name":"Beach park","x":49,"z":17,"w":14,"d":9,"open":1,"use":"A viewing deck, swings, shade under the palms"},{"id":"dock","name":"Pier","x":1,"z":33,"w":15,"d":11,"open":0,"use":"Where new animals and visitors arrive by boat"},{"id":"sand","name":"Dog beach","x":19,"z":34,"w":20,"d":9,"open":1,"use":"Dig in the sand, throw a ball, get your paws wet"},{"id":"camp","name":"Seaside campsite","x":41,"z":34,"w":13,"d":8,"open":2,"use":"Stories by the campfire, one night's stay"},{"id":"light","name":"Breakwater lighthouse","x":57,"z":34,"w":5,"d":22,"open":3,"use":"The end of the walk. Where stories have their last scene"}]},"city":{"name":"Small city","intro":"South of the main road is the dog street. The dog café, the pet shop and the puppy school are all there. Tall buildings are only at the back, so you can see the street well.","w":68,"d":77,"pave":2,"levels":[[0,77,0]],"roads":[[0,17,68,6],[29,0,6,77],[0,58,68,6]],"stairs":[],"buildings":[{"id":"home","x":1.5,"z":2,"wall":"brick:#b5705a","open":0,"use":"Start with a flat on floor 1, work up to a duplex","r":"city","name":"Home"},{"id":"apt","name":"Sunlight Flats","x":16.5,"z":2,"wall":"plain:#e6dcc8","fl":6,"apt":1,"trim":"#5f86b5","roofs":"tank","open":1,"use":"Requests from neighbours, dog walking"},{"id":"shelter","name":"City adoption centre","x":38,"z":3,"wall":"plain:#d7dcb8","fl":2,"trim":"#c4552f","roofs":"garden","open":0,"use":"Same inside as the shelter. Hear their stories, adopt"},{"id":"clinic","name":"24-hour animal hospital","x":55,"z":5,"wall":"tile:#dfeeee","fl":4,"trim":"#3f8a86","roofs":"ac","open":1,"use":"Open at night too"},{"id":"conv","x":2,"z":26,"wall":"plain:#e9e4d6","fl":3,"trim":"#2f8f6b","stripe":"#f08a3c","roofs":"ac","open":0,"use":"Pet food, canned treats, triangle kimbap. 24 hours"},{"id":"shops","name":"Alley shops","x":2,"z":38,"wall":"brick:#a8604a","fl":2,"trim":"#e8b53a","roofs":"tank","open":2,"use":"Flowers, bread, dog clothes mended"},{"id":"villa","name":"Red-brick Flats","x":2,"z":49,"wall":"brick:#c07a5e","fl":2,"apt":1,"trim":"#f2ecdd","roofs":"garden","open":2,"use":"Visit a neighbour"},{"id":"dogcafe","x":2,"z":66,"wall":"plain:#f2ddb0","fl":1,"trim":"#c4552f","roofs":"terrace","open":1,"use":"Off the lead, making friends, finding out who's who"},{"id":"petshop","x":15.5,"z":66,"wall":"plain:#dfe9dc","fl":2,"trim":"#3f7f9c","stripe":"#e8b53a","roofs":"ac","open":0,"use":"Buy clothes, leads, food, toys"},{"id":"daycare","x":38,"z":66,"wall":"plain:#f2e6c4","fl":2,"trim":"#4f8f4a","roofs":"garden","open":1,"use":"Daycare, overnight stays, manners class"}],"zones":[{"id":"subway","name":"Underground station","x":16,"z":26,"w":9,"d":7,"open":0,"use":"Where new animals and visitors arrive"},{"id":"parking","name":"Food truck park","x":15,"z":38,"w":11,"d":7.5,"open":1,"use":"Home-made treat truck, weekends"},{"id":"ground","name":"Children's playground","x":14,"z":47.5,"w":12,"d":7.5,"open":1,"use":"A slide, swings, saying hello to children"},{"id":"plaza","name":"Fountain square","x":38,"z":26,"w":14,"d":13,"open":0,"use":"A fountain, benches, weekend adoption days"},{"id":"dogrun","name":"Park dog run","x":54,"z":26,"w":12,"d":13,"open":1,"use":"Run off the lead"},{"id":"pond","name":"Park pond","x":38,"z":41,"w":28,"d":13,"open":2,"use":"Ducks, a path, a pavilion. Where stories have their last scene"},{"id":"agility","name":"Training yard","x":53.5,"z":66,"w":13,"d":9,"open":1,"use":"Hurdles, a tunnel and a seesaw for using the whole body"}]}},"foods":[["dry","Dry grain food","Food","Very filling","General store, convenience store"],["fish","Salmon food","Food","Shiny coat","Fish market"],["senior","Soft porridge","Food","Easy on old stomachs","Animal hospital"],["can","Canned beef","Food","For a poor appetite","Convenience store"],["fresh","Cooked chicken and veg","Food","Energy, once a day","Your kitchen"],["gum","Bone-shaped chew","Treats","Clean teeth, time alone","General store"],["jerky","Duck jerky","Treats","Training reward","Convenience store"],["sweet","Dried sweet potato","Treats","Courage in strange places","Fields"],["cheese","Cheese cubes","Treats","For giving medicine","Wave Café"],["pollack","Dried pollack broth","Treats","Recovery on cold days","Fisherman's house"],["melon","Watermelon slice","Treats","Summer heat","Fields"],["bday","Birthday rice cake","Treats","Adoption anniversary","Alley shops"]],"shop":[["collar","Leather collar","Walk",30,"A basic collar for the name tag. Leave room for two fingers",0,0,"#a8642f"],["harness","H-harness and lead","Walk",55,"No pressure on the neck. Good for pullers",2,1,"#2f4468"],["leash","Braided cotton lead","Walk",35,"Thick, so it doesn't hurt your hand",1],["retract","Retractable lead","Walk",45,"For wide open parks only",27],["waist","Waist lead","Walk",48,"Both hands free, so you can run together",28],["tag","Bone-shaped name tag","Walk",15,"Engraved with a name and phone number",29],["led","Light-up collar","Walk",38,"Easy to spot at night, even far off",30],["muzzle","Leather muzzle","Walk",40,"For the ones who get scared in strange places. Plenty of room to breathe",26],["poop","Poo bags","Walk",8,"Forget them and you have to go back home",34],["bottle","Travel bottle","Walk",22,"Press it and it turns into a water bowl",49],["stroller","Dog pushchair","Walk",150,"For old dogs who can't walk far",35],["carrier","Travel carrier","Walk",70,"For the vet, for the train",9],["sweater","Cable-knit jumper","Clothes",48,"For short coats that feel the cold",3,2,"#e6dcc4"],["raincoat","Yellow raincoat","Clothes",52,"Covers the belly too, so no splashes",4,3,"#efb81f"],["hanbok","Rainbow-sleeved hanbok","Clothes",80,"A jacket and skirt for the holidays",5,4,"#c22f3d"],["boots","Walking boots","Clothes",36,"Protect paws from hot pavements and road salt",6,5,"#8b8f94"],["puffer","Red padded gilet","Clothes",60,"For mornings below zero",12,6,"#b8262f"],["denim","Denim jacket","Clothes",58,"The collar is fleece",13,7,"#44648a"],["hoodie","Grey hoodie","Clothes",46,"Nothing fits in the pocket",14,8,"#9c9ea2"],["stripe","Striped T-shirt","Clothes",32,"Less hair on the sofa",15,9,"#2d3856"],["life","Life jacket","Clothes",75,"Has a handle on the back. For the sea",16,10,"#ee6a1f"],["pajama","Star pyjamas","Clothes",42,"Also good for covering stitches that shouldn't be licked",17,11,"#8fbbe0"],["santa","Santa cape","Clothes",55,"Only sold in winter",18,12,"#b8202a"],["bowtie","Bow tie","Clothes",24,"For family photos",19,13,"#23252a"],["straw","Straw hat","Clothes",28,"Has holes for the ears",20,14,"#dcb56a"],["goggle","Goggles","Clothes",34,"Keeps wind and sand out of the eyes",21,15,"#3a3d42"],["plaid","Checked shirt","Clothes",44,"Goes well with autumn",22,16,"#2f5a45"],["cool","Cooling vest","Clothes",40,"Soak it in water, then put it on",23,17,"#6aaedb"],["safety","Reflective vest","Clothes",36,"Shines on dark roads",24,18,"#c9e02a"],["birthday","Birthday hat and bib","Clothes",30,"For every adoption anniversary",25,19,"#f0a9b4"],["cone","Soft cone","Clothes",33,"Only until it's healed",31],["bowl","Wooden raised bowls","Meals",50,"No need to bend the neck",7],["slow","Slow feeder bowl","Meals",26,"For the ones who finish in five seconds",48],["fountain","Water fountain","Meals",65,"For the ones who hardly drink",50],["bed","Donut bed","Home",60,"For the ones who sleep curled up",10],["cushion","Square bed","Home",55,"For the ones who sleep stretched out",39],["house","Wooden dog house","Home",120,"Goes in the yard",38],["crate","Folding crate","Home",90,"For the ones who want to be alone",37],["stairs","Sofa steps","Home",45,"A must for long backs",36],["pen","Playpen","Home",70,"Makes a place to rest for the first week",40],["gate","Safety gate","Home",62,"For the kitchen and the front door",41],["toys","Bundle of toys","Play",30,"A rope, a ball, a duck",8],["snuffle","Snuffle mat","Play",38,"Hide treats in it and a nose will find them",42],["puzzle","Wooden puzzle","Play",46,"Slide a piece and a treat comes out",43],["kong","Rubber treat toy","Play",24,"Long licking for time alone",44],["rope","Rope toy","Play",14,"Tug of war",45],["duck","Duck toy","Play",20,"Lots of them sleep with it in their mouth",46],["launcher","Ball thrower","Play",26,"Goes far, and no drool on your hand",47],["pads","Toilet pads","Hygiene",18,"You'll need a lot in the first week",32],["tray","Grass toilet tray","Hygiene",34,"For the ones who only go on soil",33],["groom","Grooming set","Hygiene",40,"A brush, nail clippers, shampoo, a towel",11],["brush","Toothbrush and toothpaste","Hygiene",16,"Once a day",51]],"homes":[{"id":"cottage","name":"Cottage","region":"hill","wall":"plain:#ecdfc2","roof":"roof:#4c6470","steps":[["One-room house",0,[["home",1]],[[0,0,8,7,"x",2.1]],"One room with a bathroom attached. There's a dog bed in front of the sofa."],["Add a bedroom",40,[["home",2]],[[0,0,8,7,"x",2.1],[8,0,5,4.5,"x",1.5]],"A bedroom goes up on the east side. The bed moves out, so the living room gets bigger."],["Add a Sunroom",60,[["home",3]],[[0,0,8,7,"x",2.1],[8,0,5,4.5,"x",1.5],[8,4.5,5,6.5,"z",1.5]],"A room that opens onto the yard. It has two dog beds and a play mat."]]},{"id":"country","name":"Country house","region":"hill","wall":"plain:#f3ead6","roof":"roof:#7a4a3c","steps":[["One-storey house",80,[["country1",1]],[[0,0,9,8,"x",2.2]],"The hallway leads to the living room, the bathroom and the guest room. There's a space left for the stairs."],["Extend sideways",60,[["country1",2]],[[0,0,9,8,"x",2.2],[9,0,4,8,"z",1.7]],"A Sunroom and a paw-washing room go up on the east side. Back from a walk, you can wash straight off the hallway."],["Add floor 2",90,[["country1",3],["country2",1]],[[0,0,9,8,"x",2.2,0,2],[9,0,4,8,"z",1.7]],"The main bedroom, study and bathroom move up to floor 2. Floor 1 belongs to the dogs and the guests."],["Add floor 3",120,[["country1",3],["country2",2],["country3",1]],[[0,0,9,8,"x",0,0,2],[9,0,4,8,"z",1.7],[5,0,4,8,"z",1.6,2,1]],"You get an attic playroom and a roof terrace. That's as far as the country house goes."]]},{"id":"hanok","name":"Hanok","region":"hill","wall":"plain:#f5efe0","roof":"roof:#4a5257","steps":[["Straight house",70,[["hanok",1]],[[0,0,13,4,"x",1.9]],"Between the main bedroom and the kitchen is an open wooden hall. Sit there and you can see the whole yard.",[[4,4,5,1]]],["Add a sarangbang",50,[["hanok",2]],[[0,0,13,4,"x",1.9],[0,4,4,5,"z",1.6]],"A sarangbang, the room for receiving guests, goes up on the west side. The house becomes L-shaped.",[[4,4,5,1]]],["Add a porch room",70,[["hanok",3]],[[0,0,13,4,"x",1.9],[0,4,4,5,"z",1.6],[9,4,4,5,"z",1.6]],"A raised porch room goes up on the east side, and the house becomes U-shaped. The yard fits snugly inside.",[[4,4,5,1]]]]},{"id":"beach","name":"Seaside house","region":"sea","wall":"plank:#e9f0ee","roof":"roof:#3f7fa6","steps":[["One-storey house",0,[["beach1",1]],[[0,0,10,7.5,"x",1.8]],"There's a room for shaking off the sand before you come in. The living room windows all face the sea."],["Lay a deck",40,[["beach1",2]],[[0,0,10,7.5,"x",1.8]],"A wooden deck goes down on the south side. Wet dogs dry off here.",[[0,7.5,10,2.5]]],["Floor 2 sea-view room",90,[["beach1",3],["beach2",1]],[[0,0,10,7.5,"x",0],[0,0,6,6,"x",1.3,1,1]],"Puts a room with a view of the sea and a roof deck on top.",[[0,7.5,10,2.5]]]]},{"id":"loft","name":"Duplex flat","region":"city","tower":{"fl":3,"trim":"#f2ecdd","roofs":"garden","home":1},"wall":"brick:#b5705a","roof":"","steps":[["Studio flat",0,[["loft1",1]],[],"A studio on floor 1 of the block. The kitchen and bathroom are pushed to the north side, so the room is big."],["Knock through next door",60,[["loft1",2]],[],"The wall comes down to make a bedroom and a large living room. The outside stays the same size."],["Make it a duplex",90,[["loft1",3],["loft2",1]],[],"Stairs go in, and you get the workroom upstairs and the roof garden too."]]}]},"data/tales.json":{"folk":[["store","Shopkeeper","hill",[54.6,35.4],{"hs":"curl","top":"#d9738a","ov":"#4c5d7a","hair":"#3a2a2a"},["Three sweet potatoes left. One's mine, so two. The dog can have a bit too.","The bus is packed on market days. Last time a goat got on. Didn't pay, I'm told."],{"fav":"flower","love":"Oh my, flowers, for me. Where do I put them? All I've got is a soy sauce bottle.","pet":"{}'s sat by the sweet potato box again. I can give just the one, can't I?","more":["The sign's wonky, isn't it? My husband painted it. Thirty years of “I'll redo it”.","After I lost my husband I was going to close up. But some dog sat at the door every morning and wouldn't go. I kept putting food out, and next thing I knew I'd opened again.","Want to see the tab book? That house over there, two bags of bean sprouts, '98. Bit late to ask for it now.","Take a key to the shop. If it rains and I'm late, get the little ones inside. Help yourself to snacks, just write them down."]}],["farm","Old farmer","hill",[64,20.6],{"hs":"short","hat":"straw","top":"#8fa07a","ov":"#6b5a44","hair":"#d9d4cb","boot":"#3f5a3c"},["Water deer only go for my cabbages. Won't touch the radishes. Good radishes, too.","If you've come to the field, pull a weed before you go."],{"fav":"glove","love":"So you saw my gloves were in holes. They'll get used. I'll have them on tomorrow.","pet":"{} keeps off the ridges. Better than my own grandkid.","more":["Cabbage needs one frost to go sweet. Don't ask for any. Not yet.","My boy rings to ask if I've eaten. I say yes, he hangs up. Takes thirty seconds.","The dog I used to have is under that persimmon tree. Sweetest persimmons of the lot. That's because I put more fertiliser on that side.","My boy's coming for Lunar New Year. I'm making a lot of tteokguk, so come. Bring the dog. Have two bowls."]}],["keeper","Shelter volunteer","hill",[49.5,16.5],{"hs":"pony","top":"#5f86b5","ov":"#39505c","hair":"#5a3a28"},["Come and walk the dogs any time you like. The leads are by the door, and the zip's broken on the blue one.","They know people by their footsteps. The day I came in new shoes, every single one barked at me."],{"fav":"photo","love":"Is that a photo? Hold on, this has to go on the wall. Where did the tape go?","pet":"Has {} put on weight? Good. That's really good.","more":["I came to help for one day and it's been six years. I still haven't managed to say I'm quitting.","On adoption days I walk home instead of taking the bus. Otherwise I cry on the bus.","I was adopted too, when I was seven. I ate five tangerines in the car that day. Then I got carsick and they all came up.","I'll show you how to make name tags. At first you carve the letters backwards. I threw three away."]}],["mill","Miller","hill",[66.2,52],{"hs":"short","bot":"long","hat":"beret","hatc":"#8a5a34","top":"#f2ecdd","ov":"#7a4a2c","hair":"#4a4440"},["Listen to the wheel long enough and you get sleepy. Yesterday I slept standing up.","There's flour in the air, so anyone who sneezes stands over there. I stand over there and I still sneeze."],{"fav":"tea","love":"Yuja tea! My throat's been dusty all day. Got a spoon?","pet":"{} keeps watching the wheel. I was like that as a boy, and I fell in. Twice.","more":["The day after rain, the wheel goes so fast it scares me. Honest.","My father could tell how far the wheat had ground just by the sound. I have to lift the lid.","In winter I run it once a day, customers or no customers. It freezes if you don't. Six in the morning. Perishing cold.","I'll call you the day we mill the first wheat. I'm baking bread. Last year it burnt, so this year I bought a timer."]}],["photo","Photographer","hill",[12.5,42.2],{"hs":"bob","glass":"round","bot":"long","top":"#e0a52e","ov":"#3a3745","hair":"#2a2326"},["Don't move. Actually, go on, move. I've already taken it.","First snow of the year, I take photos for free. Last year it came before dawn, so nobody turned up."],{"fav":"book","love":"This photo book's out of print! Where did you find it? That's it, I'm shut for the day.","pet":"{} isn't scared of the camera at all. That's a nose on my lens. This one'll come out nicely too.","more":["You get thirty-six shots on a roll. Ten of them have my finger in.","Look at that one on the wall. It's blurred, and it's the only one customers ever buy.","I even won a prize in Seoul. Then I got home and found I didn't have a single photo of my mum. I packed up that same day.","One shot left this year. Let's do your family. When are you free? If you blink, that's it."]}],["captain","Captain","sea",[13,32],{"hs":"short","hat":"cap","hatc":"#2d4c6a","bot":"long","top":"#f2ecdd","ov":"#2d4c6a","hair":"#c9c2b8","boot":"#2d3a44"},["If the wind drops, I'm in early. If it doesn't, I'm in late.","First time on a boat, sit them in the middle of the deck. Sit them at the end and it all comes up."],{"fav":"tea","love":"Tastes twice as good on a boat. You spill twice as much, mind.","pet":"{} won't get seasick. Look how those legs are planted.","more":["Three blinks from the lighthouse, that's our harbour. Two, that's the next one along. Went into the wrong one myself, once.","When I was young I bragged about going out furthest. These days I brag about being first back and first in the bathhouse.","Night of the typhoon, the lighthouse keeper's dog barked till morning and I steered by that. So dogs ride free. Owners pay.","Come out at dawn some time. I'll show you the sun coming up. Be here by four. If you're late, I'm gone."]}],["fish","Fishmonger","sea",[9,28.4],{"hs":"bun","hat":"beanie","hatc":"#3f8a86","top":"#c43c35","ov":"#4a6a74","hair":"#3a2a2a","boot":"#e0a52e"},["Soak the dried pollack first, get the salt out. Give it as it is and they'll be after water all night.","Watch out for the gulls! They had my gimbap yesterday!"],{"fav":"glove","love":"Oh, gloves! How'd you know my hands were all cracked? And you've got both of them? Lovely!","pet":"Look at {}'s nose going. You knew the mackerel just came in, didn't you?","more":["I'm up at three in the morning. Never once seen the evening news to the end.","I'm only loud because of the waves! I'm quiet at home! Ask my wife!","My daughter couldn't stand the smell of fish, so she went off to Seoul. Last week she rang to ask how you grill mackerel. I explained for an hour.","I've kept the best one back. Not for sale. Come by this evening, I'll have the fire going."]}],["seavet","Seaside vet","sea",[42,28],{"hs":"bob","bot":"long","top":"#f7f6f2","ov":"#5fa9b8","hair":"#4a2d25"},["If you've been playing on the sand, do check between the toes. It's mostly bits of shell.","Seawater gives them the runs. Bring a water bottle. If you don't, you'll be seeing me again."],{"fav":"photo","love":"Oh, that leg's all better! I'll stick this next to the chart.","pet":"{}'s coat is in good shape. You brush often, don't you? It shows.","more":["My very first patient here was a gull. Went off with my name badge. Didn't pay, either.","If the radio goes at night, I do house calls by boat. The seasick pills are for me.","I keep a notebook with the names of the ones I couldn't save. Since last year I write down the ones I did, too. That notebook filled up first.","There's a seal in rehab behind the clinic. I'll show you. Wear anything that smells of fish and you won't be allowed to leave."]}],["teacher","Teacher","sea",[52,14],{"hs":"long","glass":"round","bot":"skirt","top":"#8a6bb0","ov":"#39505c","hair":"#2a2326"},["When the bell rings, the village dogs get here first. They think it's lunchtime.","With three pupils, everyone runs three laps of the sports day relay. Me included."],{"fav":"book","love":"I'll send it to the school the children are moving to. Please write your name inside the cover. Neatly, please.","pet":"{} is sitting right in front of the school gate. Better behaved than my class.","more":["I haven't wiped the doodles off the blackboard. “Teacher is a dummy” is still there too.","With only three of them, tag is over very quickly. So we let the dog play, and the dog is the best at it.","I went to this school myself. There were thirty to a class then, and that tree was my height.","The school is closing, but we've decided to leave the bell up. We'll get together and ring it on holidays. Do come, there'll be rice cakes."]}],["kid","Hutch monitor","sea",[56.5,14],{"hs":"twin","bot":"short","top":"#f2cd69","ov":"#4f8f4a","hair":"#3a2a2a","s":0.76},["I'm on duty today. I was on duty yesterday too. And tomorrow. There's only three of us.","Rabbits don't cry. So you have to look at their poo. If it's nice and round, they're healthy."],{"fav":"photo","love":"Wow, is it for me? For real? I'm putting it up in my room!","pet":"{} remembers me, right? That was a tail wag just now, right? Did you see?","more":["It's a secret, but I still get stuck on my eight times table. Eight sevens are fifty… six?","My gran says I'll probably be a vet when I grow up. But I'm scared of injections. Giving them too.","They say I'll have loads of friends at the new school. That's good, but what do I say on the first day? Hello's too short.","I'm going to write you a letter every week. You don't have to write back. It'd be nice though. Put stickers in too, please."]}],["truck","Food truck owner","city",[25.6,46.6],{"hs":"short","hat":"cap","hatc":"#e0a52e","top":"#d9532c","ov":"#2a2833","hair":"#2a2326"},["Fresh dog treats come out on Fridays. Come on a Thursday and the crumbs are free.","If there's a queue, dogs go first. People know how to wait."],{"fav":"potato","love":"I sell food all day and here's someone giving me some. Cheers. Could do with a bit more salt, this.","pet":"{} doesn't have to queue, being a regular. You do.","more":["I painted the sign myself. It's a dog, not a sausage. I explain that three times a day.","Ten years I worked in a big restaurant kitchen. All I ever saw was order slips. Here I see everything, right down to what people spit out.","Rainy days I get about four people. Four yesterday as well. I still open. What would I do at home?","Thinking of naming a dish after you. Something animals can eat too. Only your name's not great on a menu."]}],["villa","Neighbour from the flats","city",[12.5,57.9],{"hs":"long","bot":"long","top":"#8fc0b4","ov":"#7a4a2c","hair":"#8a5a34"},["The steps round here are too high for a dog's knees. Too high for mine, too.","When a parcel comes, the retriever next door tells me first. Faster than the doorbell."],{"fav":"flower","love":"Thanks. I'll put them in the hall. I don't have a vase, so, a beer glass.","pet":"{}, go slow on the stairs. You shoved past me last time.","more":["The walls are thin, so I hear all of next door's radio. I know the words to every old trot song now.","I work nights and sleep days. But I know when all the dogs get walked. Ten, two, six.","I'm not good at talking to people. It's a bit hard right now, even. But I can talk about dogs.","I got the roof key copied. Here, one's yours. Let's put a mat out in summer. I'll buy the mosquito coils."]}],["station","Station attendant","city",[21.3,33.4],{"hs":"short","hat":"cap","hatc":"#2d4c55","bot":"long","top":"#2d4c55","ov":"#2d4c55","hair":"#2a2326"},["You may take them on the underground in a carrier. Leaving just the head out is not allowed. Everyone asks.","Around the last train, a stray cat gets here first and takes a seat. No ticket."],{"fav":"tea","love":"Thank you very much. It is five hours until the last train. I'll drink half now.","pet":"{} is sitting behind the safety line. Better than the passenger who just went by.","more":["The announcements? That's my voice. I recorded it twelve times, and I'm told they used the first.","Umbrellas are number one in lost property. Number two is dentures. The dentures all get collected.","I know every face on the first train. The man with the yellow bag was missing for three days. He was on holiday, it turns out.","I've worked at this station for twenty years and never once ridden to the end of the line. When I retire, I'm going all the way. I'll pack lunches. Come with me."]}],["granny","Granny from the flats","city",[22,15.2],{"hs":"curl","glass":"round","bot":"skirt","top":"#e98590","ov":"#6b5a64","hair":"#e4e0d8"},["Sit on this bench and you hear everything. They're moving out at 301, you know.","I had three dogs when I was young. Una, Duo and Trey."],{"fav":"potato","love":"Roast sweet potato, is it? I eat mine skin and all. You peel yours, dear.","pet":"{}'s put a chin on my knee. There, dribble. Never mind, dear, it'll wash.","more":["This bench is here because I rang the council. I rang seven times. They came after the eighth.","At the seniors' club all they talk about is knees. I'd rather talk about dogs.","I haven't had one since Trey went. If I go first, what happens to the dog? So I sit here and look at other people's.","I'm at number 1004. The bell's broken, so knock. I've got plenty of tangerines, dear."]}],["cityvet","Night vet","city",[60,16.4],{"hs":"pony","bot":"long","glass":"round","top":"#f7f6f2","ov":"#3f8a86","hair":"#5a3a28"},["Everyone who comes in at night is in slippers. Odd ones, quite often.","If something seems off, just come. If it's nothing, then it's nothing."],{"fav":"book","love":"I'd just run out of things to read on nights! Don't tell me how it ends.","pet":"{} isn't shaking outside the hospital? I'm a bit moved, actually.","more":["Four in the morning is the quietest. Perfect for cup noodles. Pour the water, though, and someone always comes in.","Did you know dogs' paws smell of popcorn? I have a sniff when I'm sleepy.","The first time I operated alone, I sat on the stairs afterwards and cried. That patient's fourteen now and can't stand me.","Could I join one of your walks on my day off? They won't know me without the white coat."]}]],"gifts":[["flower","Bunch of wildflowers",8],["potato","Roast sweet potato",8],["photo","Photo of your animals",10],["tea","Yuja tea",12],["book","Old book",15],["glove","Woolly gloves",18]],"mingle":{"greet":{"dog":["{1} starts with a sniff of {2}'s bottom. That's hello, for dogs.","{1} drops into a play bow. {2} just tilts their head.","{1} and {2} are nose to nose. Both holding their breath."],"cat":["{1} gives {2} a slow blink. That's how cats say hello.","{1} creeps up. {2} creeps up. Noses touch, and both back off."],"rabbit":["{2} lies down flat, and {1} comes closer, nose twitching.","{2} is right up close and {1} isn't thumping. Not scared, it seems."],"far":["{1} and {2} watch each other through the fence.","{1} over here, {2} over there. They've made eye contact."],"any":["{1} cranes to look at {2}. And keeps looking.","{1} and {2} have picked the same sunny spot."]},"play":{"dog":["{1} runs, {2} chases. On the third lap they swap.","{1} and {2} play hide-and-seek around one persimmon tree. You can see them both."],"cat":["{2} was chasing {1}. Now it's the other way round.","{1} taps {2} and bolts. Claws in."],"rabbit":["{1} leaps and twists in front of {2}! In very high spirits.","{1} hops on ahead and {2} ambles after."],"far":["{1} moves, and {2}'s head turns to follow. That neck's going to ache.","{2} moves first and {1} copies. Not too close, though."],"any":["{1} bobs their head, so {2} does too.","{1} and {2} take turns poking the same dead leaf."]},"tussle":{"dog":["{1} bows low, then pounces on {2}. It means let's play.","{1} and {2} roll over and over. Lots of growling, no teeth.","{2} flops over and fends with all four paws. {1} is worn out already."],"cat":["{1} goes pat pat pat. {2} goes pat pat pat right back. Claws in, both of them.","{1} wiggles and pounces on {2}. It's a draw."],"rabbit":["{1} spins round right in front of {2} and kicks up dirt. That's a rabbit being cheeky.","{1} hops clean over {2}'s back. {2} has no idea what happened."],"far":["{1} bobs, {2} bobs. A stand-off, from a distance.","{1} and {2} have a staring match from well apart. {1} looks away first."],"any":["{1} takes a step closer, {2} takes a step back. Then the other way round.","One dead leaf. {1} and {2} both say it's theirs."]},"rest":{"dog":["{1} lies down with their back against {2}'s side.","{1} and {2} lie side by side, looking at the same spot. Is something there?"],"cat":["{1} settles down next to {2} and purrs.","{1} and {2} doze with their tails overlapping."],"rabbit":["{1} flops down next to {2}. When a rabbit does that, they're completely at ease.","{1} and {2} sunbathe in one big lump."],"far":["{1} on the rock, {2} in the shade. Neither moves.","{1} and {2} sit apart, in the same sunshine."],"any":["{1} and {2} have split the sunny spot in half.","{1} nods off first. {2} follows."]}},"pets":[{"id":"gyul","name":"Ginger Cat","kind":"Ginger Korean Shorthair","age":"3 years old","size":"Cat","past":"Lived in the watermill storeroom, catching mice. When the mill stopped for winter, so did the food.","first":"Even indoors, only sits where the door is in sight.","need":"Set up a high perch and a window to look out of","change":"Naps on your lap instead of by the door."},{"id":"bam","name":"Black Cat","kind":"Black kitten","age":"6 weeks old","size":"Cat","past":"Was crying with a back leg caught in the fisherman's net. The mother never came.","first":"Won't come out of a box the size of your palm. Fur stands up at the smallest sound.","need":"A warm, snug bed and low steps","change":"Brings you the net toy without being asked."},{"id":"chorong","name":"Cockatiel","kind":"Cockatiel","age":"5 years old","size":"Bird","past":"Flew out of an open window and got lost. Still whistles the tune the old man taught.","first":"Sits at the very top of the cage and sings the same tune over and over.","need":"A perch by a sunny window with a screen on it","change":"Sings you a newly learnt tune when you come home."},{"id":"mochi","name":"White Rabbit","kind":"White house rabbit","age":"2 years old","size":"Rabbit","past":"Grew up in the hutch at the seaside school, which had three pupils. When the school closed, there was nowhere to go.","first":"Thumps on unfamiliar floors and sticks to the corner.","need":"Floors that don't slip and a play area with no cables","change":"Flops down right in the middle of the living room."},{"id":"draco","name":"Bearded Dragon","kind":"Bearded Dragon","age":"2 years old","size":"Lizard","past":"Left in a box in a locker at the underground station. The time ran out and nobody came.","first":"Cold to the touch, with eyes only half open all day.","need":"A basking lamp, a UV lamp, and a home with a warm end and a cool end","change":"Climbs the rock at the sound of the door and waves a front foot."},{"id":"corn","name":"Corn Snake","kind":"Corn Snake","age":"4 years old","size":"Snake","past":"Got away from an owner and hid in a greenhouse. The day the snake was found, three people were holding shovels.","first":"Won't come out of the hide, and coils up when a hand comes near.","need":"Two hides, a lid that shuts tight and a heat mat for the floor","change":"Wraps around your wrist and rests in your sleeve."}],"tales":[{"free":"The old farmer unties the rope himself. “That tail goes the moment you turn up. What can I do. Take the dog.”","id":"bori","region":"hill","title":"1 metre of rope","way":"Talk the owner round","steps":[{"who":"store","hint":"The shopkeeper seems to have something to tell you.","say":["Out for a walk? There's a dog crying in that field over there, every night lately.","Crying, mind, not barking. I didn't sleep a wink last night. Would you look in on your way?"]},{"at":[64,12],"hint":"Go towards the field where the crying comes from.","say":[">Yellow Dog is tied up at the edge of the field. The rope is 1 metre long. All that pacing has worn a circle into the dirt.",">Your eyes meet, and the tail wags once. Yellow Dog comes to where the rope goes tight, and stops."],"pick":[["Sit where the rope reaches and wait",[">After a long while, Yellow Dog touches a nose to the tip of your shoe."],10],["Hold out a treat",[">One sniff, then a step back. Perhaps nobody has ever fed Yellow Dog by hand."],4]]},{"who":"farm","hint":"The field belongs to the old farmer. Bring up Yellow Dog.","say":["That one? Tied up there to chase off the water deer. Made friends with them. No use at all."],"pick":[["Offer to fix the fence together",["The fence? Hah. Put that up and the dog's out of a job, I suppose.",">You knock in posts together until sunset. Two blisters."],10],["Ask to walk the dog",["A walk? The dog? Where to?",">The old farmer looks at Yellow Dog for a long time."],6]],"then":["If there's someone who'll treat the dog right, I'd best let go, I suppose. There's no name. I just shouted “Oi”. Whoever takes the dog can pick one."]},{"at":[64,12],"hint":"Go and untie Yellow Dog.","say":[">The rope is off, but Yellow Dog still only walks inside the circle."]}],"home":["Take Yellow Dog home",">You sit outside the circle and call the new name. {} steps on the line, sniffs it, and comes across."],"away":["Find a new family with a big yard",">A few days later the new family comes. Yellow Dog walks the village road all the way to the end.","Went to the persimmon tree and back all alone today. Brought home a persimmon, too. Not a ripe one."]},{"free":"The volunteer brings the adoption papers. The owner box has been empty for 4 years. You write your name in it.","den":"hill","id":"meok","region":"hill","title":"The fourth winter","way":"Adopt from the shelter","steps":[{"who":"photo","hint":"The photographer is holding a photo and sighing.","say":["I take the adoption photos for the shelter. There's one who's come out pitch black for 4 years running. All you can see is the eyes.","And people just look at the photo and move on. Really good-looking in person. Would you go and see?"]},{"who":"keeper","hint":"Ask the shelter volunteer about the dog who comes out black in photos.","say":["Oh, the black one? When visitors come, that one's always first to move into the corner.","Sometimes I think it's so they can see the dog next door better. Out in the exercise yard just now."]},{"at":[54,18.6],"hint":"Meet Black Dog at the shelter's exercise yard.","say":[">Something is sitting in the shade. Two eyes blink. It's a dog."],"pick":[["Sit down in the sun and say nothing",[">Black Dog comes to the very edge of the shade and puts one front paw in the sun."],10],["Take a photo",[">At the click, Black Dog looks down. Still here, though."],5]]},{"who":"keeper","hint":"Talk to the volunteer about adopting.","say":["I have to ask you a few things before you adopt. What will you do about time alone?"],"pick":[["Promise a walk every morning and evening",["Rainy days too? Good, I've written that down. I really do check."],8],["Promise daycare when you're out",["You've looked into it already? That'll go well, this one likes having people close by."],8]],"then":["I'll do the paperwork. I've left the name blank. For 4 years we've only ever said “Number 17”."]},{"at":[54,18.6],"hint":"Go and tell Black Dog.","say":[">This time Black Dog doesn't move aside. Just sits there, right in front of you."]}],"home":["Write a new name on the papers",">You try out the new name. {} looks around, then comes and sits at your feet."],"away":["Take a bright photo and find a new family",">You take it again in the sun. Even the tongue comes out well.","We saw the photo and rang straight away. Now sleeps right under the living room light. You'd think it would be too bright."]},{"free":"The miller laughs. “Take the bowl as well. Won't eat out of any other.”","id":"gyul","region":"hill","title":"The storeroom keeper","way":"Get chosen by a cat","steps":[{"who":"mill","hint":"The miller is looking around with a food bowl in his hand.","say":["There's a ginger cat in the storeroom. Good with mice. Won't be touched, though.","The mill's shut this winter. Nobody to put the food out. Dunno what to do."]},{"at":[64.4,47.5],"hint":"Look for the cat beside the watermill.","say":[">An orange cat sits at the foot of the wall. The very tip of the left ear is gone. It's the mark of a neutered cat."],"pick":[["Blink slowly",[">The cat blinks slowly too. Greeting accepted."],10],["Reach out",[">Whisk, the cat is three steps away. Then sits down and stares."],3]]},{"who":"store","hint":"Ask at the general store about cat food.","say":["Oh, that cat comes to my shop too. People food's too salty, so soak some cat food in water.","Same place, same time. Ten minutes late and you'll get a sulk.",">For three days you put food out at the same time. On the third, the cat is there first."]},{"at":[21,20.5],"hint":"Go home. Someone's at the gate.","say":[">A tangerine-coloured cat is sitting at the gate. The very same one. How did a cat find your house?",">The cat bonks a forehead against your leg, then peers into the yard."]}],"home":["Open the gate",">{} does one lap of the house and sits down by the window. Not leaving."],"away":["Look after the cat with the village",">You build a winter house at the mill and draw up a feeding rota. Monday the general store, Tuesday the shelter.","It was my turn today, and guess who was there waiting already. I put an extra blanket in. From the general store."]},{"free":"The vet closes the chart. “All ready to go home. Do check the carrier door twice.”","id":"dubu","region":"sea","title":"Solid ground","way":"Foster a rescued dog","steps":[{"who":"captain","hint":"The captain is hauling empty pet carriers.","say":["Over thirty dogs on the boat today. Rescued from a puppy farm on the island.","They've all gone to the clinic, and it's short of room, I hear. Go and see the vet."]},{"who":"seavet","hint":"Go and see the vet at the seaside clinic.","say":["I'm so glad you're here! We've got a little Maltese who can't walk on the floor. No injuries.","A whole life on wire mesh, you see. Flat ground is completely new. Resting beside the clinic just now."]},{"at":[46.5,28.2],"hint":"Meet the Maltese resting beside the clinic.","say":[">A white dog is standing frozen stiff, toes curled up tight."],"pick":[["Lay your coat on the ground",[">The Maltese puts one paw on the coat. It takes five minutes to get all four on."],10],["Pick the dog up slowly",[">A lot of shaking, then a little less, then less. Lighter than you expected."],7]]},{"who":"seavet","hint":"Ask the vet how you can help.","say":["We need someone to look after the Maltese at home, just for two months. It's called fostering.","We pay for the food and the vet bills. All you need is a quiet home."]},{"at":[46.5,28.2],"hint":"Go and fetch the Maltese.","say":[">Still sitting on your coat. A sniff, and the head comes up."]}],"home":["Stay together after the two months",">On the last morning, the white dog walks across the bare floor and follows you to the front door. You ring up and say the dog is staying. And so {} is family."],"away":["Foster for two months, then find a family",">You take the rugs up bit by bit. On the last day, the Maltese walks across the bare floor to the new family.","These days it's all sliding about on the wooden floor. Your rug is the bed now. We haven't washed it. We're not allowed."]},{"free":"The check-up's done. No mother came, no owner either, and you're free to take the kitten home.","id":"bam","region":"sea","title":"Crying in the net","way":"Rescue a kitten","steps":[{"who":"fish","hint":"The fishmonger is cupping a hand to one ear.","say":["I've been hearing a baby cry for ages! You hear it too?","It's no gull. Gulls don't cry like that. I reckon it's over by the fisherman's, where the nets dry."],"rain":["There's a baby crying somewhere, in this rain! You hear it too?","Can't have it getting wet. I reckon it's over by the fisherman's, where the nets dry."]},{"at":[42,13.6],"hint":"Look through the pile of nets outside the fisherman's house.","say":[">A black kitten is crying inside the net. A back leg is caught."],"pick":[["Watch from a distance for the mother",[">You wait a long time and no mother comes. It's all right to help now."],10],["Undo the net at once",[">The net's off. Next time, look first to see if the mother is nearby."],5]],"then":[">Wrapped in a towel, the kitten stops crying. Off to the clinic."]},{"who":"seavet","hint":"Show the kitten to the seaside vet.","say":["That back leg's sprained. About 6 weeks old, and rather cold.","Feed little and often. For a while you'll have to get up once in the night, too. Set an alarm."]},{"at":[38,28.2],"hint":"Go and fetch the kitten.","say":[">Two yellow eyes look up from the box. The name on the chart is still blank."]}],"home":["Promise to get up for night feeds",">The first night, {} goes off before the alarm does. Eats, then falls asleep on your palm. Your arm goes dead."],"away":["Nurse the kitten, then on to the fisherman's",">Three months later, the black cat climbs the pile of nets without any help. For a nap, this time.","Always out on the dock when the boats are due in. I am aware it's about the fish. From the fisherman's house."]},{"free":"The hutch monitor hands you a bag of hay. “Can I come and visit on Saturday?” You say yes.","id":"mochi","region":"sea","title":"The last hutch monitor","way":"Take in a closing school's rabbit","steps":[{"who":"teacher","hint":"The teacher is packing boxes.","say":["The school closes this spring. We only have three pupils.","The desks can be sent on, but there's nowhere to send the rabbit. Would you have a word with the hutch monitor?"]},{"who":"kid","hint":"Hear about the rabbit from the hutch monitor.","say":["Rabbits have to eat way more hay than carrots. Nobody knows that. It's the cartoons' fault.","You can't hold them by the ears. You have to hold their bottom up too.","I didn't pick a name, on purpose. The person they live with is supposed to pick it. I've got ideas though. I'm not telling."],"pick":[["Write down the instructions",["You're really writing it down? Then one more. If they stamp their foot, they're scared. Put a star on that."],10],["Say not to worry",["...You still have to give them hay every day, though. Every day."],4]]},{"at":[59.5,15],"hint":"Meet the rabbit at the hutch.","say":[">You open the door and a white rabbit's nose twitches at you. The name tag has nothing on it but a question mark."]}],"home":["Take the rabbit home and invite the child over",">Every Saturday the monitor comes to see {}. With hay, and news of the new school."],"away":["Build a hutch at the children's new school",">You and the villagers build a hutch. The white rabbit changes schools on the same day as the children.","There are twelve rabbit monitors now! I'm the head one. I learnt my eights, too."]},{"free":"The neighbour rings the old lady for you. She listens for a long time, then asks you to take good care of her dog. And to pick a new name.","id":"haru","region":"city","title":"6 in the evening","way":"Do a neighbour a favour","steps":[{"who":"villa","hint":"The neighbour from the flats keeps looking back at the stairs.","say":["The old lady next door went into a care home. But the dog who lived with her still comes out every evening and sits at the front door.","I do the food. My knees are bad though, so I can't do walks. Could you take a look?"]},{"at":[13.2,52],"hint":"Meet the old dog outside the red brick flats.","say":[">An old golden retriever is sitting at the front door. At every footstep the ears go up, then fold down again."],"pick":[["Sit down and wait together",[">6 o'clock comes and goes. The retriever lets out a long breath and leans on your shoulder. Heavy."],10],["Throw a ball",[">The retriever fetches the ball, and puts it down at the front door."],5]]},{"who":"granny","hint":"Go and see the old lady's friend, the granny from the flats.","say":["She and I are the same age, you know. She rang yesterday.","Is my dog eating, she said. Three times, and nothing else. If there's someone good, she'd like them to take the dog.","She wants a new name picked, too. Says one word of the old one and the dog'll be back at that front door."]},{"at":[13.2,52],"hint":"Go back to the retriever.","say":[">The retriever hears your footsteps and is up before you get there. This time the ears stay up."]}],"home":["Take the retriever to visit the old lady",">{} rests a chin on the old lady's knee. She tries the new name out twice and hands you the lead. Now, at 6 in the evening, the three of you talk on the phone."],"away":["Send the retriever to her granddaughter's",">The granddaughter's house is ten minutes' walk from the care home. Now it's the retriever who goes to see the old lady.","We go to Grandma's every day. The three of us have dinner at 6. Nobody in the care home canteen is more popular than this dog."]},{"free":"You check with the council. The notice period is over and nobody is looking. You write your name in the owner box.","den":"city","id":"kong","region":"city","title":"Same parking space","way":"Report it, wait out the notice","steps":[{"who":"truck","hint":"The food truck owner is peering under the truck.","say":["Did a day at the motorway services, got back, and there's a dog under the truck. Must've ridden all the way from there.","The people there say it was three days in the same parking space. Calling only makes the hiding worse. Want to have a go?"]},{"at":[21,46.8],"hint":"Look for the hiding dog where the food truck is parked.","say":[">A dog with short legs is lying flat under the truck. Every time a car passes, the head comes up."],"pick":[["Leave a treat and sit facing away",[">Rustle. You look round and the treat's gone. Something is touching your back. It's warm."],10],["Talk in a small voice",[">An ear twitches. Not coming out yet."],6]]},{"who":"cityvet","hint":"Check for a microchip at the 24-hour animal hospital.","say":["No microchip. The owner could be out looking, so first we report it to the council and put up a notice.","If no owner turns up before the notice ends, you can adopt.",">The notice is over. Not one phone call."]},{"at":[56.5,17],"hint":"Go to the dog waiting outside the hospital.","say":[">The dog with the short legs sits staring at the hospital door. A car goes past and doesn't get a look."]}],"home":["Write your own name in the owner box",">In the next box you write the new name. {} fetches one piece of dog food from somewhere and puts it down at your feet. It was hidden for later, apparently."],"away":["Leave the dog with the food truck owner",">The owner fits a small bed on the truck's passenger seat. It has a seat belt.","Knows all the regulars by now. Car pulls up, no hiding, straight out to meet them. Better at this job than me. From the food truck."]},{"free":"The old man holds your hand tight. “When the operation's over, I can come and visit, can't I?” You tell him any time.","id":"chorong","region":"city","title":"The lost whistle","way":"Find a lost bird's owner","steps":[{"who":"station","hint":"The station attendant is looking up at the ceiling.","say":["A bird has got into the station, yellow crest, orange cheeks, whistling the arrival jingle. Passengers are running for every train twice.","Somebody's pet, I believe. Flew out towards the square just now. Please approach slowly."]},{"at":[41,36.4],"hint":"Look for the whistling bird by the fountain square.","say":[">A grey cockatiel is sitting on the ground, whistling the underground's arrival jingle."],"pick":[["Whistle the same tune",[">The bird looks at you sideways, then steps up onto your finger."],10],["Put some seeds on your palm",[">Cracks one, spits out the husk, cracks another. Then settles on your wrist."],7]]},{"who":"granny","hint":"Ask the granny from the flats if anyone's looking for a bird.","say":["That bird belongs to the old fellow in our block! He's been putting up posters since the day the window was left open. Three on my door alone.","Only, he's having an operation next week. Even with the bird back, there's nobody to do the looking after.","All this time he's just said “Birdie”, I hear. You pick a name, dear."]},{"at":[41,36.4],"hint":"Tell the cockatiel the owner's been found.","say":[">The cockatiel whistles the old man's tune. The last note is always a semitone sharp."]}],"home":["Look after the bird with the old man",">Once he's out of hospital, the old man comes to see {} once a week. They both go wrong at the same note."],"away":["Keep the bird until he's out of hospital",">A month later, the cockatiel goes back to the window at home. It has a new screen on it, they say.","My bird's come home with your whistle. Starts at five in the morning. Thank you. I mean it."]},{"free":"The locker's owner never got in touch. The attendant gives you a basking lamp to take along.","den":"city","id":"draco","region":"city","title":"The box nobody collected","way":"Give first aid to a cold animal","steps":[{"who":"station","hint":"The station attendant is pacing up and down by the lockers.","say":["There was a scratching noise from a locker past its time limit. I opened it, and there was a lizard in a box.","Moving far too slowly. Cold, I think. I've put the box down in the sun, over by the square. Would you take a look with me?"]},{"at":[41,40.2],"hint":"Open the box in the sunny spot by the fountain square.","say":[">A sand-coloured lizard, eyes half open. Cold as a stone to touch."],"pick":[["Wrap your coat round the box against the wind",[">After a long while, one toe moves. Reptiles have to be warmed up this slowly."],10],["Hot pack, straight on",[">The lizard jerks away. Too hot, and it burns. You wrap the pack in a towel and put it a good way off."],4]]},{"who":"cityvet","hint":"Ask at the 24-hour animal hospital how the lizard is.","say":["That's a bearded dragon. They can't make their own heat, so when they're cold they can't even digest what they've eaten.","Keep one end warm for basking and the other end cool. And you do need a UV lamp."],"pick":[["Get the lamps and a thermometer first",["Right, home first. Plenty of people take one home and then go out for the lamp."],10],["Clear the brightest window at home",["A window's nice, but glass blocks UV. You'll still need to put up a lamp."],6]]},{"at":[56.5,17],"hint":"Meet the livelier lizard outside the hospital.","say":[">All warmed up, the lizard lifts one front foot and waves it slowly. It's a greeting, apparently. It means no fighting."]}],"home":["Set up a rock, bring the lizard home",">You turn on the lamp. {} climbs the rock, spreads out flat, and stays like that for three hours."],"away":["Find a home that knows reptiles",">2 weeks later it's moving day, to a big home with a basking lamp.","Prefers pak choi to lettuce, it turns out. Waves at me every morning, so I wave back."]},{"free":"Nobody answered the found notice. The volunteer hands you the carrier and asks you to put out two hides, always two.","den":"hill","id":"corn","region":"hill","title":"The guest in the greenhouse","way":"Calm a frightened neighbour","steps":[{"who":"farm","hint":"The old farmer is glaring at the greenhouse, shovel in hand.","say":["There's a snake in my greenhouse! Red and blotchy! This big!","Don't go near. Just look from a way off and tell me what sort. I'll be right here."]},{"at":[73,20.6],"hint":"Look over at the greenhouse from a distance.","say":[">An orange snake with red markings is coiled up in the sun. Not that big."],"pick":[["Send the volunteer a photo from a distance",[">Never touch a snake you don't know. An answer comes. “On my way. Please leave everything as it is.”"],10],["Stand in the way so nobody comes near",[">The footsteps fade and the snake's head goes down. You call the volunteer."],8]]},{"who":"keeper","hint":"Ask the shelter volunteer about the snake.","say":["It's a corn snake. No venom, and I think somebody's pet. I put gloves on, and the snake's in a carrier now.","I've posted a found notice, but nobody's been in touch. The old farmer got quite a fright, didn't he? Could you talk to him?"]},{"who":"farm","hint":"Tell the old farmer what kind of snake it is.","say":["Not a viper, then? You sure? Can I put the shovel down?"],"pick":[["Say that this kind of snake eats mice",["Mice? Hah. Been guarding my sweet potato store, then. Should've said so."],10],["Suggest a look through the carrier door together",[">The old farmer looks for a long time from three steps back. Comes one step closer, then goes back again.","Round little eyes, eh."],8]],"then":["That shovel I was holding. Not a word about it at the shop."]},{"at":[73,20.6],"hint":"Go to the snake in the carrier.","say":[">The snake lifts their head and flicks their tongue. That's how snakes smell things."]}],"home":["Put out two hides and bring the snake home",">The first week you don't touch. On the eighth night, {} comes out and winds around your wrist. Cold."],"away":["Send to the hall's nature class",">The children draw up a thermometer rota. The snake won't leave the warmest end.","At first nobody would come past the door. Now they mark shedding days on the calendar. I go and look too."]}],"soft":{"btn":{"sit":"Sit beside","talk":"Talk","snack":"Give a treat","hand":"Offer a hand"},"dog":{"sit":">You sit down alongside. {} gives you a sideways look, then comes one step closer.","talk":">You say something quietly. {} pricks up both ears.","snack":">You put a treat on your palm. {} sniffs, then takes it very lightly.","hand":">You hold out the back of your hand. {} sniffs it and rests a chin on top.","no":">You hold out a hand and {} takes a step back. Try just sitting alongside first."},"cat":{"sit":">You crouch down and look the other way. {} comes and brushes past your leg.","talk":">You call softly. {} moves only the tip of their tail.","snack":">You leave a treat and back off. {} finishes it and licks their lips.","hand":">You hold out one finger. {} bumps it with a nose and rubs a cheek on it.","no":">You reach out and {}'s ears go flat. Try looking the other way and waiting."},"rabbit":{"btn":{"snack":"Give hay"},"sit":">You sit on the floor. {} hops over and sniffs your shoe.","talk":">You whisper. {} turns just one ear this way.","snack":">You hold out a handful of hay. {} munches it right to the end.","hand":">You stroke the forehead slowly. {} lies flat, eyes half shut.","no":">A hand comes down from above and {} hides in the corner. Sit on the floor together first."},"bird":{"btn":{"talk":"Whistle","snack":"Give seeds"},"sit":">You sit still. {} turns their head this way and that, looking you over.","talk":">You whistle. {} whistles exactly the same thing back.","snack":">You put some seeds on your palm. {} picks them out one by one.","hand":">You hold out a finger. {} steps on, one foot at a time.","no":">You hold out a finger and {}'s crest shoots up. Try whistling first."},"lizard":{"btn":{"snack":"Give lettuce"},"sit":">You sit at the warm end together. {} lifts a front foot and waves.","talk":">You say something. {} just blinks.","snack":">You hold out a piece of lettuce. {} snaps it up and chews.","hand":">You lay your hand on the floor. It's warm, so {} climbs on.","no":">Your hand gets closer and {} puffs out their chin. Try sitting alongside first."},"snake":{"btn":{"snack":"Fresh water"},"sit":">You sit a good way off and wait. {} uncoils and lifts their head.","talk":">You say something. Snakes feel vibrations more than sound. {} flicks a tongue, that's all.","snack":">You refill the water bowl. {} drinks quietly.","hand":">You warm your hands and lift from below. {} loops loosely round your wrist.","no":">Your hand gets closer and {} hides their head. Try waiting a good way off."}},"nature":{"bori":{"is":"Careful and in no hurry","pep":0.8,"like":["sit","walk","brush"],"wary":["run","hand"],"say":{"sit":">You sit down alongside. {} sits too, facing the same way. Something in the field?","talk":">{} turns only their ears this way. The rest stays put.","snack":">{} takes the treat two steps away to eat it. All gone, and two steps back again.","hand":">{} smells your hand for a long time. Then, a bump with the forehead.","hand-":">{} is still working out how far your arm reaches. One more step would do it.","bath":"Stands with all four feet planted while the water runs. Doesn't move until it's over.","brush":"The brush goes down the back and the eyes slide shut.","ball":"Watches the ball roll away. A good while later, walks over to get it.","play":"Two low wags of the tail. That's asking if it's all right to play.","nap":"Sleeps chin down, facing the door.","walk":"{} doesn't skip a single smell along the road. Will you get home today?","run":"{} runs with ears blown back. Fast!","run-":"{} runs a few steps and looks back. Is it all right to go further?"},"mind":[2,2,2,3,3],"on":[["tilt","{} stops and looks into the distance. Wait a bit and the walk starts again by itself."],["eat","{} has gone back for another sniff of the same grass."]],"meet":"{} sniffs from one step away."},"dubu":{"is":"Timid and very clean","pep":1.1,"like":["brush","nap","talk"],"wary":["ball","run"],"say":{"sit":">{} stands on the hem of your coat. Bare floor is out of the question.","talk":">You talk quietly. {} tilts their head left, then right.","snack":">{} eats the treat out of your hand and won't put it down. Floors are dirty.","hand":">{} puts a front paw on your palm and leaves it there. It must be warm.","bath":"Foam on the nose, so a sneeze. After the bath, a very proud walk.","brush":"Sees the brush and turns round at once. Hurry up and brush.","ball":"Taps the ball and gets a fright. Taps it again.","ball-":"Hides behind you when the ball bounces. Roll it slowly and a face comes out.","play":"Twirls on the spot. Ears flapping.","nap":"Curls up to sleep on the clothes you took off.","walk":"{} goes round every single puddle. Wet feet are awful.","run":"{} goes trotting off. Seems to have forgotten it's bare ground.","run-":"{} runs a little, then puts a paw on your foot. Up, please."},"mind":[3,4,1,2,2],"on":[["tilt","{} hears a motorbike and dives in between your legs."],["pet","{} looks up at you the whole way. Eyes front."]],"meet":"{} hides behind your leg and shows one eye."},"meok":{"is":"Thoughtful, lets others go first","pep":0.85,"like":["talk","pet","sit"],"wary":["bath"],"say":{"sit":">{} shifts over a little to make room. You sit, and get leaned on.","talk":">{} watches you until you've finished talking. Doesn't interrupt once.","snack":">{} leaves the treat and checks your face first. You say go on, and only then does it get eaten.","hand":">{} pushes their head under your hand. More, please.","bath":"Already waiting at the bathroom door. Even goes over there to shake off.","bath-":"Head down, putting up with it. With every “good dog” the tail comes up a bit.","brush":"One side done. Rolls over without being asked.","ball":"Puts the ball down right by your hand. At a good angle for throwing.","play":"Gets down low and plays carefully. Holding back the strength.","nap":"Lies down on the bit of floor nearest to you.","walk":"{} walks at your pace. You stop, {} stops. You go, {} goes.","run":"{} runs half a step behind. Could overtake. Doesn't."},"mind":[2,3,4,2,1],"on":[["tilt","{} goes ahead, then looks back. Just checking you're coming."],["bow","{} nudges you to the inside of the pavement. The traffic side is taken."]],"meet":"{} gets down low and waits for the other one to come first."},"haru":{"is":"Dignified and friendly","pep":0.6,"like":["nap","walk","sit"],"wary":["run"],"say":{"sit":">{} lies down next to you with a grunt. Straight away there's a chin on your knee.","talk":">{}'s tail goes thud, thud on the floor. That's an answer.","snack":">{} takes the treat with lips only. No teeth. Some dribble.","hand":">{} plonks a paw in your hand. Someone must have taught that, once.","bath":"Stands in the warm water with eyes shut. Even lets out a sigh.","brush":"The brush brings out a handful of white fur. The owner of the fur is yawning.","ball":"Brings the ball back, keeps it, and uses it as a pillow.","play":"Waves a front paw, lying down. It means let's play. It doesn't mean getting up.","nap":"Snores. At the sound of footsteps, only the tail moves.","walk":"{} rests at every bench. There are rather a lot of benches.","run":"{} runs ten steps like a puppy and then pants.","run-":"{} runs a bit, then walks. Those knees aren't what they were."},"mind":[1,5,4,5,1],"on":[["bow","{} wags at everyone who goes past. Doesn't know any of them."],["eat","{} is slowly steering towards the bakery."]],"meet":"{} says they're friends already."},"kong":{"is":"A rascal, scared of nothing","pep":1.4,"like":["run","ball","snack"],"wary":["bath"],"say":{"sit":">{} can't wait one second and bites your shoelace.","talk":">You say something. {} says yip, woof, yip. Answers back every time.","snack":">{} takes the treat and goes straight off to hide it. Comes back for another.","hand":">{} licks your hand, licks your wrist, and sticks a nose up your sleeve.","bath":"Splish, splash. The whole bathroom is wet. So are you.","bath-":"Lies flat at the bathroom door and won't budge. Gives in for one treat.","brush":"Keeps biting the brush. That's no toy.","ball":"Runs off before you've thrown. The ball's still in your hand.","play":"Bottom in the air and woof! Play, right now.","nap":"Burrows into the duvet. Only the tip of the tail is out.","walk":"{} goes into every alley first and comes back out. All clear.","run":"{} overtakes you, ears flapping."},"mind":[5,4,5,5,5],"on":[["eat","{} catches a scent and drags you the other way. 8 kilos, and strong as an ox."],["hop","{} leads the way on short legs. As far as {} knows, you're the one being walked."]],"meet":"{} runs straight up to someone twice the size."},"gyul":{"is":"Acts aloof, gets attached","pep":0.8,"like":["sit","wink"],"wary":["hand","pet"],"say":{"sit":">You sit and pretend not to notice. {} comes and sits a hand's width away, pretending too.","talk":">{} pretends not to listen. The ears are pointing this way.","snack":">{} takes one sniff and turns away. You look elsewhere for a moment and the bowl's empty.","hand":">{} rubs a cheek on your finger. It leaves a scent, so everyone knows whose you are.","hand-":">{} presses a paw down on your hand. That's far enough.","pet-":"Puts up with three, moves away on the fourth. Comes back a bit later.","wink":"A slow blink. Not everyone gets one.","play":"Acts uninterested, then pounces.","nap":"Leaves the spot by the door and comes to doze by your knee."},"mind":[2,1,3,2,5]},"bam":{"is":"Curious and easily startled","pep":1.4,"like":["play","hand"],"wary":["talk"],"say":{"sit":">{} hides behind your shoe, then pokes a face out the other side.","talk":">You call softly. {} answers with a cheep. This is a cat.","talk-":">{} puffs up at your voice. Nothing happens, so the fluff slowly goes down.","snack":">{} finds the fingers more interesting than the treat they're holding. Chomp.","hand":">{} climbs up onto your palm. A perfect fit.","play":"Dives into the net toy and wrestles alone. Winning, so far.","wink":"Starts a slow blink and falls asleep halfway.","nap":"Leaves the box empty and sleeps in your sleeve. You can't move your arm."},"mind":[5,3,1,4,3]},"chorong":{"is":"Chatty and full of tunes","pep":1.3,"like":["talk","sing"],"wary":["hand"],"say":{"sit":">You sit still, so {} starts the conversation. Peep, pip, pip-pip.","talk":">You whistle one bar. {} answers with two.","snack":">{} picks out only the sunflower seeds and throws the husks away. Onto your head.","hand":">{} steps onto your finger and walks all the way up to your shoulder.","hand-":">{} taps your finger with a beak. Checking it'll hold.","sing":"Adds one extra bar at the end, just because.","bow":"Head right down, waiting. Will stay like that until you scratch.","nap":"A small pip, even half asleep."},"mind":[4,5,3,3,2]},"mochi":{"is":"Prim and strict about order","pep":1,"like":["snack","sniff"],"wary":["hand"],"say":{"sit":">{} goes once around you on inspection, then sits down next to you.","talk":">{} has one ear on you. The other one's on the hay.","snack":">{} eats the longest hay first. Mixing it up is not appreciated.","hand":">You stroke the forehead and {} goes flat. Stop, and a nose pushes your hand.","hand-":">{} thumps a back foot! The forehead comes first.","sniff":"Checks your hand, sleeve and pocket, in that order. Pass.","play":"One big hop. Then a wash, as if nothing happened.","nap":"Lies down in the usual place at the usual time."},"mind":[3,2,2,4,5]},"draco":{"is":"Easygoing and slow","pep":0.6,"like":["nap","sit"],"wary":["talk"],"say":{"sit":">You sit in the sun together. {} opens one eye to check, and shuts it again.","talk":">{} nods once. End of conversation.","talk-":">{} puffs out their chin a little. Someone's basking here, and you're loud.","snack":">{} stops with the lettuce still in their mouth. The chewing starts much later.","hand":">{} lies belly down on your hand. Possibly thinks it's a rock.","bow":"Slowly, once, a nod.","lick":"Checks your finger with a tongue. It isn't lettuce.","nap":"All four legs out, completely flat."},"mind":[1,2,5,4,3]},"corn":{"is":"Quiet and cautious","pep":0.7,"like":["sit","hand"],"wary":["talk"],"say":{"sit":">You sit and say nothing. {} looks out and comes up to eye level.","talk":">{} knows who it is by the footsteps. Up comes the head.","talk-":">{} tucks their head away a little. That's probably enough talking.","snack":">You change the water. {} rests a chin on the rim of the bowl.","hand":">{} goes once around your wrist and stops. Possibly thinks it's a branch.","lick":"Tongue out, tongue in, slowly. Already smelt it. Smells it again.","tilt":"Looks all round the room, and at you last.","nap":"Two hides. Goes into the nearer one."},"mind":[2,1,2,1,2]}}},"data/ways.json":{"types":{"toy":["","Keeping people company was the whole job. Loves a lap and a pair of arms, and struggles when left alone for long."],"herd":["","Used to herd sheep and cattle, so nothing gets missed and lessons sink in fast. Bored without a job to do."],"guard":["","Lived among the livestock and guarded them without being told. Calm with family, but strangers get watched from a long way off."],"mastiff":["","Guarded the house by being enormous. Easygoing with family, usually wary around people they don't know."],"draft":["","Big dogs that pulled loads or helped people. Many are patient and mild, but they don't cope well with heat."],"sled":["","Pulled sledges, and can run and run without getting tired. Fond of people, though plenty of them are stubborn."],"barkhunt":["","Found game in the forest and barked to say where. Hence the big voice, and a good head for deciding things alone."],"northherd":["","Herded reindeer and livestock in cold places. Still has the habit of barking everyone together, and mostly gets on well with people."],"spitz":["","A spitz with a great deal of fur. First to announce a visitor, and likes to stay right up against the family."],"native":["","A native dog that has lived on the same land for ages. Devoted to family but makes their own decisions, and takes a while to warm to strangers."],"temple":["","Lived alongside people in Tibet. Likes to climb up high and look out, and is a bit aloof with strangers."],"wolf":["","Part wolf. Very shy of new people, but once you're counted as pack, the bond runs deep."],"pinscher":["","Caught rats on the farm and watched the gate too. Sharp, plucky, and usually has a lot to say."],"water":["","Worked in the water, so swimming and fetching are favourites. Clever, and tends to learn quickly."],"terrier":["","Chased rats and foxes. Small but fearless, and many will go wild for digging and chasing games."],"bull":["","Strong, and truly loves people. Plays with the whole body, but tends to need time to make friends with other dogs."],"scent":["","Finds the way by nose. Once there's a scent, calling won't help. Used to living in a pack, so good with other dogs, and has a deep voice."],"sight":["","A hound that hunted by sight. Incredibly fast outdoors, mostly lying about quietly at home."],"podenco":["","Has hunted rabbits since long ago. Uses ears, eyes and nose together, and jumps high too. Tends to be independent."],"cur":["","Drove the farm's cattle and helped with the hunting. Bursting with energy, and happiest with a job to do."],"retriever":["","Carried shot birds back without leaving a mark. That's why there's always something in that mouth. Any job will do, so long as it's with people."],"spaniel":["","Rummaged through bushes to send birds flying. Goes about with nose to the ground and tail never still."],"point":["","Found the bird, then stopped dead to show where. Likes running in wide open places and works well with people."],"catnative":["dusk","A cat that has lived in those parts for ages. Sturdy and quick, and once you're friends, they come to you."],"catcalm":["dusk","Many are quiet. They'd sooner sit next to you than be held, and they're good at resting alone."],"catcuddle":["dusk","Many will follow you from room to room. Loves playing and being held, both equally."],"catlong":["dusk","All that long fur needs brushing every day. Mostly easygoing, and will sit quietly beside you."],"catflat":["dusk","Very quiet and relaxed as a rule. The flat face makes heat and hard exercise difficult."],"catforest":["dusk","A big cat from a cold place. Good at climbing, and rather mild for the size."],"catdoll":["dusk","Many go completely limp when you pick them up. On the floor, they trail along behind you."],"catfold":["dusk","Many are quiet and mild. The gene that folds the ears can make the joints hurt, so no high jumps."],"cattalk":["dusk","Talkative, and tends to stick close to people. Hates being alone, and if you say something, expects the conversation to go on."],"catbusy":["dusk","Can't keep still. High places have to be climbed, and anything that moves gets chased first and looked at later."],"catrex":["dusk","A prankster who clings to people. The fur is short or thin, so there's always a search on for somewhere warm."],"catbob":["dusk","Has a short tail. Likes to fool around and mostly gets on well with people."],"catshort":["dusk","With legs this short, it's more racing along the floor than jumping. Curious, and has a nose in everyone's business."],"catcolor":["dusk","Coat colour won't tell you what they're like. Korean shorthairs are all different, and they long remember the hands that stroked them as kittens."],"parakeet":["day","Small but always busy. A flock bird, so there has to be a friend, or a person who answers back. The chatter goes on all day."],"lovebird":["day","Sticks close to a mate. On the move all day, and small as they are, they'll defend their spot."],"parrotlet":["day","A very small body with a lot of nerve. Won't give up a toy or a perch for anyone."],"conure":["day","Full of mischief and loves to burrow into your arms. Many kinds are loud, so be warned."],"ringneck":["day","Clever, and tends to pick up words easily. Prefers watching from beside you to sitting on your hand."],"grassparrot":["day","A parrot from Australia. Likes flying about in a big space better than being held."],"midparrot":["day","Fairly quiet for a parrot. Gets very close to one person, and will spend ages taking one toy apart."],"pionus":["day","One of the calmer parrots. Makes a snuffling sound when startled."],"amazon":["day","Loud, and enjoys singing and talking. When excited, the pupils go big and small, big and small."],"macaw":["day","Very clever and very loud. These birds pair for life, so they grow especially close to one person in the family."],"cockatoo":["day","Wants to be glued to your side. Finds it hard to be alone, and the crest tells you the mood."],"lory":["day","A parrot that eats nectar. The tip of the tongue is like a brush. Takes no breaks from playing."],"canary":["day","A bird you get to know by watching and listening, rather than on your hand. It's mostly the males that sing, and the songs are longest in spring."],"finch":["day","Prefers each other's company to a human hand. They live in little flocks and whisper all day."],"songbird":["day","A small bird who'd sooner keep a distance than be handled. Mornings are the noisiest."],"dove":["day","Mild and quiet. Coos and bows to say hello, and sits side by side with a mate."],"chicken":["day","They know each other's faces and have agreed who goes first. Fond of dust baths and scratching at the ground, and up on the perch by sundown."],"quail":["day","A small bird that lives on the ground. Loves a dust bath, and pops straight up in the air when startled."],"duck":["day","Water birds that go about in a group. If there's water, they're in it, and they walk in single file."],"rabbitdwarf":["dusk","Tiny and very quick. Easily startled by noises and hands, so don't pick them up. Make friends on the floor."],"rabbitlop":["dusk","A rabbit with droopy ears. Fairly laid-back, but the insides of those ears need checking often."],"rabbitwool":["dusk","Long fur that needs brushing often. Once used to it, most will sit nicely until you're done."],"rabbitbig":["dusk","Big, and calm as a rule. Likes plenty of room and a soft floor."],"rabbit":["dusk","Liveliest at dawn and dusk. Leaps and twists when happy, thumps a back foot when scared."],"rabbitrex":["dusk","Short fur that feels like velvet. The fur on the feet is thin, so lay down something soft. Tends to be mild."],"hamster":["night","Lives best alone. Runs all night, and carries food off in both cheeks to hide it."],"gerbil":["dusk","Loves digging burrows and lives with family. When startled, drums on the floor with the back feet to warn the rest."],"rat":["night","Clever, and knows you by sight. Must have a friend, and likes games such as hide and seek."],"degu":["day","Up in the daytime and lives in a group. Chatters in every sound there is, and baths are taken in sand."],"chinchilla":["night","Busy at night. Loves dust baths and kicks off the walls to jump high, but can't take the heat."],"guinea":["","Needs to live with a friend. Whistles at the sound of dinner, and hops on the spot when excited."],"hedgehog":["night","Goes about alone at night. Curls into a ball around strangers, and froths up new smells to spread on the spines."],"ferret":["dusk","Sleeps more than fourteen hours a day. The rest goes on bouncing sideways and carrying off shiny things to hide."],"gecko":["night","Comes out at night and takes it slowly. Happiest alone, though some get used to being touched softly."],"treegecko":["night","Wanders among the branches at night. Those toes can climb walls, and now and then there's a sudden jump."],"daygecko":["day","A lizard that's lively by day. The skin is delicate, so make friends by looking, not touching."],"dragon":["day","Lively by day and fond of basking. Sits by the water or up on a branch, and bolts when startled."],"chameleon":["day","Lives alone and hates being touched. Changes colour to suit the mood and the temperature."],"desertlizard":["day","Basks on hot stones and sand. When startled, slips into a crack or a burrow."],"skink":["day","Ambles about on the ground by day. Likes burrowing out of sight too."],"biglizard":["day","Clever and full of questions. Covers a lot of ground, flicking the tongue to collect smells."],"lacerta":["day","A light, terribly nimble lizard. Spends the day going from sun to shade and back, chasing insects."],"ratsnake":["dusk","Busy at dusk and at night. Quiet, and climbs well. Approach slowly and most get used to your hand."],"kingsnake":["dusk","Eats other snakes too, so has to live alone. Curious, and often out exploring."],"python":["night","Moves slowly at night. The rest of the time is mostly spent coiled up in a small dark hide."],"boa":["night","Moves at night, and even then slowly. Strong and unhurried, and gives birth to live young instead of laying eggs."],"smallsnake":["day","A small snake that's active by day. Timid, so there should be several places to hide."],"tortoise":["day","A bit of sun, a bit of grass, and that's the day gone. Doesn't like being lifted, so leave them be."],"terrapin":["day","Plays in the water, then climbs on a stone to bask. One footstep and it's straight back in with a plop."],"treefrog":["night","Sleeps stuck to a leaf by day and comes out at night. The skin is delicate, so hands off."],"groundfrog":["night","Sits buried in the soil nearly all day, waiting. Assumes anything that moves is food."],"dartfrog":["day","A tiny frog that's active by day. The ones raised by people aren't poisonous, but still, look and don't touch."],"newt":["night","Lives quietly where it's cool and damp. The skin is delicate, so please keep your hands away."],"goldfish":["day","Lives in a group and recognises whoever does the feeding. Pecks along the bottom to find food."],"koi":["day","Mild, and swims in a group. When the person with the food turns up, they all rush to the edge."],"gourami":["day","Comes up to breathe air as well. Feels the way ahead with belly fins as thin as thread."],"betta":["day","Males have to live alone. They guard their patch and build a nest of bubbles on the surface."],"livebearer":["day","Never stops swimming, and comes to the front when someone's there. Likes living in company."],"tetra":["day","Only feels safe with several others around. When scared, they swim packed close together."],"barb":["day","Very fast, and swims in a shoal. Liveliest with plenty of friends."],"bottom":["night","Feels along the bottom for food. Rests by day in the shade of wood or stones."],"cichlid":["day","Clever, and recognises people. Guards a patch, and looks after the young with great care."],"reef":["day","Hurries about among the coral, but has a fixed spot for resting. Feels cramped in a small space."],"beetle":["night","Comes out at night to drink tree sap. Hides in the soil or under wood by day."],"mantis":["day","A champion at keeping still and waiting. Sometimes sways, pretending to be a leaf in the wind."],"stick":["night","Pretends to be a twig or a leaf all day and doesn't budge. Leaves are eaten at night."],"tarantula":["night","Lives alone and quietly. Hardly moves all day, and is for looking at, not for touching."]},"sheets":["toy","native","sled","herd","guard","mastiff","pinscher","terrier","terrier","scent","sight","spaniel","point","guard","scent","scent","native","catnative","catcalm","catlong","cattalk","catrex","catbob","catbusy","catcolor","parakeet","conure","grassparrot","midparrot","amazon","macaw","lory","canary","finch","dove","chicken","duck","rabbitdwarf","rabbitlop","rabbitwool","rabbit","rabbit","rabbitbig","rabbit","rabbit","rabbit","hamster","gerbil","chinchilla","guinea","hedgehog","gecko","daygecko","dragon","chameleon","desertlizard","skink","biglizard","ratsnake","kingsnake","python","boa","smallsnake","tortoise","terrapin","treefrog","groundfrog","dartfrog","newt","goldfish","koi","gourami","livebearer","tetra","barb","bottom","cichlid","reef","beetle","stick","tarantula","mantis"],"kinds":{"Japanese Chin":"toy","Pekingese":"toy","Chinese Crested":"toy","Havanese":"toy","Bolognese":"toy","Coton de Tulear":"toy","Löwchen":"toy","Cavalier King Charles Spaniel":"toy","King Charles Spaniel":"toy","Papillon":"toy","Phalène":"toy","Brussels Griffon":"toy","Russian Toy":"toy","Prague Ratter":"toy","Belgian Griffon":"toy","Petit Brabançon":"toy","Kromfohrländer":"toy","Bolonka Tsvetnaya":"toy","Italian Greyhound":"toy","Japanese Spitz":"spitz","Keeshond":"spitz","German Spitz":"spitz","Eurasier":"spitz","Volpino Italiano":"spitz","American Eskimo Dog":"spitz","Alaskan Klee Kai":"spitz","Tosa":"mastiff","Black Russian Terrier":"mastiff","Broholmer":"mastiff","Ca de Bou":"mastiff","Cimarrón Uruguayo":"mastiff","Continental Bulldog":"mastiff","Campeiro Bulldog":"mastiff","Boerboel":"mastiff","American Bulldog":"mastiff","Alano Español":"mastiff","Lhasa Apso":"temple","Tibetan Terrier":"temple","Tibetan Spaniel":"temple","Tibetan Mastiff":"guard","Komondor":"guard","Bankhar":"guard","Taiwan Dog":"native","Canaan Dog":"native","Xoloitzcuintle":"native","Peruvian Hairless":"native","Norwegian Elkhound":"barkhunt","Norwegian Lundehund":"barkhunt","Finnish Spitz":"barkhunt","Karelian Bear Dog":"barkhunt","Black Norwegian Elkhound":"barkhunt","East Siberian Laika":"barkhunt","Russo-European Laika":"barkhunt","West Siberian Laika":"barkhunt","Jämthund":"barkhunt","Norrbottenspets":"barkhunt","Norwegian Buhund":"northherd","Finnish Lapphund":"northherd","Icelandic Sheepdog":"northherd","Swedish Vallhund":"northherd","Lapponian Herder":"northherd","Swedish Lapphund":"northherd","Yakutian Laika":"sled","Chinook":"sled","Pumi":"herd","Mudi":"herd","Polish Lowland Sheepdog":"herd","Schapendoes":"herd","Pyrenean Shepherd":"herd","Bergamasco":"herd","Catalan Sheepdog":"herd","Portuguese Sheepdog":"herd","Miniature American Shepherd":"herd","Appenzeller":"herd","Entlebucher":"herd","Croatian Sheepdog":"herd","Berger Picard":"herd","Smooth-Faced Pyrenean Shepherd":"herd","Majorca Shepherd":"herd","Bouvier des Ardennes":"herd","Belgian Laekenois":"herd","Cão Fila de São Miguel":"herd","Bohemian Shepherd":"herd","Lancashire Heeler":"herd","Stumpy Tail Cattle Dog":"herd","English Shepherd":"herd","New Zealand Huntaway":"herd","Czechoslovakian Wolfdog":"wolf","Saarloos Wolfdog":"wolf","Schipperke":"pinscher","Austrian Pinscher":"pinscher","Danish-Swedish Farmdog":"pinscher","Dutch Smoushond":"pinscher","Newfoundland":"draft","Landseer":"draft","Leonberger":"draft","St Bernard":"draft","Bernese Mountain Dog":"draft","Greater Swiss Mountain Dog":"draft","Hovawart":"draft","Portuguese Water Dog":"water","Spanish Water Dog":"water","Lagotto Romagnolo":"water","Barbet":"water","Irish Water Spaniel":"water","American Water Spaniel":"water","Standard Poodle":"water","Miniature Poodle":"water","Bull Terrier":"bull","Miniature Bull Terrier":"bull","Staffordshire Bull Terrier":"bull","American Staffordshire Terrier":"bull","American Pit Bull Terrier":"bull","Pharaoh Hound":"podenco","Ibizan Hound":"podenco","Cirneco dell'Etna":"podenco","Portuguese Podengo":"podenco","Podenco Canario":"podenco","Labrador Retriever":"retriever","Flat-Coated Retriever":"retriever","Curly-Coated Retriever":"retriever","Chesapeake Bay Retriever":"retriever","Nova Scotia Duck Tolling Retriever":"retriever","Brittany":"point","English Setter":"point","Irish Setter":"point","Gordon Setter":"point","Irish Red and White Setter":"point","English Pointer":"point","German Shorthaired Pointer":"point","Old Danish Pointer":"point","Braque de l'Ariège":"point","Braque d'Auvergne":"point","Braque du Bourbonnais":"point","Braque Français Gascogne":"point","Braque Français Pyrénées":"point","Braque Saint-Germain":"point","German Roughhaired Pointer":"point","Pudelpointer":"point","Slovakian Wirehaired Pointer":"point","Burgos Pointer":"point","Blue Picardy Spaniel":"point","French Spaniel":"point","Picardy Spaniel":"point","Pont-Audemer Spaniel":"point","German Longhaired Pointer":"point","Drentse Patrijshond":"point","Český Fousek":"point","Wetterhoun":"point","Kooikerhondje":"spaniel","German Spaniel":"spaniel","Andalusian Terrier":"terrier","Valencian Terrier":"terrier","Toy Fox Terrier":"terrier","Magyar Agár":"sight","Kazakh Tazy":"sight","Silken Windhound":"sight","Catahoula Leopard Dog":"cur","Black Mouth Cur":"cur","Korean Bobtail":"catbob","Japanese Bobtail":"catbob","Mekong Bobtail":"catbob","Siamese":"cattalk","Thai":"cattalk","Thai Lilac":"cattalk","Tonkinese":"cattalk","Snowshoe":"cattalk","Havana Brown":"cattalk","Korat":"catcuddle","Burmese":"catcuddle","Singapura":"catcuddle","Raas":"catcuddle","Konja":"catcuddle","Suphalak":"catcuddle","Bombay":"catcuddle","Burmilla":"catcuddle","Asian Smoke":"catcuddle","Asian Tabby":"catcuddle","Australian Mist":"catcuddle","Tiffanie":"catcuddle","Chantilly-Tiffany":"catcuddle","York Chocolate":"catcuddle","Suffolk":"catcuddle","Korean Shorthair":"catcolor","Scottish Fold":"catfold","Foldex":"catfold","Highland Fold":"catfold","Arabian Mau":"catbusy","Abyssinian":"catbusy","Somali":"catbusy","Turkish Angora":"catbusy","Exotic Shorthair":"catflat","Persian":"catflat","Chinchilla Persian":"catflat","Himalayan":"catflat","Maine Coon":"catforest","Norwegian Forest Cat":"catforest","Siberian":"catforest","Neva Masquerade":"catforest","Ragdoll":"catdoll","Ragamuffin":"catdoll","Birman":"catdoll","Munchkin":"catshort","Minuet":"catshort","Kinkalow":"catshort","Lambkin":"catshort","Skookum":"catshort","Genetta":"catshort","Nebelung":"catcalm","Highland Straight":"catcalm","British Longhair":"catcalm","Peach-Faced Lovebird":"lovebird","Fischer's Lovebird":"lovebird","Yellow-Collared Lovebird":"lovebird","Black-Cheeked Lovebird":"lovebird","Grey-Headed Lovebird":"lovebird","Lilian's Lovebird":"lovebird","Pacific Parrotlet":"parrotlet","Green-Rumped Parrotlet":"parrotlet","Ring-Necked Parakeet":"ringneck","Alexandrine Parakeet":"ringneck","Plum-Headed Parakeet":"ringneck","Red-Breasted Parakeet":"ringneck","Derbyan Parakeet":"ringneck","Blue-Headed Pionus":"pionus","Maximilian's Pionus":"pionus","White-Crowned Pionus":"pionus","Bronze-Winged Pionus":"pionus","Dusky Pionus":"pionus","Sulphur-Crested Cockatoo":"cockatoo","Citron-Crested Cockatoo":"cockatoo","Umbrella Cockatoo":"cockatoo","Moluccan Cockatoo":"cockatoo","Goffin's Cockatoo":"cockatoo","Galah":"cockatoo","Little Corella":"cockatoo","Long-Billed Corella":"cockatoo","Major Mitchell's Cockatoo":"cockatoo","Palm Cockatoo":"cockatoo","European Goldfinch":"songbird","Eurasian Siskin":"songbird","European Greenfinch":"songbird","Red Siskin":"songbird","Bullfinch":"songbird","House Finch":"songbird","Red-Billed Leiothrix":"songbird","White-Rumped Shama":"songbird","Japanese Quail":"quail","Button Quail":"quail","Bobwhite Quail":"quail","Mini Rex":"rabbitrex","Rex":"rabbitrex","Astrex":"rabbitrex","Opossum":"rabbitrex","Dalmatian Rex":"rabbitrex","Harlequin Rex":"rabbitrex","Satin":"rabbit","Mini Satin":"rabbit","Miniature Papillon":"rabbit","Swiss Fox":"rabbit","Silver Fox":"rabbit","Jersey Wooly":"rabbitwool","Teddy Dwarf":"rabbitwool","Giant Silver":"rabbitbig","Checkered Giant":"rabbitbig","Giant Papillon":"rabbitbig","Giant Smoke Pearl":"rabbitbig","Fancy Mouse":"rat","Fancy Rat":"rat","Dumbo Rat":"rat","Degu":"degu","Sable Ferret":"ferret","Albino Ferret":"ferret","Crested Gecko":"treegecko","Gargoyle Gecko":"treegecko","Chahoua Gecko":"treegecko","Leachianus Gecko":"treegecko","Tokay Gecko":"treegecko","Satanic Leaf-Tailed Gecko":"treegecko","Golden Gecko":"treegecko","Flying Gecko":"treegecko","Mourning Gecko":"treegecko","Yellow-Headed Gecko":"daygecko","Long-Tailed Grass Lizard":"lacerta","Green Keel-Bellied Lizard":"lacerta","Jewelled Lizard":"lacerta","Halfmoon Betta":"betta","Crowntail Betta":"betta","Plakat Betta":"betta","Koi Betta":"betta","Praying Mantis":"mantis","Orchid Mantis":"mantis"},"own":{"Maltese":"Has lived on people's laps since ancient times. Small, but hardly demure and quite fearless. Mostly wants to be right up against someone.","Toy Poodle":"Small, but descended from dogs that hunted waterfowl, and very bright. Picks up new things fast and watches people closely.","Pomeranian":"The small descendant of sledge-pulling spitzes. Full of energy, and many will tell you about a noise at the door before you hear it.","Shih Tzu":"Kept people company in the palace, they say. Friendly to everyone, and would sooner sit beside you than run.","Golden Retriever":"Carried shot birds back without leaving a mark, so a happy greeting always comes with something in the mouth. Mostly friendly to strangers too.","Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Pembroke Welsh Corgi":"Moved cattle along by nipping at their heels. Clever and barky, and many will follow any foot that moves.","Beagle":"Chased rabbits in a pack. When there's a smell, the nose leaves first. Gets on with everyone, and howls long and loud.","Border Collie":"Herded sheep by staring at them, they say. Learns terribly fast, and needs more work for the head than for the legs.","Siberian Husky":"A sledge dog for long distances. Friendly to everyone, howls more than barks, and is a genius at finding gaps to slip out through.","French Bulldog":"Likes being near people and doesn't tend to bark much. The short nose makes heat and running hard.","Bichon Frise":"Cheerful and fond of people. Famous for suddenly tearing round the whole house, then stopping dead.","Jindo":"Deeply attached to family, and looks strangers over first. Clean, so house training comes early, and said to be very good at finding the way home.","Sapsaree":"A native Korean dog with long fur over the eyes. Affectionate and easygoing with family, but many won't back down from a dog they don't know.","Pungsan":"Hunted in cold mountains. Mild and quiet most of the time, but brave and slow to tire.","Donggyeongi":"A native dog from Gyeongju with a short tail or none at all. Wags the whole bottom instead when pleased to see you, and takes to people well.","Shiba Inu":"Clean and very independent. Prefers a place of their own to being held, and says no at full volume.","Akita":"Dignified, and doesn't say much. Deeply attached to family, but tends to keep strangers and other dogs at a distance.","Chow Chow":"Quiet and clean, like a cat. Opens up to one family only and is mostly gruff with the rest of the world.","Shar Pei":"Quiet and very independent. Guards the family without a word and keeps strangers at a distance.","Pug":"Playful, and truly loves people. The flat face makes heat and hard exercise difficult.","Samoyed":"Minded reindeer and pulled sledges, then slept in the same tent as the people. Friendly to everyone and hates being alone.","Alaskan Malamute":"A sledge dog for heavy loads. Strong, but sweet with people. Hobbies are digging and long howls.","German Shepherd":"Started out guarding sheep, and now works as a guide dog and rescue dog too. Calm, learns fast, and tends to keep an eye on the family.","Rough Collie":"A mild dog who herded sheep. Quick to notice how people feel, and barks to tell you when something's up.","Shetland Sheepdog":"Learns fast and barks a lot. Sticks to the family like glue, but many are shy with strangers.","Old English Sheepdog":"A very large joker. Easygoing and affectionate, but if the family is scattered about, tries to round everyone up.","Australian Shepherd":"A ranch dog who could work all day without tiring. Loves learning, and is a little careful with strangers.","Great Pyrenees":"Guarded sheep all night, so the days are slow and peaceful. After dark, tends to wake and bark at the smallest sound.","Boxer":"Plays like a puppy at any age. Handy with the front paws, and affectionate with family.","Great Dane":"Enormous, and mostly mild. Has no idea about the enormous part and tries to sit on your lap.","Rottweiler":"Drove cattle and pulled carts. Calm and sure of themselves, but will quietly lean on family.","Dobermann":"Clever, and terribly quick to notice things. Follows the family around all day and checks the surroundings.","English Bulldog":"Easygoing and affectionate. A short walk is plenty, and heat is really hard on them.","St Bernard":"Looked for people lost in the snow. Patient and mild, and drools a great deal.","Newfoundland":"Pulled drowning people out of the water, they say. Swims well and has a very mild temper.","Miniature Schnauzer":"Caught rats on the farm. Cheerful and clever, and never fails to announce a visitor.","Yorkshire Terrier":"Used to catch rats in factories. About the size of your hand, afraid of nothing, and leaves nothing unsaid.","West Highland White Terrier":"Chased foxes between the rocks. Cheerful, sure of themselves, and fond of digging.","Jack Russell Terrier":"Chased foxes down their holes. Never still for a moment, and can jump several times their own height. Digging and chasing games come first.","Boston Terrier":"Looks dressed in a tuxedo. Mild, playful and fond of people.","Bedlington Terrier":"Looks like a lamb, runs like the wind. Mild indoors, quick as a flash outside.","Basset Hound":"Followed scents with their belly nearly on the ground. Easygoing and mild, but can't hear you while sniffing.","Bloodhound":"Can sniff out footprints that are days old. Mild with people, but pig-headed once there's a scent.","Dalmatian":"Ran alongside carriages. Loves a long run and has energy to spare.","Rhodesian Ridgeback":"The fur along the back grows the wrong way. Dignified and independent, and keeps strangers at a distance.","Greyhound":"The fastest dog there is. But it's a short run and then a long rest. Mild at home, rarely barks, and many will follow you from room to room.","Whippet":"A bullet outdoors, and back home, a lump under the blanket. Quiet and mild.","Afghan Hound":"As independent as a cat. Only fools around with family and is aloof with everyone else.","Borzoi":"Quiet and well-mannered. Will chase anything that runs, but at home is practically a cat.","Basenji":"Yodels instead of barking. Washes by licking, like a cat, and is just as independent.","Labrador Retriever":"Water, food, people, all wonderful. Friendly to everyone, which is why so many work as guide dogs.","Nova Scotia Duck Tolling Retriever":"Romped about by the water until the ducks got curious and came over, they say. Never tires of playing and fetching.","English Cocker Spaniel":"Looked for birds in the bushes. Goes about with nose to the ground and a tail that never stops.","Weimaraner":"Never leaves your side, hence the nickname, the shadow. Needs a good long run every day.","Vizsla":"A hunting dog who lives pressed up against people. Affectionate and bursting with energy.","Cavalier King Charles Spaniel":"Any lap will do, no matter whose. Mild, not easily scared, and gets on with other animals too.","Papillon":"Ears like a butterfly. Among small dogs, one of the cleverest and quickest.","Chihuahua":"Gives their whole heart to one person. Feels the cold badly. Small body, big noise.","Osu Dog":"Famous for the story of the dog who saved their owner from a fire. Tends to be devoted to family.","New Guinea Singing Dog":"In a group, they howl up and down the scale as if singing. Very shy of people, and can climb trees.","Korean Shorthair":"The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters.","Siamese":"One of the great talkers among cats. Follows you about, says something, and waits until you answer.","Korat":"In one Finnish survey, this breed came out least likely to keep away from people. A cat who likes your company.","Birman":"Blue eyes and white gloves. Quiet and affectionate, and many are mild.","British Shorthair":"Quiet and unhurried. Tends to prefer being in the same room to being held.","Russian Blue":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Maine Coon":"Big and mild. Follows the family around making tiny chirps from that huge body.","Turkish Van":"Famous for not minding water. Lively, and tends not to care much for being held.","Bengal":"Full of energy, and loves high places and splashing about. If you won't play, will find some trouble alone.","Savannah":"Jumps incredibly high and is curious about everything. Set aside plenty of time for playing together.","Sphynx":"Has next to no fur, so comes looking for a warm person. Truly loves people, and is full of mischief.","Manx":"No tail, or a short one. Hops like a rabbit on those long back legs, and for all the lazing about, hunts well.","Budgie":"A small bird that roamed Australia in flocks. Chatters all day and is rather good at learning words. Gets lonely alone.","Cockatiel":"The crest gives every mood away. Bolt upright when startled, flat when relaxed. Males are good whistlers.","Quaker Parrot":"One of the few parrots that build a house out of twigs. Learns words well and takes guarding that house seriously.","Lineolated Parakeet":"Quiet, and walks about very slowly. Sleeps a lot and likes a bath.","Sun Conure":"Bright in colour and in character, and incredibly loud. Lives in flocks and likes sitting on shoulders.","Green-Cheeked Conure":"Fairly quiet for a conure. Likes flopping over on their back and crawling inside your clothes.","Bourke's Parakeet":"One of the few parrots that are busiest at dawn and dusk. Quiet and mild.","Kakariki":"Scratches at the ground like a hen. Can't keep still and is curious about everything.","Congo African Grey":"Known for understanding what words mean. Sensitive and a deep thinker, and may pluck their own feathers when bored.","Timneh African Grey":"As clever as the Congo African grey. Tends to be a little less startled by new things.","Male Eclectus":"Males are green, females are red. Watches calmly, then learns to speak very clearly.","Female Eclectus":"Females are red and guard the nest. Calm, but very clear about what they like and what they don't.","Black-Headed Caique":"A little acrobat who bounces along and flops over backwards. Prefers playing on foot to flying.","White-Bellied Caique":"Flops over backwards, bounces along, whatever suits. Takes a bath by rubbing against wet leaves.","Zebra Finch":"Males sing the song they learned from their father as chicks. They live in a flock and beep all day.","Bengalese Finch":"A mild bird that people have kept for a very long time. They sleep squashed together and will even sit on other birds' eggs.","Java Sparrow":"One raised by hand will follow a person like a mate. Males hop up and down as they sing.","Homing Pigeon":"Finds the way home from hundreds of kilometres off. Stays with one mate for life.","Silkie":"A mild hen with feathers like silk. So fond of sitting on eggs that other hens' eggs will do.","Golden Pheasant":"The male spreads his bright feathers and dances. Walks more than flies, and hides in the bushes when startled.","Embden Goose":"Loudly reports every stranger. Once paired up, they stay together for a long time.","Indian Runner Duck":"They stand bolt upright and run in a line. Walking the grass for insects beats swimming.","Mandarin Duck":"Nests in a hole in a tree by the water. Quiet and shy.","Indian Peafowl":"The male fans out his tail and dances. Sleeps high up in a tree and has a very loud call.","Hill Myna":"Nobody copies a human voice more closely. Always hopping about in a hurry, and loves fruit.","Common Myna":"Clever and fearless. Walks about with a mate, copying every sound there is.","Toco Toucan":"Cools down through that huge beak. Likes to play, and eats fruit by tossing it up and swallowing the catch.","Barn Owl":"Finds prey in pitch dark by sound alone. Makes no noise in flight, and lives alone and quietly.","Lionhead Rabbit":"Has a mane around the face. Lively and affectionate as a rule, but the mane needs brushing often.","Netherland Dwarf":"One of the smallest rabbits. Lively but easily startled, so sit on the floor to make friends.","Holland Lop":"A small rabbit with droopy ears. Many are mild and playful. Do check inside those ears often.","Belgian Hare":"Looks like a hare, but is a rabbit. Long in the body, very lively and easily startled.","Golden Hamster":"Has to live alone. Runs on the wheel all night, and carries food off in both cheeks to hide it.","Roborovski Hamster":"The smallest hamster and the fastest. Watching is easier on both of you than holding.","African Dormouse":"Comes out at night to climb walls and branches. Extremely quick, and very timid.","Sugar Glider":"Spreads the skin between the arms and legs and glides from tree to tree. Lives in a group and is busy at night.","Chipmunk":"Rushes about by day, hiding food all over the place. Sleeps through winter in a burrow.","Richardson's Ground Squirrel":"Stands on two feet to keep watch. If anything happens, lets everyone know with a sort of whistle.","Leopard Gecko":"A gecko with eyelids. Wanders out around dusk, and only ever poos in one corner.","Tokay Gecko":"Calls out \"to-kay\" at night, hence the name. Tends to be fierce, so don't touch.","Crested Gecko":"Jumps about among the branches at night. Has a crest like eyelashes but no eyelids, so the eyes get wiped with the tongue.","Mourning Gecko":"Nearly all are female, and they lay eggs without a mate. They live in small groups and make tiny squeaks.","Bearded Dragon":"Lively by day and fond of basking. A slow wave of the front foot means no fight wanted. A puffed-up chin means watch it.","Frilled Lizard":"When startled, throws the frill wide open and runs off on two legs. Lives up in the trees.","Green Basilisk":"When startled, runs across water on two legs. Lives in trees by the water and is very timid.","Green Iguana":"Basks in the treetops and eats leaves. Grows large, and takes a long time to get used to your hand.","Blue-Tongued Skink":"When startled, sticks out a blue tongue to scare you off. Ambles about by day, and tends to get used to hands easily.","Shingleback Lizard":"Goes back to the same mate every spring. Slow and mostly mild.","Monkey-Tailed Skink":"Hangs on to branches by the tail and eats leaves at dusk. One of the few lizards that live as a family.","Armadillo Lizard":"When scared, bites their own tail and rolls into a ring. Lives in groups in cracks between the rocks.","Argentine Black and White Tegu":"Clever, and tends to recognise people. Digs around by day and spends the winter resting in a burrow.","Fat-Tailed Gerbil":"The relaxed one among gerbils. Keeps energy stored in that plump tail and is comfortable living alone.","Red-Eyed Crocodile Skink":"Shy, and keeps to dim hiding places. When scared, plays dead or makes a small noise.","Emerald Tree Skink":"A lizard that lives in the trees. Lively and quick by day, and stares at people.","Desert Horned Lizard":"Lies flat on the sand and waits for ants. Even when startled, stays put and trusts the camouflage.","Bullsnake":"When startled, hisses loudly and shakes the tail. Less fierce than they look, and active by day.","Pig-Nosed Turtle":"Lives almost entirely in the water. The front feet are like flippers, so they swim like a sea turtle.","Common Musk Turtle":"A turtle who walks along the bottom more than swims. Basks only now and then, and lets off a foul smell when startled.","Silver Hatchetfish":"They gather in a shoal near the surface. When startled, they leap right out of the water.","Saffron Finch":"Likes living in a pair and defends their patch. Sings in a clear voice in the mornings.","Cuban Grassquit":"Small, but very firm about whose patch this is. They live in pairs and build a round house out of grass.","Italian Greyhound":"Small but incredibly fast. Feels the cold badly, so burrows under blankets or into your arms.","Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Green Tree Python":"Drapes their coils over a branch and waits all day. A snake for looking at, not for touching.","Kenyan Sand Boa":"Lies buried in the sand with just the eyes peeping out. Small and quiet.","Western Hognose Snake":"When scared, puffs up the neck and hisses, and if that doesn't work, plays dead. Digs with the nose.","African House Snake":"A small snake that's active at night. Got the name, they say, by catching the mice around people's houses.","African Egg-Eating Snake":"Eats birds' eggs and nothing else. Has hardly any teeth, and rubs the scales together to make a noise when startled.","Sulcata Tortoise":"Grows enormous and digs deep burrows. Grazes by day, and is strong.","Red-Footed Tortoise":"Especially fond of fruit. On meeting someone they fancy, they wag their head from side to side.","Pancake Tortoise":"Flat enough to slip into a crack in the rocks. Fast for a tortoise, and a good climber.","Eastern Box Turtle":"Shuts the bottom of the shell and turns into a box. Spends a whole life in one small wood and remembers the paths well.","Mata Mata":"Lies still like a dead leaf, then sucks in the food along with the water. Hardly ever moves.","Softshell Turtle":"Lies buried in the sand with only that long neck out of the water. Timid, but once they bite, they don't let go.","White's Tree Frog":"Easygoing and mild as a rule. Doesn't startle easily when people come close, but the skin is delicate, so don't touch.","Fire-Bellied Toad":"When scared, bends backwards to show a red belly. Active by day too, and has poison in the skin.","African Clawed Frog":"Spends a whole life underwater. Shovels food in with the front feet, and can feel the water tremble.","Axolotl":"Keeps their gills and stays underwater for life. A lost leg grows back. Walks quietly along the bottom.","Clown Loach":"They rest in a heap and make clicking sounds. They also sleep lying on their side, which gives their owners a fright.","Corydoras":"They comb the bottom together. Now and then one goes up for a breath of air, and sometimes it really looks like a wink.","Panda Corydoras":"They go about combing the bottom together. Mild, and the more friends, the livelier.","Bristlenose Pleco":"Eats algae and is busy at night. The father guards the eggs in a cave.","Discus":"The young feed on slime from their mum and dad's skin. Likes calm water and friends.","Oscar":"Knows their owner and begs for food. If a stone is in the wrong place, picks it up by mouth and moves it.","Boesemani Rainbowfish":"Swims in a shoal and never stops. Mild, and the colours are at their best in the morning light.","Asian Arowana":"Circles slowly near the surface, alone. The father keeps the eggs safe in his mouth.","Clownfish":"Lives with a sea anemone, and each helps the other. The biggest one in the group becomes the female.","Rhinoceros Beetle":"Comes out after dark to drink tree sap. The males hold their spot by lifting rivals up with the horn.","Flower Beetle":"Goes looking for flowers and fruit by day. Flies a lot when the sun's out.","Regal Jumping Spider":"Turns their head to look at you. Active by day, and hunts by jumping, no web needed.","Emperor Scorpion":"Slow and quiet. Comes out at night, and carries the young on their back.","Hermit Crab":"Lives in company and is busy at night. When they outgrow a shell, they move into a bigger one.","Cherry Shrimp":"Picks at algae all day long. Very timid, so they gather among the water plants.","White Jade Snail":"Comes out on damp nights. Dislikes light and dry air, and never forgets a smell.","Long-Haired Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Wire-Haired Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Standard Poodle":"Used to fetch waterfowl. Known as one of the cleverest, likes swimming and playing, and watches people closely.","Miniature Poodle":"Used to fetch waterfowl. Known as one of the cleverest, likes swimming and playing, and watches people closely.","Long-Haired Chihuahua":"Gives their whole heart to one person. Feels the cold badly. Small body, big noise.","Thai":"One of the great talkers among cats. Follows you about, says something, and waits until you answer.","White Java Sparrow":"One raised by hand will follow a person like a mate. Males hop up and down as they sing.","Smooth Collie":"A mild dog who herded sheep. Quick to notice how people feel, and barks to tell you when something's up.","Wirehaired Vizsla":"A hunting dog who lives pressed up against people. Affectionate and bursting with energy.","American Akita":"Dignified, and doesn't say much. Deeply attached to family, but tends to keep strangers and other dogs at a distance.","English Budgie":"A small bird that roamed Australia in flocks. Chatters all day and is rather good at learning words. Gets lonely alone.","Russian White":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Russian Black":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Russian Tabby":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Banana Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Piebald Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Amelanistic Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Anerythristic Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Snow Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Albino Leopard Gecko":"A gecko with eyelids. Wanders out around dusk, and only ever poos in one corner.","Wild-Type Axolotl":"Keeps their gills and stays underwater for life. A lost leg grows back. Walks quietly along the bottom.","Long-Haired Golden Hamster":"Has to live alone. Runs on the wheel all night, and carries food off in both cheeks to hide it.","Cymric":"No tail, or a short one. Hops like a rabbit on those long back legs, and for all the lazing about, hunts well."},"hours":{"Chipmunk":"day","Richardson's Ground Squirrel":"day","African House Snake":"night","Red-Eyed Crocodile Skink":"dusk","Bullsnake":"day","Regal Jumping Spider":"day","Flower Beetle":"day","Barn Owl":"night","Bourke's Parakeet":"dusk","Leopard Gecko":"dusk","African Dormouse":"night","Monkey-Tailed Skink":"dusk","Kenyan Sand Boa":"night","Fire-Bellied Toad":"day","Boesemani Rainbowfish":"day","Hermit Crab":"night","Cherry Shrimp":"day","White Jade Snail":"night","Emperor Scorpion":"night","Rubber Boa":"night","Mata Mata":"night","Corydoras":"day","Panda Corydoras":"day","Otocinclus":"day","Silver Hatchetfish":"day","African Egg-Eating Snake":"night","Common Musk Turtle":"night","Clown Loach":"dusk"},"home":{"bori":["","A country dog with a bit of everything in the mix. Sturdy and quick to notice things. What they're like depends less on blood than on the life they've had."],"dubu":["","Has lived on people's laps since ancient times. Small, but hardly demure and quite fearless. Mostly wants to be right up against someone."],"meok":["","Deeply attached to family, and looks strangers over first. Clean, so house training comes early, and said to be very good at finding the way home."],"haru":["","Carried shot birds back without leaving a mark, so a happy greeting always comes with something in the mouth. Mostly friendly to strangers too."],"kong":["","Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing."],"gyul":["dusk","The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters."],"bam":["dusk","The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters."],"chorong":["day","The crest gives every mood away. Bolt upright when startled, flat when relaxed. Males are good whistlers."],"mochi":["dusk","Liveliest at dawn and dusk. Leaps and twists when happy, thumps a back foot when scared."],"draco":["day","Lively by day and fond of basking. A slow wave of the front foot means no fight wanted. A puffed-up chin means watch it."],"corn":["dusk","Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day."]},"walk":{"bori":[-0.2,0.8,2.4],"dubu":[0.15,0.55,1.8],"meok":[0.9,0.7,2.6],"haru":[0.4,0.7,2.4],"kong":[0.6,0.8,3.8]},"yard":{"bori":[["edge","lie","","{} lies down at the far edge, where everything's in view. Watches first, says hello later."],["","sit","tilt","{} sniffs the wind. A habit from the fields, apparently."],["far","sit","","{} goes over to where it smells of straw and sits for a long while, thinking about who knows what."],["","lie","","{} has crossed both front paws and parked a chin on top. The most relaxed one in this house by far."]],"dubu":[["near","sit","tilt","{} sits right up against one of the others. Maltese like being close better than being alone."],["","stand","spin","{} does a twirl so you'll look. Yes, this one was somebody's lap dog."],["near","stand","bow","{} got a fright from a passing leaf and hid behind one of the others."],["","sit","pet","{} licks both front paws with great care. Mud is not to be tolerated."]],"meok":[["edge","sit","tilt","{} sits at the edge of the yard and watches the outside. Jindos have a habit of guarding the ground around their home."],["edge","stand","","{} is back from a lap of the yard. Nothing to report today either."],["near","sit","","{} goes over to the one who was alone and sits down without a word."],["","stand","tilt","{} waits until the other one has finished drinking, then goes."]],"haru":[["near","stand","bow","{} goes off to say hello, tail wagging. Retrievers are friendly to almost anyone, and usually get there first."],["near","lie","","{} has settled down next to one of the others. Being together seems to be enough."],["","lie","pet","{} brings over a leaf and drops it at your feet. It's a present."],["","sit","eat","{} looks towards the kitchen, nose twitching. Uncanny, how they always know it's dinner time."]],"kong":[["far","stand","eat","{} follows a smell with nose to the ground. Dachshunds were scent hounds, after all."],["","stand","eat","{} rummages in the soil. A habit from looking for badgers."],["far","stand","hop","{} chases their own tail, then runs off somewhere else entirely."],["near","stand","bow","{} sticks their bottom in the air at someone who's asleep. It means let's play."],["","stand","roll","{} rolls about on the grass, back first. So much for the bath."]],"dog":{"rest":"{} is curled up asleep. Dogs keep human hours at night too."},"cat":{"do":[["far","stand","hop","{} suddenly tears across the yard. Cats have the most energy around dusk.","dusk"],["edge","sit","","{} watches everyone from a little way off. For a cat, this is a comfortable distance."],["","stand","pet","{} rubs a cheek on the post. That's a smell that says this spot is taken."]],"rest":"{} has picked a spot and dozes in a ball. Cats sleep for nearly half the day."},"rabbit":{"do":[["","stand","hop","{} leapt up with a twist! Rabbits do this when they're very, very happy."],["","sit","tilt","{} thumps a back foot. There was a noise, and everyone ought to know."],["far","stand","eat","{} nibbles away at the grass. Rabbits have their meals at dawn and dusk.","dusk"]],"rest":"{} flops down for a rest. Rabbits rest by day and get moving when it's dim."},"bird":{"do":[["","stand","bow","{} has the crest tipped back. That's how a cockatiel wears it when relaxed."],["near","stand","bow","{} whistles and waits for an answer. A flock bird gets bored alone."]],"rest":"{} is asleep, all fluffed up. Parrots go to bed with the sun and get up with it."},"lizard":{"do":[["","lie","","{} lies flat and soaks up the sun. Bearded dragons warm themselves that way.","clear"],["","stand","tilt","{} gives a slow wave of the front foot. It means no fight wanted."]],"rest":"{} has both eyes shut and doesn't move at all. No sun, no bearded dragon."},"snake":{"do":[["far","stand","tilt","{} goes past, tongue flickering. Snakes collect smells with the tongue."],["edge","stand","","{} slides along, keeping to the edge. There should always be a hiding place close by."]],"rest":"{} is coiled up, resting. Corn snakes come out once the sun's down."},"gyul":[["edge","sit","","{} has the sunniest spot and no plans to give it up."],["","sit","tilt","{} pretends not to hear you. Only the tip of the tail moves."],["","lie","","{} sidles up, meets your eye, and looks somewhere else."]],"bam":[["far","stand","hop","{} jumps at their own shadow, then goes back and gives it a tap."],["near","stand","tilt","{} glares at somebody's tail and wiggles, ready to pounce."],["far","stand","eat","{} sniffs a stone that wasn't there before. Anything new has to be looked into."]],"chorong":[["near","stand","bow","{} is telling one of the others everything that happened today."],["","stand","hop","{} gets carried away by their own song and flaps both wings."]],"mochi":[["edge","stand","eat","{} goes round the yard by the usual route. Any mistake, and it's back to the start."],["","sit","pet","{} holds one ear at a time and washes it. The right one first."]],"draco":[["","lie","","{} doesn't even blink when someone walks past an inch away."],["","stand","eat","{} has stopped with a blade of grass in their mouth. Forgot about the chewing, it seems."]],"corn":[["edge","stand","","{} waits until everyone has gone by, then comes out."],["","stand","tilt","{} looks up and goes round the family, one face at a time."]],"rest":{"bori":"{} sleeps with their head towards the gate.","dubu":"{} picks the softest spot, turns round three times and lies down.","meok":"{} waits until everybody's asleep before closing both eyes.","haru":"{} is snoring already. Sleeps well anywhere, this one.","kong":"{} is asleep with all feet going. Running in a dream too, it seems.","gyul":"{} sleeps with their back to everyone. Never far away, though.","bam":"{} fell asleep in the middle of playing, right on the spot.","chorong":"{} sings even while talking in their sleep. The quiet never lasts.","mochi":"{} only sleeps in one particular spot. Anyone else who lies there gets stared at.","draco":"{} may be asleep or awake. Hard to say. Probably asleep.","corn":"{} sleeps with their head on top, right in the middle of the coil."}},"street":{"corgi":[1.05,"stand","bow","Circles round behind your heels on very short legs. A habit from driving cattle."],"shiba":[1,"sit","tilt","Looks away and pretends not to know you. Shibas do tend to keep a bit of distance."],"poodle":[1.1,"sit","spin","Stands up on two legs and twirls. Poodles learn anything in no time."],"husky":[1.3,"stand","bow","Howls a long hello. Huskies are mostly friendly to everyone."],"beagle":[0.9,"stand","eat","Hellos can wait, there's a floor to smell. With beagles, the nose goes first."],"dalma":[1.3,"stand","hop","Stamps both feet, wanting you to run along. Perhaps it's from all those years beside carriages."],"border":[1.2,"lie","tilt","Crouches low and stares. They say this is how sheep were moved too, by looking."],"frenchie":[0.8,"sit","tilt","Snuffles over and sits down with a thud. Long walks are hard for this dog."],"pom":[1.1,"stand","hop","Barks to let everyone know first, then wags. Small, but descended from sledge dogs."],"shihtzu":[0.8,"sit","bow","Strolls up and touches you with their nose. Shih Tzus don't tend to be shy with strangers."],"grey":[0.95,"lie","tilt","Comes over quietly and leans on you. The fastest dog there is, and this is what they're like the rest of the time."],"samoyed":[1.1,"stand","bow","Comes up with a smile. These dogs used to sleep in the same tent as people."],"dober":[1.1,"sit","tilt","Checks with their owner first, gets the nod, and only then comes over. Always keeping an eye on things."],"jack":[1.3,"stand","hop","Jumps higher than they are tall. There's no such thing as a Jack Russell sitting still."],"sapsal":[0.9,"sit","bow","Looks at you for a long time through all that fur, then says a very proper hello."]}},"data/scenes.json":{"bori":[{"t":"Sock thief","s":[["go turn mouth:sock",">{} is holding something and looking the other way."],["look tilt",">It's your sock. The left one. You've been looking for it since yesterday."],["come lay:sock sit",">{} puts it down at your feet and sits. Waiting for praise, by the look of it."]],"ask":[["Say well done","me:pet p:heart",">The tail goes round and round. Tomorrow it'll be the right one."],["Pick up the sock","mouth:sock hop go",">Just as you reach for it, it's snatched up and gone. So that's why it was put there."]]},{"t":"The follower","s":[["tilt turn",">{} keeps looking back. Someone's following, apparently."],["spin",">A quick spin. Whoever it is spins too."],["spin spin p:dust",">Now it's popped up on the other side. It's fast."],["look shake sit",">It was a tail. {} would like you to forget you saw this."]]},{"t":"Every trick there is","s":[["sit",">You say sit, and get a sit."],["paw",">You say paw, and get a paw."],["roll",">You say nothing at all, and get a roll."],["paw bow spin sit",">Paw, bow, spin, sit. You're getting the whole list. Someone has seen the treat bag."]]},{"t":"1 metre","at":1,"s":[["go stand",">{} is walking along and stops dead. There isn't even a rope."],["turn",">That's 1 metre. It's where the rope used to go tight in the field."],["look me:kneel",">You crouch down on the other side. You don't call."],["tilt",">One front paw comes out and goes back in. A little later it comes out again."],["come sit me:pet p:heart",">Over the line. {}'s heart is thumping, and so is yours."]]},{"t":"One persimmon","at":3,"s":[["go turn",">{} walks off alone, a long way. Doesn't look back once."],["me:up",">It's been a while now. You're a bit worried."],["mouth:gam come",">Back again. With a persimmon."],["lay:gam sit","It's from the old farmer's tree. When I was tied up I only ever heard them fall."],["me:hug p:heart",">You're the one who eats it. It's so bitter your mouth goes dry. You eat all of it."]]}],"dubu":[{"t":"Front and back","s":[["shake p:dust",">{} has a good shake and comes out even fluffier."],["spin turn",">You can't tell which end is the front. You try talking to one."],["tilt",">It was the bottom."],["look tilt",">{}'s head pops out at the other end and wants to know why you're talking to a bottom."]]},{"t":"The cheese packet","s":[["go lie p:zzz",">{} is fast asleep. Calling doesn't work."],["me:give",">You open the cheese packet, only a little. Rustle."],["come hop",">Arrived. That took 1 second."],["sit tilt",">Wasn't asleep, apparently. There's still sleep in those eyes."]]},{"t":"The missing brush","s":[["sit tilt",">You can't find the brush. It goes missing every time it's needed."],["lie",">{} is lying very flat today."],["stand s:put lay:comb",">Up you get, you say. The brush was under that belly."]],"ask":[["Pretend not to see","lie p:heart",">{} lies back down on the brush. Your hand gets one lick. A thank you, maybe."],["Brush","sit me:pet",">3 seconds of brushing and those eyes are shut. So much for hiding it."]]},{"t":"Stepping stones","at":1,"s":[["go stand",">This is bare floor with nothing laid on it. {} won't put a paw down."],["me:give",">You lay your hand flat on the floor. Here, step on this."],["come",">A front paw lands on your hand. The pads still have marks from the wire."],["tilt",">You move your hand a little and the paw follows. You do this about five times."],["spin hop",">Oh. There's no hand there now."],["sit me:pet p:heart",">{} hasn't noticed yet. All four paws are on the floor."]]},{"t":"Name","at":3,"s":[["turn sit",">There was no name at the breeding farm. They called out the cage number."],["me:kneel",">You wait till that head is turned away and say the name, quietly."],["tilt look",">The ears turn first. Then the face."],["hop sit me:hug","Was that me? Say it again. I didn't quite hear."]],"ask":[["Call again","spin hop p:heart",">You must have called twenty times. It's the first time every time."],["Say it in one ear","roll p:heart",">It tickles, so there's some rolling about. Then you're offered the other ear."]]}],"meok":[{"t":"Hide and seek","s":[["go lie turn",">{} has vanished."],["me:up",">There's one shadow too many, but you're probably imagining it."],["tilt look",">The shadow opens its eyes."],["come hop sit",">{} is extremely proud. Being black is good for something, then."]]},{"t":"You first","s":[["lay:treat sit",">You put down a treat and {} steps aside."],["tilt","You go first. I had some earlier."],["sit",">You're being told to eat. It's jerky."]],"ask":[["Pretend to eat","none nibble",">You make some munching noises, and only then does the treat get eaten. Completely fooled."],["Go halves","none nibble p:heart",">The bigger half gets pushed over to you. There's a lot of drool on it."]]},{"t":"Sock expert","s":[["come sit",">{} sits down by your feet."],["nibble",">Your socks get a long, careful sniff."],["shake p:dust",">Then a sneeze."],["nibble tilt",">Then another sniff. They're that good, apparently."]]},{"t":"The photo","at":1,"s":[["turn sit",">You go to take a photo and {} moves aside, thinking you want whoever's behind."],["look tilt",">There's nobody behind."],["me:kneel",">You sit down at the same height and say the name."],["come sit s:shutter",">Click. Two eyes, one tongue. It's all there."],["me:pet p:heart","Is that what I look like? One ear's folded."]]},{"t":"The sound of the door","at":3,"s":[["turn sit",">When a door opens, {} gets up and moves out of the way. That's how it was for 4 years."],["stand s:door",">Up again today. But this time there's no moving aside."],["look come sit",">Comes over and sits right in the middle."],["me:kneel","You came to see me, right? I know without asking this time."],["me:hug p:heart",">You stand there for ages with the door open. Three mosquitoes get in."]]}],"haru":[{"t":"Today's destination","s":[["stand tilt",">{} looks at the lead. Walk time."],["go",">Twenty steps so far. Twenty-one."],["lie p:zzz",">This is today's destination, apparently."],["tilt","You go on. I'll guard this spot."]]},{"t":"Granny and the ham","s":[["sit paw","Granny used to give me ham at times like this."],["tilt","Two slices."],["lie","I miss Granny. And the ham."]],"ask":[["Give ham","sit nibble p:heart",">You hand over one slice. Not another word about Granny."],["Give dried pollack","sit nibble",">A sniff, a moment's thought, and it's gone. From now on, Granny used to give pollack too."]]},{"t":"Yawn","s":[["lie",">{} yawns."],["me:kneel",">So do you."],["p:zzz",">{} yawns again. So you yawn again."],["p:zzz tilt",">You open your eyes and an hour has gone by. {} is still asleep."]]},{"t":"Six o'clock","at":1,"s":[["turn sit",">Every evening at six, {} sits down facing the door."],["me:kneel",">Today you sit alongside and look at the same spot."],["tilt",">Footsteps go by. The ears go up, then come down."],["lie",">More footsteps. This time only the ears move."],["look me:pet p:heart",">A chin lands on your knee. It's heavy. Your leg goes numb and you stay put."]]},{"t":"Speakerphone","at":3,"s":[["sit s:bell",">There's a call from the care home. It's Granny. You put her on speaker."],["tilt",">“Granny's doing fine. Eating well, too. Have you eaten?”"],["spin tilt",">{} looks behind the phone. She isn't there."],["lie me:kneel",">Lies down, chin on the phone. The tail hits the floor. Thump, thump."],["me:kneel",">“Yes, that sound. That's the sound I've been missing.”"],["me:pet p:heart",">Thump, thump, until Granny hangs up. Seven minutes of it."]]}],"kong":[{"t":"The secret vault","s":[["go turn mouth:treat",">{} has a treat and is looking left and right."],["nibble none p:dust",">Buried. Covered with soil and patted down with a nose."],["look come sit",">Comes back and sits as if nothing happened. With soil on that nose."]],"ask":[["Play dumb","hop p:heart",">Delighted. And could there be one more? For the vault."],["Ask where it's buried","turn tilt",">No idea, apparently. One paw is pointing straight at it."]]},{"t":"A long body","s":[["go",">{} goes round a corner."],["turn",">The head goes past, the body goes past, the body goes past."],["hop",">The bottom has arrived too."],["look come tilt",">{} gives you a look. What's keeping you? You've been waiting here all along."]]},{"t":"The big dog","s":[["go stand turn",">A big dog is going past. {} steps right in front of you."],["bow cry",">Woof! The big dog jumps and hurries off."],["look come hop sit",">{} struts about."],["me:pet",">You're the only one who knows about the bin lorry behind you."]]},{"t":"Three days","at":1,"s":[["turn lie",">There's the sound of a car. {} goes flat on the ground."],["tilt",">For three days at the service station, every car that pulled in meant getting up to look."],["me:kneel",">You sit down too and read the number plates together. None you know."],["look",">From the fourth car on, {} looks at you and lets the cars go by."],["sit me:pet p:heart","You're not leaving."]]},{"t":"Opening the vault","at":3,"s":[["go nibble p:dust",">{} is digging here and there. Getting out what was hidden, it seems."],["mouth:treat come lay:treat",">One lands at your feet. Then it's off for another."],["go nibble come sit",">Two, three, half a dog chew. And a button. No idea whose."],["me:kneel","I don't have to hide it any more. There'll be food tomorrow too."],["me:hug p:heart",">You've kept the button. You never did find the owner."]]}],"gyul":[{"t":"The cup","s":[["lay:cup sit",">{} sits down next to the cup and looks at you."],["swat",">Tap. It's moved a little. Those eyes are still on you."]],"ask":[["Say no","swat none s:plop",">Thud. Down it goes. Those eyes never left yours."],["Pretend not to look","lie",">The cup gets pulled back, and it's time for a lie-down. No audience, no show."]]},{"t":"The expensive bed","s":[["sit",">You've bought an expensive bed. {} has a sniff."],["go lay:box lie",">And gets into the box it came in."],["me:kneel",">You humbly lay the bed beside the box."],["tilt",">One front paw goes on the bed. Money well spent, then."]]},{"t":"The rent","s":[["mouth:mouse come lay:mouse sit",">{} has brought in a mouse!"],["me:up",">It's a toy. You didn't breathe for 3 seconds."],["tilt",">At the mill, no mice meant no dinner. So this is the rent."],["lie",">Next month's is being paid in advance."]]},{"t":"Half a bowl","at":1,"s":[["turn sit",">{} always eats half the food. Exactly half."],["tilt",">You ask the miller. In winter the mill shuts, he says, and the meals used to stop."],["me:kneel lay:bag",">You stand the whole bag of food next to the bowl. Look, there's this much."],["look nibble",">{} walks once round the bag, sniffs it and sits back down."],["nibble me:pet p:heart",">Today it's eaten right down to the bottom."]]},{"t":"The open door","at":3,"s":[["turn sit",">{} always sits where the door is in sight. Ready to leave at any time."],["go s:door",">Today you've left the door open. {} walks right up to it."],["stand",">A long look outside. You say nothing."],["look come lie me:pet",">Then back here and up onto your lap. Facing away from the door."],["p:zzz p:heart",">You need the toilet, but you haven't been able to get up for two hours."]]}],"bam":[{"t":"Hiss","s":[["go turn",">{} hisses at a cat you've never seen before."],["tilt",">The other cat does exactly the same."],["swat",">Up goes a paw. The other cat's goes up too."],["look come sit",">It's a mirror. {} counts it as a win and comes back."]]},{"t":"Four in the morning","s":[["go hop",">At four in the morning, {} runs. There is no reason."],["come spin go",">Wall, sofa, your stomach, wall again."],["come lie p:zzz",">Asleep by three minutes past four."],["me:kneel",">You've been awake since three minutes past four."]]},{"t":"The leaf","s":[["lay:leaf bow",">{} does a little bottom wiggle. Something's about to be caught."],["hop swat",">Pounce! Got the leaf."],["none tilt",">The wind blows and the leaf flies off."],["sit",">{} caught it and let it go, apparently."]]},{"t":"Thump thump","at":1,"s":[["lie",">Every night {} burrows in beside your neck. The breath tickles."],["tilt",">You ask the vet. A pulse sounds a bit like a mother, apparently, so that could be it."],["me:kneel",">Since then you sleep flat on your back. So the sound comes through."],["me:pet p:zzz p:heart",">Your shoulder hurts a bit. {} sleeps very well."]]},{"t":"The net","at":3,"s":[["go turn mouth:net",">{} drags over the net toy. It's the same green as the one that got wound round that back leg."],["tilt",">At first, one look at it meant straight under the sofa."],["come lay:net sit",">Today it's put down at your feet."],["bow swat hop",">You're to wave it about. Quickly."],["lie p:zzz me:pet p:heart",">A long game, then sleep, right on top of the net. Back legs stretched all the way out."]]}],"chorong":[{"t":"The phone","s":[["sing",">Ring ring. There's a call."],["me:up",">You go to answer it. There's no call."],["sing",">Ring ring."],["hop tilt",">{} looks at you, crest up. That's the fourth time you've fallen for it."]]},{"t":"Catchphrases","s":[["sing",">“Have you eaten?” says {}. That's what you say every day."],["sing",">“Ooh, my back.”"],["me:up",">Do you really say that so often?"],["sing hop",">“Just one more.” That was you with the biscuits last night. You dread having visitors."]]},{"t":"Crest signals","s":[["sit",">{} answers with the crest. Treat?"],["hop",">Up."],["tilt",">Bath?"],["sit",">Flat."],["hop p:heart",">Treat again? Up. It's like a light switch."]]},{"t":"Half a tone","at":1,"s":[["sing p:note",">{} whistles the tune the old man taught. The last note is half a tone high."],["tilt",">You whistle it back with the right note."],["turn",">{} turns away. That's wrong, apparently."],["me:kneel look",">So you go half a tone high as well."],["sing hop p:note p:heart",">The crest shoots up. That's how the old man's song goes."]]},{"t":"The reply","at":3,"s":[["sit s:bell",">The old man has sent a voice message from hospital. It's whistling."],["tilt",">{} listens to the end and stays very still."],["sing p:note",">Then picks up the tune. From where the old man stopped."],["me:kneel",">You record it and send it. The answer comes straight back. “Once more.”"],["sing hop p:note p:heart",">You send eleven that day."]]}],"mochi":[{"t":"Thump","s":[["turn s:wood",">Thump! {} stamps a back foot."],["tilt",">You go through what might be wrong, one by one. Water? Hay? Temperature?"],["s:wood",">Thump!"],["look nibble",">The bowl was 3 centimetres too far over. You put it back. Dinner is eaten."]]},{"t":"Mid-air twist","s":[["hop spin",">{} twists in mid-air. That's what happy looks like."],["hop hop",">Again!"],["roll p:dust",">The landing goes wrong and ends in a sideways flop."],["sit shake",">Now for some ear washing. It was always part of the dance."]]},{"t":"The bill","s":[["mouth:letter nibble",">{} is eating paper."],["nibble",">It's the water bill."],["none tilt",">All gone."]],"ask":[["Ring up and explain","sit",">You tell them the rabbit ate it. Second one this month, they say."],["Play dumb","lie",">Next month two copies arrive. {} is already at your side."]]},{"t":"On duty","at":1,"s":[["turn sit",">On Monday mornings {} sits at the door."],["tilt",">At the school, three children used to clean the hutch every Monday."],["me:kneel look",">You pick up a broom and sit down in front. “Hutch monitor, here.”"],["nibble me:pet p:heart",">{}'s nose twitches, and you get one lick on the back of your hand. That must be you ticked off the register."]]},{"t":"Dry grass","at":3,"s":[["lay:letter sit",">The children from the school have sent a letter. Three of them on one sheet."],["tilt",">“Dear Rabbit, our new school has a big playing field. The grass looked tasty so we put some in. Eat it.”"],["nibble",">The grass has dried and crumbled. {} eats every last blade."],["lie",">And then lies down on the empty envelope."],["me:pet p:heart",">You sign the reply with {}'s paw print. The ink takes two days to come off."]]}],"draco":[{"t":"Hello","s":[["paw",">{} waves a front foot. That's hello."],["me:wave",">You wave back."],["paw",">{} waves again."],["me:wave paw",">You have to go, but neither of you can stop."]]},{"t":"The hunt","s":[["lay:green tilt",">{} has begun the hunt. The target is a pak choi."],["stand",">One step."],["lie",">A rest."],["stand nibble none",">One more step and a bite! The pak choi never moved a muscle."]]},{"t":"The model","s":[["lie",">A visitor sees {} and says, what a well-made model."],["lie",">{} doesn't move. Playing along, by the look of it."],["tilt",">A hand reaches out to touch. The model blinks."],["me:wave",">The visitor is now at the far end of the room."]]},{"t":"The door","at":1,"s":[["turn lie s:close",">When a door bangs shut, {} closes both eyes. It must have been like that in the locker."],["me:kneel",">You stick foam on every door in the house. Seven of them."],["look",">Today you shut a door and there's no sound."],["paw p:heart",">{} looks at you with both eyes open. Then slowly waves a front foot."]]},{"t":"36.5 degrees","at":3,"s":[["lie",">The basking lamp has blown. The new bulb comes tomorrow."],["me:pet",">You use your palm instead, held against your stomach. People are 36.5 degrees, after all."],["tilt",">After about an hour, the cold feet are lukewarm."],["lie p:zzz p:heart",">The new bulb's in. Nobody is getting down."]]}],"corn":[{"t":"Knot","s":[["spin",">{} slides round."],["spin",">And round again. It's a figure of 8 now."],["tilt",">You ask if there's a way out of it."],["lie",">Thinking about it, apparently."]]},{"t":"Flick","s":[["nibble",">Flick."],["nibble nibble",">Flick flick."],["tilt",">{} smells with that tongue, and has just worked out what you had for dinner."],["turn",">The garlic wasn't a hit."]]},{"t":"Bracelet","s":[["sit",">{} is wound round your wrist when a parcel comes."],["me:wave",">The driver says it's a pretty bracelet."],["tilt",">The bracelet looks up."],["lie",">Since then, parcels are always left outside the door."]]},{"t":"The sound of a shovel","at":1,"s":[["turn lie",">There's a shovel digging nearby. {} curls up tight."],["tilt",">That day in the greenhouse, there were three people holding shovels."],["me:kneel",">You put your hand down close by and keep still. You don't talk either."],["look me:pet",">About ten minutes after the digging stops, something cool touches your finger."],["p:heart lie",">{} is coming up your sleeve."]]},{"t":"The plant saucer","at":3,"s":[["turn lie",">The old farmer is here. He was one of the people with a shovel that day."],["me:up tilt",">He's hiding something behind his back. It's a saucer for a plant pot."],["lay:bowl",">“For a hiding place. Turn it over and it's just right.”"],["look come lie",">{} comes out, goes round it once and slips underneath."],["p:heart",">The old farmer watches for a long time. “Pretty thing, I'll give you that.”"]]}]},"data/breeds.json":[["Popular breeds",4,3,[["Maltese","Malta",3],["Toy Poodle","France",3],["Pomeranian","Germany",2.5],["Shih Tzu","China",6],["Golden Retriever","UK",30],["Dachshund","Germany",9],["Pembroke Welsh Corgi","UK",12],["Beagle","UK",11],["Border Collie","UK",18],["Siberian Husky","Russia",23],["French Bulldog","France",12],["Bichon Frise","France",5]]],["Korea and East Asia",5,4,[["Jindo","Korea",18],["Sapsaree","Korea",24],["Pungsan","Korea",25],["Donggyeongi","Korea",16],["Shiba Inu","Japan",10],["Akita","Japan",35],["American Akita","USA",45],["Hokkaido","Japan",22],["Kai Ken","Japan",16],["Kishu Ken","Japan",18],["Shikoku","Japan",19],["Japanese Spitz","Japan",7],["Japanese Chin","Japan",3],["Tosa","Japan",50],["Chow Chow","China",26],["Shar Pei","China",23],["Pug","China",7],["Pekingese","China",5],["Chinese Crested","China",5],["Thai Ridgeback","Thailand",27]]],["Tibetan dogs, northern spitzes",5,4,[["Lhasa Apso","Tibet",7],["Tibetan Terrier","Tibet",11],["Tibetan Spaniel","Tibet",5],["Tibetan Mastiff","Tibet",55],["Taiwan Dog","Taiwan",15],["Samoyed","Russia",23],["Alaskan Malamute","USA",37],["Greenland Dog","Greenland",35],["Canadian Eskimo Dog","Canada",33],["Norwegian Elkhound","Norway",22],["Norwegian Buhund","Norway",15],["Norwegian Lundehund","Norway",7],["Finnish Spitz","Finland",11],["Finnish Lapphund","Finland",19],["Icelandic Sheepdog","Iceland",12],["Swedish Vallhund","Sweden",12],["Keeshond","Netherlands",17],["German Spitz","Germany",9],["Eurasier","Germany",25],["Karelian Bear Dog","Finland",23]]],["Herding dogs",5,4,[["German Shepherd","Germany",33],["White Swiss Shepherd","Switzerland",32],["Belgian Malinois","Belgium",27],["Belgian Tervuren","Belgium",27],["Belgian Groenendael","Belgium",27],["Dutch Shepherd","Netherlands",27],["Cardigan Welsh Corgi","UK",15],["Shetland Sheepdog","UK",9],["Rough Collie","UK",27],["Smooth Collie","UK",26],["Bearded Collie","UK",22],["Old English Sheepdog","UK",35],["Australian Shepherd","USA",24],["Australian Cattle Dog","Australia",18],["Australian Kelpie","Australia",17],["Briard","France",34],["Beauceron","France",38],["Bouvier des Flandres","Belgium",37],["Puli","Hungary",13],["Komondor","Hungary",50]]],["Farm guardians",5,4,[["Pumi","Hungary",11],["Mudi","Hungary",11],["Kuvasz","Hungary",42],["Polish Tatra Sheepdog","Poland",48],["Polish Lowland Sheepdog","Poland",18],["Schapendoes","Netherlands",16],["Pyrenean Shepherd","France",11],["Great Pyrenees","France",48],["Maremma Sheepdog","Italy",38],["Bergamasco","Italy",32],["Catalan Sheepdog","Spain",20],["Portuguese Sheepdog","Portugal",22],["Estrela Mountain Dog","Portugal",45],["Caucasian Shepherd","Georgia",60],["Central Asian Shepherd","Central Asia",55],["Kangal","Türkiye",55],["Sarplaninac","Serbia",40],["Czechoslovakian Wolfdog","Czechia",25],["Miniature American Shepherd","USA",12],["Schipperke","Belgium",6]]],["Large working dogs",5,4,[["Boxer","Germany",30],["Great Dane","Germany",65],["Rottweiler","Germany",48],["Dobermann","Germany",38],["English Bulldog","UK",24],["Bullmastiff","UK",54],["English Mastiff","UK",80],["Neapolitan Mastiff","Italy",62],["Cane Corso","Italy",45],["Dogue de Bordeaux","France",52],["Dogo Argentino","Argentina",42],["Fila Brasileiro","Brazil",50],["Presa Canario","Spain",50],["Newfoundland","Canada",60],["Landseer","Germany",58],["Leonberger","Germany",55],["St Bernard","Switzerland",70],["Bernese Mountain Dog","Switzerland",42],["Greater Swiss Mountain Dog","Switzerland",50],["Hovawart","Germany",33]]],["Schnauzers, water dogs, bichons",5,4,[["Appenzeller","Switzerland",25],["Entlebucher","Switzerland",25],["Giant Schnauzer","Germany",38],["Standard Schnauzer","Germany",17],["Miniature Schnauzer","Germany",7],["Miniature Pinscher","Germany",5],["German Pinscher","Germany",16],["Affenpinscher","Germany",5],["Black Russian Terrier","Russia",50],["Portuguese Water Dog","Portugal",22],["Spanish Water Dog","Spain",18],["Lagotto Romagnolo","Italy",14],["Barbet","France",22],["Irish Water Spaniel","Ireland",27],["American Water Spaniel","USA",16],["Standard Poodle","France",25],["Havanese","Cuba",5],["Bolognese","Italy",3.5],["Coton de Tulear","Madagascar",5],["Löwchen","France",6]]],["Terriers, part one",5,4,[["Yorkshire Terrier","UK",3],["Australian Silky Terrier","Australia",4.5],["Australian Terrier","Australia",7],["Norwich Terrier","UK",5],["Norfolk Terrier","UK",5],["Cairn Terrier","UK",7],["West Highland White Terrier","UK",8],["Scottish Terrier","UK",9],["Skye Terrier","UK",16],["Dandie Dinmont Terrier","UK",9],["Sealyham Terrier","UK",9],["Border Terrier","UK",6],["Bedlington Terrier","UK",9],["Airedale Terrier","UK",23],["Welsh Terrier","UK",9],["Lakeland Terrier","UK",7.5],["Wire Fox Terrier","UK",8],["Smooth Fox Terrier","UK",8],["Irish Terrier","Ireland",12],["Kerry Blue Terrier","Ireland",16]]],["Terriers, part two",5,4,[["Soft-coated Wheaten Terrier","Ireland",17],["Glen of Imaal Terrier","Ireland",16],["Jack Russell Terrier","UK",6],["Parson Russell Terrier","UK",7],["Rat Terrier","USA",8],["Manchester Terrier","UK",8],["English Toy Terrier","UK",3.5],["Bull Terrier","UK",28],["Miniature Bull Terrier","UK",12],["Staffordshire Bull Terrier","UK",15],["American Staffordshire Terrier","USA",28],["American Pit Bull Terrier","USA",24],["Boston Terrier","USA",9],["Cesky Terrier","Czechia",8],["German Jagdterrier","Germany",9],["Brazilian Terrier","Brazil",8],["Japanese Terrier","Japan",4],["Biewer Terrier","Germany",3],["Patterdale Terrier","UK",7],["American Hairless Terrier","USA",6]]],["Scent hounds",5,4,[["Basset Hound","UK",27],["Bloodhound","Belgium",45],["American Foxhound","USA",30],["English Foxhound","UK",32],["Harrier","UK",24],["Otterhound","UK",45],["Black and Tan Coonhound","USA",35],["Bluetick Coonhound","USA",30],["Treeing Walker Coonhound","USA",28],["Redbone Coonhound","USA",28],["Plott Hound","USA",25],["Petit Basset Griffon Vendéen","France",16],["Basset Bleu de Gascogne","France",17],["Basset Fauve de Bretagne","France",17],["Dalmatian","Croatia",26],["Rhodesian Ridgeback","Southern Africa",36],["Long-Haired Dachshund","Germany",9],["Wire-Haired Dachshund","Germany",9],["Bavarian Mountain Hound","Germany",25],["Alpine Dachsbracke","Austria",17]]],["Sighthounds, primitive dogs",5,4,[["Greyhound","UK",30],["Whippet","UK",13],["Italian Greyhound","Italy",4.5],["Afghan Hound","Afghanistan",26],["Saluki","Middle East",22],["Borzoi","Russia",37],["Irish Wolfhound","Ireland",58],["Scottish Deerhound","UK",42],["Sloughi","Morocco",24],["Azawakh","Mali",20],["Spanish Galgo","Spain",26],["Pharaoh Hound","Malta",22],["Ibizan Hound","Spain",23],["Cirneco dell'Etna","Italy",11],["Portuguese Podengo","Portugal",6],["Basenji","Congo",10],["Canaan Dog","Israel",20],["Polish Greyhound","Poland",33],["Xoloitzcuintle","Mexico",15],["Peruvian Hairless","Peru",15]]],["Retrievers, spaniels, setters",5,4,[["Labrador Retriever","Canada",31],["Flat-Coated Retriever","UK",30],["Curly-Coated Retriever","UK",33],["Chesapeake Bay Retriever","USA",32],["Nova Scotia Duck Tolling Retriever","Canada",20],["English Cocker Spaniel","UK",13],["American Cocker Spaniel","USA",11],["English Springer Spaniel","UK",21],["Welsh Springer Spaniel","UK",18],["Clumber Spaniel","UK",30],["Field Spaniel","UK",20],["Sussex Spaniel","UK",18],["Boykin Spaniel","USA",15],["Brittany","France",16],["English Setter","UK",28],["Irish Setter","Ireland",29],["Gordon Setter","UK",28],["Irish Red and White Setter","Ireland",27],["English Pointer","UK",26],["German Shorthaired Pointer","Germany",28]]],["Pointers, small companions",5,4,[["German Wirehaired Pointer","Germany",30],["Weimaraner","Germany",32],["Vizsla","Hungary",24],["Wirehaired Vizsla","Hungary",25],["Bracco Italiano","Italy",33],["Spinone Italiano","Italy",33],["Wirehaired Pointing Griffon","Netherlands",26],["Small Munsterlander","Germany",21],["Large Munsterlander","Germany",30],["Kooikerhondje","Netherlands",10],["Stabyhoun","Netherlands",21],["Portuguese Pointer","Portugal",22],["Cavalier King Charles Spaniel","UK",7],["King Charles Spaniel","UK",5],["Papillon","France",4],["Phalène","France",4],["Chihuahua","Mexico",2],["Long-Haired Chihuahua","Mexico",2],["Brussels Griffon","Belgium",4.5],["Russian Toy","Russia",2.5]]],["Herding dogs, part two, and mountain guardians",8,5,[["Croatian Sheepdog","Croatia",17],["Berger Picard","France",27],["Smooth-Faced Pyrenean Shepherd","France",12],["Romanian Carpathian Shepherd","Romania",45],["Romanian Mioritic Shepherd","Romania",55],["South Russian Ovcharka","Russia",50],["Slovak Cuvac","Slovakia",38],["Majorca Shepherd","Spain",38],["Saarloos Wolfdog","Netherlands",40],["Bouvier des Ardennes","Belgium",25],["Belgian Laekenois","Belgium",27],["Austrian Pinscher","Austria",16],["Danish-Swedish Farmdog","Denmark",9],["Dutch Smoushond","Netherlands",10],["Broholmer","Denmark",60],["Cão Fila de São Miguel","Portugal",33],["Ca de Bou","Spain",35],["Cimarrón Uruguayo","Uruguay",38],["Tornjak","Bosnia",45],["Aidi","Morocco",24],["Castro Laboreiro Dog","Portugal",33],["Rafeiro do Alentejo","Portugal",50],["Bucovina Shepherd","Romania",70],["Karst Shepherd","Slovenia",35],["Pyrenean Mastiff","Spain",85],["Spanish Mastiff","Spain",80],["Karaman","North Macedonia",50],["Romanian Raven Shepherd","Romania",60],["Transmontano Mastiff","Portugal",58],["Bohemian Shepherd","Czechia",21],["Lancashire Heeler","UK",7],["Stumpy Tail Cattle Dog","Australia",19],["Continental Bulldog","Switzerland",25],["Campeiro Bulldog","Brazil",40],["Akbash","Türkiye",50],["Boerboel","Southern Africa",75],["American Bulldog","USA",45],["Alano Español","Spain",38],["Armenian Gampr","Armenia",60],["English Shepherd","USA",23]]],["European scent hounds",8,5,[["Billy","France",30],["French Tricolour Hound","France",34],["French White and Black Hound","France",33],["French White and Orange Hound","France",33],["Gascon Saintongeois","France",33],["Grand Griffon Vendéen","France",32],["Great Anglo-French Tricolour Hound","France",35],["Great Anglo-French White and Orange Hound","France",35],["Great Anglo-French White and Black Hound","France",35],["Grand Bleu de Gascogne","France",35],["Poitevin","France",30],["Ariégeois","France",26],["Artois Hound","France",28],["Beagle-Harrier","France",20],["Griffon Bleu de Gascogne","France",18],["Briquet Griffon Vendéen","France",23],["Griffon Fauve de Bretagne","France",20],["Griffon Nivernais","France",24],["Medium Anglo-French Hound","France",24],["Porcelaine","France",26],["Petit Bleu de Gascogne","France",20],["Grand Basset Griffon Vendéen","France",19],["Basset Artésien Normand","France",17],["Finnish Hound","Finland",23],["Halden Hound","Norway",23],["Hygen Hound","Norway",22],["Dunker","Norway",20],["Hamiltonstövare","Sweden",25],["Schillerstövare","Sweden",21],["Smålandsstövare","Sweden",17],["Drever","Sweden",15],["Estonian Hound","Estonia",15],["Swiss Hound","Switzerland",18],["Small Swiss Hound","Switzerland",13],["Hellenic Hound","Greece",18],["Spanish Hound","Spain",23],["Colombian Fino Hound","Colombia",20],["Rastreador Brasileiro","Brazil",24],["German Hound","Germany",18],["Westphalian Dachsbracke","Germany",16]]],["Eastern European hounds, pointing dogs",8,5,[["Ogar Polski","Poland",30],["Gonczy Polski","Poland",25],["Austrian Black and Tan Hound","Austria",19],["Styrian Hound","Austria",17],["Tyrolean Hound","Austria",19],["Bosnian Barak","Bosnia",20],["Istrian Shorthaired Hound","Croatia",18],["Istrian Wirehaired Hound","Croatia",20],["Posavac Hound","Croatia",20],["Transylvanian Hound","Hungary",28],["Wirehaired Segugio Italiano","Italy",23],["Shorthaired Segugio Italiano","Italy",22],["Montenegrin Mountain Hound","Montenegro",23],["Serbian Hound","Serbia",21],["Serbian Tricolour Hound","Serbia",22],["Slovensky Kopov","Slovakia",18],["Hanoverian Hound","Germany",35],["Apennine Hound","Italy",11],["Tatra Hound","Poland",22],["Segugio Maremmano","Italy",18],["Old Danish Pointer","Denmark",30],["Braque de l'Ariège","France",28],["Braque d'Auvergne","France",27],["Braque du Bourbonnais","France",20],["Braque Français Gascogne","France",28],["Braque Français Pyrénées","France",21],["Braque Saint-Germain","France",23],["German Roughhaired Pointer","Germany",28],["Pudelpointer","Germany",26],["Slovakian Wirehaired Pointer","Slovakia",30],["Burgos Pointer","Spain",28],["Blue Picardy Spaniel","France",20],["French Spaniel","France",25],["Picardy Spaniel","France",22],["Pont-Audemer Spaniel","France",21],["German Longhaired Pointer","Germany",30],["Drentse Patrijshond","Netherlands",25],["Český Fousek","Czechia",28],["German Spaniel","Germany",21],["Wetterhoun","Netherlands",25]]],["Laikas, small dogs, native dogs",8,5,[["Black Norwegian Elkhound","Norway",20],["East Siberian Laika","Russia",21],["Russo-European Laika","Russia",22],["West Siberian Laika","Russia",20],["Jämthund","Sweden",30],["Norrbottenspets","Sweden",12],["Lapponian Herder","Finland",24],["Swedish Lapphund","Sweden",20],["Volpino Italiano","Italy",4],["Thai Bangkaew","Thailand",20],["Podenco Canario","Spain",22],["Yakutian Laika","Russia",22],["Kintamani","Indonesia",15],["Andalusian Terrier","Spain",8],["Valencian Terrier","Spain",7],["Prague Ratter","Czechia",2.6],["Belgian Griffon","Belgium",5],["Petit Brabançon","Belgium",5],["Kromfohrländer","Germany",12],["Miniature Poodle","France",6],["Magyar Agár","Hungary",27],["Kazakh Tazy","Kazakhstan",22],["American Eskimo Dog","USA",9],["Alaskan Klee Kai","USA",7],["Bankhar","Mongolia",50],["Bolonka Tsvetnaya","Russia",4],["Toy Fox Terrier","USA",3],["Indian Pariah Dog","India",22],["Silken Windhound","USA",19],["Carolina Dog","USA",20],["Catahoula Leopard Dog","USA",30],["Black Mouth Cur","USA",30],["Chinook","USA",30],["New Zealand Huntaway","New Zealand",32],["Bulgae","Korea",22],["Jeju Dog","Korea",14],["Osu Dog","Korea",32],["New Guinea Singing Dog","New Guinea",11]]],["Korea and East Asia",5,4,[["Korean Shorthair","Korea",4.5],["Korean Bobtail","Korea",4],["Japanese Bobtail","Japan",3.5],["Dragon Li","China",5],["Jianzhou Cat","China",4.5],["Siamese","Thailand",4],["Thai","Thailand",4.5],["Korat","Thailand",3.8],["Khao Manee","Thailand",4],["Suphalak","Thailand",4],["Konja","Thailand",3.5],["Thai Lilac","Thailand",4],["Sam Sawet","Thailand",4],["Mekong Bobtail","Thailand, Russia",4],["Birman","Myanmar, France",4.5],["Burmese","Myanmar",4.5],["Singapura","Singapore",2.7],["Raas","Indonesia",5],["Ceylon","Sri Lanka",4]],"cat"],["Short hair",5,6,[["American Shorthair","USA",5],["British Shorthair","UK",5.5],["European Shorthair","Europe",5],["Brazilian Shorthair","Brazil",5],["Exotic Shorthair","USA",5],["Scottish Fold","UK",4.5],["Scottish Straight","UK",4.5],["Foldex","Canada",4.5],["Chartreux","France",5.5],["Russian Blue","Russia",4.5],["Russian White","Australia",4.5],["Russian Black","Australia",4.5],["Russian Tabby","Australia",4.5],["Bombay","USA",4.5],["Burmilla","UK",4.5],["Asian Smoke","UK",4.5],["Asian Tabby","UK",4.5],["Havana Brown","UK",4],["Suffolk","UK",4],["Snowshoe","USA",4.5],["Tonkinese","Canada, USA",4],["Isle of Man Shorthair","Isle of Man",5],["Ojos Azules","USA",4.5],["Aphrodite Giant","Cyprus",6.5],["Arabian Mau","Arabian Peninsula",5],["Australian Mist","Australia",4.5]],"cat"],["Long hair",5,5,[["Persian","Iran",4.5],["Chinchilla Persian","UK",4.5],["Himalayan","USA",4.5],["Maine Coon","USA",7],["Norwegian Forest Cat","Norway",6],["Siberian","Russia",6],["Neva Masquerade","Russia",6],["Ragdoll","USA",6.5],["Ragamuffin","USA",6.5],["Turkish Angora","Türkiye",4],["Turkish Van","Türkiye, UK",5.5],["Van Cat","Türkiye",5],["Somali","USA",4],["Nebelung","USA",4.5],["British Longhair","UK",5.5],["Tiffanie","UK",4.5],["Aegean","Greece",4.5],["American Curl","USA",4],["Highland Fold","UK",4.5],["Highland Straight","UK",4.5],["Chantilly-Tiffany","USA",4.5],["York Chocolate","USA",5],["German Longhair","Germany",5],["Isle of Man Longhair","Isle of Man",5]],"cat"],["Slender orientals",5,2,[["Colourpoint Shorthair","UK, USA",4],["Oriental Shorthair","UK",4],["Oriental Longhair","UK",4],["Oriental Bicolour","USA, UK",4],["Foreign White","UK",4],["Balinese","USA",4],["Javanese","USA",4],["Abyssinian","Ethiopia",4]],"cat"],["Curly and hairless cats",5,4,[["Cornish Rex","UK",3.5],["Devon Rex","UK",3.5],["Selkirk Rex","USA",5],["LaPerm","USA",4],["German Rex","Germany",4],["American Wirehair","USA",4.5],["Tennessee Rex","USA",4.5],["Ural Rex","Russia",4.5],["Sphynx","Canada",4],["Donskoy","Russia",4],["Peterbald","Russia",4],["Ukrainian Levkoy","Ukraine",4],["Lykoi","USA",3.8],["Elf Cat","USA",4],["Dwelf","USA",2.7],["Bambino","USA",3],["Minskin","USA",2.7]],"cat"],["Short tails and short legs",5,3,[["Manx","Isle of Man",5],["Cymric","Canada",5],["Kurilian Bobtail","Russia",5],["American Bobtail","USA",5.5],["Pixiebob","USA",5.5],["Karelian Bobtail","Russia",4.5],["Toybob","Russia",2],["Munchkin","USA",3.5],["Minuet","USA",3.5],["Kinkalow","USA",3],["Lambkin","USA",3],["Skookum","USA",3],["Genetta","USA",3.5]],"cat"],["Wild-looking coats",5,3,[["Bengal","USA",5.5],["Savannah","USA",7],["Chausie","USA",7],["Toyger","USA",5],["Egyptian Mau","Egypt",4.5],["Ocicat","USA",5],["Serengeti","USA",5],["Sokoke","Kenya",4],["California Spangled","USA",5],["Kanaani","Israel",5],["Highlander","USA",7]],"cat"],["Korean Shorthair coats",5,2,[["Ginger Korean Shorthair","Korea",4.5],["Tuxedo Korean Shorthair","Korea",4.5],["Calico Korean Shorthair","Korea",4.5],["Tortoiseshell Korean Shorthair","Korea",4.5],["Cow-patched Korean Shorthair","Korea",4.5],["All-black Korean Shorthair","Korea",4.5],["Grey Korean Shorthair","Korea",4.5],["White Korean Shorthair","Korea",4.5],["Dilute Calico Korean Shorthair","Korea",4.5]],"cat"],["Small parrots",5,3,[["Budgie","Australia",0.035],["English Budgie","UK",0.06],["Cockatiel","Australia",0.09],["Peach-Faced Lovebird","Namibia",0.055],["Fischer's Lovebird","Tanzania",0.05],["Yellow-Collared Lovebird","Tanzania",0.05],["Black-Cheeked Lovebird","Zambia",0.04],["Grey-Headed Lovebird","Madagascar",0.03],["Lilian's Lovebird","Malawi",0.035],["Pacific Parrotlet","Ecuador",0.03],["Green-Rumped Parrotlet","Brazil",0.025],["Lineolated Parakeet","Central America",0.05],["Quaker Parrot","Argentina",0.1],["Canary-winged Parakeet","Brazil",0.07],["Grey-cheeked Parakeet","Ecuador",0.06]],"bird"],["Conures",5,3,[["Green-Cheeked Conure","Bolivia",0.065],["Sun Conure","Guyana",0.11],["Jenday Conure","Brazil",0.12],["Nanday Conure","Paraguay",0.14],["Blue-crowned Conure","Argentina",0.17],["Patagonian Conure","Argentina",0.27],["Crimson-bellied Conure","Brazil",0.09],["Peach-fronted Conure","Brazil",0.085],["Cherry-headed Conure","Ecuador",0.18],["Mitred Conure","Peru",0.2],["Golden Conure","Brazil",0.25],["Maroon-bellied Conure","Brazil",0.075],["Brown-throated Conure","Venezuela",0.09]],"bird"],["Long tails and Australian parrots",5,5,[["Ring-Necked Parakeet","India",0.12],["Alexandrine Parakeet","India",0.25],["Plum-Headed Parakeet","India",0.07],["Red-Breasted Parakeet","Southeast Asia",0.15],["Derbyan Parakeet","China",0.3],["Bourke's Parakeet","Australia",0.045],["Scarlet-chested Parrot","Australia",0.04],["Turquoise Parrot","Australia",0.04],["Red-rumped Parrot","Australia",0.065],["Eastern Rosella","Australia",0.11],["Crimson Rosella","Australia",0.13],["Western Rosella","Australia",0.065],["Golden-mantled Rosella","Australia",0.11],["Pale-headed Rosella","Australia",0.11],["Princess Parrot","Australia",0.11],["Superb Parrot","Australia",0.14],["Regent Parrot","Australia",0.17],["Red-winged Parrot","Australia",0.14],["Hooded Parrot","Australia",0.055],["Elegant Parrot","Australia",0.045],["Port Lincoln Ringneck","Australia",0.15],["Australian King Parrot","Australia",0.23],["Kakariki","New Zealand",0.07]],"bird"],["Medium parrots",5,4,[["Congo African Grey","DR Congo",0.45],["Timneh African Grey","Liberia",0.32],["Male Eclectus","New Guinea",0.43],["Female Eclectus","New Guinea",0.43],["Black-Headed Caique","Brazil",0.15],["White-Bellied Caique","Brazil",0.16],["Senegal Parrot","Senegal",0.13],["Meyer's Parrot","East Africa",0.11],["Red-bellied Parrot","Ethiopia",0.13],["Jardine's Parrot","Cameroon",0.2],["Brown-headed Parrot","Mozambique",0.12],["Blue-Headed Pionus","Brazil",0.25],["Maximilian's Pionus","Brazil",0.26],["White-Crowned Pionus","Mexico",0.22],["Bronze-Winged Pionus","Colombia",0.2],["Dusky Pionus","Guyana",0.2],["Hawk-headed Parrot","Brazil",0.25]],"bird"],["Amazon parrots",5,2,[["Blue-fronted Amazon","Brazil",0.4],["Yellow-headed Amazon","Mexico",0.45],["Yellow-naped Amazon","Honduras",0.5],["Orange-winged Amazon","Brazil",0.36],["White-fronted Amazon","Mexico",0.22],["Mealy Amazon","Brazil",0.6],["Lilac-crowned Amazon","Mexico",0.31],["Red-lored Amazon","Mexico",0.35],["Green-cheeked Amazon","Mexico",0.32]],"bird"],["Macaws and cockatoos",5,4,[["Blue-and-gold Macaw","Brazil",1],["Green-winged Macaw","Brazil",1.2],["Scarlet Macaw","Brazil",1],["Hyacinth Macaw","Brazil",1.4],["Military Macaw","Mexico",0.95],["Hahn's Macaw","Brazil",0.16],["Severe Macaw","Brazil",0.36],["Yellow-collared Macaw","Bolivia",0.25],["Blue-throated Macaw","Bolivia",0.75],["Sulphur-Crested Cockatoo","Australia",0.8],["Citron-Crested Cockatoo","Indonesia",0.35],["Umbrella Cockatoo","Indonesia",0.6],["Moluccan Cockatoo","Indonesia",0.85],["Goffin's Cockatoo","Indonesia",0.3],["Galah","Australia",0.33],["Little Corella","Australia",0.5],["Long-Billed Corella","Australia",0.57],["Major Mitchell's Cockatoo","Australia",0.4],["Palm Cockatoo","New Guinea",0.95]],"bird"],["Lories",5,2,[["Rainbow Lorikeet","Australia",0.13],["Red Lory","Indonesia",0.17],["Black-capped Lory","New Guinea",0.23],["Chattering Lory","Indonesia",0.2],["Dusky Lory","New Guinea",0.16],["Goldie's Lorikeet","New Guinea",0.055]],"bird"],["Canaries",5,3,[["Border Canary","UK",0.02],["Fife Canary","UK",0.012],["Gloster Canary","UK",0.018],["Yorkshire Canary","UK",0.026],["Norwich Canary","UK",0.027],["Lizard Canary","UK",0.02],["Scotch Fancy Canary","UK",0.022],["Crested Canary","UK",0.026],["Irish Fancy Canary","Ireland",0.015],["Parisian Frill Canary","France",0.03],["Harz Roller Canary","Germany",0.018],["Red Factor Canary","Germany",0.02],["Waterslager Canary","Belgium",0.02],["Timbrado Canary","Spain",0.018],["Mosaic Canary","Italy",0.02]],"bird"],["Finches and small birds",5,8,[["Bengalese Finch","Japan",0.014],["Java Sparrow","Indonesia",0.025],["White Java Sparrow","Japan",0.025],["Zebra Finch","Australia",0.012],["Gouldian Finch","Australia",0.016],["Owl Finch","Australia",0.011],["Star Finch","Australia",0.011],["Long-tailed Finch","Australia",0.015],["Masked Finch","Australia",0.013],["Diamond Firetail","Australia",0.017],["Crimson Finch","Australia",0.015],["Plum-headed Finch","Australia",0.01],["Blue-faced Parrotfinch","Australia",0.015],["Red-headed Parrotfinch","New Caledonia",0.012],["Red-cheeked Cordon-bleu","Senegal",0.01],["Blue-capped Cordon-bleu","Tanzania",0.01],["Purple Grenadier","Kenya",0.013],["Strawberry Finch","India",0.009],["Orange-cheeked Waxbill","Senegal",0.008],["Lavender Waxbill","Senegal",0.009],["Golden-breasted Waxbill","South Africa",0.008],["Common Waxbill","South Africa",0.009],["Cut-throat Finch","Senegal",0.018],["Scaly-breasted Munia","India",0.013],["Chestnut Munia","India",0.012],["White-headed Munia","Indonesia",0.012],["Bronze Mannikin","South Africa",0.009],["Saffron Finch","Brazil",0.02],["Cuban Grassquit","Cuba",0.008],["European Goldfinch","Europe",0.016],["Eurasian Siskin","Europe, East Asia",0.013],["European Greenfinch","Europe",0.028],["Red Siskin","Venezuela",0.01],["Bullfinch","Europe, East Asia",0.025],["House Finch","Mexico",0.021],["Red-Billed Leiothrix","China",0.022],["White-Rumped Shama","India",0.03]],"bird"],["Doves and pigeons",5,2,[["Diamond Dove","Australia",0.035],["Ringneck Dove","Africa",0.15],["Fantail Pigeon","India",0.35],["Jacobin Pigeon","India",0.35],["Homing Pigeon","Belgium",0.45],["Pouter Pigeon","UK",0.5],["Tumbler Pigeon","UK",0.28],["King Pigeon","USA",0.9]],"bird"],["Chickens and quail",5,4,[["Korean Native Chicken","Korea",2.5],["Yeonsan Ogye","Korea",1.8],["Silkie","China",1.5],["Cochin Bantam","China",0.9],["Chabo","Japan",0.7],["Sebright","UK",0.6],["Polish Chicken","Netherlands",2.2],["Brahma","USA",4.5],["Leghorn","Italy",2.2],["Orpington","UK",4],["Serama","Malaysia",0.4],["Araucana","Chile",2.2],["Japanese Quail","Japan",0.12],["Button Quail","China",0.04],["Bobwhite Quail","USA",0.17],["Golden Pheasant","China",0.65]],"bird"],["Ducks and other birds",5,2,[["Call Duck","Netherlands",0.6],["Pekin Duck","China",3.8],["Indian Runner Duck","Indonesia",2],["Mandarin Duck","East Asia",0.55],["Embden Goose","Germany",9],["Indian Peafowl","India",5],["Hill Myna","India",0.2],["Common Myna","India",0.11],["Toco Toucan","Brazil",0.6],["Barn Owl","UK",0.35]],"bird"],["Very small rabbits",5,2,[["Netherland Dwarf","Netherlands",0.9],["Britannia Petite","UK",1],["Polish Rabbit","UK",1.3],["Dwarf Hotot","Germany",1.2],["Jersey Wooly","USA",1.4],["Lionhead Rabbit","Belgium",1.5],["Teddy Dwarf","Germany",1.2],["Mini Satin","USA",1.8],["Mini Rex","USA",1.8],["Miniature Papillon","UK",1.5]],"rabbit"],["Droopy ears",5,4,[["Holland Lop","Netherlands",1.7],["Mini Lop","Germany",2.5],["Dwarf Lop","Netherlands",2.2],["American Fuzzy Lop","USA",1.7],["Cashmere Lop","UK",2.2],["Mini Cashmere Lop","UK",1.6],["Mini Lion Lop","UK",1.6],["Teddy Lop","Germany",1.6],["Velveteen Lop","USA",2.6],["Plush Lop","Australia",2.5],["Mini Plush Lop","Australia",1.8],["Canadian Plush Lop","Canada",2.3],["English Lop","UK",4.8],["French Lop","France",4.5],["German Lop","Germany",3.2],["Meissner Lop","Germany",5]],"rabbit"],["Long and unusual fur",5,3,[["English Angora","Türkiye, UK",2.9],["French Angora","France",4.1],["German Angora","Germany",4],["Giant Angora","USA",4.5],["Satin Angora","Canada",3.6],["Swiss Fox","Switzerland",2.9],["Silver Fox","USA",4.8],["Jamora","Germany",2.1],["Rex","France",3.7],["Astrex","UK",3.2],["Opossum","Switzerland",3.2],["Dalmatian Rex","Germany",3.2],["Harlequin Rex","France",3.2],["Satin","USA",4.4]],"rabbit"],["Silvered and shaded fur",5,5,[["Champagne d'Argent","France",4.8],["Crème d'Argent","France",4.3],["Argente Bleu","France",2.7],["Argente Brun","UK",2.7],["Argente Noir","France",2.7],["Argente Clair","France",2.7],["Argente St Hubert","France",2.7],["Silver Rabbit","UK",2.5],["Giant Silver","France",4.8],["Trønder","Norway",5],["Swedish Fur","Sweden",3.4],["Silver Marten","USA",3.6],["Big Silver Marten","Croatia",4.5],["Tan Rabbit","UK",2.3],["Smoke Pearl","UK",2.7],["Giant Smoke Pearl","Germany",4.5],["Siamese Sable","UK",2.7],["American Sable","USA",3.9],["Armenian Marder","Armenia",4.2],["Thuringer","Germany",4.1],["Sallander","Netherlands",3.2],["Schwarzgrannen","Germany",2.6]],"rabbit"],["Patterned rabbits",5,5,[["Dutch Rabbit","UK",2.1],["Tricolour Dutch","UK",2],["Himalayan Rabbit","China",1.8],["English Spot","UK",2.9],["Tricolour English","UK",3.2],["Checkered Giant","Germany",5.5],["Giant Papillon","France",6],["Rhinelander","Germany",4.3],["Harlequin Rabbit","France",3.4],["Blanc de Hotot","France",4.3],["Mecklenburg Piebald","Germany",5],["Rhön Rabbit","Germany",2.9],["Czech Spot","Czechia",3.2],["Gotland Rabbit","Sweden",3.5],["Mellerud Rabbit","Sweden",3.2],["Güzelçamlı","Türkiye",2.9],["Zemmouri","Morocco",2.4],["Liptov Bald-spotted Rabbit","Slovakia",4.1],["Brazilian Rabbit","Brazil",4.1],["Criollo Rabbit","Mexico",1.6],["Californian","USA",4.2],["Nitra Rabbit","Slovakia",4.5],["Czech Solver","Czechia",3.8],["Czech Frosty","Czechia",4.5]],"rabbit"],["Very large rabbits",5,3,[["Flemish Giant","Belgium",7.5],["Continental Giant","Europe",7.5],["British Giant","UK",6.5],["Spanish Giant","Spain",6.2],["Hungarian Giant","Hungary",6],["Giant Chinchilla","USA",5.9],["Altex","USA",5.9],["Blanc de Bouscat","France",6],["Blue of Ham","Belgium",5.2],["Giant Havana","Sweden",4.8],["Giant Marburger","Denmark",4.8],["Japanese White","Japan",6.5]],"rabbit"],["White Rabbit",5,3,[["New Zealand White","USA",4.8],["Florida White","USA",2.3],["Hulstlander","Netherlands",2.3],["White Vienna","Austria",4.4],["Blanc de Termonde","Belgium",4.8],["Popielno White","Poland",4.5],["Pannon White","Hungary",3.4],["Czech White","Czechia",4.5],["Giza White","Egypt",3],["Baladi White","Egypt",1.9],["Bauscat","Egypt",3.6]],"rabbit"],["Brown and red",5,6,[["Havana","Netherlands",2.6],["New Zealand Red","USA",4.5],["Palomino","USA",4.4],["Cinnamon Rabbit","USA",4.6],["Fauve de Bourgogne","France",4.1],["Thrianta","Netherlands",2.7],["Sachsengold","Germany",3],["Belgian Hare","Belgium",3.9],["Swedish Hare","Sweden",2.3],["Deilenaar","Netherlands",2.9],["Golden Glavcot","UK",2.5],["Sussex Rabbit","UK",3.4],["Wheaten Rabbit","UK",2.8],["Wheaten Lynx","UK",2.8],["Beige Rabbit","UK",2.6],["Siberian Rabbit","UK",2.7],["Isabella Rabbit","Sweden",3.5],["Orange Rabbit","Sweden",2.9],["Brown Chestnut of Lorraine","France",2.2],["Czech Red","Czechia",2],["Baladi Red","Egypt",2.8],["Moshtohor","Egypt",3.2],["Cuban Brown","Cuba",4.8],["Phendula","South Africa",4.6],["San Juan","USA",1.8],["Stone Rabbit","Belgium",2.8],["Tadla","Morocco",2],["Kabyle","Algeria",2.5]],"rabbit"],["Black, blue, grey",5,5,[["Alaska Rabbit","Germany",3.6],["American Rabbit","USA",4.8],["Beveren","Belgium",4.5],["Pointed Beveren","Belgium",3.2],["Blue Vienna","Austria",4.4],["Lilac Rabbit","UK",2.9],["Marburger Feh","Germany",2.6],["Perlfee","UK",2.9],["Squirrel Rabbit","UK",2.7],["Lux","Germany",2.9],["Halle Pearl Grey","Belgium",2.9],["Gouwenaar","Netherlands",2.9],["Blue of Sint-Niklaas","Belgium",3.9],["Bourbonnais Grey","France",4.1],["Carmagnola Grey","Italy",4],["Slovenian Rabbit","Slovenia",4],["American Chinchilla","USA",4.8],["Standard Chinchilla","France",2.8],["Enderby Island","New Zealand",1.6],["Baladi Black","Egypt",2.7],["Gabali","Egypt",2.9]],"rabbit"],["Hamsters",5,2,[["Golden Hamster","Syria",0.13],["Long-Haired Golden Hamster","Syria",0.13],["Winter White Hamster","Siberia",0.04],["Pearl Hamster","Siberia",0.04],["Campbell's Hamster","Mongolia",0.04],["Roborovski Hamster","Mongolia",0.022],["Chinese Hamster","China",0.04]],"small"],["Mice, rats and gerbils",5,2,[["Mongolian Gerbil","Mongolia",0.07],["Fat-Tailed Gerbil","Egypt",0.05],["Fancy Mouse","UK",0.03],["Fancy Rat","UK",0.4],["Dumbo Rat","USA",0.4],["African Dormouse","Africa",0.03]],"small"],["Degus and chinchillas",5,1,[["Degu","Chile",0.25],["Chinchilla","Chile",0.55],["White Chinchilla","Chile",0.55]],"small"],["Guinea pigs",5,2,[["American Guinea Pig","Peru",1],["Abyssinian Guinea Pig","Peru",1],["Peruvian Guinea Pig","Peru",1],["Sheltie Guinea Pig","UK",1],["Texel Guinea Pig","UK",1],["Teddy Guinea Pig","USA",1],["Crested Guinea Pig","USA",1],["Skinny Pig","Canada",0.9]],"small"],["Hedgehogs, ferrets and other small animals",5,2,[["African Pygmy Hedgehog","Africa",0.4],["Cinnamon Hedgehog","Africa",0.4],["Sugar Glider","Australia",0.12],["Sable Ferret","Europe",1.2],["Albino Ferret","Europe",1.2],["Chipmunk","Korea",0.09],["Richardson's Ground Squirrel","Canada",0.35]],"small"],["Geckos",5,4,[["Leopard Gecko","Pakistan",0.06],["Albino Leopard Gecko","Pakistan",0.06],["Crested Gecko","New Caledonia",0.045],["Fat-tailed Gecko","West Africa",0.06],["Gargoyle Gecko","New Caledonia",0.06],["Chahoua Gecko","New Caledonia",0.06],["Leachianus Gecko","New Caledonia",0.25],["Tokay Gecko","Southeast Asia",0.2],["Satanic Leaf-Tailed Gecko","Madagascar",0.015],["Frog-eyed Gecko","Central Asia",0.04],["Viper Gecko","India",0.008],["Chinese Cave Gecko","China",0.04],["Helmeted Gecko","Morocco",0.015],["Golden Gecko","Vietnam",0.06],["Flying Gecko","Southeast Asia",0.02],["Yellow-Headed Gecko","Tanzania",0.005],["Mourning Gecko","Pacific islands",0.003]],"lizard"],["Day geckos and anoles",5,1,[["Giant Day Gecko","Madagascar",0.06],["Gold Dust Day Gecko","Madagascar",0.008],["Electric Blue Gecko","Tanzania",0.003],["Green Anole","USA",0.005],["Brown Anole","Cuba",0.006]],"lizard"],["Dragons and basilisks",5,2,[["Bearded Dragon","Australia",0.45],["Rankin's Dragon","Australia",0.12],["Frilled Lizard","Australia",0.6],["Chinese Water Dragon","China",0.5],["Australian Water Dragon","Australia",0.8],["Sailfin Dragon","Philippines",2],["Green Basilisk","Costa Rica",0.3]],"lizard"],["Chameleons",5,2,[["Veiled Chameleon","Yemen",0.15],["Panther Chameleon","Madagascar",0.16],["Jackson's Chameleon","Kenya",0.12],["Carpet Chameleon","Madagascar",0.04],["Four-horned Chameleon","Cameroon",0.05],["Pygmy Chameleon","Tanzania",0.005],["Meller's Chameleon","Tanzania",0.4]],"lizard"],["Iguanas and desert lizards",5,2,[["Green Iguana","Central America",4],["Rhinoceros Iguana","Hispaniola",7],["Desert Iguana","USA",0.07],["Chuckwalla","USA",0.3],["Uromastyx","North Africa",0.4],["Collared Lizard","USA",0.05],["Desert Horned Lizard","USA",0.04],["Blue Spiny Lizard","Mexico",0.08]],"lizard"],["Skinks and armoured lizards",5,2,[["Blue-Tongued Skink","Australia",0.5],["Shingleback Lizard","Australia",0.7],["Red-Eyed Crocodile Skink","New Guinea",0.04],["Fire Skink","West Africa",0.07],["Emerald Tree Skink","Indonesia",0.03],["Schneider's Skink","North Africa",0.08],["Monkey-Tailed Skink","Solomon Islands",0.8],["Armadillo Lizard","Southern Africa",0.03],["Sudan Plated Lizard","Africa",0.3]],"lizard"],["Grass lizards, tegus and monitors",5,2,[["Long-Tailed Grass Lizard","Southeast Asia",0.005],["Green Keel-Bellied Lizard","East Africa",0.01],["Jewelled Lizard","Spain",0.2],["Argentine Black and White Tegu","Argentina",4.5],["Red Tegu","Argentina",5],["Savannah Monitor","Africa",4],["Ackie Monitor","Australia",0.09],["Emerald Tree Monitor","New Guinea",0.3],["Water Monitor","Southeast Asia",15]],"lizard"],["Corn snakes and rat snakes",5,2,[["Corn Snake","USA",0.7],["Amelanistic Corn Snake","USA",0.7],["Anerythristic Corn Snake","USA",0.7],["Snow Corn Snake","USA",0.7],["Texas Rat Snake","USA",1.2],["Black Rat Snake","USA",1.3],["Yellow Rat Snake","USA",1.1],["Korean Rat Snake","Korea",1.2],["Beauty Snake","China",1.5],["Mandarin Rat Snake","China",0.5]],"snake"],["Kingsnakes and milk snakes",5,2,[["California Kingsnake","USA",0.8],["Mexican Black Kingsnake","Mexico",0.8],["Grey-banded Kingsnake","USA",0.5],["Florida Kingsnake","USA",1],["Ruthven's Kingsnake","Mexico",0.5],["Honduran Milk Snake","Honduras",0.9],["Pueblan Milk Snake","Mexico",0.5],["Sinaloan Milk Snake","Mexico",0.6]],"snake"],["Pythons",5,3,[["Ball Python","West Africa",1.6],["Banana Ball Python","West Africa",1.6],["Piebald Ball Python","West Africa",1.6],["Jungle Carpet Python","Australia",2.5],["Green Tree Python","New Guinea",1.3],["Blood Python","Indonesia",6],["Burmese Python","Myanmar",40],["Albino Burmese Python","Myanmar",40],["Reticulated Python","Southeast Asia",50],["Woma Python","Australia",3],["Children's Python","Australia",0.5],["Spotted Python","Australia",0.6],["White-lipped Python","New Guinea",3]],"snake"],["Boas",5,2,[["Boa Constrictor","South America",12],["Rosy Boa","USA",0.4],["Kenyan Sand Boa","Kenya",0.4],["Rainbow Boa","South America",2],["Brazilian Rainbow Boa","Brazil",2],["Emerald Tree Boa","Brazil",1.5],["Amazon Tree Boa","Brazil",0.7],["Dumeril's Boa","Madagascar",5],["Rubber Boa","USA",0.08]],"snake"],["Small snakes and others",5,2,[["Western Hognose Snake","USA",0.25],["Bullsnake","USA",2],["Garter Snake","USA",0.15],["Ribbon Snake","USA",0.06],["Rough Green Snake","USA",0.03],["African House Snake","Southern Africa",0.25],["African Egg-Eating Snake","Southern Africa",0.2]],"snake"],["Tortoises",5,3,[["Hermann's Tortoise","Greece",2.5],["Horsfield's Tortoise","Kazakhstan",1],["Greek Tortoise","Türkiye",2],["Sulcata Tortoise","Sahara",45],["Indian Star Tortoise","India",2.5],["Leopard Tortoise","Southern Africa",15],["Red-Footed Tortoise","Brazil",7],["Pancake Tortoise","Kenya",0.4],["Marginated Tortoise","Greece",4],["Egyptian Tortoise","Egypt",0.3],["Elongated Tortoise","Thailand",3],["Aldabra Giant Tortoise","Seychelles",200]],"turtle"],["Water turtles",5,3,[["Red-eared Slider","USA",2],["Yellow-bellied Slider","USA",2],["Reeves' Turtle","Korea",0.8],["Common Musk Turtle","USA",0.4],["Painted Turtle","USA",0.5],["Map Turtle","USA",1],["Eastern Box Turtle","USA",0.5],["Pig-Nosed Turtle","New Guinea",20],["Spotted Turtle","USA",0.25],["Diamondback Terrapin","USA",0.7],["Mata Mata","Brazil",12],["Softshell Turtle","Korea",1.5]],"turtle"],["Frogs that live in trees",5,2,[["White's Tree Frog","Australia",0.07],["Red-eyed Tree Frog","Costa Rica",0.01],["Japanese Tree Frog","Korea",0.005],["Amazon Milk Frog","Brazil",0.04],["American Green Tree Frog","USA",0.012],["Glass Frog","Ecuador",0.004],["Mossy Frog","Vietnam",0.03]],"amphibian"],["Frogs that live on land and in water",5,2,[["Pacman Frog","Argentina",0.3],["Tomato Frog","Madagascar",0.15],["Fire-Bellied Toad","Korea",0.012],["African Bullfrog","Southern Africa",1.2],["Budgett's Frog","Paraguay",0.2],["African Clawed Frog","Southern Africa",0.1]],"amphibian"],["Poison dart frogs",5,1,[["Blue Poison Dart Frog","Suriname",0.007],["Green and Black Poison Dart Frog","Costa Rica",0.006],["Yellow-banded Poison Dart Frog","Venezuela",0.004]],"amphibian"],["Salamanders and newts",5,2,[["Axolotl","Mexico",0.2],["Wild-Type Axolotl","Mexico",0.2],["Tiger Salamander","USA",0.12],["Fire Salamander","Germany",0.04],["Japanese Fire-bellied Newt","Japan",0.008],["Alpine Newt","Austria",0.005],["Crocodile Newt","China",0.02],["Marbled Newt","France",0.01]],"amphibian"],["Goldfish",5,3,[["Goldfish","China",0.2],["Comet Goldfish","USA",0.2],["Shubunkin","Japan",0.2],["Ryukin","Japan",0.25],["Oranda","Japan",0.3],["Ranchu","Japan",0.25],["Black Moor","China",0.15],["Pearlscale","China",0.15],["Fantail Goldfish","China",0.2],["Lionhead Goldfish","China",0.25],["Bubble Eye","China",0.12],["Butterfly Tail Goldfish","China",0.12]],"fish"],["Koi",5,1,[["Kohaku Koi","Japan",5],["Ogon Koi","Japan",5],["Showa Koi","Japan",5]],"fish"],["Bettas and gouramis",5,2,[["Halfmoon Betta","Thailand",0.004],["Crowntail Betta","Indonesia",0.004],["Plakat Betta","Thailand",0.004],["Koi Betta","Thailand",0.004],["Pearl Gourami","Malaysia",0.02],["Dwarf Gourami","India",0.005],["Honey Gourami","India",0.003]],"fish"],["Livebearers and ricefish",5,1,[["Guppy","Venezuela",0.001],["Platy","Mexico",0.003],["Swordtail","Mexico",0.006],["Sailfin Molly","USA",0.008],["Medaka","Japan",0.0005]],"fish"],["Tetras",5,2,[["Neon Tetra","Peru",0.0003],["Cardinal Tetra","Brazil",0.0005],["Rummy-nose Tetra","Brazil",0.0008],["Ember Tetra","Brazil",0.0002],["Black Neon Tetra","Brazil",0.0006],["Serpae Tetra","Paraguay",0.001],["Congo Tetra","Congo",0.006],["Lemon Tetra","Brazil",0.001],["Glowlight Tetra","Guyana",0.0006],["Silver Hatchetfish","Brazil",0.001]],"fish"],["Danios, barbs and rasboras",5,2,[["Zebra Danio","India",0.0006],["White Cloud Mountain Minnow","China",0.0005],["Celestial Pearl Danio","Myanmar",0.0002],["Cherry Barb","Sri Lanka",0.001],["Tiger Barb","Indonesia",0.004],["Denison Barb","India",0.015],["Harlequin Rasbora","Malaysia",0.0007]],"fish"],["Fish that live on the bottom",5,2,[["Corydoras","Brazil",0.004],["Panda Corydoras","Peru",0.002],["Otocinclus","Brazil",0.0005],["Bristlenose Pleco","Paraguay",0.02],["Clown Loach","Indonesia",0.1],["Kuhli Loach","Indonesia",0.002]],"fish"],["Cichlids and large tropical fish",5,2,[["Angelfish","Brazil",0.02],["Discus","Brazil",0.15],["Ram Cichlid","Venezuela",0.003],["Yellow Lab Cichlid","Malawi",0.03],["Frontosa","Lake Tanganyika",0.7],["Oscar","Peru",1],["Kribensis","Nigeria",0.01],["Boesemani Rainbowfish","Indonesia",0.01],["Peacock Gudgeon","New Guinea",0.001],["Asian Arowana","Indonesia",4]],"fish"],["Sea fish",5,1,[["Clownfish","Indonesia",0.015],["Blue Tang","Indonesia",0.3],["Yellow Tang","Hawaii",0.1]],"fish"],["Rhinoceros and stag beetles",5,2,[["Rhinoceros Beetle","Korea",0.01],["Hercules Beetle","Ecuador",0.035],["Atlas Beetle","Malaysia",0.02],["Giant Stag Beetle","Korea",0.012],["Saw Stag Beetle","Korea",0.005],["Flat Stag Beetle","Korea",0.008],["Golden Stag Beetle","Indonesia",0.004],["Flower Beetle","Korea",0.001]],"bug"],["Mantises and stick insects",5,1,[["Praying Mantis","Korea",0.005],["Orchid Mantis","Malaysia",0.004],["Giant Prickly Stick Insect","Australia",0.02],["Leaf Insect","Malaysia",0.01]],"bug"],["Spiders and scorpions",5,1,[["Chilean Rose Tarantula","Chile",0.03],["Mexican Red-knee Tarantula","Mexico",0.03],["Greenbottle Blue Tarantula","Venezuela",0.015],["Regal Jumping Spider","USA",0.0002],["Emperor Scorpion","Ghana",0.03]],"bug"],["Hermit crabs, shrimp and snails",5,1,[["Hermit Crab","Caribbean",0.05],["Cherry Shrimp","Taiwan",0.0002],["White Jade Snail","East Africa",0.1]],"bug"]]};
+globalThis.TEXTS={"data/world.json":{"rules":{"tile_m":1,"texel_per_m":16,"snap_m":0.5,"animal_voxel_per_m":48,"walk_width_m":1,"front":"r: 0=south(+z) 1=east(+x) 2=north(-z) 3=west(-x)","item":"[type, x, z, r, fromStage?, toStage?] x/z = footprint min corner, metres","door":"[h|v, x, z, length] h = wall along x, v = wall along z"},"catalog":{"bed":[1.5,2,"Bed"],"night":[0.5,0.5,"Bedside table"],"ward":[1.5,0.5,"Wardrobe"],"sofa":[2,1,"Sofa"],"lowt":[1,1,"Low table"],"tv":[1.5,0.5,"TV stand"],"rug":[2,1.5,"Rug",0],"lamp":[0.5,0.5,"Floor lamp"],"plant":[0.5,0.5,"Potted plant"],"book":[1.5,0.5,"Bookcase"],"kit":[2,0.5,"Sink unit"],"stove":[1,0.5,"Gas hob"],"fridge":[1,1,"Fridge"],"table":[1.5,1,"Dining table"],"chair":[0.5,0.5,"Chair"],"dogbed":[1,1,"Dog bed"],"bowls":[1,0.5,"Food bowls"],"toy":[1,0.5,"Toy box"],"tub":[2,1,"Bathtub"],"toilet":[0.5,0.5,"Toilet"],"sink":[1,0.5,"Washbasin"],"shoe":[1,0.5,"Shoe cabinet"],"seat":[2,0.5,"Window bench"],"desk":[1.5,1,"Desk"],"counter":[2,1,"Counter"],"bench":[2,0.5,"Waiting bench"],"pen":[2,2,"Kennel"],"mat":[2,2,"Play mat",0],"washer":[1,1,"Washing machine"],"sacks":[1,1,"Sacks of food"],"med":[1.5,0.5,"Medicine cabinet"],"boxes":[1,1,"Parcels"],"exam":[1.5,1,"Exam table"],"scale":[1,1,"Scales",0],"xray":[1,1,"X-ray"],"cage":[1.5,1,"Recovery cage"],"groom":[1,1,"Grooming table"],"dryer":[0.5,0.5,"Dryer"],"goods":[2,0.5,"Display shelf"],"gond":[2,1,"Centre display"],"freezer":[1.5,0.5,"Treat fridge"],"wbench":[2,1,"Workbench"],"saw":[1.5,1,"Saw bench"],"lumber":[2,0.5,"Timber"],"backdrop":[3,0.5,"Photo backdrop"],"softbox":[0.5,0.5,"Studio light"],"camera":[0.5,0.5,"Camera"],"stool":[0.5,0.5,"Round stool"],"drinks":[2,0.5,"Drinks fridge"],"chill":[2,0.5,"Lunchbox chiller"],"icebox":[1.5,1,"Ice cream freezer"],"eatbar":[2,0.5,"Window counter"],"coffee":[1,0.5,"Coffee machine"],"atm":[0.5,0.5,"Cash machine"],"bar":[2,1,"Coffee bar"],"cake":[1.5,0.5,"Cake display"],"ctable":[1,1,"Café table"],"leash":[1,0.5,"Lead hooks"],"kennel":[1.5,2,"Double kennel"],"trench":[2,0.5,"Floor drain",0],"board":[1.5,0.5,"Notice board"],"carrier":[1,1,"Pet carriers"],"surg":[2,1,"Operating table"],"lab":[2,0.5,"Lab bench"],"monitor":[0.5,0.5,"Patient monitor"],"dtub":[1.5,1,"Dog bath"],"dbox":[1,1,"Drying room"],"vanity":[1.5,0.5,"Dressing table"],"rackc":[2,0.5,"Clothes rail"],"print":[1.5,0.5,"Photo printer"],"frames":[2,0.5,"Wall of frames"],"tools":[2,0.5,"Tool wall"],"planer":[1.5,1,"Planer"],"dust":[1,1,"Dust extractor"],"band":[1,1,"Band saw"],"finish":[1.5,1,"Paint table"],"rackp":[1.5,0.5,"Drying rack"],"vent":[1,0.5,"Extractor fan"],"bins":[1.5,0.5,"Grain bins"],"jang":[1.5,0.5,"Bedding chest"],"ondol":[2,1.5,"Floor mattress",0],"mass":[1,1,"Massage chair"],"boiler":[1,0.5,"Boiler"],"shower":[1,1,"Shower"],"netp":[1.5,1,"Pile of nets"],"waders":[1,0.5,"Boot rack"],"fishbox":[1,1,"Fish crates"],"hscale":[0.5,0.5,"Dial scales"],"sdesk":[1,1,"School desk"],"black":[3,0.5,"Blackboard"],"podium":[1,0.5,"Teacher's desk"],"organ":[1.5,0.5,"Pump organ"],"lockers":[2,0.5,"Lockers"],"tank":[2,1,"Live fish tank"],"icest":[2,1,"Ice counter"],"cold":[2,1,"Cold store"],"icem":[1,1,"Ice machine"],"mail":[1.5,0.5,"Letterboxes"],"elev":[1.5,1.5,"Lift"],"stair":[1,2.5,"Stairs"],"oven":[1,1,"Bread oven"],"flower":[1,1,"Flower buckets"],"sew":[1,0.5,"Sewing machine"],"press":[1.5,0.5,"Ironing board"],"pound":[2.5,2,"Twin grain pounders"],"shaft":[1,2,"Waterwheel shaft"],"sieve":[0.5,0.5,"Sieves and baskets"],"cooler":[3,0.5,"Wall of drinks"],"hot":[1,0.5,"Hot water and microwave"],"hurdle":[1.5,0.5,"Hurdles"],"tunnel":[2.5,1,"Tunnel"],"pool":[1.5,1.5,"Ball pit"],"steps":[1,1,"Climbing steps"],"cctv":[1,0.5,"CCTV screens"],"wstair":[1,2.5,"Stairs up"],"well":[1,2.5,"Stairs down"]},"interiors":{"home":{"name":"Cottage","stages":3,"rooms":[[0,0,3,2.5,"Bathroom","tile:#a9ccd0",1],[0,2.5,8,4.5,"Living room","floor:#c08a56",1],[3,0,5,2.5,"Kitchen","floor:#c08a56",1],[8,0,5,4.5,"Bedroom","floor:#a9744a",2],[8,4.5,5,6.5,"Sunroom","floor:#d3a46c",3]],"open":[["h",3,2.5,5]],"doors":[["v",3,1,1],["h",5,7,1],["v",8,3,1,2],["v",8,6,1,3],["h",10,11,1,3]],"wall":"paper:#eadfc4","items":[["tub",0,0,0],["toilet",2.5,0,0],["sink",0,2,2],["fridge",3.5,0,0],["kit",4.5,0,0],["stove",6.5,0,0],["plant",7.5,0,0],["table",5,2.5,0],["chair",4.5,3,1],["chair",6.5,3,3],["bed",0,3,1,1,1],["night",0,2.5,1,1,1],["book",0,2.5,1,2],["plant",0,4,0,2],["sofa",0,5,1],["rug",2.5,4,0],["lowt",3,4,0],["dogbed",2,6,0],["bowls",3,6.5,2],["shoe",4,6.5,2],["tv",7.5,4.5,3],["bed",10,0,0,2],["ward",8,0,0,2],["night",9.5,0,0,2],["lamp",11.5,0,0,2],["dogbed",12,0,0,2],["desk",12,3,3,2],["chair",11.5,3.5,1,2],["rug",9.5,2,0,2],["seat",12.5,5,3,3],["lamp",12.5,4.5,0,3],["mat",9.5,6.5,0,3],["dogbed",8,8,0,3],["dogbed",8,9.5,0,3],["bowls",9,4.5,0,3],["toy",12.5,8,3,3],["plant",12.5,10.5,0,3],["plant",8,10.5,0,3]],"spot":["bori","sit",3.4,3.6]},"shelter":{"name":"Ongi Shelter","note":"Visitors and new arrivals have separate doors. Visitors meet the animals in the Bonding room, away from the kennels. Quarantine is across from the laundry, so it shares no wall with the kennels.","spot":["meok","sit",8.2,7.4],"rooms":[[0,0,8,5.5,"Kennel","tile:#c9d3cf"],[8,0,3,2.5,"Laundry","tile:#d9d3c2"],[11,0,3,2.5,"Quarantine","tile:#e3cfc4"],[8,2.5,6,3,"Staff corridor","tile:#c3cdc9"],[0,5.5,6,4.5,"Lobby","floor:#c99a62"],[6,5.5,4,4.5,"Bonding room","floor:#d3a46c"],[10,5.5,4,4.5,"Intake and check-up","tile:#cfdad2"]],"doors":[["h",2.5,10,1],["h",12,10,1],["v",6,7,1],["h",8.5,5.5,1],["h",11,5.5,1],["v",8,2.5,1],["h",9,2.5,1],["h",12,2.5,1],["v",14,4,1]],"wall":"plain:#dfe6cf","items":[["kennel",0,0,0],["kennel",1.5,0,0],["kennel",3,0,0],["kennel",4.5,0,0],["kennel",6,0,0],["kennel",0,3.5,2],["kennel",1.5,3.5,2],["kennel",3,3.5,2],["kennel",4.5,3.5,2],["kennel",6,3.5,2],["trench",1,2.5,0],["trench",3,2.5,0],["trench",5,2.5,0],["washer",8,0,0],["kit",9,0,0],["sacks",10,1,3],["cage",11,0,0],["cage",12.5,0,0],["sink",13.5,1,3],["leash",10,5,2],["counter",0,6,1],["board",1.5,5.5,0],["board",3,5.5,0],["lamp",5.5,5.5,0],["bench",4,9.5,2],["plant",0,9.5,0],["dogbed",6,5.5,0],["rug",7,6.5,0],["sofa",9,7,3],["toy",6,9.5,2],["lamp",9.5,9.5,0],["exam",12.5,5.5,0],["med",10,6.5,1],["scale",11,8,0],["desk",13,7,3],["carrier",10,9,1]]},"clinic":{"name":"Village vet's","note":"The back doors of the consulting rooms lead to the treatment room. Surgery and the ward are on either side of it, so nobody has to carry a sick animal through the waiting room.","spot":["kong","stand",6.8,6.9],"rooms":[[0,0,2,3,"Ward","tile:#bcd3cc"],[2,0,5,3,"Treatment room","tile:#b4cbd0"],[7,0,4,3,"Surgery","tile:#bcd6c4"],[0,3,3.5,2.5,"Consulting room 1","tile:#cfdad2"],[3.5,3,3.5,2.5,"Consulting room 2","tile:#d8dcc8"],[7,3,4,2.5,"X-ray and lab","tile:#a9b8c0"],[0,5.5,11,2.5,"Reception, waiting room","floor:#c99a62"]],"doors":[["h",5.5,8,1],["h",1,5.5,1],["h",4.5,5.5,1],["h",8,5.5,1],["h",2,3,1],["h",5,3,1],["v",2,1,1],["v",7,1,1]],"wall":"plain:#d8e8e2","items":[["cage",0,0,1],["cage",0,1.5,1],["med",2.5,0,0],["lab",4,0,0],["exam",3.5,1,0],["monitor",8,0,0],["surg",9,1.5,0],["med",9.5,0,0],["exam",0,3,1],["sink",2.5,5,2],["exam",3.5,3,1],["desk",6,4,3],["lab",7.5,3,0],["xray",10,3,0],["med",10.5,4,3],["counter",2,5.5,0],["bench",0,7.5,2],["bench",2.5,7.5,2],["plant",7,7.5,0],["bench",8,7.5,2],["scale",6.5,5.5,0],["plant",10.5,5.5,0]]},"bath":{"name":"Woof Woof Bathhouse","note":"Waiting pens, bathroom, drying room and grooming room, all in a row. If a wet one shakes next to a dry one, there's trouble. You can watch the grooming through the glass.","spot":["dubu","stand",6.3,2.5],"rooms":[[0,0,5,2.5,"Bathing room","tile:#a9cbd6"],[0,2.5,2.5,2.5,"Waiting pens","tile:#cbd6d0"],[2.5,2.5,2.5,2.5,"Drying room","tile:#dcd2c0"],[0,5,5,3,"Reception","floor:#c99a62"],[5,0,4,8,"Grooming room","tile:#d9dfe0"]],"doors":[["h",2,8,1],["h",1,5,1],["h",1,2.5,1],["h",3,2.5,1],["v",5,3.5,1],["v",5,6,1]],"glass":[["v",5,5,3]],"wall":"tile:#d5ecec","items":[["dtub",0,0,0],["dtub",1.5,0,0],["dtub",3.5,0,0],["trench",1.5,1,0],["cage",0,3,1],["dbox",2.5,4,0],["dryer",4.5,4.5,0],["dryer",2.5,3,0],["groom",7,1,0],["groom",7,3.5,0],["groom",7,6,0],["vanity",8.5,3,3],["sink",8.5,0,3],["bench",6,7.5,2],["counter",2.5,5,0],["bench",3,7.5,2],["goods",0,6,1]]},"wood":{"name":"Woodgrain Workshop","note":"Timber comes in through the east door. It's cut in the machine room, put together in the assembly room and painted in the paint room. The paint room has its own walls to keep the dust out.","spot":["bori","stand",3.5,6.8],"rooms":[[0,0,4,4,"Paint room","tile:#c9ccc2"],[4,0,8,4,"Machine room","stone:#b3ab9c"],[0,4,5,4,"Showroom and orders","floor:#d3a46c"],[5,4,7,4,"Assembly room","floor:#b98552"]],"doors":[["h",1.5,8,1],["h",9.5,8,1.5],["v",5,5.5,1],["h",9,4,1],["v",4,2,1],["h",2,4,1]],"wall":"plank:#d9b98a","items":[["vent",0,0,0],["goods",2,0,0],["finish",1,1,0],["rackp",0,3.5,2],["lumber",4.5,0,0],["lumber",6.5,0,0],["lumber",8.5,0,0],["saw",5.5,1.5,0],["planer",7.5,1.5,0],["dust",11,0,0],["band",11,2,0],["book",3,4,0],["shoe",0,4,0],["table",1,5.5,0],["chair",0.5,5.5,1],["chair",2.5,5.5,3],["bowls",3,7.5,2],["plant",4.5,7.5,0],["lumber",5,4,0],["tools",7,4,0],["wbench",6.5,5.5,0],["wbench",9,5.5,0],["boxes",11,7,0]]},"store":{"name":"Alley General Store","note":"The owner lives in a room with a heated floor behind the shop. Rice and beans are scooped out of wooden bins. From the till you can see both the shop door and the bedroom door.","spot":["kong","sit",5,6.6],"rooms":[[0,0,4,2.5,"Storeroom","stone:#b3ab9c"],[4,0,6,2.5,"Owner's room","paper:#e6cf9a"],[0,2.5,10,5.5,"Shop","floor:#c08a56"]],"doors":[["h",4.5,8,1],["h",1.5,2.5,1],["h",6,2.5,1]],"wall":"plank:#e4cf9f","items":[["boxes",0,0,0],["boxes",1,0,0],["sacks",3,0,0],["tv",4.5,0,0],["jang",8.5,0,0],["lowt",9,1,0],["ondol",7,1,0],["drinks",2.5,2.5,0],["freezer",7.5,2.5,0],["goods",0,3,1],["goods",0,5,1],["gond",2,4.5,0],["gond",5.5,4.5,0],["counter",9,5,3],["bins",0.5,7.5,2],["bins",2,7.5,2],["leash",9,7.5,2]]},"photo":{"name":"Cloud Photo Studio","note":"Look at the wall of frames, tidy your fur in the dressing room, then on to the studio. Photos are printed next door. This is where Black Dog has a first photo taken.","spot":["meok","sit",5.9,2.3],"rooms":[[0,0,3,2.5,"Dressing room","floor:#d9b08a"],[3,0,5,5,"Studio","floor:#a98a6c"],[0,2.5,3,2.5,"Print room","tile:#8f9aa0"],[0,5,8,2,"Reception, wall of frames","floor:#c99a62"]],"doors":[["h",4,7,1],["h",4.5,5,1],["h",1,5,1],["v",3,1,1]],"wall":"plain:#c9d6d8","items":[["vanity",0,0,0],["stool",1.5,0,0],["rackc",0,0.5,1],["backdrop",4.5,0,0],["stool",5.5,1,0],["softbox",4,2,0],["softbox",7.5,2,0],["camera",5.5,3,2],["toy",7,4.5,2],["desk",0,2.5,1],["print",1.5,2.5,0],["counter",2,5,0],["frames",6,5,0],["bench",5.5,6.5,2],["plant",0,6.5,0],["plant",7.5,6.5,0]]},"conv":{"name":"Ongi24 Convenience Store","note":"The whole back wall is a drinks fridge. Staff go in behind it to fill up the bottles. There's chocolate by the till. Be careful.","spot":["kong","sit",7,5.5],"rooms":[[0,0,6,1.5,"Cold room","tile:#b4cbd0"],[6,0,4,2.5,"Storeroom","stone:#b3ab9c"],[0,1.5,6,5.5,"Shop floor","tile:#e3e0d4"],[6,2.5,4,4.5,"Till","tile:#e3e0d4"]],"doors":[["h",6.5,7,1],["v",6,0.5,1],["h",8,2.5,1]],"open":[["v",6,2.5,4.5]],"wall":"plain:#eef0e6","items":[["goods",0,0,0],["goods",2,0,0],["sink",7,0,0],["boxes",8,0,0],["boxes",9,0,0],["sacks",9,1,3],["cooler",0,1.5,0],["cooler",3,1.5,0],["gond",1,3,0],["gond",3,3,0],["gond",1,5,0],["gond",3,5,0],["eatbar",4,6.5,2],["chill",6,2.5,0],["atm",9.5,2.5,0],["counter",8,4,3],["hot",9.5,4,3],["hot",9,6.5,2]]},"cafe":{"name":"Wave Café","note":"Sandy paws get washed on the north side as soon as you come in. Sit by the south window and you can see the sea.","spot":["haru","lie",6.9,6.6],"rooms":[[0,0,7,2.5,"Kitchen","tile:#c9d6d8"],[7,0,3,2.5,"Paw wash","tile:#a9cbd6"],[0,2.5,10,5.5,"Seating area","floor:#d3a46c"]],"doors":[["h",4.5,8,2],["h",5.5,2.5,1],["h",8,2.5,1]],"wall":"plank:#e6ecec","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["oven",4,0,0],["sink",7,0,0],["dtub",8.5,0,0],["bar",0,3.5,0],["bar",2,3.5,0],["cake",4,3.5,0],["ctable",1,5.5,0],["chair",0.5,5.5,1],["chair",2,6,3],["ctable",7,4.5,0],["chair",6.5,4.5,1],["chair",8,5,3],["dogbed",9,3,0],["bowls",9.5,4.5,3],["seat",2,7.5,2],["plant",0,7.5,0],["leash",7,7.5,2],["seat",8,7.5,2]]},"hall":{"name":"Village hall","note":"Take your shoes off and you're in the living room. The kitchen is between the grannies' room and the grandads' room. The toilet and boiler room are on the east side.","spot":["haru","lie",3.2,5.2],"rooms":[[0,0,3.5,3,"Grannies' room","paper:#e9cfa0"],[3.5,0,2.5,3,"Kitchen","tile:#d9d3c2"],[6,0,3,3,"Grandads' room","paper:#dfcf9c"],[0,3,7,4,"Living room","floor:#c99a62"],[7,3,2,2,"Toilet","tile:#b4cbd0"],[7,5,2,2,"Boiler room","stone:#b3ab9c"]],"doors":[["h",3,7,1],["h",1.5,3,1],["h",4.5,3,1],["h",6,3,1],["v",7,4,1],["v",7,5.5,1]],"wall":"plain:#efe3c8","items":[["jang",0,0,0],["tv",2,0,0],["lowt",0,1,0],["ondol",1,0.5,0],["kit",3.5,0,0],["fridge",3.5,1,1],["tv",6,0,0],["mass",8,0,0],["lowt",8,2,0],["sofa",0,4,1],["lowt",1.5,4.5,0],["lowt",4.5,5,0],["shoe",1.5,6.5,2],["board",4.5,6.5,2],["plant",0,6.5,0],["sink",7,3,0],["toilet",8.5,3,0],["boiler",8,5,0],["boxes",8,6,0]]},"mill":{"name":"Watermill","note":"When the wheel turns, pegs on the shaft push down the two beams in turn. The two pestles go thud, thud, one after the other, and pound the grain.","spot":["kong","stand",1.2,2.9],"rooms":[[0,0,4,3.5,"Mill room","dirt:#c2a071"]],"doors":[["h",1.5,3.5,1]],"wall":"plank:#a8784a","items":[["pound",0.5,0,0],["shaft",3,0,0],["sacks",3,2.5,0],["sieve",0,3,0]]},"inn":{"name":"Blue Roof guesthouse","note":"The living room and kitchen are shared. The bathroom sits between the two bedrooms, so you hear less of the snoring. The second room has a dog bed.","spot":["dubu","sit",5.4,4.6],"rooms":[[0,0,3,3,"Guest room 1","floor:#d9b483"],[3,0,2,3,"Bathroom","tile:#a9cbd6"],[5,0,3,3,"Dog-friendly room","floor:#d9b483"],[0,3,8,3,"Living room, kitchen","floor:#c08a56"]],"doors":[["h",3.5,6,1],["h",1,3,1],["h",3.5,3,1],["h",5.5,3,1]],"wall":"plank:#e8dcc0","items":[["bed",0,0,0],["night",1.5,0,0],["ward",2.5,0,3],["toilet",3,0,0],["sink",4,0,0],["shower",3,1,0],["night",6,0,0],["bed",6.5,0,0],["dogbed",7,2,0],["table",0.5,4.5,0],["chair",0,4.5,1],["chair",2,4.5,3],["plant",0,3,0],["shoe",4.5,5.5,2],["fridge",7,3,3],["kit",6,5.5,2]]},"net":{"name":"Fisherman's house","note":"You walk straight into where the nets are mended. Wet boots and fish crates stop here. The main bedroom and kitchen are further in.","spot":["bori","sit",3.6,4.4],"rooms":[[0,0,3,3,"Main bedroom","paper:#e6cf9a"],[3,0,4,3,"Kitchen","tile:#d9d3c2"],[0,3,7,3,"Net-mending room","stone:#b3ab9c"]],"doors":[["h",3,6,1],["h",1,3,1],["h",4.5,3,1]],"wall":"plain:#f0d4b0","items":[["jang",0,0,0],["tv",1.5,0,0],["lowt",2,1,0],["ondol",0,0.5,0],["kit",3,0,0],["stove",5,0,0],["fridge",6,0,0],["table",5.5,1.5,0],["netp",0.5,4.5,0],["stool",2,5,0],["stool",2,4.5,0],["stool",0,5,0],["waders",6.5,3,3],["fishbox",5,5,0],["fishbox",6,5,0]]},"school":{"name":"Seaside school","note":"One corridor with the classroom, the library and the staff room in a row. The desks all face the blackboard. All three of them.","spot":["kong","sit",6.8,5.8],"rooms":[[0,0,6,4.5,"Classroom","floor:#c99a62"],[6,0,3,4.5,"Library","floor:#b98552"],[9,0,3,4.5,"Staff room","floor:#d3a46c"],[0,4.5,12,2.5,"Corridor","floor:#a97646"]],"doors":[["h",5.5,7,2],["h",5,4.5,1],["h",7,4.5,1],["h",10,4.5,1]],"wall":"plank:#f2ead2","items":[["black",0,0.5,1],["podium",1,1.5,1],["sdesk",2.5,0,3],["sdesk",2.5,1.5,3],["sdesk",4.5,0,3],["sdesk",4.5,1.5,3],["organ",0.5,4,2],["book",6,0,0],["book",7.5,0,0],["table",7.5,2,0],["stool",6,3,0],["desk",9,0.5,1],["desk",11,0.5,3],["plant",11.5,4,0],["lockers",0.5,4.5,0],["lockers",2.5,4.5,0],["sink",8.5,4.5,0],["shoe",3,6.5,2],["shoe",4,6.5,2],["bench",9,6.5,2],["board",1,6.5,2]]},"market":{"name":"Morning fish market","note":"At dawn the crates are laid out on the south floor for the auction. From morning on, the stalls on the north side are selling. Tanks at the back, ice at the front. The floor is wet.","spot":["bori","stand",4.5,5.9],"rooms":[[0,0,9,4,"Stall alley","tile:#a9b8bc"],[0,4,9,3,"Auction floor","stone:#a3a39a"],[9,0,3,3.5,"Cold store, ice room","tile:#b4cbd0"],[9,3.5,3,3.5,"Packing room","tile:#cfd6d2"]],"doors":[["h",3.5,7,2],["v",9,2,1],["v",9,5,1]],"open":[["h",0,4,9]],"wall":"plain:#b9d3d8","items":[["tank",0,0,0],["tank",2,0,0],["tank",4,0,0],["tank",6,0,0],["icest",1,2.5,2],["icest",3,2.5,2],["icest",5,2.5,2],["trench",1,1.5,0],["trench",3,1.5,0],["trench",5,1.5,0],["fishbox",1,5,0],["fishbox",2,5,0],["fishbox",5.5,5,0],["fishbox",6.5,5,0],["hscale",0,6.5,0],["cold",10,0,0],["icem",11,2,3],["counter",10,3.5,0],["boxes",11,6,0]]},"apt":{"name":"Sunlight Flats, floor 1","note":"Go in, pass the letterboxes, and there are the lift and the stairs. No. 101 on the left is the neighbour who asked for help with the walks.","spot":["dubu","sit",4.8,6.6],"rooms":[[0,0,3.5,3.5,"Bedroom","floor:#d9b483"],[3.5,0,2.5,3.5,"Bathroom","tile:#a9cbd6"],[0,3.5,6,5.5,"No. 101, living room","floor:#c99a62"],[6,0,4,4,"Lift lobby","tile:#cdc6b4"],[6,4,4,5,"Main entrance","tile:#d6cfbe"]],"doors":[["h",7.5,9,1],["v",6,6,1],["h",1,3.5,1],["h",4.5,3.5,1]],"open":[["h",6,4,4]],"wall":"plain:#e6dcc8","items":[["bed",0,0,0],["ward",2,0,0],["tub",3.5,0,0],["toilet",3.5,1.5,1],["sink",5.5,1,3],["kit",0,4,1],["fridge",0,6,1],["tv",2.5,3.5,0],["table",2,5,0],["chair",1.5,5,1],["chair",3.5,5.5,3],["sofa",1,8,2],["dogbed",4,8,0],["shoe",5,8.5,2],["elev",6,0,0],["elev",7.5,0,0],["stair",9,0,0],["mail",9.5,5,3],["mail",9.5,6.5,3],["bench",6,7,1],["plant",9.5,8.5,0]]},"shops":{"name":"Alley shops","note":"A florist, a bakery and a tailor, with one door each. The passage at the back and the washbasin are shared by all three.","spot":["kong","sit",5.2,5.4],"rooms":[[0,0,11,1.5,"Shared passage","stone:#b3ab9c"],[0,1.5,3.5,5.5,"Florist","tile:#c7d6bd"],[3.5,1.5,4,5.5,"Bakery","floor:#d3a46c"],[7.5,1.5,3.5,5.5,"Tailor","floor:#b98f6c"]],"doors":[["h",5,7,1],["h",1,7,1],["h",9,7,1],["h",1,1.5,1],["h",4,1.5,1],["h",8,1.5,1]],"wall":"plain:#e9dcc2","items":[["goods",2,0,0],["sink",6,0,0],["mail",9.5,0,0],["freezer",2,1.5,0],["flower",0,3,0],["flower",0,4,0],["counter",2.5,3,3],["flower",2.5,6,0],["plant",0,6.5,0],["plant",0,5.5,0],["oven",5.5,1.5,0],["oven",6.5,1.5,0],["table",6,3,0],["cake",6,4,0],["goods",3.5,4,1],["rackc",9,1.5,0],["press",10.5,2.5,3],["sew",7.5,3,1],["rackc",7.5,4.5,1],["counter",10,4.5,3]]},"villa":{"name":"Red-brick Flats, floor 1","note":"One home on each side of the stairs. On the left, a granny who lives alone. On the right, a home with a dog.","spot":["meok","lie",7.1,3.4],"rooms":[[0,0,4,2.5,"No. 101, bedroom","paper:#e6cf9a"],[0,2.5,4,3.5,"No. 101, living room","floor:#c99a62"],[4,0,2,6,"Stairwell","tile:#cdc6b4"],[6,0,4,2.5,"No. 102, bedroom","floor:#d9b483"],[6,2.5,4,3.5,"No. 102, living room","floor:#c08a56"]],"doors":[["h",4.5,6,1],["v",4,3.5,1],["v",6,3.5,1],["h",1.5,2.5,1],["h",7.5,2.5,1]],"wall":"plain:#efe3c8","items":[["bed",0,0,0],["jang",2.5,0,0],["tv",0,2.5,1],["lowt",1,4,0],["kit",0,5.5,2],["stair",5,0,0],["mail",4,0,1],["desk",6,0,0],["bed",8.5,0,0],["sofa",9,3,3],["lowt",7.5,4,0],["dogbed",6,5,0],["bowls",7.5,5.5,2]]},"dogcafe":{"name":"Tails Dog Café","note":"There are two doors. One has to close before the next one opens. A glass wall separates the big dogs' playroom from the small dogs'. The floor is non-slip rubber.","spot":["dubu","stand",9.3,7.2],"rooms":[[0,0,4,3,"Kitchen","tile:#c9d6d8"],[4,0,2.5,3,"Toilet","tile:#b4cbd0"],[0,3,6.5,4,"Seating area","floor:#d3a46c"],[0,7,4.5,2,"Window seats","floor:#c99a62"],[4.5,7,2,2,"Double doors","tile:#cdc6b4"],[6.5,0,5.5,5,"Big dogs' playroom","plain:#8fb59a"],[6.5,5,5.5,4,"Small dogs' playroom","plain:#e3b98a"]],"doors":[["h",5,9,1],["h",5,7,1],["h",2.5,3,1],["h",4.5,3,1],["v",6.5,3.5,1],["v",6.5,5.5,1]],"open":[["h",0,7,4.5]],"glass":[["v",6.5,3,6],["h",6.5,5,5.5],["v",4.5,7,2],["h",4.5,7,2]],"wall":"plain:#f2e3c6","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["sink",4,0,0],["toilet",6,0,0],["bar",0,3,0],["leash",3.5,3,0],["ctable",1,5,0],["chair",0.5,5,1],["chair",2,5.5,3],["ctable",3,5,0],["chair",4,5,3],["seat",0,8.5,2],["seat",2,8.5,2],["lowt",1,7.5,0],["tunnel",9,0,0],["hurdle",8.5,2.5,0],["bench",11.5,1.5,3],["bowls",11,4.5,2],["mat",8,5.5,0],["mat",10,5.5,0],["steps",8,8,2],["dogbed",9,8,2],["sofa",10,8,2],["toy",6.5,8.5,2]]},"daycare":{"name":"Sunny Puppy School","note":"By day the big ones and the small ones play apart, with a glass wall between them. The room at the end is for staying the night. The east door leads to the training yard.","spot":["kong","stand",7.6,3.6],"rooms":[[0,0,5.5,5,"Big dogs' class","plain:#8fb59a"],[5.5,0,4,5,"Small dogs' class","plain:#e3b98a"],[9.5,0,4.5,5,"Overnight room","floor:#d3a46c"],[0,5,14,1.5,"Corridor","tile:#d6cfbe"],[0,6.5,5,2.5,"Enquiries, drop-off","floor:#c99a62"],[5,6.5,2.5,2.5,"Nurse's room","tile:#e3cfc4"],[7.5,6.5,3,2.5,"Food prep room","tile:#d9d3c2"],[10.5,6.5,3.5,2.5,"Bath and laundry","tile:#a9cbd6"]],"doors":[["h",1.5,9,1],["h",3,6.5,1],["h",2,5,1],["h",7,5,1],["h",11,5,1],["h",5.5,6.5,1],["h",8.5,6.5,1],["h",12,6.5,1],["v",14,5.5,1]],"glass":[["h",0,5,9.5],["v",5.5,0,5]],"wall":"plain:#f2ecd6","items":[["tunnel",0,0,0],["bowls",4.5,0,0],["hurdle",3.5,1.5,0],["pool",0,2,0],["steps",5.5,0,0],["dogbed",8.5,0,0],["dogbed",8.5,1,0],["mat",6.5,1.5,0],["toy",5.5,4.5,2],["kennel",9.5,0,0],["kennel",11,0,0],["kennel",12.5,0,0],["kennel",9.5,3,2],["kennel",12.5,3,2],["counter",0,6.5,0],["cctv",0,7.5,1],["plant",0,8.5,0],["bench",3,8.5,2],["cage",6,8,2],["sink",5,8.5,2],["fridge",7.5,8,2],["stove",8.5,8.5,2],["sacks",9.5,8,2],["dtub",10.5,8,2],["dbox",12,8,2],["washer",13,8,2]]},"petshop":{"name":"Trot-trot Pet Shop","note":"Leads and clothes are on the left. The heavy food is on the right, close to the till. At the back you can try things on and even give a bath.","spot":["bori","stand",5,6.9],"rooms":[[0,0,3.5,2.5,"Storeroom","stone:#b3ab9c"],[3.5,0,6.5,2.5,"Fitting, self-service bath","tile:#d3dcd6"],[0,2.5,10,5.5,"Shop floor","floor:#d9b483"]],"doors":[["h",4.5,8,1],["h",1.5,2.5,1],["h",6,2.5,1]],"wall":"plain:#f2ead2","items":[["boxes",0,0,0],["sacks",1,0,0],["boxes",2.5,0,0],["vanity",3.5,0,0],["rackc",5,0,0],["dtub",8.5,0,0],["scale",7.5,1.5,0],["leash",0,3,1],["leash",0,4,1],["goods",0,5,1],["rackc",3,2.5,0],["gond",2,4.5,0],["gond",5.5,4.5,0],["sacks",8,2.5,0],["sacks",9,2.5,0],["counter",9,5,3],["bins",0.5,7.5,2],["toy",2,7.5,2],["toy",3,7.5,2],["dogbed",6.5,7,2],["dogbed",7.5,7,2]]},"country1":{"name":"Country house, floor 1","spot":["haru","lie",3.4,6.2],"stages":3,"rooms":[[0,0,4,3,"Kitchen","tile:#d9d3c2"],[4,0,2.5,3,"Bathroom","tile:#a9cbd6"],[6.5,0,2.5,3,"Guest room","floor:#d9b483"],[0,3,5.5,5,"Living room","floor:#c99a62"],[5.5,3,3.5,5,"Hallway","floor:#b98552"],[9,0,4,4,"Sunroom","floor:#e0bd8a",2],[9,4,4,4,"Paw-washing room","tile:#cfd6d2",2]],"doors":[["h",7,8,1],["v",5.5,5,1],["h",2.5,3,1],["h",5.5,3,1],["h",7.5,3,1],["v",9,5.5,1,2],["h",10,4,1,2]],"wall":"plain:#f3ead6","items":[["kit",0,0,0],["stove",2,0,0],["fridge",3,0,0],["table",0.5,1.5,0],["tub",4,0,0],["toilet",6,0,0],["sink",4,1.5,1],["bed",6.5,0,0],["night",8.5,0,0],["book",0.5,3,0],["lamp",0,3.5,0],["sofa",0,4.5,1],["rug",1.5,4.5,0],["lowt",1.5,4.5,0],["toy",4.5,3,0],["tv",1,7.5,2],["plant",0,7.5,0],["dogbed",4.5,7,2],["shoe",5.5,7.5,2],["wstair",6.5,4,0,3],["seat",9,0,0,2],["dogbed",12,0,0,2],["mat",10.5,1,0,2],["plant",12.5,3.5,0,2],["plant",9,3.5,0,2],["dtub",11.5,4,0,2],["washer",12,6,3,2],["sacks",12,7,3,2],["leash",9,7.5,2,2]]},"country2":{"name":"Country house, floor 2","spot":["bori","sit",3.2,2.6],"start":[5.5,6.5],"stages":2,"rooms":[[0,0,5,4,"Main bedroom","floor:#d9b483"],[0,4,5,4,"Study","floor:#b98552"],[5,0,4,3,"Bathroom","tile:#a9cbd6"],[5,3,4,5,"Corridor","floor:#c99a62"]],"doors":[["v",5,3,1],["v",5,5.5,1],["h",7.5,3,1]],"wall":"plain:#f3ead6","items":[["bed",0,0,0],["night",1.5,0,0],["plant",2.5,0,0],["ward",3.5,0,0],["dogbed",1.5,3,0],["desk",0,4,0],["chair",0.5,5,2],["book",2,4,0],["book",3.5,4,0],["rug",1.5,5.5,0],["sofa",0.5,7,2],["plant",4.5,7.5,0],["tub",5,0,0],["sink",7,0,0],["toilet",8.5,0,0],["well",6.5,4,0],["wstair",8,4,0,2],["seat",5,7.5,2],["plant",8.5,7.5,0]]},"country3":{"name":"Country house, floor 3","spot":["dubu","stand",6.3,2.3],"start":[6,5.5],"glass":[["h",0,0,5],["v",0,0,8],["h",0,8,5]],"rooms":[[0,0,5,8,"Roof terrace","floor:#c9a878"],[5,0,4,8,"Attic playroom","floor:#e0bd8a"]],"doors":[["v",5,3,1]],"wall":"plain:#f3ead6","items":[["mat",5,0,0],["pool",7.5,0,0],["dogbed",5,7,2],["toy",6,7.5,2],["book",8.5,1.5,3],["lamp",5,4.5,0],["well",8,4,0],["flower",0,0,0],["flower",1,0,0],["flower",0,1,0],["bench",2.5,0,0],["ctable",1.5,4,0],["chair",1,4,1],["chair",2.5,4.5,3],["dogbed",3.5,6.5,2],["plant",0,7.5,0],["plant",4.5,7.5,0],["steps",0,6,0]]},"hanok":{"name":"Hanok","spot":["meok","sit",6.4,2.9],"stages":3,"rooms":[[0,0,4,4,"Main bedroom","paper:#e6cf9a"],[4,0,5,4,"Open wooden hall","floor:#b07a48"],[9,0,2.5,4,"Kitchen","tile:#d9d3c2"],[11.5,0,1.5,4,"Bathroom","tile:#a9cbd6"],[0,4,4,5,"Sarangbang","paper:#dfcf9c",2],[9,4,4,5,"Glazed porch room","floor:#c99a62",3]],"doors":[["h",6,4,1],["v",4,1.5,1],["v",9,1.5,1],["v",11.5,1.5,1],["h",1.5,4,1,2],["h",10,4,1,3]],"wall":"plain:#f5efe0","items":[["jang",0,0,0],["jang",1.5,0,0],["ondol",0.5,1.5,0],["lamp",3.5,0,0],["lowt",6,1.5,0],["seat",5,0,0],["bins",7.5,0,0],["plant",4,3.5,0],["dogbed",8,3,0],["kit",9,0,0],["fridge",9,3,1],["shower",11.5,0,0],["toilet",12.5,0,0],["sink",12.5,3,3],["book",2.5,4,0,2],["lowt",2,5.5,0,2],["ondol",0,5.5,0,2],["dogbed",0,8,1,2],["bowls",1.5,8.5,2,2],["lamp",3.5,8.5,0,2],["plant",11.5,4,0,3],["plant",12.5,4,0,3],["mat",10,5.5,0,3],["seat",12.5,5,3,3],["flower",9,8,0,3],["flower",10,8,0,3],["dogbed",12,8,3,3]]},"beach1":{"name":"Seaside house, floor 1","spot":["haru","lie",6.2,5.4],"stages":3,"glass":[["h",0,10,10],["v",0,7.5,2.5],["v",10,7.5,2.5]],"rooms":[[0,0,4,3.5,"Bedroom","floor:#d9b483"],[4,0,2.5,3.5,"Bathroom","tile:#a9cbd6"],[6.5,0,3.5,3.5,"Sand-off room","tile:#cfd6d2"],[0,3.5,10,4,"Living room, kitchen","floor:#d3b48c"],[0,7.5,10,2.5,"Sea deck","floor:#c9a878",2]],"doors":[["h",4.5,7.5,1],["h",1.5,3.5,1],["h",5,3.5,1],["h",7.5,3.5,1],["h",4.5,10,1,2]],"wall":"plank:#e9f0ee","items":[["bed",0,0,0],["night",1.5,0,0],["ward",2.5,0,0],["tub",4,0,0],["toilet",6,0,0],["sink",4,1.5,1],["dtub",6.5,0,0],["waders",9,0,0],["washer",9,2.5,3],["kit",0,4.5,1],["fridge",0,6.5,1],["table",1.5,5.5,0],["wstair",2.5,3.5,1,3],["sofa",9,5,3],["rug",7,5,0],["lowt",7.5,5.5,0],["dogbed",6,6.5,2],["plant",9.5,3.5,0],["bench",1,7.5,0,2],["dogbed",0,9,0,2],["ctable",7,8,0,2],["chair",6.5,8,1,2],["chair",8,8.5,3,2],["flower",9,9,0,2]]},"beach2":{"name":"Seaside house, floor 2","spot":["kong","sit",4.8,2.3],"start":[3,4.5],"glass":[["h",6,0,4],["h",6,6,4],["v",10,0,6]],"rooms":[[0,0,6,6,"Sea-view room","floor:#d9b483"],[6,0,4,6,"Roof deck","floor:#c9a878"]],"doors":[["v",6,2,1]],"wall":"plank:#e9f0ee","items":[["bed",0,0,0],["night",1.5,0,0],["desk",2.5,0,0],["ward",4.5,0,0],["well",2.5,3.5,1],["book",0,3,1],["seat",0.5,5.5,2],["lamp",2.5,5.5,0],["dogbed",5,4,3],["bench",6.5,0,0],["ctable",8,2.5,0],["chair",7.5,2.5,1],["chair",9,3,3],["flower",9,5,0],["plant",6,5.5,0],["dogbed",7,5,2]]},"loft1":{"name":"Duplex flat, lower floor","spot":["bori","sit",3.6,7.2],"stages":3,"rooms":[[0,0,3,3,"Bathroom","tile:#a9cbd6"],[3,0,4,3,"Kitchen","tile:#d9d3c2"],[0,3,7,8,"Room","floor:#c99a62"],[7,0,6,5,"Bedroom","floor:#d9b483",2],[7,5,6,6,"Large living room","floor:#c08a56",2]],"doors":[["h",3.5,11,1],["h",1,3,1],["h",4.5,3,1],["v",7,7,1,2],["h",9.5,5,1,2]],"wall":"brick:#d9c2ae","items":[["shower",0,0,0],["toilet",1.5,0,0],["sink",2.5,0.5,3],["kit",3,0,0],["stove",5,0,0],["fridge",6,0,0],["bed",0,4,0,1,1],["night",1.5,4,0,1,1],["desk",0,4,0,2],["chair",0.5,5,2,2],["sofa",0,7,1],["rug",1.5,7,0],["lowt",1.5,7.5,0],["tv",6.5,8.5,3],["dogbed",0,9.5,1],["plant",0,10.5,0],["shoe",5,10.5,2],["wstair",5.5,4,0,3],["bed",8,0,0,2],["night",7.5,0,0,2],["ward",10,0,0,2],["dogbed",12,3.5,3,2],["lamp",12.5,0,0,2],["sofa",9,10,2,2],["lowt",9.5,8,0,2],["mat",11,5.5,0,2],["book",12.5,8,3,2],["toy",7.5,10.5,2,2],["plant",12.5,10.5,0,2]]},"loft2":{"name":"Duplex flat, upper floor","spot":["dubu","sit",3.2,3.4],"start":[4.5,5],"glass":[["h",7,0,6],["h",7,7,6],["v",13,0,7]],"rooms":[[0,0,7,7,"Upstairs workroom","floor:#d9b483"],[7,0,6,7,"Roof garden","grass:#86ad57"]],"doors":[["v",7,1.5,1]],"wall":"brick:#d9c2ae","items":[["desk",0,0,0],["chair",0.5,1,2],["book",2,0,0],["book",3.5,0,0],["well",5.5,4,0],["sofa",0,4,1],["rug",1,4,0],["lowt",1.5,4.5,0],["dogbed",0,6,1],["plant",3,6.5,0],["steps",5,0,0],["flower",7.5,0,0],["flower",8.5,0,0],["flower",9.5,0,0],["bench",11,0,0],["ctable",10,3,0],["chair",9.5,3,1],["chair",11,3.5,3],["dogbed",12,5,3],["tunnel",7.5,5.5,0],["plant",12.5,6.5,0]]}},"dogs":[{"id":"bori","name":"Yellow Dog","kind":"Yellow dog mix","age":"3 years old","size":"Medium","room":"1 m","past":"Grew up tied to a 1-metre rope in the middle of a field. Has never once been on a walk.","first":"Even off the rope, keeps circling inside the same 1 metre.","need":"Move the bed a little further out each time","change":"Walks alone all the way to the persimmon tree at the end of the yard.","fav":"sweet","line":{"hi":"Can I step here? And over there?","pet":"Nobody's done behind my ears before. Do it a bit more.","fav":"That's what the field used to smell like!","eat":"I finished eating and the rope didn't pull. Weird.","bond":["You came yesterday and you came today. I've been counting.","I just came all the way over here. Did you see?","Shall we go to the persimmon tree? See if one's fallen.","I went as far as the gate today. Didn't like the smell of it.","We went round the whole village. Let's go round again."],"rain":"It's raining and I'm not wet. Roofs are good.","snow":"Look at those paw prints. All mine."}},{"id":"dubu","name":"White Maltese","kind":"Maltese","age":"6 years old","size":"Small","room":"1 m","past":"Lived on the wire floor of a breeding farm and nowhere else. First stood on flat ground the day of the rescue.","first":"Freezes when put down on a bare floor.","need":"Lay rugs end to end to make a path","change":"Takes one step off the end of the rug, then runs all the way to the Sunroom.","fav":"cheese","line":{"hi":"It's soft here. I'm not moving.","pet":"Your hand's warm. Can I put my paw on it too?","fav":"Just one more piece. I'll give you my ribbon.","eat":"Nobody's going to take it? Then I'll eat slowly.","bond":["I know your footsteps. You're the one who stomps.","I walked to the end of the rug. Why does it stop here?","Pick me up. It's because the floor's cold. Honest.","I do walk on bare floors. If there's a treat over there.","I can run now. I'm good at skidding on the floorboards too."],"rain":"Something's going tap tap. That's the roof, right?","snow":"The ground's all white and soft. It got on my ribbon."}},{"id":"meok","name":"Black Dog","kind":"Black Jindo mix","age":"5 years old","size":"Medium","room":"1 m","past":"Lived at the shelter for 4 years. The photos came out all black, so everyone walked past.","first":"When visitors come, moves into the corner before anyone asks.","need":"Put a lamp in the dark corner","change":"Has a first photo taken at the studio, with the whole face bright and clear.","fav":"jerky","line":{"hi":"Did you call me? The black thing over here is me.","pet":"The light was off. How did you find me?","fav":"Can I eat this here? Not in the corner?","eat":"That's good. Give me this tomorrow too.","bond":["You called me again. Me, right? Not the one next door?","I tried sitting by your feet, not in the corner. They smell of socks.","Do I have to put my tongue in for the photo? I like it out.","By the time you open the door, I'll already be sitting there.","You can turn the light off. I like it when nobody can see me at night."],"rain":"It's raining. Let's both stay in today.","snow":"You can see me really well on the snow, right? Take it now."}},{"id":"haru","name":"Old Retriever","kind":"Golden Retriever","age":"12 years old","size":"Large","room":"1 m","past":"The granny at home moved to a care home. Still remembers the footsteps that came at 6 every evening.","first":"At 6 in the evening, sits at the front door.","need":"Make a place to rest by the front door and the window","change":"At 6 o'clock, comes to lie down next to you and leaves the front door alone.","fav":"pollack","line":{"hi":"It's not six yet, is it? I'll just sit here for a bit.","pet":"Granny always scratched right there too.","fav":"I know the smell of this broth. It's from our kitchen at home.","eat":"My teeth aren't up to much, but I can manage this.","bond":["I've learnt your footsteps. You drag your left foot a bit.","It's six. It was a bit cold by the door today, so I came here.","Granny used to slip me ham on the quiet. It's a secret.","Is it six already? I was asleep. Missed it.","Off you go. If there's ham on the way back, good."],"rain":"That sounds like Granny's umbrella. I'll listen a bit longer.","snow":"It's snowed. My knees ache, so let's go out slowly."}},{"id":"kong","name":"Dachshund","kind":"Dachshund mix","age":"2 years old","size":"Small","room":"1 m","past":"Left behind at a motorway service station. Stayed in the same parking space for three days.","first":"Hides at the sound of a car, and carries food off to stash in corners.","need":"Leave places to hide under the furniture and in corners","change":"Digs out a hidden treat and puts it down at your feet.","fav":"gum","line":{"hi":"That car just now, it isn't coming this way, is it?","pet":"You can touch my belly. Today only.","fav":"I'm not hiding this one. I'm eating it now.","eat":"I'll eat half and put half under the sofa. Don't look.","bond":["Want to know where I hid the treats? Not telling.","There was a car and I didn't hide. You saw, right?","There's room under the sofa. For you, just the head.","I got out everything I'd hidden. This one's a bit old.","I can ride in a car now. Leave the window open."],"rain":"Cars go slowly in the rain. That's nice.","snow":"I could hide things in the snow. Hang on, where did I hide them?"}}],"regions":{"hill":{"w":148,"d":56,"levels":[[0,24,2],[24,38,1],[38,56,0]],"roads":[[0,21,148,3],[0,35,148,3],[31,24,3,11],[31,38,3,18],[63,38,3,14],[0,52,148,2],[13,16,2,5],[40,15,2,6],[105,24,3,11],[105,38,3,14],[90,16,2,5],[122,16,2,5]],"stream":[0,40,148,3],"buildings":[{"id":"home","x":6,"z":4,"wall":"plain:#ecdfc2","roof":"roof:#4c6470","open":0,"use":"Pick a cottage, country house or hanok, then extend it","r":"hill","name":"Home"},{"id":"shelter","x":38,"z":5,"wall":"plank:#d7dcb8","roof":"roof:#c4552f","open":0,"use":"Hear their stories, bond, adopt"},{"id":"clinic","x":2,"z":26,"wall":"plain:#e3efe9","roof":"roof:#3f8a86","open":1,"use":"Check-ups, treatment, recovery"},{"id":"bath","x":15,"z":26,"wall":"tile:#cfe6ea","roof":"roof:#5f86b5","open":1,"use":"Baths and grooming"},{"id":"wood","x":36,"z":26,"wall":"plank:#b98552","roof":"roof:#59636b","open":2,"use":"Furniture making, house extensions"},{"id":"store","x":51,"z":26,"wall":"plain:#efd79b","roof":"roof:#b8452d","open":1,"use":"Food, treats, bits and bobs"},{"id":"photo","x":4,"z":44,"wall":"plank:#c3d3d6","roof":"roof:#4c6470","open":3,"use":"Photos and a memory album"},{"id":"hall","name":"Village hall","x":65,"z":26,"wall":"brick:#c98a6a","roof":"roof:#3f8a86","open":2,"use":"Village feasts, favours for neighbours"},{"id":"mill","name":"Watermill","x":67.5,"z":43.5,"wall":"plank:#a8784a","roof":"roof:#7a5a3a","open":3,"use":"Grind grain to make your own pet food"}],"zones":[{"id":"yard","name":"Your yard","x":2,"z":2,"w":27,"d":19,"open":0,"use":"A wooden deck, a vegetable patch, a persimmon tree. You can decorate the yard too"},{"id":"run","name":"Shelter run","x":53,"z":4,"w":9,"d":13,"open":0,"use":"First meetings and walking practice"},{"id":"bus","name":"Bus stop","x":25,"z":32,"w":5,"d":3,"open":0,"use":"Where new animals and visitors arrive"},{"id":"play","name":"Dog playground","x":15,"z":44,"w":14,"d":8,"open":2,"use":"Obstacle games, making friends"},{"id":"tree","name":"Zelkova hill","x":37,"z":44,"w":12,"d":8,"open":1,"use":"The end of the walk. Where stories have their last scene"},{"id":"lot","name":"Empty lot","x":51,"z":44,"w":11,"d":8,"open":9,"use":"Room for the next animal"},{"id":"farm","name":"Fields and greenhouse","x":65,"z":2,"w":18,"d":17,"open":1,"use":"Grow sweet potatoes, carrots, watermelons"},{"id":"pavil","name":"Pavilion","x":76,"z":26,"w":7,"d":7,"open":1,"use":"Keep out of the rain, meet neighbours"},{"id":"park","name":"Streamside park","x":73,"z":44,"w":10,"d":7.5,"open":1,"use":"A pond, swings, frisbee"},{"id":"orchard","name":"Apple orchard","x":86,"z":2,"w":22,"d":14,"open":0,"use":"Pick apples, rest under the trees"},{"id":"mill2","name":"Windmill hill","x":112,"z":2,"w":14,"d":14,"open":0,"use":"Sunflowers, kite flying"},{"id":"ranch","name":"Sheep farm","x":129,"z":2,"w":17,"d":17,"open":0,"use":"Sheep to look at, bales of hay"},{"id":"garden","name":"Flower garden","x":86,"z":25,"w":17,"d":9,"open":0,"use":"Pick flowers, benches"},{"id":"crop","name":"Weekend allotment","x":110,"z":25,"w":16,"d":9,"open":0,"use":"Pull up carrots"},{"id":"swings","name":"Swing yard","x":129,"z":25,"w":17,"d":9,"open":0,"use":"Have a go on the swings"},{"id":"brook","name":"Brook fishing spot","x":86,"z":44,"w":17,"d":7.5,"open":0,"use":"Fishing"},{"id":"picnic","name":"Picnic lawn","x":110,"z":44,"w":16,"d":7.5,"open":0,"use":"Picnic mat, campfire"},{"id":"oaks","name":"Acorn wood","x":129,"z":44,"w":17,"d":7.5,"open":0,"use":"Gather acorns"}],"name":"Hillside village","intro":"A village cut into the hill in three steps. At the top, home, the shelter and the fields. In the middle, the shops. Cross the stream and you're in the park.","bridges":[[31,39.5,3,4],[63,39.5,3,4],[105,39.5,3,4]],"stairs":[[31,24,2],[31,38,1],[63,38,1],[105,24,2],[105,38,1]]},"sea":{"name":"Seaside town","intro":"You can see the sea from the house on the hill. The café and the fish market are on the middle road, and further down are the beach, the pier and the lighthouse.","w":126,"d":58,"levels":[[0,16,2],[16,32,1],[32,58,0]],"roads":[[0,13,126,3],[31,16,3,11],[0,27,126,3],[92,16,3,11]],"stairs":[[31,16,2],[31,32,1],[92,16,2],[92,32,1]],"buildings":[{"id":"home","x":4,"z":1,"wall":"plain:#f2ecdd","roof":"roof:#3f7fa6","open":0,"use":"A house with a sand-off room and a sea deck","r":"sea","name":"Home"},{"id":"inn","name":"Blue Roof guesthouse","x":21,"z":4,"wall":"plank:#e8dcc0","roof":"roof:#4f9fb5","open":2,"use":"Look after a guest's dog for the night"},{"id":"net","name":"Fisherman's house","x":36,"z":4,"wall":"plain:#f0c8a0","roof":"roof:#c4552f","open":1,"use":"Help tidy the nets, get dried pollack"},{"id":"school","name":"Seaside school","x":48,"z":3,"wall":"plank:#f2ead2","roof":"roof:#5b8f6a","open":3,"use":"Dog-walking lessons with the children"},{"id":"market","name":"Morning fish market","x":2,"z":18,"wall":"plain:#b9d3d8","roof":"roof:#3f6f8c","open":1,"use":"Dried pollack, salmon food, ice"},{"id":"cafe","x":17,"z":17,"wall":"plank:#f2f5ee","fl":1,"trim":"#3f8a86","roofs":"terrace","open":1,"use":"Dog-friendly café, first meetings"},{"id":"clinic","x":36,"z":17,"wall":"plain:#e3efe9","roof":"roof:#3f8a86","open":1,"use":"Same inside as the village vet's. Treats beach injuries"}],"zones":[{"id":"seapark","name":"Beach park","x":49,"z":17,"w":14,"d":9,"open":1,"use":"A viewing deck, swings, shade under the palms"},{"id":"dock","name":"Pier","x":1,"z":33,"w":15,"d":11,"open":0,"use":"Where new animals and visitors arrive by boat"},{"id":"sand","name":"Dog beach","x":19,"z":34,"w":20,"d":9,"open":1,"use":"Dig in the sand, throw a ball, get your paws wet"},{"id":"camp","name":"Seaside campsite","x":41,"z":34,"w":13,"d":8,"open":2,"use":"Stories by the campfire, one night's stay"},{"id":"light","name":"Breakwater lighthouse","x":57,"z":34,"w":5,"d":22,"open":3,"use":"The end of the walk. Where stories have their last scene"},{"id":"citrus","name":"Tangerine grove","x":67,"z":1,"w":23,"d":11,"open":0,"use":"Pick tangerines"},{"id":"windy","name":"Windy hill","x":97,"z":1,"w":27,"d":11,"open":0,"use":"Swings with a sea view"},{"id":"shopst","name":"Seaside market","x":67,"z":17,"w":23,"d":9,"open":0,"use":"A look round, the smell of snacks"},{"id":"deck","name":"Sea view square","x":97,"z":17,"w":27,"d":9,"open":0,"use":"Hammocks, parasols"},{"id":"shells","name":"Shell beach","x":66,"z":34,"w":24,"d":9,"open":0,"use":"Collect shells"},{"id":"pier","name":"Fishing pier","x":92,"z":34,"w":7,"d":20,"open":0,"use":"Sea fishing"},{"id":"castle","name":"Sandcastle beach","x":102,"z":34,"w":22,"d":9,"open":0,"use":"Sandcastles, swan boats"}]},"city":{"name":"Small city","intro":"South of the main road is the dog street. The dog café, the pet shop and the puppy school are all there. Tall buildings are only at the back, so you can see the street well.","w":130,"d":77,"pave":2,"levels":[[0,77,0]],"roads":[[0,17,130,6],[29,0,6,77],[0,58,130,6]],"stairs":[],"buildings":[{"id":"home","x":1.5,"z":2,"wall":"brick:#b5705a","open":0,"use":"Start with a flat on floor 1, work up to a duplex","r":"city","name":"Home"},{"id":"apt","name":"Sunlight Flats","x":16.5,"z":2,"wall":"plain:#e6dcc8","fl":6,"apt":1,"trim":"#5f86b5","roofs":"tank","open":1,"use":"Requests from neighbours, dog walking"},{"id":"shelter","name":"City adoption centre","x":38,"z":3,"wall":"plain:#d7dcb8","fl":2,"trim":"#c4552f","roofs":"garden","open":0,"use":"Same inside as the shelter. Hear their stories, adopt"},{"id":"clinic","name":"24-hour animal hospital","x":55,"z":5,"wall":"tile:#dfeeee","fl":4,"trim":"#3f8a86","roofs":"ac","open":1,"use":"Open at night too"},{"id":"conv","x":2,"z":26,"wall":"plain:#e9e4d6","fl":3,"trim":"#2f8f6b","stripe":"#f08a3c","roofs":"ac","open":0,"use":"Pet food, canned treats, triangle kimbap. 24 hours"},{"id":"shops","name":"Alley shops","x":2,"z":38,"wall":"brick:#a8604a","fl":2,"trim":"#e8b53a","roofs":"tank","open":2,"use":"Flowers, bread, dog clothes mended"},{"id":"villa","name":"Red-brick Flats","x":2,"z":49,"wall":"brick:#c07a5e","fl":2,"apt":1,"trim":"#f2ecdd","roofs":"garden","open":2,"use":"Visit a neighbour"},{"id":"dogcafe","x":2,"z":66,"wall":"plain:#f2ddb0","fl":1,"trim":"#c4552f","roofs":"terrace","open":1,"use":"Off the lead, making friends, finding out who's who"},{"id":"petshop","x":15.5,"z":66,"wall":"plain:#dfe9dc","fl":2,"trim":"#3f7f9c","stripe":"#e8b53a","roofs":"ac","open":0,"use":"Buy clothes, leads, food, toys"},{"id":"daycare","x":38,"z":66,"wall":"plain:#f2e6c4","fl":2,"trim":"#4f8f4a","roofs":"garden","open":1,"use":"Daycare, overnight stays, manners class"}],"zones":[{"id":"subway","name":"Underground station","x":16,"z":26,"w":9,"d":7,"open":0,"use":"Where new animals and visitors arrive"},{"id":"parking","name":"Food truck park","x":15,"z":38,"w":11,"d":7.5,"open":1,"use":"Home-made treat truck, weekends"},{"id":"ground","name":"Children's playground","x":14,"z":47.5,"w":12,"d":7.5,"open":1,"use":"A slide, swings, saying hello to children"},{"id":"plaza","name":"Fountain square","x":38,"z":26,"w":14,"d":13,"open":0,"use":"A fountain, benches, weekend adoption days"},{"id":"dogrun","name":"Park dog run","x":54,"z":26,"w":12,"d":13,"open":1,"use":"Run off the lead"},{"id":"pond","name":"Park pond","x":38,"z":41,"w":28,"d":13,"open":2,"use":"Ducks, a path, a pavilion. Where stories have their last scene"},{"id":"agility","name":"Training yard","x":53.5,"z":66,"w":13,"d":9,"open":1,"use":"Hurdles, a tunnel and a seesaw for using the whole body"},{"id":"funfair","name":"Little funfair","x":72,"z":1,"w":54,"d":13,"open":0,"use":"Big wheel, merry-go-round, little train"},{"id":"lawn","name":"Riverside lawn","x":71,"z":26,"w":30,"d":14,"open":0,"use":"Picnic mats, kites, swings"},{"id":"riverside","name":"Riverside path","x":71,"z":42,"w":30,"d":13,"open":0,"use":"Fishing, flowers"},{"id":"river","name":"Duck boat landing","x":104,"z":26,"w":22,"d":29,"open":0,"use":"Ride a duck boat"},{"id":"flea","name":"Weekend flea market","x":71,"z":67,"w":30,"d":8,"open":0,"use":"Look at the toys"},{"id":"skate","name":"Splash yard","x":105,"z":67,"w":21,"d":8,"open":0,"use":"Ground fountains"}]},"isle":{"trip":1,"buildings":[],"name":"Palm Island","intro":"A warm island you reach by boat. Pick up some shells, lie in a hammock, and that's the day gone.","by":"boat","fare":40,"sky":"clear","like":"sea","ground":"sand","path":"sand","start":[47.5,48],"w":96,"d":66,"levels":[[0,26,1],[26,66,0]],"roads":[[6,14,84,3],[46,17,3,9],[20,17,3,9],[76,17,3,9],[6,27.5,84,2]],"stairs":[[46,26,1],[20,26,1],[76,26,1]],"zones":[{"id":"fruits","name":"Pineapple field","x":7,"z":4,"w":26,"d":9,"open":0,"use":"Pick pineapples"},{"id":"huts","name":"Beach hut","x":37,"z":4,"w":22,"d":9,"open":0,"use":"A look round"},{"id":"view","name":"Island lookout","x":63,"z":4,"w":26,"d":9,"open":0,"use":"Swings with a sea view"},{"id":"shells","name":"Pink shell beach","x":7,"z":31,"w":28,"d":11,"open":0,"use":"Collect shells"},{"id":"castle","name":"White sands","x":53,"z":31,"w":18,"d":11,"open":0,"use":"Build a sandcastle"},{"id":"hammock","name":"Palm shade","x":74,"z":31,"w":15,"d":11,"open":0,"use":"Lie in a hammock"},{"id":"port","name":"Island jetty","x":44,"z":44,"w":8,"d":16,"open":0,"use":"Boat home, fishing, a chugging little boat"}]},"snow":{"trip":1,"buildings":[],"name":"Snowflake Lodge","intro":"It snows here all year round. Go sledging, and when you're frozen, get in the hot spring.","by":"train","fare":50,"sky":"snow","like":"hill","ground":"sand","path":"sand","start":[48,51],"w":92,"d":74,"levels":[[0,22,4],[22,74,0]],"roads":[[4,18,84,3],[15,22,5,22],[4,44,84,3]],"stairs":[],"zones":[{"id":"lodge","name":"Log lodge","x":5,"z":3,"w":24,"d":14,"open":0,"use":"Rest by the fireplace"},{"id":"onsen","name":"Open-air hot spring","x":32,"z":3,"w":18,"d":14,"open":0,"use":"A hot spring with your dog"},{"id":"pines","name":"Fir wood","x":54,"z":3,"w":32,"d":14,"open":0,"use":"Gather pine cones"},{"id":"snowman","name":"Snowman yard","x":24,"z":26,"w":26,"d":16,"open":0,"use":"Build a snowman"},{"id":"sled","name":"Sledging slope","x":54,"z":23,"w":14,"d":20,"open":0,"use":"Go sledging"},{"id":"igloo","name":"Igloo village","x":71,"z":26,"w":16,"d":16,"open":0,"use":"Sweet potatoes in the campfire"},{"id":"ice","name":"Ice fishing lake","x":5,"z":49,"w":34,"d":20,"open":0,"use":"Ice fishing"},{"id":"stop","name":"Lodge station","x":43,"z":49,"w":10,"d":6,"open":0,"use":"Train home"},{"id":"stars","name":"Stargazing hill","x":57,"z":49,"w":30,"d":20,"open":0,"use":"Lie down and look at the stars"}]},"lake":{"trip":1,"buildings":[],"name":"Lakeside Campsite","intro":"There's a lake in the middle of the woods. Pitch a tent, take a boat out, and watch the stars at night.","by":"camping bus","fare":30,"like":"hill","ground":"lawn","path":"gravel","start":[12,61],"w":98,"d":74,"levels":[[0,20,1],[20,74,0]],"roads":[[0,16,98,3],[22,19,3,40],[73,19,3,40],[0,59,98,3]],"stairs":[[22,20,1],[73,20,1]],"zones":[{"id":"tents","name":"Tent pitches","x":4,"z":3,"w":28,"d":12,"open":0,"use":"Campfire, roast sweet potatoes"},{"id":"berry","name":"Raspberry wood","x":36,"z":3,"w":26,"d":12,"open":0,"use":"Pick raspberries"},{"id":"mush","name":"Acorn wood","x":66,"z":3,"w":28,"d":12,"open":0,"use":"Gather acorns"},{"id":"lakeside","name":"Lake","x":27,"z":22,"w":44,"d":35,"open":0,"use":"Fishing, rowing boat"},{"id":"rest","name":"Lakeside rest area","x":3,"z":24,"w":17,"d":30,"open":0,"use":"Hammock, swing"},{"id":"bloom","name":"Wildflower meadow","x":78,"z":24,"w":18,"d":30,"open":0,"use":"Pick flowers, picnic mat"},{"id":"stop","name":"Camping bus stop","x":4,"z":64,"w":12,"d":6,"open":0,"use":"Bus home"},{"id":"stars","name":"Stargazing deck","x":34,"z":64,"w":30,"d":8,"open":0,"use":"Lie down and look at the stars"}]}},"foods":[["dry","Dry grain food","Food","Very filling","General store, convenience store",6,["dog"],0],["fish","Salmon food","Food","Shiny coat","Fish market",10,["dog"],1],["senior","Soft porridge","Food","Easy on old stomachs","Animal hospital",8,["dog"],2],["can","Canned beef","Food","For a poor appetite","Convenience store",10,["dog"],3],["fresh","Cooked chicken and veg","Food","Energy, once a day","Your kitchen",14,["dog"],4],["gum","Bone-shaped chew","Treats","Clean teeth, time alone","General store",8,["dog"],5],["jerky","Duck jerky","Treats","Training reward","Convenience store",6,["dog"],6],["sweet","Dried sweet potato","Treats","Courage in strange places","Fields",5,["dog"],7],["cheese","Cheese cubes","Treats","For giving medicine","Wave Café",7,["dog"],8],["pollack","Dried pollack broth","Treats","Recovery on cold days","Fisherman's house",8,["dog","cat"],9],["melon","Watermelon slice","Treats","Summer heat","Fields",5,["dog","rabbit","bird","lizard"],10],["bday","Birthday rice cake","Treats","Adoption anniversary","Alley shops",20,["dog"],11],["kibble","Cat kibble","Food","Very filling","General store, convenience store",6,["cat"],0],["tuna","Tuna can","Food","For days it won't drink","Convenience store",10,["cat"],3],["hay","Timothy hay","Food","Plenty, every day","General store",5,["rabbit"],20],["seed","Seed mix","Food","Very filling","General store",6,["bird"],23],["greens","Bok choy","Food","Water and vitamins","Fields",5,["rabbit","lizard"],21],["link","Snake sausage","Food","Once every ten days","Pet shop",12,["snake"],24],["carrot","Slice of carrot","Treats","Just a little","Fields",4,["rabbit"],22],["millet","Millet spray","Treats","A prize for stepping on your hand","Fields",5,["bird"],20]],"shop":[["collar","Leather collar","Walk",30,"A basic collar for the name tag. Leave room for two fingers",0,0,"#a8642f"],["harness","H-harness and lead","Walk",55,"No pressure on the neck. Good for pullers",2,1,"#2f4468"],["leash","Braided cotton lead","Walk",35,"Thick, so it doesn't hurt your hand",1],["retract","Retractable lead","Walk",45,"For wide open parks only",27],["waist","Waist lead","Walk",48,"Both hands free, so you can run together",28],["tag","Bone-shaped name tag","Walk",15,"Engraved with a name and phone number",29],["led","Light-up collar","Walk",38,"Easy to spot at night, even far off",30],["muzzle","Leather muzzle","Walk",40,"For the ones who get scared in strange places. Plenty of room to breathe",26],["poop","Poo bags","Walk",8,"Forget them and you have to go back home",34],["bottle","Travel bottle","Walk",22,"Press it and it turns into a water bowl",49],["stroller","Dog pushchair","Walk",150,"For old dogs who can't walk far",35],["carrier","Travel carrier","Walk",70,"For the vet, for the train",9],["sweater","Cable-knit jumper","Clothes",48,"For short coats that feel the cold",3,2,"#e6dcc4"],["raincoat","Yellow raincoat","Clothes",52,"Covers the belly too, so no splashes",4,3,"#efb81f"],["hanbok","Rainbow-sleeved hanbok","Clothes",80,"A jacket and skirt for the holidays",5,4,"#c22f3d"],["boots","Walking boots","Clothes",36,"Protect paws from hot pavements and road salt",6,5,"#8b8f94"],["puffer","Red padded gilet","Clothes",60,"For mornings below zero",12,6,"#b8262f"],["denim","Denim jacket","Clothes",58,"The collar is fleece",13,7,"#44648a"],["hoodie","Grey hoodie","Clothes",46,"Nothing fits in the pocket",14,8,"#9c9ea2"],["stripe","Striped T-shirt","Clothes",32,"Less hair on the sofa",15,9,"#2d3856"],["life","Life jacket","Clothes",75,"Has a handle on the back. For the sea",16,10,"#ee6a1f"],["pajama","Star pyjamas","Clothes",42,"Also good for covering stitches that shouldn't be licked",17,11,"#8fbbe0"],["santa","Santa cape","Clothes",55,"Only sold in winter",18,12,"#b8202a"],["bowtie","Bow tie","Clothes",24,"For family photos",19,13,"#23252a"],["straw","Straw hat","Clothes",28,"Has holes for the ears",20,14,"#dcb56a"],["goggle","Goggles","Clothes",34,"Keeps wind and sand out of the eyes",21,15,"#3a3d42"],["plaid","Checked shirt","Clothes",44,"Goes well with autumn",22,16,"#2f5a45"],["cool","Cooling vest","Clothes",40,"Soak it in water, then put it on",23,17,"#6aaedb"],["safety","Reflective vest","Clothes",36,"Shines on dark roads",24,18,"#c9e02a"],["birthday","Birthday hat and bib","Clothes",30,"For every adoption anniversary",25,19,"#f0a9b4"],["cone","Soft cone","Clothes",33,"Only until it's healed",31],["bowl","Wooden raised bowls","Meals",50,"No need to bend the neck",7],["slow","Slow feeder bowl","Meals",26,"For the ones who finish in five seconds",48],["fountain","Water fountain","Meals",65,"For the ones who hardly drink",50],["bed","Donut bed","Home",60,"For the ones who sleep curled up",10],["cushion","Square bed","Home",55,"For the ones who sleep stretched out",39],["house","Wooden dog house","Home",120,"Goes in the yard",38],["crate","Folding crate","Home",90,"For the ones who want to be alone",37],["stairs","Sofa steps","Home",45,"A must for long backs",36],["pen","Playpen","Home",70,"Makes a place to rest for the first week",40],["gate","Safety gate","Home",62,"For the kitchen and the front door",41],["toys","Bundle of toys","Play",30,"A rope, a ball, a duck",8],["snuffle","Snuffle mat","Play",38,"Hide treats in it and a nose will find them",42],["puzzle","Wooden puzzle","Play",46,"Slide a piece and a treat comes out",43],["kong","Rubber treat toy","Play",24,"Long licking for time alone",44],["rope","Rope toy","Play",14,"Tug of war",45],["duck","Duck toy","Play",20,"Lots of them sleep with it in their mouth",46],["launcher","Ball thrower","Play",26,"Goes far, and no drool on your hand",47],["pads","Toilet pads","Hygiene",18,"You'll need a lot in the first week",32],["tray","Grass toilet tray","Hygiene",34,"For the ones who only go on soil",33],["groom","Grooming set","Hygiene",40,"A brush, nail clippers, shampoo, a towel",11],["brush","Toothbrush and toothpaste","Hygiene",16,"Once a day",51]],"homes":[{"id":"cottage","name":"Cottage","region":"hill","wall":"plain:#ecdfc2","roof":"roof:#4c6470","steps":[["One-room house",0,[["home",1]],[[0,0,8,7,"x",2.1]],"One room with a bathroom attached. There's a dog bed in front of the sofa."],["Add a bedroom",40,[["home",2]],[[0,0,8,7,"x",2.1],[8,0,5,4.5,"x",1.5]],"A bedroom goes up on the east side. The bed moves out, so the living room gets bigger."],["Add a Sunroom",60,[["home",3]],[[0,0,8,7,"x",2.1],[8,0,5,4.5,"x",1.5],[8,4.5,5,6.5,"z",1.5]],"A room that opens onto the yard. It has two dog beds and a play mat."]]},{"id":"country","name":"Country house","region":"hill","wall":"plain:#f3ead6","roof":"roof:#7a4a3c","steps":[["One-storey house",80,[["country1",1]],[[0,0,9,8,"x",2.2]],"The hallway leads to the living room, the bathroom and the guest room. There's a space left for the stairs."],["Extend sideways",60,[["country1",2]],[[0,0,9,8,"x",2.2],[9,0,4,8,"z",1.7]],"A Sunroom and a paw-washing room go up on the east side. Back from a walk, you can wash straight off the hallway."],["Add floor 2",90,[["country1",3],["country2",1]],[[0,0,9,8,"x",2.2,0,2],[9,0,4,8,"z",1.7]],"The main bedroom, study and bathroom move up to floor 2. Floor 1 belongs to the dogs and the guests."],["Add floor 3",120,[["country1",3],["country2",2],["country3",1]],[[0,0,9,8,"x",0,0,2],[9,0,4,8,"z",1.7],[5,0,4,8,"z",1.6,2,1]],"You get an attic playroom and a roof terrace. That's as far as the country house goes."]]},{"id":"hanok","name":"Hanok","region":"hill","wall":"plain:#f5efe0","roof":"roof:#4a5257","steps":[["Straight house",70,[["hanok",1]],[[0,0,13,4,"x",1.9]],"Between the main bedroom and the kitchen is an open wooden hall. Sit there and you can see the whole yard.",[[4,4,5,1]]],["Add a sarangbang",50,[["hanok",2]],[[0,0,13,4,"x",1.9],[0,4,4,5,"z",1.6]],"A sarangbang, the room for receiving guests, goes up on the west side. The house becomes L-shaped.",[[4,4,5,1]]],["Add a porch room",70,[["hanok",3]],[[0,0,13,4,"x",1.9],[0,4,4,5,"z",1.6],[9,4,4,5,"z",1.6]],"A raised porch room goes up on the east side, and the house becomes U-shaped. The yard fits snugly inside.",[[4,4,5,1]]]]},{"id":"beach","name":"Seaside house","region":"sea","wall":"plank:#e9f0ee","roof":"roof:#3f7fa6","steps":[["One-storey house",0,[["beach1",1]],[[0,0,10,7.5,"x",1.8]],"There's a room for shaking off the sand before you come in. The living room windows all face the sea."],["Lay a deck",40,[["beach1",2]],[[0,0,10,7.5,"x",1.8]],"A wooden deck goes down on the south side. Wet dogs dry off here.",[[0,7.5,10,2.5]]],["Floor 2 sea-view room",90,[["beach1",3],["beach2",1]],[[0,0,10,7.5,"x",0],[0,0,6,6,"x",1.3,1,1]],"Puts a room with a view of the sea and a roof deck on top.",[[0,7.5,10,2.5]]]]},{"id":"loft","name":"Duplex flat","region":"city","tower":{"fl":3,"trim":"#f2ecdd","roofs":"garden","home":1},"wall":"brick:#b5705a","roof":"","steps":[["Studio flat",0,[["loft1",1]],[],"A studio on floor 1 of the block. The kitchen and bathroom are pushed to the north side, so the room is big."],["Knock through next door",60,[["loft1",2]],[],"The wall comes down to make a bedroom and a large living room. The outside stays the same size."],["Make it a duplex",90,[["loft1",3],["loft2",1]],[],"Stairs go in, and you get the workroom upstairs and the roof garden too."]]}]},"data/tales.json":{"folk":[["store","Shopkeeper","hill",[54.6,35.4],{"hs":"curl","top":"#d9738a","ov":"#4c5d7a","hair":"#3a2a2a"},["Three sweet potatoes left. One's mine, so two. The dog can have a bit too.","The bus is packed on market days. Last time a goat got on. Didn't pay, I'm told."],{"fav":"flower","love":"Oh my, flowers, for me. Where do I put them? All I've got is a soy sauce bottle.","pet":"{}'s sat by the sweet potato box again. I can give just the one, can't I?","more":["The sign's wonky, isn't it? My husband painted it. Thirty years of “I'll redo it”.","After I lost my husband I was going to close up. But some dog sat at the door every morning and wouldn't go. I kept putting food out, and next thing I knew I'd opened again.","Want to see the tab book? That house over there, two bags of bean sprouts, '98. Bit late to ask for it now.","Take a key to the shop. If it rains and I'm late, get the little ones inside. Help yourself to snacks, just write them down."]}],["farm","Old farmer","hill",[64,20.6],{"hs":"short","hat":"straw","top":"#8fa07a","ov":"#6b5a44","hair":"#d9d4cb","boot":"#3f5a3c"},["Water deer only go for my cabbages. Won't touch the radishes. Good radishes, too.","If you've come to the field, pull a weed before you go."],{"fav":"glove","love":"So you saw my gloves were in holes. They'll get used. I'll have them on tomorrow.","pet":"{} keeps off the ridges. Better than my own grandkid.","more":["Cabbage needs one frost to go sweet. Don't ask for any. Not yet.","My boy rings to ask if I've eaten. I say yes, he hangs up. Takes thirty seconds.","The dog I used to have is under that persimmon tree. Sweetest persimmons of the lot. That's because I put more fertiliser on that side.","My boy's coming for Lunar New Year. I'm making a lot of tteokguk, so come. Bring the dog. Have two bowls."]}],["keeper","Shelter volunteer","hill",[49.5,16.5],{"hs":"pony","top":"#5f86b5","ov":"#39505c","hair":"#5a3a28"},["Come and walk the dogs any time you like. The leads are by the door, and the zip's broken on the blue one.","They know people by their footsteps. The day I came in new shoes, every single one barked at me."],{"fav":"photo","love":"Is that a photo? Hold on, this has to go on the wall. Where did the tape go?","pet":"Has {} put on weight? Good. That's really good.","more":["I came to help for one day and it's been six years. I still haven't managed to say I'm quitting.","On adoption days I walk home instead of taking the bus. Otherwise I cry on the bus.","I was adopted too, when I was seven. I ate five tangerines in the car that day. Then I got carsick and they all came up.","I'll show you how to make name tags. At first you carve the letters backwards. I threw three away."]}],["mill","Miller","hill",[66.2,52],{"hs":"short","bot":"long","hat":"beret","hatc":"#8a5a34","top":"#f2ecdd","ov":"#7a4a2c","hair":"#4a4440"},["Listen to the wheel long enough and you get sleepy. Yesterday I slept standing up.","There's flour in the air, so anyone who sneezes stands over there. I stand over there and I still sneeze."],{"fav":"tea","love":"Yuja tea! My throat's been dusty all day. Got a spoon?","pet":"{} keeps watching the wheel. I was like that as a boy, and I fell in. Twice.","more":["The day after rain, the wheel goes so fast it scares me. Honest.","My father could tell how far the wheat had ground just by the sound. I have to lift the lid.","In winter I run it once a day, customers or no customers. It freezes if you don't. Six in the morning. Perishing cold.","I'll call you the day we mill the first wheat. I'm baking bread. Last year it burnt, so this year I bought a timer."]}],["photo","Photographer","hill",[12.5,42.2],{"hs":"bob","glass":"round","bot":"long","top":"#e0a52e","ov":"#3a3745","hair":"#2a2326"},["Don't move. Actually, go on, move. I've already taken it.","First snow of the year, I take photos for free. Last year it came before dawn, so nobody turned up."],{"fav":"book","love":"This photo book's out of print! Where did you find it? That's it, I'm shut for the day.","pet":"{} isn't scared of the camera at all. That's a nose on my lens. This one'll come out nicely too.","more":["You get thirty-six shots on a roll. Ten of them have my finger in.","Look at that one on the wall. It's blurred, and it's the only one customers ever buy.","I even won a prize in Seoul. Then I got home and found I didn't have a single photo of my mum. I packed up that same day.","One shot left this year. Let's do your family. When are you free? If you blink, that's it."]}],["captain","Captain","sea",[13,32],{"hs":"short","hat":"cap","hatc":"#2d4c6a","bot":"long","top":"#f2ecdd","ov":"#2d4c6a","hair":"#c9c2b8","boot":"#2d3a44"},["If the wind drops, I'm in early. If it doesn't, I'm in late.","First time on a boat, sit them in the middle of the deck. Sit them at the end and it all comes up."],{"fav":"tea","love":"Tastes twice as good on a boat. You spill twice as much, mind.","pet":"{} won't get seasick. Look how those legs are planted.","more":["Three blinks from the lighthouse, that's our harbour. Two, that's the next one along. Went into the wrong one myself, once.","When I was young I bragged about going out furthest. These days I brag about being first back and first in the bathhouse.","Night of the typhoon, the lighthouse keeper's dog barked till morning and I steered by that. So dogs ride free. Owners pay.","Come out at dawn some time. I'll show you the sun coming up. Be here by four. If you're late, I'm gone."]}],["fish","Fishmonger","sea",[9,28.4],{"hs":"bun","hat":"beanie","hatc":"#3f8a86","top":"#c43c35","ov":"#4a6a74","hair":"#3a2a2a","boot":"#e0a52e"},["Soak the dried pollack first, get the salt out. Give it as it is and they'll be after water all night.","Watch out for the gulls! They had my gimbap yesterday!"],{"fav":"glove","love":"Oh, gloves! How'd you know my hands were all cracked? And you've got both of them? Lovely!","pet":"Look at {}'s nose going. You knew the mackerel just came in, didn't you?","more":["I'm up at three in the morning. Never once seen the evening news to the end.","I'm only loud because of the waves! I'm quiet at home! Ask my wife!","My daughter couldn't stand the smell of fish, so she went off to Seoul. Last week she rang to ask how you grill mackerel. I explained for an hour.","I've kept the best one back. Not for sale. Come by this evening, I'll have the fire going."]}],["seavet","Seaside vet","sea",[42,28],{"hs":"bob","bot":"long","top":"#f7f6f2","ov":"#5fa9b8","hair":"#4a2d25"},["If you've been playing on the sand, do check between the toes. It's mostly bits of shell.","Seawater gives them the runs. Bring a water bottle. If you don't, you'll be seeing me again."],{"fav":"photo","love":"Oh, that leg's all better! I'll stick this next to the chart.","pet":"{}'s coat is in good shape. You brush often, don't you? It shows.","more":["My very first patient here was a gull. Went off with my name badge. Didn't pay, either.","If the radio goes at night, I do house calls by boat. The seasick pills are for me.","I keep a notebook with the names of the ones I couldn't save. Since last year I write down the ones I did, too. That notebook filled up first.","There's a seal in rehab behind the clinic. I'll show you. Wear anything that smells of fish and you won't be allowed to leave."]}],["teacher","Teacher","sea",[52,14],{"hs":"long","glass":"round","bot":"skirt","top":"#8a6bb0","ov":"#39505c","hair":"#2a2326"},["When the bell rings, the village dogs get here first. They think it's lunchtime.","With three pupils, everyone runs three laps of the sports day relay. Me included."],{"fav":"book","love":"I'll send it to the school the children are moving to. Please write your name inside the cover. Neatly, please.","pet":"{} is sitting right in front of the school gate. Better behaved than my class.","more":["I haven't wiped the doodles off the blackboard. “Teacher is a dummy” is still there too.","With only three of them, tag is over very quickly. So we let the dog play, and the dog is the best at it.","I went to this school myself. There were thirty to a class then, and that tree was my height.","The school is closing, but we've decided to leave the bell up. We'll get together and ring it on holidays. Do come, there'll be rice cakes."]}],["kid","Hutch monitor","sea",[56.5,14],{"hs":"twin","bot":"short","top":"#f2cd69","ov":"#4f8f4a","hair":"#3a2a2a","s":0.76},["I'm on duty today. I was on duty yesterday too. And tomorrow. There's only three of us.","Rabbits don't cry. So you have to look at their poo. If it's nice and round, they're healthy."],{"fav":"photo","love":"Wow, is it for me? For real? I'm putting it up in my room!","pet":"{} remembers me, right? That was a tail wag just now, right? Did you see?","more":["It's a secret, but I still get stuck on my eight times table. Eight sevens are fifty… six?","My gran says I'll probably be a vet when I grow up. But I'm scared of injections. Giving them too.","They say I'll have loads of friends at the new school. That's good, but what do I say on the first day? Hello's too short.","I'm going to write you a letter every week. You don't have to write back. It'd be nice though. Put stickers in too, please."]}],["truck","Food truck owner","city",[25.6,46.6],{"hs":"short","hat":"cap","hatc":"#e0a52e","top":"#d9532c","ov":"#2a2833","hair":"#2a2326"},["Fresh dog treats come out on Fridays. Come on a Thursday and the crumbs are free.","If there's a queue, dogs go first. People know how to wait."],{"fav":"potato","love":"I sell food all day and here's someone giving me some. Cheers. Could do with a bit more salt, this.","pet":"{} doesn't have to queue, being a regular. You do.","more":["I painted the sign myself. It's a dog, not a sausage. I explain that three times a day.","Ten years I worked in a big restaurant kitchen. All I ever saw was order slips. Here I see everything, right down to what people spit out.","Rainy days I get about four people. Four yesterday as well. I still open. What would I do at home?","Thinking of naming a dish after you. Something animals can eat too. Only your name's not great on a menu."]}],["villa","Neighbour from the flats","city",[12.5,57.9],{"hs":"long","bot":"long","top":"#8fc0b4","ov":"#7a4a2c","hair":"#8a5a34"},["The steps round here are too high for a dog's knees. Too high for mine, too.","When a parcel comes, the retriever next door tells me first. Faster than the doorbell."],{"fav":"flower","love":"Thanks. I'll put them in the hall. I don't have a vase, so, a beer glass.","pet":"{}, go slow on the stairs. You shoved past me last time.","more":["The walls are thin, so I hear all of next door's radio. I know the words to every old trot song now.","I work nights and sleep days. But I know when all the dogs get walked. Ten, two, six.","I'm not good at talking to people. It's a bit hard right now, even. But I can talk about dogs.","I got the roof key copied. Here, one's yours. Let's put a mat out in summer. I'll buy the mosquito coils."]}],["station","Station attendant","city",[21.3,33.4],{"hs":"short","hat":"cap","hatc":"#2d4c55","bot":"long","top":"#2d4c55","ov":"#2d4c55","hair":"#2a2326"},["You may take them on the underground in a carrier. Leaving just the head out is not allowed. Everyone asks.","Around the last train, a stray cat gets here first and takes a seat. No ticket."],{"fav":"tea","love":"Thank you very much. It is five hours until the last train. I'll drink half now.","pet":"{} is sitting behind the safety line. Better than the passenger who just went by.","more":["The announcements? That's my voice. I recorded it twelve times, and I'm told they used the first.","Umbrellas are number one in lost property. Number two is dentures. The dentures all get collected.","I know every face on the first train. The man with the yellow bag was missing for three days. He was on holiday, it turns out.","I've worked at this station for twenty years and never once ridden to the end of the line. When I retire, I'm going all the way. I'll pack lunches. Come with me."]}],["granny","Granny from the flats","city",[22,15.2],{"hs":"curl","glass":"round","bot":"skirt","top":"#e98590","ov":"#6b5a64","hair":"#e4e0d8"},["Sit on this bench and you hear everything. They're moving out at 301, you know.","I had three dogs when I was young. Una, Duo and Trey."],{"fav":"potato","love":"Roast sweet potato, is it? I eat mine skin and all. You peel yours, dear.","pet":"{}'s put a chin on my knee. There, dribble. Never mind, dear, it'll wash.","more":["This bench is here because I rang the council. I rang seven times. They came after the eighth.","At the seniors' club all they talk about is knees. I'd rather talk about dogs.","I haven't had one since Trey went. If I go first, what happens to the dog? So I sit here and look at other people's.","I'm at number 1004. The bell's broken, so knock. I've got plenty of tangerines, dear."]}],["cityvet","Night vet","city",[60,16.4],{"hs":"pony","bot":"long","glass":"round","top":"#f7f6f2","ov":"#3f8a86","hair":"#5a3a28"},["Everyone who comes in at night is in slippers. Odd ones, quite often.","If something seems off, just come. If it's nothing, then it's nothing."],{"fav":"book","love":"I'd just run out of things to read on nights! Don't tell me how it ends.","pet":"{} isn't shaking outside the hospital? I'm a bit moved, actually.","more":["Four in the morning is the quietest. Perfect for cup noodles. Pour the water, though, and someone always comes in.","Did you know dogs' paws smell of popcorn? I have a sniff when I'm sleepy.","The first time I operated alone, I sat on the stairs afterwards and cried. That patient's fourteen now and can't stand me.","Could I join one of your walks on my day off? They won't know me without the white coat."]}]],"gifts":[["flower","Bunch of wildflowers",8],["potato","Roast sweet potato",8],["photo","Photo of your animals",10],["tea","Yuja tea",12],["book","Old book",15],["glove","Woolly gloves",18]],"mingle":{"greet":{"dog":["{1} starts with a sniff of {2}'s bottom. That's hello, for dogs.","{1} drops into a play bow. {2} just tilts their head.","{1} and {2} are nose to nose. Both holding their breath."],"cat":["{1} gives {2} a slow blink. That's how cats say hello.","{1} creeps up. {2} creeps up. Noses touch, and both back off."],"rabbit":["{2} lies down flat, and {1} comes closer, nose twitching.","{2} is right up close and {1} isn't thumping. Not scared, it seems."],"far":["{1} and {2} watch each other through the fence.","{1} over here, {2} over there. They've made eye contact."],"any":["{1} cranes to look at {2}. And keeps looking.","{1} and {2} have picked the same sunny spot."]},"play":{"dog":["{1} runs, {2} chases. On the third lap they swap.","{1} and {2} play hide-and-seek around one persimmon tree. You can see them both."],"cat":["{2} was chasing {1}. Now it's the other way round.","{1} taps {2} and bolts. Claws in."],"rabbit":["{1} leaps and twists in front of {2}! In very high spirits.","{1} hops on ahead and {2} ambles after."],"far":["{1} moves, and {2}'s head turns to follow. That neck's going to ache.","{2} moves first and {1} copies. Not too close, though."],"any":["{1} bobs their head, so {2} does too.","{1} and {2} take turns poking the same dead leaf."]},"tussle":{"dog":["{1} bows low, then pounces on {2}. It means let's play.","{1} and {2} roll over and over. Lots of growling, no teeth.","{2} flops over and fends with all four paws. {1} is worn out already."],"cat":["{1} goes pat pat pat. {2} goes pat pat pat right back. Claws in, both of them.","{1} wiggles and pounces on {2}. It's a draw."],"rabbit":["{1} spins round right in front of {2} and kicks up dirt. That's a rabbit being cheeky.","{1} hops clean over {2}'s back. {2} has no idea what happened."],"far":["{1} bobs, {2} bobs. A stand-off, from a distance.","{1} and {2} have a staring match from well apart. {1} looks away first."],"any":["{1} takes a step closer, {2} takes a step back. Then the other way round.","One dead leaf. {1} and {2} both say it's theirs."]},"rest":{"dog":["{1} lies down with their back against {2}'s side.","{1} and {2} lie side by side, looking at the same spot. Is something there?"],"cat":["{1} settles down next to {2} and purrs.","{1} and {2} doze with their tails overlapping."],"rabbit":["{1} flops down next to {2}. When a rabbit does that, they're completely at ease.","{1} and {2} sunbathe in one big lump."],"far":["{1} on the rock, {2} in the shade. Neither moves.","{1} and {2} sit apart, in the same sunshine."],"any":["{1} and {2} have split the sunny spot in half.","{1} nods off first. {2} follows."]}},"pets":[{"id":"gyul","fav":"tuna","name":"Ginger Cat","kind":"Ginger Korean Shorthair","age":"3 years old","size":"Cat","past":"Lived in the watermill storeroom, catching mice. When the mill stopped for winter, so did the food.","first":"Even indoors, only sits where the door is in sight.","need":"Set up a high perch and a window to look out of","change":"Naps on your lap instead of by the door."},{"id":"bam","fav":"pollack","name":"Black Cat","kind":"Black kitten","age":"6 weeks old","size":"Cat","past":"Was crying with a back leg caught in the fisherman's net. The mother never came.","first":"Won't come out of a box the size of your palm. Fur stands up at the smallest sound.","need":"A warm, snug bed and low steps","change":"Brings you the net toy without being asked."},{"id":"chorong","fav":"millet","name":"Cockatiel","kind":"Cockatiel","age":"5 years old","size":"Bird","past":"Flew out of an open window and got lost. Still whistles the tune the old man taught.","first":"Sits at the very top of the cage and sings the same tune over and over.","need":"A perch by a sunny window with a screen on it","change":"Sings you a newly learnt tune when you come home."},{"id":"mochi","fav":"greens","name":"White Rabbit","kind":"White house rabbit","age":"2 years old","size":"Rabbit","past":"Grew up in the hutch at the seaside school, which had three pupils. When the school closed, there was nowhere to go.","first":"Thumps on unfamiliar floors and sticks to the corner.","need":"Floors that don't slip and a play area with no cables","change":"Flops down right in the middle of the living room."},{"id":"draco","fav":"greens","name":"Bearded Dragon","kind":"Bearded Dragon","age":"2 years old","size":"Lizard","past":"Left in a box in a locker at the underground station. The time ran out and nobody came.","first":"Cold to the touch, with eyes only half open all day.","need":"A basking lamp, a UV lamp, and a home with a warm end and a cool end","change":"Climbs the rock at the sound of the door and waves a front foot."},{"id":"corn","fav":"link","name":"Corn Snake","kind":"Corn Snake","age":"4 years old","size":"Snake","past":"Got away from an owner and hid in a greenhouse. The day the snake was found, three people were holding shovels.","first":"Won't come out of the hide, and coils up when a hand comes near.","need":"Two hides, a lid that shuts tight and a heat mat for the floor","change":"Wraps around your wrist and rests in your sleeve."}],"tales":[{"free":"The old farmer unties the rope himself. “That tail goes the moment you turn up. What can I do. Take the dog.”","id":"bori","region":"hill","title":"1 metre of rope","way":"Talk the owner round","steps":[{"who":"store","hint":"The shopkeeper seems to have something to tell you.","say":["Out for a walk? There's a dog crying in that field over there, every night lately.","Crying, mind, not barking. I didn't sleep a wink last night. Would you look in on your way?"]},{"at":[64,12],"hint":"Go towards the field where the crying comes from.","say":[">Yellow Dog is tied up at the edge of the field. The rope is 1 metre long. All that pacing has worn a circle into the dirt.",">Your eyes meet, and the tail wags once. Yellow Dog comes to where the rope goes tight, and stops."],"pick":[["Sit where the rope reaches and wait",[">After a long while, Yellow Dog touches a nose to the tip of your shoe."],10],["Hold out a treat",[">One sniff, then a step back. Perhaps nobody has ever fed Yellow Dog by hand."],4]]},{"who":"farm","hint":"The field belongs to the old farmer. Bring up Yellow Dog.","say":["That one? Tied up there to chase off the water deer. Made friends with them. No use at all."],"pick":[["Offer to fix the fence together",["The fence? Hah. Put that up and the dog's out of a job, I suppose.",">You knock in posts together until sunset. Two blisters."],10],["Ask to walk the dog",["A walk? The dog? Where to?",">The old farmer looks at Yellow Dog for a long time."],6]],"then":["If there's someone who'll treat the dog right, I'd best let go, I suppose. There's no name. I just shouted “Oi”. Whoever takes the dog can pick one."]},{"at":[64,12],"hint":"Go and untie Yellow Dog.","say":[">The rope is off, but Yellow Dog still only walks inside the circle."]}],"home":["Take Yellow Dog home",">You sit outside the circle and call the new name. {} steps on the line, sniffs it, and comes across."],"away":["Find a new family with a big yard",">A few days later the new family comes. Yellow Dog walks the village road all the way to the end.","Went to the persimmon tree and back all alone today. Brought home a persimmon, too. Not a ripe one."]},{"free":"The volunteer brings the adoption papers. The owner box has been empty for 4 years. You write your name in it.","den":"hill","id":"meok","region":"hill","title":"The fourth winter","way":"Adopt from the shelter","steps":[{"who":"photo","hint":"The photographer is holding a photo and sighing.","say":["I take the adoption photos for the shelter. There's one who's come out pitch black for 4 years running. All you can see is the eyes.","And people just look at the photo and move on. Really good-looking in person. Would you go and see?"]},{"who":"keeper","hint":"Ask the shelter volunteer about the dog who comes out black in photos.","say":["Oh, the black one? When visitors come, that one's always first to move into the corner.","Sometimes I think it's so they can see the dog next door better. Out in the exercise yard just now."]},{"at":[54,18.6],"hint":"Meet Black Dog at the shelter's exercise yard.","say":[">Something is sitting in the shade. Two eyes blink. It's a dog."],"pick":[["Sit down in the sun and say nothing",[">Black Dog comes to the very edge of the shade and puts one front paw in the sun."],10],["Take a photo",[">At the click, Black Dog looks down. Still here, though."],5]]},{"who":"keeper","hint":"Talk to the volunteer about adopting.","say":["I have to ask you a few things before you adopt. What will you do about time alone?"],"pick":[["Promise a walk every morning and evening",["Rainy days too? Good, I've written that down. I really do check."],8],["Promise daycare when you're out",["You've looked into it already? That'll go well, this one likes having people close by."],8]],"then":["I'll do the paperwork. I've left the name blank. For 4 years we've only ever said “Number 17”."]},{"at":[54,18.6],"hint":"Go and tell Black Dog.","say":[">This time Black Dog doesn't move aside. Just sits there, right in front of you."]}],"home":["Write a new name on the papers",">You try out the new name. {} looks around, then comes and sits at your feet."],"away":["Take a bright photo and find a new family",">You take it again in the sun. Even the tongue comes out well.","We saw the photo and rang straight away. Now sleeps right under the living room light. You'd think it would be too bright."]},{"free":"The miller laughs. “Take the bowl as well. Won't eat out of any other.”","id":"gyul","region":"hill","title":"The storeroom keeper","way":"Get chosen by a cat","steps":[{"who":"mill","hint":"The miller is looking around with a food bowl in his hand.","say":["There's a ginger cat in the storeroom. Good with mice. Won't be touched, though.","The mill's shut this winter. Nobody to put the food out. Dunno what to do."]},{"at":[64.4,47.5],"hint":"Look for the cat beside the watermill.","say":[">An orange cat sits at the foot of the wall. The very tip of the left ear is gone. It's the mark of a neutered cat."],"pick":[["Blink slowly",[">The cat blinks slowly too. Greeting accepted."],10],["Reach out",[">Whisk, the cat is three steps away. Then sits down and stares."],3]]},{"who":"store","hint":"Ask at the general store about cat food.","say":["Oh, that cat comes to my shop too. People food's too salty, so soak some cat food in water.","Same place, same time. Ten minutes late and you'll get a sulk.",">For three days you put food out at the same time. On the third, the cat is there first."]},{"at":[21,20.5],"hint":"Go home. Someone's at the gate.","say":[">A tangerine-coloured cat is sitting at the gate. The very same one. How did a cat find your house?",">The cat bonks a forehead against your leg, then peers into the yard."]}],"home":["Open the gate",">{} does one lap of the house and sits down by the window. Not leaving."],"away":["Look after the cat with the village",">You build a winter house at the mill and draw up a feeding rota. Monday the general store, Tuesday the shelter.","It was my turn today, and guess who was there waiting already. I put an extra blanket in. From the general store."]},{"free":"The vet closes the chart. “All ready to go home. Do check the carrier door twice.”","id":"dubu","region":"sea","title":"Solid ground","way":"Foster a rescued dog","steps":[{"who":"captain","hint":"The captain is hauling empty pet carriers.","say":["Over thirty dogs on the boat today. Rescued from a puppy farm on the island.","They've all gone to the clinic, and it's short of room, I hear. Go and see the vet."]},{"who":"seavet","hint":"Go and see the vet at the seaside clinic.","say":["I'm so glad you're here! We've got a little Maltese who can't walk on the floor. No injuries.","A whole life on wire mesh, you see. Flat ground is completely new. Resting beside the clinic just now."]},{"at":[46.5,28.2],"hint":"Meet the Maltese resting beside the clinic.","say":[">A white dog is standing frozen stiff, toes curled up tight."],"pick":[["Lay your coat on the ground",[">The Maltese puts one paw on the coat. It takes five minutes to get all four on."],10],["Pick the dog up slowly",[">A lot of shaking, then a little less, then less. Lighter than you expected."],7]]},{"who":"seavet","hint":"Ask the vet how you can help.","say":["We need someone to look after the Maltese at home, just for two months. It's called fostering.","We pay for the food and the vet bills. All you need is a quiet home."]},{"at":[46.5,28.2],"hint":"Go and fetch the Maltese.","say":[">Still sitting on your coat. A sniff, and the head comes up."]}],"home":["Stay together after the two months",">On the last morning, the white dog walks across the bare floor and follows you to the front door. You ring up and say the dog is staying. And so {} is family."],"away":["Foster for two months, then find a family",">You take the rugs up bit by bit. On the last day, the Maltese walks across the bare floor to the new family.","These days it's all sliding about on the wooden floor. Your rug is the bed now. We haven't washed it. We're not allowed."]},{"free":"The check-up's done. No mother came, no owner either, and you're free to take the kitten home.","id":"bam","region":"sea","title":"Crying in the net","way":"Rescue a kitten","steps":[{"who":"fish","hint":"The fishmonger is cupping a hand to one ear.","say":["I've been hearing a baby cry for ages! You hear it too?","It's no gull. Gulls don't cry like that. I reckon it's over by the fisherman's, where the nets dry."],"rain":["There's a baby crying somewhere, in this rain! You hear it too?","Can't have it getting wet. I reckon it's over by the fisherman's, where the nets dry."]},{"at":[42,13.6],"hint":"Look through the pile of nets outside the fisherman's house.","say":[">A black kitten is crying inside the net. A back leg is caught."],"pick":[["Watch from a distance for the mother",[">You wait a long time and no mother comes. It's all right to help now."],10],["Undo the net at once",[">The net's off. Next time, look first to see if the mother is nearby."],5]],"then":[">Wrapped in a towel, the kitten stops crying. Off to the clinic."]},{"who":"seavet","hint":"Show the kitten to the seaside vet.","say":["That back leg's sprained. About 6 weeks old, and rather cold.","Feed little and often. For a while you'll have to get up once in the night, too. Set an alarm."]},{"at":[38,28.2],"hint":"Go and fetch the kitten.","say":[">Two yellow eyes look up from the box. The name on the chart is still blank."]}],"home":["Promise to get up for night feeds",">The first night, {} goes off before the alarm does. Eats, then falls asleep on your palm. Your arm goes dead."],"away":["Nurse the kitten, then on to the fisherman's",">Three months later, the black cat climbs the pile of nets without any help. For a nap, this time.","Always out on the dock when the boats are due in. I am aware it's about the fish. From the fisherman's house."]},{"free":"The hutch monitor hands you a bag of hay. “Can I come and visit on Saturday?” You say yes.","id":"mochi","region":"sea","title":"The last hutch monitor","way":"Take in a closing school's rabbit","steps":[{"who":"teacher","hint":"The teacher is packing boxes.","say":["The school closes this spring. We only have three pupils.","The desks can be sent on, but there's nowhere to send the rabbit. Would you have a word with the hutch monitor?"]},{"who":"kid","hint":"Hear about the rabbit from the hutch monitor.","say":["Rabbits have to eat way more hay than carrots. Nobody knows that. It's the cartoons' fault.","You can't hold them by the ears. You have to hold their bottom up too.","I didn't pick a name, on purpose. The person they live with is supposed to pick it. I've got ideas though. I'm not telling."],"pick":[["Write down the instructions",["You're really writing it down? Then one more. If they stamp their foot, they're scared. Put a star on that."],10],["Say not to worry",["...You still have to give them hay every day, though. Every day."],4]]},{"at":[59.5,15],"hint":"Meet the rabbit at the hutch.","say":[">You open the door and a white rabbit's nose twitches at you. The name tag has nothing on it but a question mark."]}],"home":["Take the rabbit home and invite the child over",">Every Saturday the monitor comes to see {}. With hay, and news of the new school."],"away":["Build a hutch at the children's new school",">You and the villagers build a hutch. The white rabbit changes schools on the same day as the children.","There are twelve rabbit monitors now! I'm the head one. I learnt my eights, too."]},{"free":"The neighbour rings the old lady for you. She listens for a long time, then asks you to take good care of her dog. And to pick a new name.","id":"haru","region":"city","title":"6 in the evening","way":"Do a neighbour a favour","steps":[{"who":"villa","hint":"The neighbour from the flats keeps looking back at the stairs.","say":["The old lady next door went into a care home. But the dog who lived with her still comes out every evening and sits at the front door.","I do the food. My knees are bad though, so I can't do walks. Could you take a look?"]},{"at":[13.2,52],"hint":"Meet the old dog outside the red brick flats.","say":[">An old golden retriever is sitting at the front door. At every footstep the ears go up, then fold down again."],"pick":[["Sit down and wait together",[">6 o'clock comes and goes. The retriever lets out a long breath and leans on your shoulder. Heavy."],10],["Throw a ball",[">The retriever fetches the ball, and puts it down at the front door."],5]]},{"who":"granny","hint":"Go and see the old lady's friend, the granny from the flats.","say":["She and I are the same age, you know. She rang yesterday.","Is my dog eating, she said. Three times, and nothing else. If there's someone good, she'd like them to take the dog.","She wants a new name picked, too. Says one word of the old one and the dog'll be back at that front door."]},{"at":[13.2,52],"hint":"Go back to the retriever.","say":[">The retriever hears your footsteps and is up before you get there. This time the ears stay up."]}],"home":["Take the retriever to visit the old lady",">{} rests a chin on the old lady's knee. She tries the new name out twice and hands you the lead. Now, at 6 in the evening, the three of you talk on the phone."],"away":["Send the retriever to her granddaughter's",">The granddaughter's house is ten minutes' walk from the care home. Now it's the retriever who goes to see the old lady.","We go to Grandma's every day. The three of us have dinner at 6. Nobody in the care home canteen is more popular than this dog."]},{"free":"You check with the council. The notice period is over and nobody is looking. You write your name in the owner box.","den":"city","id":"kong","region":"city","title":"Same parking space","way":"Report it, wait out the notice","steps":[{"who":"truck","hint":"The food truck owner is peering under the truck.","say":["Did a day at the motorway services, got back, and there's a dog under the truck. Must've ridden all the way from there.","The people there say it was three days in the same parking space. Calling only makes the hiding worse. Want to have a go?"]},{"at":[21,46.8],"hint":"Look for the hiding dog where the food truck is parked.","say":[">A dog with short legs is lying flat under the truck. Every time a car passes, the head comes up."],"pick":[["Leave a treat and sit facing away",[">Rustle. You look round and the treat's gone. Something is touching your back. It's warm."],10],["Talk in a small voice",[">An ear twitches. Not coming out yet."],6]]},{"who":"cityvet","hint":"Check for a microchip at the 24-hour animal hospital.","say":["No microchip. The owner could be out looking, so first we report it to the council and put up a notice.","If no owner turns up before the notice ends, you can adopt.",">The notice is over. Not one phone call."]},{"at":[56.5,17],"hint":"Go to the dog waiting outside the hospital.","say":[">The dog with the short legs sits staring at the hospital door. A car goes past and doesn't get a look."]}],"home":["Write your own name in the owner box",">In the next box you write the new name. {} fetches one piece of dog food from somewhere and puts it down at your feet. It was hidden for later, apparently."],"away":["Leave the dog with the food truck owner",">The owner fits a small bed on the truck's passenger seat. It has a seat belt.","Knows all the regulars by now. Car pulls up, no hiding, straight out to meet them. Better at this job than me. From the food truck."]},{"free":"The old man holds your hand tight. “When the operation's over, I can come and visit, can't I?” You tell him any time.","id":"chorong","region":"city","title":"The lost whistle","way":"Find a lost bird's owner","steps":[{"who":"station","hint":"The station attendant is looking up at the ceiling.","say":["A bird has got into the station, yellow crest, orange cheeks, whistling the arrival jingle. Passengers are running for every train twice.","Somebody's pet, I believe. Flew out towards the square just now. Please approach slowly."]},{"at":[41,36.4],"hint":"Look for the whistling bird by the fountain square.","say":[">A grey cockatiel is sitting on the ground, whistling the underground's arrival jingle."],"pick":[["Whistle the same tune",[">The bird looks at you sideways, then steps up onto your finger."],10],["Put some seeds on your palm",[">Cracks one, spits out the husk, cracks another. Then settles on your wrist."],7]]},{"who":"granny","hint":"Ask the granny from the flats if anyone's looking for a bird.","say":["That bird belongs to the old fellow in our block! He's been putting up posters since the day the window was left open. Three on my door alone.","Only, he's having an operation next week. Even with the bird back, there's nobody to do the looking after.","All this time he's just said “Birdie”, I hear. You pick a name, dear."]},{"at":[41,36.4],"hint":"Tell the cockatiel the owner's been found.","say":[">The cockatiel whistles the old man's tune. The last note is always a semitone sharp."]}],"home":["Look after the bird with the old man",">Once he's out of hospital, the old man comes to see {} once a week. They both go wrong at the same note."],"away":["Keep the bird until he's out of hospital",">A month later, the cockatiel goes back to the window at home. It has a new screen on it, they say.","My bird's come home with your whistle. Starts at five in the morning. Thank you. I mean it."]},{"free":"The locker's owner never got in touch. The attendant gives you a basking lamp to take along.","den":"city","id":"draco","region":"city","title":"The box nobody collected","way":"Give first aid to a cold animal","steps":[{"who":"station","hint":"The station attendant is pacing up and down by the lockers.","say":["There was a scratching noise from a locker past its time limit. I opened it, and there was a lizard in a box.","Moving far too slowly. Cold, I think. I've put the box down in the sun, over by the square. Would you take a look with me?"]},{"at":[41,40.2],"hint":"Open the box in the sunny spot by the fountain square.","say":[">A sand-coloured lizard, eyes half open. Cold as a stone to touch."],"pick":[["Wrap your coat round the box against the wind",[">After a long while, one toe moves. Reptiles have to be warmed up this slowly."],10],["Hot pack, straight on",[">The lizard jerks away. Too hot, and it burns. You wrap the pack in a towel and put it a good way off."],4]]},{"who":"cityvet","hint":"Ask at the 24-hour animal hospital how the lizard is.","say":["That's a bearded dragon. They can't make their own heat, so when they're cold they can't even digest what they've eaten.","Keep one end warm for basking and the other end cool. And you do need a UV lamp."],"pick":[["Get the lamps and a thermometer first",["Right, home first. Plenty of people take one home and then go out for the lamp."],10],["Clear the brightest window at home",["A window's nice, but glass blocks UV. You'll still need to put up a lamp."],6]]},{"at":[56.5,17],"hint":"Meet the livelier lizard outside the hospital.","say":[">All warmed up, the lizard lifts one front foot and waves it slowly. It's a greeting, apparently. It means no fighting."]}],"home":["Set up a rock, bring the lizard home",">You turn on the lamp. {} climbs the rock, spreads out flat, and stays like that for three hours."],"away":["Find a home that knows reptiles",">2 weeks later it's moving day, to a big home with a basking lamp.","Prefers pak choi to lettuce, it turns out. Waves at me every morning, so I wave back."]},{"free":"Nobody answered the found notice. The volunteer hands you the carrier and asks you to put out two hides, always two.","den":"hill","id":"corn","region":"hill","title":"The guest in the greenhouse","way":"Calm a frightened neighbour","steps":[{"who":"farm","hint":"The old farmer is glaring at the greenhouse, shovel in hand.","say":["There's a snake in my greenhouse! Red and blotchy! This big!","Don't go near. Just look from a way off and tell me what sort. I'll be right here."]},{"at":[73,20.6],"hint":"Look over at the greenhouse from a distance.","say":[">An orange snake with red markings is coiled up in the sun. Not that big."],"pick":[["Send the volunteer a photo from a distance",[">Never touch a snake you don't know. An answer comes. “On my way. Please leave everything as it is.”"],10],["Stand in the way so nobody comes near",[">The footsteps fade and the snake's head goes down. You call the volunteer."],8]]},{"who":"keeper","hint":"Ask the shelter volunteer about the snake.","say":["It's a corn snake. No venom, and I think somebody's pet. I put gloves on, and the snake's in a carrier now.","I've posted a found notice, but nobody's been in touch. The old farmer got quite a fright, didn't he? Could you talk to him?"]},{"who":"farm","hint":"Tell the old farmer what kind of snake it is.","say":["Not a viper, then? You sure? Can I put the shovel down?"],"pick":[["Say that this kind of snake eats mice",["Mice? Hah. Been guarding my sweet potato store, then. Should've said so."],10],["Suggest a look through the carrier door together",[">The old farmer looks for a long time from three steps back. Comes one step closer, then goes back again.","Round little eyes, eh."],8]],"then":["That shovel I was holding. Not a word about it at the shop."]},{"at":[73,20.6],"hint":"Go to the snake in the carrier.","say":[">The snake lifts their head and flicks their tongue. That's how snakes smell things."]}],"home":["Put out two hides and bring the snake home",">The first week you don't touch. On the eighth night, {} comes out and winds around your wrist. Cold."],"away":["Send to the hall's nature class",">The children draw up a thermometer rota. The snake won't leave the warmest end.","At first nobody would come past the door. Now they mark shedding days on the calendar. I go and look too."]}],"soft":{"btn":{"sit":"Sit beside","talk":"Talk","snack":"Give a treat","hand":"Offer a hand"},"dog":{"sit":">You sit down alongside. {} gives you a sideways look, then comes one step closer.","talk":">You say something quietly. {} pricks up both ears.","snack":">You put a treat on your palm. {} sniffs, then takes it very lightly.","hand":">You hold out the back of your hand. {} sniffs it and rests a chin on top.","no":">You hold out a hand and {} takes a step back. Try just sitting alongside first."},"cat":{"sit":">You crouch down and look the other way. {} comes and brushes past your leg.","talk":">You call softly. {} moves only the tip of their tail.","snack":">You leave a treat and back off. {} finishes it and licks their lips.","hand":">You hold out one finger. {} bumps it with a nose and rubs a cheek on it.","no":">You reach out and {}'s ears go flat. Try looking the other way and waiting."},"rabbit":{"btn":{"snack":"Give hay"},"sit":">You sit on the floor. {} hops over and sniffs your shoe.","talk":">You whisper. {} turns just one ear this way.","snack":">You hold out a handful of hay. {} munches it right to the end.","hand":">You stroke the forehead slowly. {} lies flat, eyes half shut.","no":">A hand comes down from above and {} hides in the corner. Sit on the floor together first."},"bird":{"btn":{"talk":"Whistle","snack":"Give seeds"},"sit":">You sit still. {} turns their head this way and that, looking you over.","talk":">You whistle. {} whistles exactly the same thing back.","snack":">You put some seeds on your palm. {} picks them out one by one.","hand":">You hold out a finger. {} steps on, one foot at a time.","no":">You hold out a finger and {}'s crest shoots up. Try whistling first."},"lizard":{"btn":{"snack":"Give lettuce"},"sit":">You sit at the warm end together. {} lifts a front foot and waves.","talk":">You say something. {} just blinks.","snack":">You hold out a piece of lettuce. {} snaps it up and chews.","hand":">You lay your hand on the floor. It's warm, so {} climbs on.","no":">Your hand gets closer and {} puffs out their chin. Try sitting alongside first."},"snake":{"btn":{"snack":"Fresh water"},"sit":">You sit a good way off and wait. {} uncoils and lifts their head.","talk":">You say something. Snakes feel vibrations more than sound. {} flicks a tongue, that's all.","snack":">You refill the water bowl. {} drinks quietly.","hand":">You warm your hands and lift from below. {} loops loosely round your wrist.","no":">Your hand gets closer and {} hides their head. Try waiting a good way off."}},"nature":{"bori":{"is":"Careful and in no hurry","pep":0.8,"like":["sit","walk","brush"],"wary":["run","hand"],"say":{"sit":">You sit down alongside. {} sits too, facing the same way. Something in the field?","talk":">{} turns only their ears this way. The rest stays put.","snack":">{} takes the treat two steps away to eat it. All gone, and two steps back again.","hand":">{} smells your hand for a long time. Then, a bump with the forehead.","hand-":">{} is still working out how far your arm reaches. One more step would do it.","bath":"Stands with all four feet planted while the water runs. Doesn't move until it's over.","brush":"The brush goes down the back and the eyes slide shut.","ball":"Watches the ball roll away. A good while later, walks over to get it.","play":"Two low wags of the tail. That's asking if it's all right to play.","nap":"Sleeps chin down, facing the door.","walk":"{} doesn't skip a single smell along the road. Will you get home today?","run":"{} runs with ears blown back. Fast!","run-":"{} runs a few steps and looks back. Is it all right to go further?"},"mind":[2,2,2,3,3],"on":[["tilt","{} stops and looks into the distance. Wait a bit and the walk starts again by itself."],["eat","{} has gone back for another sniff of the same grass."]],"meet":"{} sniffs from one step away."},"dubu":{"is":"Timid and very clean","pep":1.1,"like":["brush","nap","talk"],"wary":["ball","run"],"say":{"sit":">{} stands on the hem of your coat. Bare floor is out of the question.","talk":">You talk quietly. {} tilts their head left, then right.","snack":">{} eats the treat out of your hand and won't put it down. Floors are dirty.","hand":">{} puts a front paw on your palm and leaves it there. It must be warm.","bath":"Foam on the nose, so a sneeze. After the bath, a very proud walk.","brush":"Sees the brush and turns round at once. Hurry up and brush.","ball":"Taps the ball and gets a fright. Taps it again.","ball-":"Hides behind you when the ball bounces. Roll it slowly and a face comes out.","play":"Twirls on the spot. Ears flapping.","nap":"Curls up to sleep on the clothes you took off.","walk":"{} goes round every single puddle. Wet feet are awful.","run":"{} goes trotting off. Seems to have forgotten it's bare ground.","run-":"{} runs a little, then puts a paw on your foot. Up, please."},"mind":[3,4,1,2,2],"on":[["tilt","{} hears a motorbike and dives in between your legs."],["pet","{} looks up at you the whole way. Eyes front."]],"meet":"{} hides behind your leg and shows one eye."},"meok":{"is":"Thoughtful, lets others go first","pep":0.85,"like":["talk","pet","sit"],"wary":["bath"],"say":{"sit":">{} shifts over a little to make room. You sit, and get leaned on.","talk":">{} watches you until you've finished talking. Doesn't interrupt once.","snack":">{} leaves the treat and checks your face first. You say go on, and only then does it get eaten.","hand":">{} pushes their head under your hand. More, please.","bath":"Already waiting at the bathroom door. Even goes over there to shake off.","bath-":"Head down, putting up with it. With every “good dog” the tail comes up a bit.","brush":"One side done. Rolls over without being asked.","ball":"Puts the ball down right by your hand. At a good angle for throwing.","play":"Gets down low and plays carefully. Holding back the strength.","nap":"Lies down on the bit of floor nearest to you.","walk":"{} walks at your pace. You stop, {} stops. You go, {} goes.","run":"{} runs half a step behind. Could overtake. Doesn't."},"mind":[2,3,4,2,1],"on":[["tilt","{} goes ahead, then looks back. Just checking you're coming."],["bow","{} nudges you to the inside of the pavement. The traffic side is taken."]],"meet":"{} gets down low and waits for the other one to come first."},"haru":{"is":"Dignified and friendly","pep":0.6,"like":["nap","walk","sit"],"wary":["run"],"say":{"sit":">{} lies down next to you with a grunt. Straight away there's a chin on your knee.","talk":">{}'s tail goes thud, thud on the floor. That's an answer.","snack":">{} takes the treat with lips only. No teeth. Some dribble.","hand":">{} plonks a paw in your hand. Someone must have taught that, once.","bath":"Stands in the warm water with eyes shut. Even lets out a sigh.","brush":"The brush brings out a handful of white fur. The owner of the fur is yawning.","ball":"Brings the ball back, keeps it, and uses it as a pillow.","play":"Waves a front paw, lying down. It means let's play. It doesn't mean getting up.","nap":"Snores. At the sound of footsteps, only the tail moves.","walk":"{} rests at every bench. There are rather a lot of benches.","run":"{} runs ten steps like a puppy and then pants.","run-":"{} runs a bit, then walks. Those knees aren't what they were."},"mind":[1,5,4,5,1],"on":[["bow","{} wags at everyone who goes past. Doesn't know any of them."],["eat","{} is slowly steering towards the bakery."]],"meet":"{} says they're friends already."},"kong":{"is":"A rascal, scared of nothing","pep":1.4,"like":["run","ball","snack"],"wary":["bath"],"say":{"sit":">{} can't wait one second and bites your shoelace.","talk":">You say something. {} says yip, woof, yip. Answers back every time.","snack":">{} takes the treat and goes straight off to hide it. Comes back for another.","hand":">{} licks your hand, licks your wrist, and sticks a nose up your sleeve.","bath":"Splish, splash. The whole bathroom is wet. So are you.","bath-":"Lies flat at the bathroom door and won't budge. Gives in for one treat.","brush":"Keeps biting the brush. That's no toy.","ball":"Runs off before you've thrown. The ball's still in your hand.","play":"Bottom in the air and woof! Play, right now.","nap":"Burrows into the duvet. Only the tip of the tail is out.","walk":"{} goes into every alley first and comes back out. All clear.","run":"{} overtakes you, ears flapping."},"mind":[5,4,5,5,5],"on":[["eat","{} catches a scent and drags you the other way. 8 kilos, and strong as an ox."],["hop","{} leads the way on short legs. As far as {} knows, you're the one being walked."]],"meet":"{} runs straight up to someone twice the size."},"gyul":{"is":"Acts aloof, gets attached","pep":0.8,"like":["sit","wink"],"wary":["hand","pet"],"say":{"sit":">You sit and pretend not to notice. {} comes and sits a hand's width away, pretending too.","talk":">{} pretends not to listen. The ears are pointing this way.","snack":">{} takes one sniff and turns away. You look elsewhere for a moment and the bowl's empty.","hand":">{} rubs a cheek on your finger. It leaves a scent, so everyone knows whose you are.","hand-":">{} presses a paw down on your hand. That's far enough.","pet-":"Puts up with three, moves away on the fourth. Comes back a bit later.","wink":"A slow blink. Not everyone gets one.","play":"Acts uninterested, then pounces.","nap":"Leaves the spot by the door and comes to doze by your knee."},"mind":[2,1,3,2,5]},"bam":{"is":"Curious and easily startled","pep":1.4,"like":["play","hand"],"wary":["talk"],"say":{"sit":">{} hides behind your shoe, then pokes a face out the other side.","talk":">You call softly. {} answers with a cheep. This is a cat.","talk-":">{} puffs up at your voice. Nothing happens, so the fluff slowly goes down.","snack":">{} finds the fingers more interesting than the treat they're holding. Chomp.","hand":">{} climbs up onto your palm. A perfect fit.","play":"Dives into the net toy and wrestles alone. Winning, so far.","wink":"Starts a slow blink and falls asleep halfway.","nap":"Leaves the box empty and sleeps in your sleeve. You can't move your arm."},"mind":[5,3,1,4,3]},"chorong":{"is":"Chatty and full of tunes","pep":1.3,"like":["talk","sing"],"wary":["hand"],"say":{"sit":">You sit still, so {} starts the conversation. Peep, pip, pip-pip.","talk":">You whistle one bar. {} answers with two.","snack":">{} picks out only the sunflower seeds and throws the husks away. Onto your head.","hand":">{} steps onto your finger and walks all the way up to your shoulder.","hand-":">{} taps your finger with a beak. Checking it'll hold.","sing":"Adds one extra bar at the end, just because.","bow":"Head right down, waiting. Will stay like that until you scratch.","nap":"A small pip, even half asleep."},"mind":[4,5,3,3,2]},"mochi":{"is":"Prim and strict about order","pep":1,"like":["snack","sniff"],"wary":["hand"],"say":{"sit":">{} goes once around you on inspection, then sits down next to you.","talk":">{} has one ear on you. The other one's on the hay.","snack":">{} eats the longest hay first. Mixing it up is not appreciated.","hand":">You stroke the forehead and {} goes flat. Stop, and a nose pushes your hand.","hand-":">{} thumps a back foot! The forehead comes first.","sniff":"Checks your hand, sleeve and pocket, in that order. Pass.","play":"One big hop. Then a wash, as if nothing happened.","nap":"Lies down in the usual place at the usual time."},"mind":[3,2,2,4,5]},"draco":{"is":"Easygoing and slow","pep":0.6,"like":["nap","sit"],"wary":["talk"],"say":{"sit":">You sit in the sun together. {} opens one eye to check, and shuts it again.","talk":">{} nods once. End of conversation.","talk-":">{} puffs out their chin a little. Someone's basking here, and you're loud.","snack":">{} stops with the lettuce still in their mouth. The chewing starts much later.","hand":">{} lies belly down on your hand. Possibly thinks it's a rock.","bow":"Slowly, once, a nod.","lick":"Checks your finger with a tongue. It isn't lettuce.","nap":"All four legs out, completely flat."},"mind":[1,2,5,4,3]},"corn":{"is":"Quiet and cautious","pep":0.7,"like":["sit","hand"],"wary":["talk"],"say":{"sit":">You sit and say nothing. {} looks out and comes up to eye level.","talk":">{} knows who it is by the footsteps. Up comes the head.","talk-":">{} tucks their head away a little. That's probably enough talking.","snack":">You change the water. {} rests a chin on the rim of the bowl.","hand":">{} goes once around your wrist and stops. Possibly thinks it's a branch.","lick":"Tongue out, tongue in, slowly. Already smelt it. Smells it again.","tilt":"Looks all round the room, and at you last.","nap":"Two hides. Goes into the nearer one."},"mind":[2,1,2,1,2]}}},"data/ways.json":{"types":{"toy":["","Keeping people company was the whole job. Loves a lap and a pair of arms, and struggles when left alone for long."],"herd":["","Used to herd sheep and cattle, so nothing gets missed and lessons sink in fast. Bored without a job to do."],"guard":["","Lived among the livestock and guarded them without being told. Calm with family, but strangers get watched from a long way off."],"mastiff":["","Guarded the house by being enormous. Easygoing with family, usually wary around people they don't know."],"draft":["","Big dogs that pulled loads or helped people. Many are patient and mild, but they don't cope well with heat."],"sled":["","Pulled sledges, and can run and run without getting tired. Fond of people, though plenty of them are stubborn."],"barkhunt":["","Found game in the forest and barked to say where. Hence the big voice, and a good head for deciding things alone."],"northherd":["","Herded reindeer and livestock in cold places. Still has the habit of barking everyone together, and mostly gets on well with people."],"spitz":["","A spitz with a great deal of fur. First to announce a visitor, and likes to stay right up against the family."],"native":["","A native dog that has lived on the same land for ages. Devoted to family but makes their own decisions, and takes a while to warm to strangers."],"temple":["","Lived alongside people in Tibet. Likes to climb up high and look out, and is a bit aloof with strangers."],"wolf":["","Part wolf. Very shy of new people, but once you're counted as pack, the bond runs deep."],"pinscher":["","Caught rats on the farm and watched the gate too. Sharp, plucky, and usually has a lot to say."],"water":["","Worked in the water, so swimming and fetching are favourites. Clever, and tends to learn quickly."],"terrier":["","Chased rats and foxes. Small but fearless, and many will go wild for digging and chasing games."],"bull":["","Strong, and truly loves people. Plays with the whole body, but tends to need time to make friends with other dogs."],"scent":["","Finds the way by nose. Once there's a scent, calling won't help. Used to living in a pack, so good with other dogs, and has a deep voice."],"sight":["","A hound that hunted by sight. Incredibly fast outdoors, mostly lying about quietly at home."],"podenco":["","Has hunted rabbits since long ago. Uses ears, eyes and nose together, and jumps high too. Tends to be independent."],"cur":["","Drove the farm's cattle and helped with the hunting. Bursting with energy, and happiest with a job to do."],"retriever":["","Carried shot birds back without leaving a mark. That's why there's always something in that mouth. Any job will do, so long as it's with people."],"spaniel":["","Rummaged through bushes to send birds flying. Goes about with nose to the ground and tail never still."],"point":["","Found the bird, then stopped dead to show where. Likes running in wide open places and works well with people."],"catnative":["dusk","A cat that has lived in those parts for ages. Sturdy and quick, and once you're friends, they come to you."],"catcalm":["dusk","Many are quiet. They'd sooner sit next to you than be held, and they're good at resting alone."],"catcuddle":["dusk","Many will follow you from room to room. Loves playing and being held, both equally."],"catlong":["dusk","All that long fur needs brushing every day. Mostly easygoing, and will sit quietly beside you."],"catflat":["dusk","Very quiet and relaxed as a rule. The flat face makes heat and hard exercise difficult."],"catforest":["dusk","A big cat from a cold place. Good at climbing, and rather mild for the size."],"catdoll":["dusk","Many go completely limp when you pick them up. On the floor, they trail along behind you."],"catfold":["dusk","Many are quiet and mild. The gene that folds the ears can make the joints hurt, so no high jumps."],"cattalk":["dusk","Talkative, and tends to stick close to people. Hates being alone, and if you say something, expects the conversation to go on."],"catbusy":["dusk","Can't keep still. High places have to be climbed, and anything that moves gets chased first and looked at later."],"catrex":["dusk","A prankster who clings to people. The fur is short or thin, so there's always a search on for somewhere warm."],"catbob":["dusk","Has a short tail. Likes to fool around and mostly gets on well with people."],"catshort":["dusk","With legs this short, it's more racing along the floor than jumping. Curious, and has a nose in everyone's business."],"catcolor":["dusk","Coat colour won't tell you what they're like. Korean shorthairs are all different, and they long remember the hands that stroked them as kittens."],"parakeet":["day","Small but always busy. A flock bird, so there has to be a friend, or a person who answers back. The chatter goes on all day."],"lovebird":["day","Sticks close to a mate. On the move all day, and small as they are, they'll defend their spot."],"parrotlet":["day","A very small body with a lot of nerve. Won't give up a toy or a perch for anyone."],"conure":["day","Full of mischief and loves to burrow into your arms. Many kinds are loud, so be warned."],"ringneck":["day","Clever, and tends to pick up words easily. Prefers watching from beside you to sitting on your hand."],"grassparrot":["day","A parrot from Australia. Likes flying about in a big space better than being held."],"midparrot":["day","Fairly quiet for a parrot. Gets very close to one person, and will spend ages taking one toy apart."],"pionus":["day","One of the calmer parrots. Makes a snuffling sound when startled."],"amazon":["day","Loud, and enjoys singing and talking. When excited, the pupils go big and small, big and small."],"macaw":["day","Very clever and very loud. These birds pair for life, so they grow especially close to one person in the family."],"cockatoo":["day","Wants to be glued to your side. Finds it hard to be alone, and the crest tells you the mood."],"lory":["day","A parrot that eats nectar. The tip of the tongue is like a brush. Takes no breaks from playing."],"canary":["day","A bird you get to know by watching and listening, rather than on your hand. It's mostly the males that sing, and the songs are longest in spring."],"finch":["day","Prefers each other's company to a human hand. They live in little flocks and whisper all day."],"songbird":["day","A small bird who'd sooner keep a distance than be handled. Mornings are the noisiest."],"dove":["day","Mild and quiet. Coos and bows to say hello, and sits side by side with a mate."],"chicken":["day","They know each other's faces and have agreed who goes first. Fond of dust baths and scratching at the ground, and up on the perch by sundown."],"quail":["day","A small bird that lives on the ground. Loves a dust bath, and pops straight up in the air when startled."],"duck":["day","Water birds that go about in a group. If there's water, they're in it, and they walk in single file."],"rabbitdwarf":["dusk","Tiny and very quick. Easily startled by noises and hands, so don't pick them up. Make friends on the floor."],"rabbitlop":["dusk","A rabbit with droopy ears. Fairly laid-back, but the insides of those ears need checking often."],"rabbitwool":["dusk","Long fur that needs brushing often. Once used to it, most will sit nicely until you're done."],"rabbitbig":["dusk","Big, and calm as a rule. Likes plenty of room and a soft floor."],"rabbit":["dusk","Liveliest at dawn and dusk. Leaps and twists when happy, thumps a back foot when scared."],"rabbitrex":["dusk","Short fur that feels like velvet. The fur on the feet is thin, so lay down something soft. Tends to be mild."],"hamster":["night","Lives best alone. Runs all night, and carries food off in both cheeks to hide it."],"gerbil":["dusk","Loves digging burrows and lives with family. When startled, drums on the floor with the back feet to warn the rest."],"rat":["night","Clever, and knows you by sight. Must have a friend, and likes games such as hide and seek."],"degu":["day","Up in the daytime and lives in a group. Chatters in every sound there is, and baths are taken in sand."],"chinchilla":["night","Busy at night. Loves dust baths and kicks off the walls to jump high, but can't take the heat."],"guinea":["","Needs to live with a friend. Whistles at the sound of dinner, and hops on the spot when excited."],"hedgehog":["night","Goes about alone at night. Curls into a ball around strangers, and froths up new smells to spread on the spines."],"ferret":["dusk","Sleeps more than fourteen hours a day. The rest goes on bouncing sideways and carrying off shiny things to hide."],"gecko":["night","Comes out at night and takes it slowly. Happiest alone, though some get used to being touched softly."],"treegecko":["night","Wanders among the branches at night. Those toes can climb walls, and now and then there's a sudden jump."],"daygecko":["day","A lizard that's lively by day. The skin is delicate, so make friends by looking, not touching."],"dragon":["day","Lively by day and fond of basking. Sits by the water or up on a branch, and bolts when startled."],"chameleon":["day","Lives alone and hates being touched. Changes colour to suit the mood and the temperature."],"desertlizard":["day","Basks on hot stones and sand. When startled, slips into a crack or a burrow."],"skink":["day","Ambles about on the ground by day. Likes burrowing out of sight too."],"biglizard":["day","Clever and full of questions. Covers a lot of ground, flicking the tongue to collect smells."],"lacerta":["day","A light, terribly nimble lizard. Spends the day going from sun to shade and back, chasing insects."],"ratsnake":["dusk","Busy at dusk and at night. Quiet, and climbs well. Approach slowly and most get used to your hand."],"kingsnake":["dusk","Eats other snakes too, so has to live alone. Curious, and often out exploring."],"python":["night","Moves slowly at night. The rest of the time is mostly spent coiled up in a small dark hide."],"boa":["night","Moves at night, and even then slowly. Strong and unhurried, and gives birth to live young instead of laying eggs."],"smallsnake":["day","A small snake that's active by day. Timid, so there should be several places to hide."],"tortoise":["day","A bit of sun, a bit of grass, and that's the day gone. Doesn't like being lifted, so leave them be."],"terrapin":["day","Plays in the water, then climbs on a stone to bask. One footstep and it's straight back in with a plop."],"treefrog":["night","Sleeps stuck to a leaf by day and comes out at night. The skin is delicate, so hands off."],"groundfrog":["night","Sits buried in the soil nearly all day, waiting. Assumes anything that moves is food."],"dartfrog":["day","A tiny frog that's active by day. The ones raised by people aren't poisonous, but still, look and don't touch."],"newt":["night","Lives quietly where it's cool and damp. The skin is delicate, so please keep your hands away."],"goldfish":["day","Lives in a group and recognises whoever does the feeding. Pecks along the bottom to find food."],"koi":["day","Mild, and swims in a group. When the person with the food turns up, they all rush to the edge."],"gourami":["day","Comes up to breathe air as well. Feels the way ahead with belly fins as thin as thread."],"betta":["day","Males have to live alone. They guard their patch and build a nest of bubbles on the surface."],"livebearer":["day","Never stops swimming, and comes to the front when someone's there. Likes living in company."],"tetra":["day","Only feels safe with several others around. When scared, they swim packed close together."],"barb":["day","Very fast, and swims in a shoal. Liveliest with plenty of friends."],"bottom":["night","Feels along the bottom for food. Rests by day in the shade of wood or stones."],"cichlid":["day","Clever, and recognises people. Guards a patch, and looks after the young with great care."],"reef":["day","Hurries about among the coral, but has a fixed spot for resting. Feels cramped in a small space."],"beetle":["night","Comes out at night to drink tree sap. Hides in the soil or under wood by day."],"mantis":["day","A champion at keeping still and waiting. Sometimes sways, pretending to be a leaf in the wind."],"stick":["night","Pretends to be a twig or a leaf all day and doesn't budge. Leaves are eaten at night."],"tarantula":["night","Lives alone and quietly. Hardly moves all day, and is for looking at, not for touching."]},"sheets":["toy","native","sled","herd","guard","mastiff","pinscher","terrier","terrier","scent","sight","spaniel","point","guard","scent","scent","native","catnative","catcalm","catlong","cattalk","catrex","catbob","catbusy","catcolor","parakeet","conure","grassparrot","midparrot","amazon","macaw","lory","canary","finch","dove","chicken","duck","rabbitdwarf","rabbitlop","rabbitwool","rabbit","rabbit","rabbitbig","rabbit","rabbit","rabbit","hamster","gerbil","chinchilla","guinea","hedgehog","gecko","daygecko","dragon","chameleon","desertlizard","skink","biglizard","ratsnake","kingsnake","python","boa","smallsnake","tortoise","terrapin","treefrog","groundfrog","dartfrog","newt","goldfish","koi","gourami","livebearer","tetra","barb","bottom","cichlid","reef","beetle","stick","tarantula","mantis"],"kinds":{"Japanese Chin":"toy","Pekingese":"toy","Chinese Crested":"toy","Havanese":"toy","Bolognese":"toy","Coton de Tulear":"toy","Löwchen":"toy","Cavalier King Charles Spaniel":"toy","King Charles Spaniel":"toy","Papillon":"toy","Phalène":"toy","Brussels Griffon":"toy","Russian Toy":"toy","Prague Ratter":"toy","Belgian Griffon":"toy","Petit Brabançon":"toy","Kromfohrländer":"toy","Bolonka Tsvetnaya":"toy","Italian Greyhound":"toy","Japanese Spitz":"spitz","Keeshond":"spitz","German Spitz":"spitz","Eurasier":"spitz","Volpino Italiano":"spitz","American Eskimo Dog":"spitz","Alaskan Klee Kai":"spitz","Tosa":"mastiff","Black Russian Terrier":"mastiff","Broholmer":"mastiff","Ca de Bou":"mastiff","Cimarrón Uruguayo":"mastiff","Continental Bulldog":"mastiff","Campeiro Bulldog":"mastiff","Boerboel":"mastiff","American Bulldog":"mastiff","Alano Español":"mastiff","Lhasa Apso":"temple","Tibetan Terrier":"temple","Tibetan Spaniel":"temple","Tibetan Mastiff":"guard","Komondor":"guard","Bankhar":"guard","Taiwan Dog":"native","Canaan Dog":"native","Xoloitzcuintle":"native","Peruvian Hairless":"native","Norwegian Elkhound":"barkhunt","Norwegian Lundehund":"barkhunt","Finnish Spitz":"barkhunt","Karelian Bear Dog":"barkhunt","Black Norwegian Elkhound":"barkhunt","East Siberian Laika":"barkhunt","Russo-European Laika":"barkhunt","West Siberian Laika":"barkhunt","Jämthund":"barkhunt","Norrbottenspets":"barkhunt","Norwegian Buhund":"northherd","Finnish Lapphund":"northherd","Icelandic Sheepdog":"northherd","Swedish Vallhund":"northherd","Lapponian Herder":"northherd","Swedish Lapphund":"northherd","Yakutian Laika":"sled","Chinook":"sled","Pumi":"herd","Mudi":"herd","Polish Lowland Sheepdog":"herd","Schapendoes":"herd","Pyrenean Shepherd":"herd","Bergamasco":"herd","Catalan Sheepdog":"herd","Portuguese Sheepdog":"herd","Miniature American Shepherd":"herd","Appenzeller":"herd","Entlebucher":"herd","Croatian Sheepdog":"herd","Berger Picard":"herd","Smooth-Faced Pyrenean Shepherd":"herd","Majorca Shepherd":"herd","Bouvier des Ardennes":"herd","Belgian Laekenois":"herd","Cão Fila de São Miguel":"herd","Bohemian Shepherd":"herd","Lancashire Heeler":"herd","Stumpy Tail Cattle Dog":"herd","English Shepherd":"herd","New Zealand Huntaway":"herd","Czechoslovakian Wolfdog":"wolf","Saarloos Wolfdog":"wolf","Schipperke":"pinscher","Austrian Pinscher":"pinscher","Danish-Swedish Farmdog":"pinscher","Dutch Smoushond":"pinscher","Newfoundland":"draft","Landseer":"draft","Leonberger":"draft","St Bernard":"draft","Bernese Mountain Dog":"draft","Greater Swiss Mountain Dog":"draft","Hovawart":"draft","Portuguese Water Dog":"water","Spanish Water Dog":"water","Lagotto Romagnolo":"water","Barbet":"water","Irish Water Spaniel":"water","American Water Spaniel":"water","Standard Poodle":"water","Miniature Poodle":"water","Bull Terrier":"bull","Miniature Bull Terrier":"bull","Staffordshire Bull Terrier":"bull","American Staffordshire Terrier":"bull","American Pit Bull Terrier":"bull","Pharaoh Hound":"podenco","Ibizan Hound":"podenco","Cirneco dell'Etna":"podenco","Portuguese Podengo":"podenco","Podenco Canario":"podenco","Labrador Retriever":"retriever","Flat-Coated Retriever":"retriever","Curly-Coated Retriever":"retriever","Chesapeake Bay Retriever":"retriever","Nova Scotia Duck Tolling Retriever":"retriever","Brittany":"point","English Setter":"point","Irish Setter":"point","Gordon Setter":"point","Irish Red and White Setter":"point","English Pointer":"point","German Shorthaired Pointer":"point","Old Danish Pointer":"point","Braque de l'Ariège":"point","Braque d'Auvergne":"point","Braque du Bourbonnais":"point","Braque Français Gascogne":"point","Braque Français Pyrénées":"point","Braque Saint-Germain":"point","German Roughhaired Pointer":"point","Pudelpointer":"point","Slovakian Wirehaired Pointer":"point","Burgos Pointer":"point","Blue Picardy Spaniel":"point","French Spaniel":"point","Picardy Spaniel":"point","Pont-Audemer Spaniel":"point","German Longhaired Pointer":"point","Drentse Patrijshond":"point","Český Fousek":"point","Wetterhoun":"point","Kooikerhondje":"spaniel","German Spaniel":"spaniel","Andalusian Terrier":"terrier","Valencian Terrier":"terrier","Toy Fox Terrier":"terrier","Magyar Agár":"sight","Kazakh Tazy":"sight","Silken Windhound":"sight","Catahoula Leopard Dog":"cur","Black Mouth Cur":"cur","Korean Bobtail":"catbob","Japanese Bobtail":"catbob","Mekong Bobtail":"catbob","Siamese":"cattalk","Thai":"cattalk","Thai Lilac":"cattalk","Tonkinese":"cattalk","Snowshoe":"cattalk","Havana Brown":"cattalk","Korat":"catcuddle","Burmese":"catcuddle","Singapura":"catcuddle","Raas":"catcuddle","Konja":"catcuddle","Suphalak":"catcuddle","Bombay":"catcuddle","Burmilla":"catcuddle","Asian Smoke":"catcuddle","Asian Tabby":"catcuddle","Australian Mist":"catcuddle","Tiffanie":"catcuddle","Chantilly-Tiffany":"catcuddle","York Chocolate":"catcuddle","Suffolk":"catcuddle","Korean Shorthair":"catcolor","Scottish Fold":"catfold","Foldex":"catfold","Highland Fold":"catfold","Arabian Mau":"catbusy","Abyssinian":"catbusy","Somali":"catbusy","Turkish Angora":"catbusy","Exotic Shorthair":"catflat","Persian":"catflat","Chinchilla Persian":"catflat","Himalayan":"catflat","Maine Coon":"catforest","Norwegian Forest Cat":"catforest","Siberian":"catforest","Neva Masquerade":"catforest","Ragdoll":"catdoll","Ragamuffin":"catdoll","Birman":"catdoll","Munchkin":"catshort","Minuet":"catshort","Kinkalow":"catshort","Lambkin":"catshort","Skookum":"catshort","Genetta":"catshort","Nebelung":"catcalm","Highland Straight":"catcalm","British Longhair":"catcalm","Peach-Faced Lovebird":"lovebird","Fischer's Lovebird":"lovebird","Yellow-Collared Lovebird":"lovebird","Black-Cheeked Lovebird":"lovebird","Grey-Headed Lovebird":"lovebird","Lilian's Lovebird":"lovebird","Pacific Parrotlet":"parrotlet","Green-Rumped Parrotlet":"parrotlet","Ring-Necked Parakeet":"ringneck","Alexandrine Parakeet":"ringneck","Plum-Headed Parakeet":"ringneck","Red-Breasted Parakeet":"ringneck","Derbyan Parakeet":"ringneck","Blue-Headed Pionus":"pionus","Maximilian's Pionus":"pionus","White-Crowned Pionus":"pionus","Bronze-Winged Pionus":"pionus","Dusky Pionus":"pionus","Sulphur-Crested Cockatoo":"cockatoo","Citron-Crested Cockatoo":"cockatoo","Umbrella Cockatoo":"cockatoo","Moluccan Cockatoo":"cockatoo","Goffin's Cockatoo":"cockatoo","Galah":"cockatoo","Little Corella":"cockatoo","Long-Billed Corella":"cockatoo","Major Mitchell's Cockatoo":"cockatoo","Palm Cockatoo":"cockatoo","European Goldfinch":"songbird","Eurasian Siskin":"songbird","European Greenfinch":"songbird","Red Siskin":"songbird","Bullfinch":"songbird","House Finch":"songbird","Red-Billed Leiothrix":"songbird","White-Rumped Shama":"songbird","Japanese Quail":"quail","Button Quail":"quail","Bobwhite Quail":"quail","Mini Rex":"rabbitrex","Rex":"rabbitrex","Astrex":"rabbitrex","Opossum":"rabbitrex","Dalmatian Rex":"rabbitrex","Harlequin Rex":"rabbitrex","Satin":"rabbit","Mini Satin":"rabbit","Miniature Papillon":"rabbit","Swiss Fox":"rabbit","Silver Fox":"rabbit","Jersey Wooly":"rabbitwool","Teddy Dwarf":"rabbitwool","Giant Silver":"rabbitbig","Checkered Giant":"rabbitbig","Giant Papillon":"rabbitbig","Giant Smoke Pearl":"rabbitbig","Fancy Mouse":"rat","Fancy Rat":"rat","Dumbo Rat":"rat","Degu":"degu","Sable Ferret":"ferret","Albino Ferret":"ferret","Crested Gecko":"treegecko","Gargoyle Gecko":"treegecko","Chahoua Gecko":"treegecko","Leachianus Gecko":"treegecko","Tokay Gecko":"treegecko","Satanic Leaf-Tailed Gecko":"treegecko","Golden Gecko":"treegecko","Flying Gecko":"treegecko","Mourning Gecko":"treegecko","Yellow-Headed Gecko":"daygecko","Long-Tailed Grass Lizard":"lacerta","Green Keel-Bellied Lizard":"lacerta","Jewelled Lizard":"lacerta","Halfmoon Betta":"betta","Crowntail Betta":"betta","Plakat Betta":"betta","Koi Betta":"betta","Praying Mantis":"mantis","Orchid Mantis":"mantis"},"own":{"Maltese":"Has lived on people's laps since ancient times. Small, but hardly demure and quite fearless. Mostly wants to be right up against someone.","Toy Poodle":"Small, but descended from dogs that hunted waterfowl, and very bright. Picks up new things fast and watches people closely.","Pomeranian":"The small descendant of sledge-pulling spitzes. Full of energy, and many will tell you about a noise at the door before you hear it.","Shih Tzu":"Kept people company in the palace, they say. Friendly to everyone, and would sooner sit beside you than run.","Golden Retriever":"Carried shot birds back without leaving a mark, so a happy greeting always comes with something in the mouth. Mostly friendly to strangers too.","Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Pembroke Welsh Corgi":"Moved cattle along by nipping at their heels. Clever and barky, and many will follow any foot that moves.","Beagle":"Chased rabbits in a pack. When there's a smell, the nose leaves first. Gets on with everyone, and howls long and loud.","Border Collie":"Herded sheep by staring at them, they say. Learns terribly fast, and needs more work for the head than for the legs.","Siberian Husky":"A sledge dog for long distances. Friendly to everyone, howls more than barks, and is a genius at finding gaps to slip out through.","French Bulldog":"Likes being near people and doesn't tend to bark much. The short nose makes heat and running hard.","Bichon Frise":"Cheerful and fond of people. Famous for suddenly tearing round the whole house, then stopping dead.","Jindo":"Deeply attached to family, and looks strangers over first. Clean, so house training comes early, and said to be very good at finding the way home.","Sapsaree":"A native Korean dog with long fur over the eyes. Affectionate and easygoing with family, but many won't back down from a dog they don't know.","Pungsan":"Hunted in cold mountains. Mild and quiet most of the time, but brave and slow to tire.","Donggyeongi":"A native dog from Gyeongju with a short tail or none at all. Wags the whole bottom instead when pleased to see you, and takes to people well.","Shiba Inu":"Clean and very independent. Prefers a place of their own to being held, and says no at full volume.","Akita":"Dignified, and doesn't say much. Deeply attached to family, but tends to keep strangers and other dogs at a distance.","Chow Chow":"Quiet and clean, like a cat. Opens up to one family only and is mostly gruff with the rest of the world.","Shar Pei":"Quiet and very independent. Guards the family without a word and keeps strangers at a distance.","Pug":"Playful, and truly loves people. The flat face makes heat and hard exercise difficult.","Samoyed":"Minded reindeer and pulled sledges, then slept in the same tent as the people. Friendly to everyone and hates being alone.","Alaskan Malamute":"A sledge dog for heavy loads. Strong, but sweet with people. Hobbies are digging and long howls.","German Shepherd":"Started out guarding sheep, and now works as a guide dog and rescue dog too. Calm, learns fast, and tends to keep an eye on the family.","Rough Collie":"A mild dog who herded sheep. Quick to notice how people feel, and barks to tell you when something's up.","Shetland Sheepdog":"Learns fast and barks a lot. Sticks to the family like glue, but many are shy with strangers.","Old English Sheepdog":"A very large joker. Easygoing and affectionate, but if the family is scattered about, tries to round everyone up.","Australian Shepherd":"A ranch dog who could work all day without tiring. Loves learning, and is a little careful with strangers.","Great Pyrenees":"Guarded sheep all night, so the days are slow and peaceful. After dark, tends to wake and bark at the smallest sound.","Boxer":"Plays like a puppy at any age. Handy with the front paws, and affectionate with family.","Great Dane":"Enormous, and mostly mild. Has no idea about the enormous part and tries to sit on your lap.","Rottweiler":"Drove cattle and pulled carts. Calm and sure of themselves, but will quietly lean on family.","Dobermann":"Clever, and terribly quick to notice things. Follows the family around all day and checks the surroundings.","English Bulldog":"Easygoing and affectionate. A short walk is plenty, and heat is really hard on them.","St Bernard":"Looked for people lost in the snow. Patient and mild, and drools a great deal.","Newfoundland":"Pulled drowning people out of the water, they say. Swims well and has a very mild temper.","Miniature Schnauzer":"Caught rats on the farm. Cheerful and clever, and never fails to announce a visitor.","Yorkshire Terrier":"Used to catch rats in factories. About the size of your hand, afraid of nothing, and leaves nothing unsaid.","West Highland White Terrier":"Chased foxes between the rocks. Cheerful, sure of themselves, and fond of digging.","Jack Russell Terrier":"Chased foxes down their holes. Never still for a moment, and can jump several times their own height. Digging and chasing games come first.","Boston Terrier":"Looks dressed in a tuxedo. Mild, playful and fond of people.","Bedlington Terrier":"Looks like a lamb, runs like the wind. Mild indoors, quick as a flash outside.","Basset Hound":"Followed scents with their belly nearly on the ground. Easygoing and mild, but can't hear you while sniffing.","Bloodhound":"Can sniff out footprints that are days old. Mild with people, but pig-headed once there's a scent.","Dalmatian":"Ran alongside carriages. Loves a long run and has energy to spare.","Rhodesian Ridgeback":"The fur along the back grows the wrong way. Dignified and independent, and keeps strangers at a distance.","Greyhound":"The fastest dog there is. But it's a short run and then a long rest. Mild at home, rarely barks, and many will follow you from room to room.","Whippet":"A bullet outdoors, and back home, a lump under the blanket. Quiet and mild.","Afghan Hound":"As independent as a cat. Only fools around with family and is aloof with everyone else.","Borzoi":"Quiet and well-mannered. Will chase anything that runs, but at home is practically a cat.","Basenji":"Yodels instead of barking. Washes by licking, like a cat, and is just as independent.","Labrador Retriever":"Water, food, people, all wonderful. Friendly to everyone, which is why so many work as guide dogs.","Nova Scotia Duck Tolling Retriever":"Romped about by the water until the ducks got curious and came over, they say. Never tires of playing and fetching.","English Cocker Spaniel":"Looked for birds in the bushes. Goes about with nose to the ground and a tail that never stops.","Weimaraner":"Never leaves your side, hence the nickname, the shadow. Needs a good long run every day.","Vizsla":"A hunting dog who lives pressed up against people. Affectionate and bursting with energy.","Cavalier King Charles Spaniel":"Any lap will do, no matter whose. Mild, not easily scared, and gets on with other animals too.","Papillon":"Ears like a butterfly. Among small dogs, one of the cleverest and quickest.","Chihuahua":"Gives their whole heart to one person. Feels the cold badly. Small body, big noise.","Osu Dog":"Famous for the story of the dog who saved their owner from a fire. Tends to be devoted to family.","New Guinea Singing Dog":"In a group, they howl up and down the scale as if singing. Very shy of people, and can climb trees.","Korean Shorthair":"The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters.","Siamese":"One of the great talkers among cats. Follows you about, says something, and waits until you answer.","Korat":"In one Finnish survey, this breed came out least likely to keep away from people. A cat who likes your company.","Birman":"Blue eyes and white gloves. Quiet and affectionate, and many are mild.","British Shorthair":"Quiet and unhurried. Tends to prefer being in the same room to being held.","Russian Blue":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Maine Coon":"Big and mild. Follows the family around making tiny chirps from that huge body.","Turkish Van":"Famous for not minding water. Lively, and tends not to care much for being held.","Bengal":"Full of energy, and loves high places and splashing about. If you won't play, will find some trouble alone.","Savannah":"Jumps incredibly high and is curious about everything. Set aside plenty of time for playing together.","Sphynx":"Has next to no fur, so comes looking for a warm person. Truly loves people, and is full of mischief.","Manx":"No tail, or a short one. Hops like a rabbit on those long back legs, and for all the lazing about, hunts well.","Budgie":"A small bird that roamed Australia in flocks. Chatters all day and is rather good at learning words. Gets lonely alone.","Cockatiel":"The crest gives every mood away. Bolt upright when startled, flat when relaxed. Males are good whistlers.","Quaker Parrot":"One of the few parrots that build a house out of twigs. Learns words well and takes guarding that house seriously.","Lineolated Parakeet":"Quiet, and walks about very slowly. Sleeps a lot and likes a bath.","Sun Conure":"Bright in colour and in character, and incredibly loud. Lives in flocks and likes sitting on shoulders.","Green-Cheeked Conure":"Fairly quiet for a conure. Likes flopping over on their back and crawling inside your clothes.","Bourke's Parakeet":"One of the few parrots that are busiest at dawn and dusk. Quiet and mild.","Kakariki":"Scratches at the ground like a hen. Can't keep still and is curious about everything.","Congo African Grey":"Known for understanding what words mean. Sensitive and a deep thinker, and may pluck their own feathers when bored.","Timneh African Grey":"As clever as the Congo African grey. Tends to be a little less startled by new things.","Male Eclectus":"Males are green, females are red. Watches calmly, then learns to speak very clearly.","Female Eclectus":"Females are red and guard the nest. Calm, but very clear about what they like and what they don't.","Black-Headed Caique":"A little acrobat who bounces along and flops over backwards. Prefers playing on foot to flying.","White-Bellied Caique":"Flops over backwards, bounces along, whatever suits. Takes a bath by rubbing against wet leaves.","Zebra Finch":"Males sing the song they learned from their father as chicks. They live in a flock and beep all day.","Bengalese Finch":"A mild bird that people have kept for a very long time. They sleep squashed together and will even sit on other birds' eggs.","Java Sparrow":"One raised by hand will follow a person like a mate. Males hop up and down as they sing.","Homing Pigeon":"Finds the way home from hundreds of kilometres off. Stays with one mate for life.","Silkie":"A mild hen with feathers like silk. So fond of sitting on eggs that other hens' eggs will do.","Golden Pheasant":"The male spreads his bright feathers and dances. Walks more than flies, and hides in the bushes when startled.","Embden Goose":"Loudly reports every stranger. Once paired up, they stay together for a long time.","Indian Runner Duck":"They stand bolt upright and run in a line. Walking the grass for insects beats swimming.","Mandarin Duck":"Nests in a hole in a tree by the water. Quiet and shy.","Indian Peafowl":"The male fans out his tail and dances. Sleeps high up in a tree and has a very loud call.","Hill Myna":"Nobody copies a human voice more closely. Always hopping about in a hurry, and loves fruit.","Common Myna":"Clever and fearless. Walks about with a mate, copying every sound there is.","Toco Toucan":"Cools down through that huge beak. Likes to play, and eats fruit by tossing it up and swallowing the catch.","Barn Owl":"Finds prey in pitch dark by sound alone. Makes no noise in flight, and lives alone and quietly.","Lionhead Rabbit":"Has a mane around the face. Lively and affectionate as a rule, but the mane needs brushing often.","Netherland Dwarf":"One of the smallest rabbits. Lively but easily startled, so sit on the floor to make friends.","Holland Lop":"A small rabbit with droopy ears. Many are mild and playful. Do check inside those ears often.","Belgian Hare":"Looks like a hare, but is a rabbit. Long in the body, very lively and easily startled.","Golden Hamster":"Has to live alone. Runs on the wheel all night, and carries food off in both cheeks to hide it.","Roborovski Hamster":"The smallest hamster and the fastest. Watching is easier on both of you than holding.","African Dormouse":"Comes out at night to climb walls and branches. Extremely quick, and very timid.","Sugar Glider":"Spreads the skin between the arms and legs and glides from tree to tree. Lives in a group and is busy at night.","Chipmunk":"Rushes about by day, hiding food all over the place. Sleeps through winter in a burrow.","Richardson's Ground Squirrel":"Stands on two feet to keep watch. If anything happens, lets everyone know with a sort of whistle.","Leopard Gecko":"A gecko with eyelids. Wanders out around dusk, and only ever poos in one corner.","Tokay Gecko":"Calls out \"to-kay\" at night, hence the name. Tends to be fierce, so don't touch.","Crested Gecko":"Jumps about among the branches at night. Has a crest like eyelashes but no eyelids, so the eyes get wiped with the tongue.","Mourning Gecko":"Nearly all are female, and they lay eggs without a mate. They live in small groups and make tiny squeaks.","Bearded Dragon":"Lively by day and fond of basking. A slow wave of the front foot means no fight wanted. A puffed-up chin means watch it.","Frilled Lizard":"When startled, throws the frill wide open and runs off on two legs. Lives up in the trees.","Green Basilisk":"When startled, runs across water on two legs. Lives in trees by the water and is very timid.","Green Iguana":"Basks in the treetops and eats leaves. Grows large, and takes a long time to get used to your hand.","Blue-Tongued Skink":"When startled, sticks out a blue tongue to scare you off. Ambles about by day, and tends to get used to hands easily.","Shingleback Lizard":"Goes back to the same mate every spring. Slow and mostly mild.","Monkey-Tailed Skink":"Hangs on to branches by the tail and eats leaves at dusk. One of the few lizards that live as a family.","Armadillo Lizard":"When scared, bites their own tail and rolls into a ring. Lives in groups in cracks between the rocks.","Argentine Black and White Tegu":"Clever, and tends to recognise people. Digs around by day and spends the winter resting in a burrow.","Fat-Tailed Gerbil":"The relaxed one among gerbils. Keeps energy stored in that plump tail and is comfortable living alone.","Red-Eyed Crocodile Skink":"Shy, and keeps to dim hiding places. When scared, plays dead or makes a small noise.","Emerald Tree Skink":"A lizard that lives in the trees. Lively and quick by day, and stares at people.","Desert Horned Lizard":"Lies flat on the sand and waits for ants. Even when startled, stays put and trusts the camouflage.","Bullsnake":"When startled, hisses loudly and shakes the tail. Less fierce than they look, and active by day.","Pig-Nosed Turtle":"Lives almost entirely in the water. The front feet are like flippers, so they swim like a sea turtle.","Common Musk Turtle":"A turtle who walks along the bottom more than swims. Basks only now and then, and lets off a foul smell when startled.","Silver Hatchetfish":"They gather in a shoal near the surface. When startled, they leap right out of the water.","Saffron Finch":"Likes living in a pair and defends their patch. Sings in a clear voice in the mornings.","Cuban Grassquit":"Small, but very firm about whose patch this is. They live in pairs and build a round house out of grass.","Italian Greyhound":"Small but incredibly fast. Feels the cold badly, so burrows under blankets or into your arms.","Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Green Tree Python":"Drapes their coils over a branch and waits all day. A snake for looking at, not for touching.","Kenyan Sand Boa":"Lies buried in the sand with just the eyes peeping out. Small and quiet.","Western Hognose Snake":"When scared, puffs up the neck and hisses, and if that doesn't work, plays dead. Digs with the nose.","African House Snake":"A small snake that's active at night. Got the name, they say, by catching the mice around people's houses.","African Egg-Eating Snake":"Eats birds' eggs and nothing else. Has hardly any teeth, and rubs the scales together to make a noise when startled.","Sulcata Tortoise":"Grows enormous and digs deep burrows. Grazes by day, and is strong.","Red-Footed Tortoise":"Especially fond of fruit. On meeting someone they fancy, they wag their head from side to side.","Pancake Tortoise":"Flat enough to slip into a crack in the rocks. Fast for a tortoise, and a good climber.","Eastern Box Turtle":"Shuts the bottom of the shell and turns into a box. Spends a whole life in one small wood and remembers the paths well.","Mata Mata":"Lies still like a dead leaf, then sucks in the food along with the water. Hardly ever moves.","Softshell Turtle":"Lies buried in the sand with only that long neck out of the water. Timid, but once they bite, they don't let go.","White's Tree Frog":"Easygoing and mild as a rule. Doesn't startle easily when people come close, but the skin is delicate, so don't touch.","Fire-Bellied Toad":"When scared, bends backwards to show a red belly. Active by day too, and has poison in the skin.","African Clawed Frog":"Spends a whole life underwater. Shovels food in with the front feet, and can feel the water tremble.","Axolotl":"Keeps their gills and stays underwater for life. A lost leg grows back. Walks quietly along the bottom.","Clown Loach":"They rest in a heap and make clicking sounds. They also sleep lying on their side, which gives their owners a fright.","Corydoras":"They comb the bottom together. Now and then one goes up for a breath of air, and sometimes it really looks like a wink.","Panda Corydoras":"They go about combing the bottom together. Mild, and the more friends, the livelier.","Bristlenose Pleco":"Eats algae and is busy at night. The father guards the eggs in a cave.","Discus":"The young feed on slime from their mum and dad's skin. Likes calm water and friends.","Oscar":"Knows their owner and begs for food. If a stone is in the wrong place, picks it up by mouth and moves it.","Boesemani Rainbowfish":"Swims in a shoal and never stops. Mild, and the colours are at their best in the morning light.","Asian Arowana":"Circles slowly near the surface, alone. The father keeps the eggs safe in his mouth.","Clownfish":"Lives with a sea anemone, and each helps the other. The biggest one in the group becomes the female.","Rhinoceros Beetle":"Comes out after dark to drink tree sap. The males hold their spot by lifting rivals up with the horn.","Flower Beetle":"Goes looking for flowers and fruit by day. Flies a lot when the sun's out.","Regal Jumping Spider":"Turns their head to look at you. Active by day, and hunts by jumping, no web needed.","Emperor Scorpion":"Slow and quiet. Comes out at night, and carries the young on their back.","Hermit Crab":"Lives in company and is busy at night. When they outgrow a shell, they move into a bigger one.","Cherry Shrimp":"Picks at algae all day long. Very timid, so they gather among the water plants.","White Jade Snail":"Comes out on damp nights. Dislikes light and dry air, and never forgets a smell.","Long-Haired Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Wire-Haired Dachshund":"Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing.","Standard Poodle":"Used to fetch waterfowl. Known as one of the cleverest, likes swimming and playing, and watches people closely.","Miniature Poodle":"Used to fetch waterfowl. Known as one of the cleverest, likes swimming and playing, and watches people closely.","Long-Haired Chihuahua":"Gives their whole heart to one person. Feels the cold badly. Small body, big noise.","Thai":"One of the great talkers among cats. Follows you about, says something, and waits until you answer.","White Java Sparrow":"One raised by hand will follow a person like a mate. Males hop up and down as they sing.","Smooth Collie":"A mild dog who herded sheep. Quick to notice how people feel, and barks to tell you when something's up.","Wirehaired Vizsla":"A hunting dog who lives pressed up against people. Affectionate and bursting with energy.","American Akita":"Dignified, and doesn't say much. Deeply attached to family, but tends to keep strangers and other dogs at a distance.","English Budgie":"A small bird that roamed Australia in flocks. Chatters all day and is rather good at learning words. Gets lonely alone.","Russian White":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Russian Black":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Russian Tabby":"Hides from strangers and comes up to family without a sound. Tends to like every day to go exactly the same.","Banana Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Piebald Ball Python":"When scared, tucks the head in and curls up like a ball. Moves slowly at night, and must have somewhere to hide.","Amelanistic Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Anerythristic Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Snow Corn Snake":"Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day.","Albino Leopard Gecko":"A gecko with eyelids. Wanders out around dusk, and only ever poos in one corner.","Wild-Type Axolotl":"Keeps their gills and stays underwater for life. A lost leg grows back. Walks quietly along the bottom.","Long-Haired Golden Hamster":"Has to live alone. Runs on the wheel all night, and carries food off in both cheeks to hide it.","Cymric":"No tail, or a short one. Hops like a rabbit on those long back legs, and for all the lazing about, hunts well."},"hours":{"Chipmunk":"day","Richardson's Ground Squirrel":"day","African House Snake":"night","Red-Eyed Crocodile Skink":"dusk","Bullsnake":"day","Regal Jumping Spider":"day","Flower Beetle":"day","Barn Owl":"night","Bourke's Parakeet":"dusk","Leopard Gecko":"dusk","African Dormouse":"night","Monkey-Tailed Skink":"dusk","Kenyan Sand Boa":"night","Fire-Bellied Toad":"day","Boesemani Rainbowfish":"day","Hermit Crab":"night","Cherry Shrimp":"day","White Jade Snail":"night","Emperor Scorpion":"night","Rubber Boa":"night","Mata Mata":"night","Corydoras":"day","Panda Corydoras":"day","Otocinclus":"day","Silver Hatchetfish":"day","African Egg-Eating Snake":"night","Common Musk Turtle":"night","Clown Loach":"dusk"},"home":{"bori":["","A country dog with a bit of everything in the mix. Sturdy and quick to notice things. What they're like depends less on blood than on the life they've had."],"dubu":["","Has lived on people's laps since ancient times. Small, but hardly demure and quite fearless. Mostly wants to be right up against someone."],"meok":["","Deeply attached to family, and looks strangers over first. Clean, so house training comes early, and said to be very good at finding the way home."],"haru":["","Carried shot birds back without leaving a mark, so a happy greeting always comes with something in the mouth. Mostly friendly to strangers too."],"kong":["","Chased badgers down their holes. Small but brave and stubborn, and fond of digging and sniffing."],"gyul":["dusk","The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters."],"bam":["dusk","The cat you'll meet in any Korean neighbourhood. Coats and characters are all different, and they're sturdy and good hunters."],"chorong":["day","The crest gives every mood away. Bolt upright when startled, flat when relaxed. Males are good whistlers."],"mochi":["dusk","Liveliest at dawn and dusk. Leaps and twists when happy, thumps a back foot when scared."],"draco":["day","Lively by day and fond of basking. A slow wave of the front foot means no fight wanted. A puffed-up chin means watch it."],"corn":["dusk","Mild and quiet. Comes out to climb at dusk and at night, and rests hidden at home by day."]},"walk":{"bori":[-0.2,0.8,2.4],"dubu":[0.15,0.55,1.8],"meok":[0.9,0.7,2.6],"haru":[0.4,0.7,2.4],"kong":[0.6,0.8,3.8]},"yard":{"bori":[["edge","lie","","{} lies down at the far edge, where everything's in view. Watches first, says hello later."],["","sit","tilt","{} sniffs the wind. A habit from the fields, apparently."],["far","sit","","{} goes over to where it smells of straw and sits for a long while, thinking about who knows what."],["","lie","","{} has crossed both front paws and parked a chin on top. The most relaxed one in this house by far."]],"dubu":[["near","sit","tilt","{} sits right up against one of the others. Maltese like being close better than being alone."],["","stand","spin","{} does a twirl so you'll look. Yes, this one was somebody's lap dog."],["near","stand","bow","{} got a fright from a passing leaf and hid behind one of the others."],["","sit","pet","{} licks both front paws with great care. Mud is not to be tolerated."]],"meok":[["edge","sit","tilt","{} sits at the edge of the yard and watches the outside. Jindos have a habit of guarding the ground around their home."],["edge","stand","","{} is back from a lap of the yard. Nothing to report today either."],["near","sit","","{} goes over to the one who was alone and sits down without a word."],["","stand","tilt","{} waits until the other one has finished drinking, then goes."]],"haru":[["near","stand","bow","{} goes off to say hello, tail wagging. Retrievers are friendly to almost anyone, and usually get there first."],["near","lie","","{} has settled down next to one of the others. Being together seems to be enough."],["","lie","pet","{} brings over a leaf and drops it at your feet. It's a present."],["","sit","eat","{} looks towards the kitchen, nose twitching. Uncanny, how they always know it's dinner time."]],"kong":[["far","stand","eat","{} follows a smell with nose to the ground. Dachshunds were scent hounds, after all."],["","stand","eat","{} rummages in the soil. A habit from looking for badgers."],["far","stand","hop","{} chases their own tail, then runs off somewhere else entirely."],["near","stand","bow","{} sticks their bottom in the air at someone who's asleep. It means let's play."],["","stand","roll","{} rolls about on the grass, back first. So much for the bath."]],"dog":{"rest":"{} is curled up asleep. Dogs keep human hours at night too."},"cat":{"do":[["far","stand","hop","{} suddenly tears across the yard. Cats have the most energy around dusk.","dusk"],["edge","sit","","{} watches everyone from a little way off. For a cat, this is a comfortable distance."],["","stand","pet","{} rubs a cheek on the post. That's a smell that says this spot is taken."]],"rest":"{} has picked a spot and dozes in a ball. Cats sleep for nearly half the day."},"rabbit":{"do":[["","stand","hop","{} leapt up with a twist! Rabbits do this when they're very, very happy."],["","sit","tilt","{} thumps a back foot. There was a noise, and everyone ought to know."],["far","stand","eat","{} nibbles away at the grass. Rabbits have their meals at dawn and dusk.","dusk"]],"rest":"{} flops down for a rest. Rabbits rest by day and get moving when it's dim."},"bird":{"do":[["near","stand","bow","{} whistles and waits for an answer. A flock bird gets bored alone."]],"rest":"{} is asleep, all fluffed up. Parrots go to bed with the sun and get up with it."},"lizard":{"do":[["","lie","","{} climbs onto a sunny stone. Food only digests in a warm belly."],["edge","stand","tilt","{} takes three steps, rests, and takes three more."]],"rest":"{} isn't moving, eyes shut. Please don't wake the sleeper."},"snake":{"do":[["far","stand","tilt","{} goes past, tongue flickering. Snakes collect smells with the tongue."],["edge","stand","","{} slides along, keeping to the edge. There should always be a hiding place close by."]],"rest":"{} is resting in a coil. I'm still looking for the head."},"gyul":[["edge","sit","","{} has the sunniest spot and no plans to give it up."],["","sit","tilt","{} pretends not to hear you. Only the tip of the tail moves."],["","lie","","{} sidles up, meets your eye, and looks somewhere else."]],"bam":[["far","stand","hop","{} jumps at their own shadow, then goes back and gives it a tap."],["near","stand","tilt","{} glares at somebody's tail and wiggles, ready to pounce."],["far","stand","eat","{} sniffs a stone that wasn't there before. Anything new has to be looked into."]],"chorong":[["near","stand","bow","{} is telling one of the others everything that happened today."],["","stand","hop","{} gets carried away by their own song and flaps both wings."],["","stand","bow","{} has the crest tipped back. That's how a cockatiel wears it when relaxed."]],"mochi":[["edge","stand","eat","{} goes round the yard by the usual route. Any mistake, and it's back to the start."],["","sit","pet","{} holds one ear at a time and washes it. The right one first."]],"draco":[["","lie","","{} doesn't even blink when someone walks past an inch away."],["","stand","eat","{} has stopped with a blade of grass in their mouth. Forgot about the chewing, it seems."],["","lie","","{} lies flat and soaks up the sun. Bearded dragons warm themselves that way.","clear"],["","stand","tilt","{} gives a slow wave of the front foot. It means no fight wanted."]],"corn":[["edge","stand","","{} waits until everyone has gone by, then comes out."],["","stand","tilt","{} looks up and goes round the family, one face at a time."]],"rest":{"bori":"{} sleeps with their head towards the gate.","dubu":"{} picks the softest spot, turns round three times and lies down.","meok":"{} waits until everybody's asleep before closing both eyes.","haru":"{} is snoring already. Sleeps well anywhere, this one.","kong":"{} is asleep with all feet going. Running in a dream too, it seems.","gyul":"{} sleeps with their back to everyone. Never far away, though.","bam":"{} fell asleep in the middle of playing, right on the spot.","chorong":"{} sings even while talking in their sleep. The quiet never lasts.","mochi":"{} only sleeps in one particular spot. Anyone else who lies there gets stared at.","draco":"{} may be asleep or awake. Hard to say. Probably asleep.","corn":"{} sleeps with their head on top, right in the middle of the coil."}},"street":{"corgi":[1.05,"stand","bow","Circles round behind your heels on very short legs. A habit from driving cattle."],"shiba":[1,"sit","tilt","Looks away and pretends not to know you. Shibas do tend to keep a bit of distance."],"poodle":[1.1,"sit","spin","Stands up on two legs and twirls. Poodles learn anything in no time."],"husky":[1.3,"stand","bow","Howls a long hello. Huskies are mostly friendly to everyone."],"beagle":[0.9,"stand","eat","Hellos can wait, there's a floor to smell. With beagles, the nose goes first."],"dalma":[1.3,"stand","hop","Stamps both feet, wanting you to run along. Perhaps it's from all those years beside carriages."],"border":[1.2,"lie","tilt","Crouches low and stares. They say this is how sheep were moved too, by looking."],"frenchie":[0.8,"sit","tilt","Snuffles over and sits down with a thud. Long walks are hard for this dog."],"pom":[1.1,"stand","hop","Barks to let everyone know first, then wags. Small, but descended from sledge dogs."],"shihtzu":[0.8,"sit","bow","Strolls up and touches you with their nose. Shih Tzus don't tend to be shy with strangers."],"grey":[0.95,"lie","tilt","Comes over quietly and leans on you. The fastest dog there is, and this is what they're like the rest of the time."],"samoyed":[1.1,"stand","bow","Comes up with a smile. These dogs used to sleep in the same tent as people."],"dober":[1.1,"sit","tilt","Checks with their owner first, gets the nod, and only then comes over. Always keeping an eye on things."],"jack":[1.3,"stand","hop","Jumps higher than they are tall. There's no such thing as a Jack Russell sitting still."],"sapsal":[0.9,"sit","bow","Looks at you for a long time through all that fur, then says a very proper hello."]}},"data/scenes.json":{"bori":[{"t":"Sock thief","s":[["go turn mouth:sock",">{} is holding something and looking the other way."],["look tilt",">It's your sock. The left one. You've been looking for it since yesterday."],["come lay:sock sit",">{} puts it down at your feet and sits. Waiting for praise, by the look of it."]],"ask":[["Say well done","me:pet p:heart",">The tail goes round and round. Tomorrow it'll be the right one."],["Pick up the sock","mouth:sock hop go",">Just as you reach for it, it's snatched up and gone. So that's why it was put there."]]},{"t":"The follower","s":[["tilt turn",">{} keeps looking back. Someone's following, apparently."],["spin",">A quick spin. Whoever it is spins too."],["spin spin p:dust",">Now it's popped up on the other side. It's fast."],["look shake sit",">It was a tail. {} would like you to forget you saw this."]]},{"t":"Every trick there is","s":[["sit",">You say sit, and get a sit."],["paw",">You say paw, and get a paw."],["roll",">You say nothing at all, and get a roll."],["paw bow spin sit",">Paw, bow, spin, sit. You're getting the whole list. Someone has seen the treat bag."]]},{"t":"1 metre","at":1,"s":[["go stand",">{} is walking along and stops dead. There isn't even a rope."],["turn",">That's 1 metre. It's where the rope used to go tight in the field."],["look me:kneel",">You crouch down on the other side. You don't call."],["tilt",">One front paw comes out and goes back in. A little later it comes out again."],["come sit me:pet p:heart",">Over the line. {}'s heart is thumping, and so is yours."]]},{"t":"One persimmon","at":3,"s":[["go turn",">{} walks off alone, a long way. Doesn't look back once."],["me:up",">It's been a while now. You're a bit worried."],["mouth:gam come",">Back again. With a persimmon."],["lay:gam sit","It's from the old farmer's tree. When I was tied up I only ever heard them fall."],["me:hug p:heart",">You're the one who eats it. It's so bitter your mouth goes dry. You eat all of it."]]}],"dubu":[{"t":"Front and back","s":[["shake p:dust",">{} has a good shake and comes out even fluffier."],["spin turn",">You can't tell which end is the front. You try talking to one."],["tilt",">It was the bottom."],["look tilt",">{}'s head pops out at the other end and wants to know why you're talking to a bottom."]]},{"t":"The cheese packet","s":[["go lie p:zzz",">{} is fast asleep. Calling doesn't work."],["me:give",">You open the cheese packet, only a little. Rustle."],["come hop",">Arrived. That took 1 second."],["sit tilt",">Wasn't asleep, apparently. There's still sleep in those eyes."]]},{"t":"The missing brush","s":[["sit tilt",">You can't find the brush. It goes missing every time it's needed."],["lie",">{} is lying very flat today."],["stand s:put lay:comb",">Up you get, you say. The brush was under that belly."]],"ask":[["Pretend not to see","lie p:heart",">{} lies back down on the brush. Your hand gets one lick. A thank you, maybe."],["Brush","sit me:pet",">3 seconds of brushing and those eyes are shut. So much for hiding it."]]},{"t":"Stepping stones","at":1,"s":[["go stand",">This is bare floor with nothing laid on it. {} won't put a paw down."],["me:give",">You lay your hand flat on the floor. Here, step on this."],["come",">A front paw lands on your hand. The pads still have marks from the wire."],["tilt",">You move your hand a little and the paw follows. You do this about five times."],["spin hop",">Oh. There's no hand there now."],["sit me:pet p:heart",">{} hasn't noticed yet. All four paws are on the floor."]]},{"t":"Name","at":3,"s":[["turn sit",">There was no name at the breeding farm. They called out the cage number."],["me:kneel",">You wait till that head is turned away and say the name, quietly."],["tilt look",">The ears turn first. Then the face."],["hop sit me:hug","Was that me? Say it again. I didn't quite hear."]],"ask":[["Call again","spin hop p:heart",">You must have called twenty times. It's the first time every time."],["Say it in one ear","roll p:heart",">It tickles, so there's some rolling about. Then you're offered the other ear."]]}],"meok":[{"t":"Hide and seek","s":[["go lie turn",">{} has vanished."],["me:up",">There's one shadow too many, but you're probably imagining it."],["tilt look",">The shadow opens its eyes."],["come hop sit",">{} is extremely proud. Being black is good for something, then."]]},{"t":"You first","s":[["lay:treat sit",">You put down a treat and {} steps aside."],["tilt","You go first. I had some earlier."],["sit",">You're being told to eat. It's jerky."]],"ask":[["Pretend to eat","none nibble",">You make some munching noises, and only then does the treat get eaten. Completely fooled."],["Go halves","none nibble p:heart",">The bigger half gets pushed over to you. There's a lot of drool on it."]]},{"t":"Sock expert","s":[["come sit",">{} sits down by your feet."],["nibble",">Your socks get a long, careful sniff."],["shake p:dust",">Then a sneeze."],["nibble tilt",">Then another sniff. They're that good, apparently."]]},{"t":"Photo","at":1,"s":[["turn sit",">You go to take a photo and {} moves aside, thinking you want whoever's behind."],["look tilt",">There's nobody behind."],["me:kneel",">You sit down at the same height and say the name."],["come sit s:shutter",">Click. Two eyes, one tongue. It's all there."],["me:pet p:heart","Is that what I look like? One ear's folded."]]},{"t":"The sound of the door","at":3,"s":[["turn sit",">When a door opens, {} gets up and moves out of the way. That's how it was for 4 years."],["stand s:door",">Up again today. But this time there's no moving aside."],["look come sit",">Comes over and sits right in the middle."],["me:kneel","You came to see me, right? I know without asking this time."],["me:hug p:heart",">You stand there for ages with the door open. Three mosquitoes get in."]]}],"haru":[{"t":"Today's destination","s":[["stand tilt",">{} looks at the lead. Walk time."],["go",">Twenty steps so far. Twenty-one."],["lie p:zzz",">This is today's destination, apparently."],["tilt","You go on. I'll guard this spot."]]},{"t":"Granny and the ham","s":[["sit paw","Granny used to give me ham at times like this."],["tilt","Two slices."],["lie","I miss Granny. And the ham."]],"ask":[["Give ham","sit nibble p:heart",">You hand over one slice. Not another word about Granny."],["Give dried pollack","sit nibble",">A sniff, a moment's thought, and it's gone. From now on, Granny used to give pollack too."]]},{"t":"Yawn","s":[["lie",">{} yawns."],["me:kneel",">So do you."],["p:zzz",">{} yawns again. So you yawn again."],["p:zzz tilt",">You open your eyes and an hour has gone by. {} is still asleep."]]},{"t":"Six o'clock","at":1,"s":[["turn sit",">Every evening at six, {} sits down facing the door."],["me:kneel",">Today you sit alongside and look at the same spot."],["tilt",">Footsteps go by. The ears go up, then come down."],["lie",">More footsteps. This time only the ears move."],["look me:pet p:heart",">A chin lands on your knee. It's heavy. Your leg goes numb and you stay put."]]},{"t":"Speakerphone","at":3,"s":[["sit s:bell",">There's a call from the care home. It's Granny. You put her on speaker."],["tilt",">“Granny's doing fine. Eating well, too. Have you eaten?”"],["spin tilt",">{} looks behind the phone. She isn't there."],["lie me:kneel",">Lies down, chin on the phone. The tail hits the floor. Thump, thump."],["me:kneel",">“Yes, that sound. That's the sound I've been missing.”"],["me:pet p:heart",">Thump, thump, until Granny hangs up. Seven minutes of it."]]}],"kong":[{"t":"The secret vault","s":[["go turn mouth:treat",">{} has a treat and is looking left and right."],["nibble none p:dust",">Buried. Covered with soil and patted down with a nose."],["look come sit",">Comes back and sits as if nothing happened. With soil on that nose."]],"ask":[["Play dumb","hop p:heart",">Delighted. And could there be one more? For the vault."],["Ask where it's buried","turn tilt",">No idea, apparently. One paw is pointing straight at it."]]},{"t":"A long body","s":[["go",">{} goes round a corner."],["turn",">The head goes past, the body goes past, the body goes past."],["hop",">The bottom has arrived too."],["look come tilt",">{} gives you a look. What's keeping you? You've been waiting here all along."]]},{"t":"The big dog","s":[["go stand turn",">A big dog is going past. {} steps right in front of you."],["bow cry",">Woof! The big dog jumps and hurries off."],["look come hop sit",">{} struts about."],["me:pet",">You're the only one who knows about the bin lorry behind you."]]},{"t":"Three days","at":1,"s":[["turn lie",">There's the sound of a car. {} goes flat on the ground."],["tilt",">For three days at the service station, every car that pulled in meant getting up to look."],["me:kneel",">You sit down too and read the number plates together. None you know."],["look",">From the fourth car on, {} looks at you and lets the cars go by."],["sit me:pet p:heart","You're not leaving."]]},{"t":"Opening the vault","at":3,"s":[["go nibble p:dust",">{} is digging here and there. Getting out what was hidden, it seems."],["mouth:treat come lay:treat",">One lands at your feet. Then it's off for another."],["go nibble come sit",">Two, three, half a dog chew. And a button. No idea whose."],["me:kneel","I don't have to hide it any more. There'll be food tomorrow too."],["me:hug p:heart",">You've kept the button. You never did find the owner."]]}],"gyul":[{"t":"The cup","s":[["lay:cup sit",">{} sits down next to the cup and looks at you."],["swat",">Tap. It's moved a little. Those eyes are still on you."]],"ask":[["Say no","swat none s:plop",">Thud. Down it goes. Those eyes never left yours."],["Pretend not to look","lie",">The cup gets pulled back, and it's time for a lie-down. No audience, no show."]]},{"t":"The expensive bed","s":[["sit",">You've bought an expensive bed. {} has a sniff."],["go lay:box lie",">And gets into the box it came in."],["me:kneel",">You humbly lay the bed beside the box."],["tilt",">One front paw goes on the bed. Money well spent, then."]]},{"t":"The rent","s":[["mouth:mouse come lay:mouse sit",">{} has brought in a mouse!"],["me:up",">It's a toy. You didn't breathe for 3 seconds."],["tilt",">At the mill, no mice meant no dinner. So this is the rent."],["lie",">Next month's is being paid in advance."]]},{"t":"Half a bowl","at":1,"s":[["turn sit",">{} always eats half the food. Exactly half."],["tilt",">You ask the miller. In winter the mill shuts, he says, and the meals used to stop."],["me:kneel lay:bag",">You stand the whole bag of food next to the bowl. Look, there's this much."],["look nibble",">{} walks once round the bag, sniffs it and sits back down."],["nibble me:pet p:heart",">Today it's eaten right down to the bottom."]]},{"t":"The open door","at":3,"s":[["turn sit",">{} always sits where the door is in sight. Ready to leave at any time."],["go s:door",">Today you've left the door open. {} walks right up to it."],["stand",">A long look outside. You say nothing."],["look come lie me:pet",">Then back here and up onto your lap. Facing away from the door."],["p:zzz p:heart",">You need the toilet, but you haven't been able to get up for two hours."]]}],"bam":[{"t":"Hiss","s":[["go turn",">{} hisses at a cat you've never seen before."],["tilt",">The other cat does exactly the same."],["swat",">Up goes a paw. The other cat's goes up too."],["look come sit",">It's a mirror. {} counts it as a win and comes back."]]},{"t":"Four in the morning","s":[["go hop",">At four in the morning, {} runs. There is no reason."],["come spin go",">Wall, sofa, your stomach, wall again."],["come lie p:zzz",">Asleep by three minutes past four."],["me:kneel",">You've been awake since three minutes past four."]]},{"t":"The leaf","s":[["lay:leaf bow",">{} does a little bottom wiggle. Something's about to be caught."],["hop swat",">Pounce! Got the leaf."],["none tilt",">The wind blows and the leaf flies off."],["sit",">{} caught it and let it go, apparently."]]},{"t":"Thump thump","at":1,"s":[["lie",">Every night {} burrows in beside your neck. The breath tickles."],["tilt",">You ask the vet. A pulse sounds a bit like a mother, apparently, so that could be it."],["me:kneel",">Since then you sleep flat on your back. So the sound comes through."],["me:pet p:zzz p:heart",">Your shoulder hurts a bit. {} sleeps very well."]]},{"t":"The net","at":3,"s":[["go turn mouth:net",">{} drags over the net toy. It's the same green as the one that got wound round that back leg."],["tilt",">At first, one look at it meant straight under the sofa."],["come lay:net sit",">Today it's put down at your feet."],["bow swat hop",">You're to wave it about. Quickly."],["lie p:zzz me:pet p:heart",">A long game, then sleep, right on top of the net. Back legs stretched all the way out."]]}],"chorong":[{"t":"The phone","s":[["sing",">Ring ring. There's a call."],["me:up",">You go to answer it. There's no call."],["sing",">Ring ring."],["hop tilt",">{} looks at you, crest up. That's the fourth time you've fallen for it."]]},{"t":"Catchphrases","s":[["sing",">“Have you eaten?” says {}. That's what you say every day."],["sing",">“Ooh, my back.”"],["me:up",">Do you really say that so often?"],["sing hop",">“Just one more.” That was you with the biscuits last night. You dread having visitors."]]},{"t":"Crest signals","s":[["sit",">{} answers with the crest. Treat?"],["hop",">Up."],["tilt",">Bath?"],["sit",">Flat."],["hop p:heart",">Treat again? Up. It's like a light switch."]]},{"t":"Half a tone","at":1,"s":[["sing p:note",">{} whistles the tune the old man taught. The last note is half a tone high."],["tilt",">You whistle it back with the right note."],["turn",">{} turns away. That's wrong, apparently."],["me:kneel look",">So you go half a tone high as well."],["sing hop p:note p:heart",">The crest shoots up. That's how the old man's song goes."]]},{"t":"The reply","at":3,"s":[["sit s:bell",">The old man has sent a voice message from hospital. It's whistling."],["tilt",">{} listens to the end and stays very still."],["sing p:note",">Then picks up the tune. From where the old man stopped."],["me:kneel",">You record it and send it. The answer comes straight back. “Once more.”"],["sing hop p:note p:heart",">You send eleven that day."]]}],"mochi":[{"t":"Thump","s":[["turn s:wood",">Thump! {} stamps a back foot."],["tilt",">You go through what might be wrong, one by one. Water? Hay? Temperature?"],["s:wood",">Thump!"],["look nibble",">The bowl was 3 centimetres too far over. You put it back. Dinner is eaten."]]},{"t":"Mid-air twist","s":[["hop spin",">{} twists in mid-air. That's what happy looks like."],["hop hop",">Again!"],["roll p:dust",">The landing goes wrong and ends in a sideways flop."],["sit shake",">Now for some ear washing. It was always part of the dance."]]},{"t":"The bill","s":[["mouth:letter nibble",">{} is eating paper."],["nibble",">It's the water bill."],["none tilt",">All gone."]],"ask":[["Ring up and explain","sit",">You tell them the rabbit ate it. Second one this month, they say."],["Play dumb","lie",">Next month two copies arrive. {} is already at your side."]]},{"t":"On duty","at":1,"s":[["turn sit",">On Monday mornings {} sits at the door."],["tilt",">At the school, three children used to clean the hutch every Monday."],["me:kneel look",">You pick up a broom and sit down in front. “Hutch monitor, here.”"],["nibble me:pet p:heart",">{}'s nose twitches, and you get one lick on the back of your hand. That must be you ticked off the register."]]},{"t":"Dry grass","at":3,"s":[["lay:letter sit",">The children from the school have sent a letter. Three of them on one sheet."],["tilt",">“Dear Rabbit, our new school has a big playing field. The grass looked tasty so we put some in. Eat it.”"],["nibble",">The grass has dried and crumbled. {} eats every last blade."],["lie",">And then lies down on the empty envelope."],["me:pet p:heart",">You sign the reply with {}'s paw print. The ink takes two days to come off."]]}],"draco":[{"t":"Hello","s":[["paw",">{} waves a front foot. That's hello."],["me:wave",">You wave back."],["paw",">{} waves again."],["me:wave paw",">You have to go, but neither of you can stop."]]},{"t":"The hunt","s":[["lay:green tilt",">{} has begun the hunt. The target is a pak choi."],["stand",">One step."],["lie",">A rest."],["stand nibble none",">One more step and a bite! The pak choi never moved a muscle."]]},{"t":"The model","s":[["lie",">A visitor sees {} and says, what a well-made model."],["lie",">{} doesn't move. Playing along, by the look of it."],["tilt",">A hand reaches out to touch. The model blinks."],["me:wave",">The visitor is now at the far end of the room."]]},{"t":"The door","at":1,"s":[["turn lie s:close",">When a door bangs shut, {} closes both eyes. It must have been like that in the locker."],["me:kneel",">You stick foam on every door in the house. Seven of them."],["look",">Today you shut a door and there's no sound."],["paw p:heart",">{} looks at you with both eyes open. Then slowly waves a front foot."]]},{"t":"36.5 degrees","at":3,"s":[["lie",">The basking lamp has blown. The new bulb comes tomorrow."],["me:pet",">You use your palm instead, held against your stomach. People are 36.5 degrees, after all."],["tilt",">After about an hour, the cold feet are lukewarm."],["lie p:zzz p:heart",">The new bulb's in. Nobody is getting down."]]}],"corn":[{"t":"Knot","s":[["spin",">{} slides round."],["spin",">And round again. It's a figure of 8 now."],["tilt",">You ask if there's a way out of it."],["lie",">Thinking about it, apparently."]]},{"t":"Flick","s":[["nibble",">Flick."],["nibble nibble",">Flick flick."],["tilt",">{} smells with that tongue, and has just worked out what you had for dinner."],["turn",">The garlic wasn't a hit."]]},{"t":"Bracelet","s":[["sit",">{} is wound round your wrist when a parcel comes."],["me:wave",">The driver says it's a pretty bracelet."],["tilt",">The bracelet looks up."],["lie",">Since then, parcels are always left outside the door."]]},{"t":"The sound of a shovel","at":1,"s":[["turn lie",">There's a shovel digging nearby. {} curls up tight."],["tilt",">That day in the greenhouse, there were three people holding shovels."],["me:kneel",">You put your hand down close by and keep still. You don't talk either."],["look me:pet",">About ten minutes after the digging stops, something cool touches your finger."],["p:heart lie",">{} is coming up your sleeve."]]},{"t":"The plant saucer","at":3,"s":[["turn lie",">The old farmer is here. He was one of the people with a shovel that day."],["me:up tilt",">He's hiding something behind his back. It's a saucer for a plant pot."],["lay:bowl",">“For a hiding place. Turn it over and it's just right.”"],["look come lie",">{} comes out, goes round it once and slips underneath."],["p:heart",">The old farmer watches for a long time. “Pretty thing, I'll give you that.”"]]}]},"data/breeds.json":[["Popular breeds",4,3,[["Maltese","Malta",3],["Toy Poodle","France",3],["Pomeranian","Germany",2.5],["Shih Tzu","China",6],["Golden Retriever","UK",30],["Dachshund","Germany",9],["Pembroke Welsh Corgi","UK",12],["Beagle","UK",11],["Border Collie","UK",18],["Siberian Husky","Russia",23],["French Bulldog","France",12],["Bichon Frise","France",5]]],["Korea and East Asia",5,4,[["Jindo","Korea",18],["Sapsaree","Korea",24],["Pungsan","North Korea",25],["Donggyeongi","Korea",16],["Shiba Inu","Japan",10],["Akita","Japan",35],["American Akita","USA",45],["Hokkaido","Japan",22],["Kai Ken","Japan",16],["Kishu Ken","Japan",18],["Shikoku","Japan",19],["Japanese Spitz","Japan",7],["Japanese Chin","Japan",3],["Tosa","Japan",50],["Chow Chow","China",26],["Shar Pei","China",23],["Pug","China",7],["Pekingese","China",5],["Chinese Crested","China",5],["Thai Ridgeback","Thailand",27]]],["Tibetan dogs, northern spitzes",5,4,[["Lhasa Apso","Tibet",7],["Tibetan Terrier","Tibet",11],["Tibetan Spaniel","Tibet",5],["Tibetan Mastiff","Tibet",55],["Taiwan Dog","Taiwan",15],["Samoyed","Russia",23],["Alaskan Malamute","USA",37],["Greenland Dog","Greenland",35],["Canadian Eskimo Dog","Canada",33],["Norwegian Elkhound","Norway",22],["Norwegian Buhund","Norway",15],["Norwegian Lundehund","Norway",7],["Finnish Spitz","Finland",11],["Finnish Lapphund","Finland",19],["Icelandic Sheepdog","Iceland",12],["Swedish Vallhund","Sweden",12],["Keeshond","Netherlands",17],["German Spitz","Germany",9],["Eurasier","Germany",25],["Karelian Bear Dog","Finland",23]]],["Herding dogs",5,4,[["German Shepherd","Germany",33],["White Swiss Shepherd","Switzerland",32],["Belgian Malinois","Belgium",27],["Belgian Tervuren","Belgium",27],["Belgian Groenendael","Belgium",27],["Dutch Shepherd","Netherlands",27],["Cardigan Welsh Corgi","UK",15],["Shetland Sheepdog","UK",9],["Rough Collie","UK",27],["Smooth Collie","UK",26],["Bearded Collie","UK",22],["Old English Sheepdog","UK",35],["Australian Shepherd","USA",24],["Australian Cattle Dog","Australia",18],["Australian Kelpie","Australia",17],["Briard","France",34],["Beauceron","France",38],["Bouvier des Flandres","Belgium",37],["Puli","Hungary",13],["Komondor","Hungary",50]]],["Farm guardians",5,4,[["Pumi","Hungary",11],["Mudi","Hungary",11],["Kuvasz","Hungary",42],["Polish Tatra Sheepdog","Poland",48],["Polish Lowland Sheepdog","Poland",18],["Schapendoes","Netherlands",16],["Pyrenean Shepherd","France",11],["Great Pyrenees","France",48],["Maremma Sheepdog","Italy",38],["Bergamasco","Italy",32],["Catalan Sheepdog","Spain",20],["Portuguese Sheepdog","Portugal",22],["Estrela Mountain Dog","Portugal",45],["Caucasian Shepherd","Georgia",60],["Central Asian Shepherd","Central Asia",55],["Kangal","Türkiye",55],["Sarplaninac","Serbia",40],["Czechoslovakian Wolfdog","Czechia",25],["Miniature American Shepherd","USA",12],["Schipperke","Belgium",6]]],["Large working dogs",5,4,[["Boxer","Germany",30],["Great Dane","Germany",65],["Rottweiler","Germany",48],["Dobermann","Germany",38],["English Bulldog","UK",24],["Bullmastiff","UK",54],["English Mastiff","UK",80],["Neapolitan Mastiff","Italy",62],["Cane Corso","Italy",45],["Dogue de Bordeaux","France",52],["Dogo Argentino","Argentina",42],["Fila Brasileiro","Brazil",50],["Presa Canario","Spain",50],["Newfoundland","Canada",60],["Landseer","Germany",58],["Leonberger","Germany",55],["St Bernard","Switzerland",70],["Bernese Mountain Dog","Switzerland",42],["Greater Swiss Mountain Dog","Switzerland",50],["Hovawart","Germany",33]]],["Schnauzers, water dogs, bichons",5,4,[["Appenzeller","Switzerland",25],["Entlebucher","Switzerland",25],["Giant Schnauzer","Germany",38],["Standard Schnauzer","Germany",17],["Miniature Schnauzer","Germany",7],["Miniature Pinscher","Germany",5],["German Pinscher","Germany",16],["Affenpinscher","Germany",5],["Black Russian Terrier","Russia",50],["Portuguese Water Dog","Portugal",22],["Spanish Water Dog","Spain",18],["Lagotto Romagnolo","Italy",14],["Barbet","France",22],["Irish Water Spaniel","Ireland",27],["American Water Spaniel","USA",16],["Standard Poodle","France",25],["Havanese","Cuba",5],["Bolognese","Italy",3.5],["Coton de Tulear","Madagascar",5],["Löwchen","France",6]]],["Terriers, part one",5,4,[["Yorkshire Terrier","UK",3],["Australian Silky Terrier","Australia",4.5],["Australian Terrier","Australia",7],["Norwich Terrier","UK",5],["Norfolk Terrier","UK",5],["Cairn Terrier","UK",7],["West Highland White Terrier","UK",8],["Scottish Terrier","UK",9],["Skye Terrier","UK",16],["Dandie Dinmont Terrier","UK",9],["Sealyham Terrier","UK",9],["Border Terrier","UK",6],["Bedlington Terrier","UK",9],["Airedale Terrier","UK",23],["Welsh Terrier","UK",9],["Lakeland Terrier","UK",7.5],["Wire Fox Terrier","UK",8],["Smooth Fox Terrier","UK",8],["Irish Terrier","Ireland",12],["Kerry Blue Terrier","Ireland",16]]],["Terriers, part two",5,4,[["Soft-coated Wheaten Terrier","Ireland",17],["Glen of Imaal Terrier","Ireland",16],["Jack Russell Terrier","UK",6],["Parson Russell Terrier","UK",7],["Rat Terrier","USA",8],["Manchester Terrier","UK",8],["English Toy Terrier","UK",3.5],["Bull Terrier","UK",28],["Miniature Bull Terrier","UK",12],["Staffordshire Bull Terrier","UK",15],["American Staffordshire Terrier","USA",28],["American Pit Bull Terrier","USA",24],["Boston Terrier","USA",9],["Cesky Terrier","Czechia",8],["German Jagdterrier","Germany",9],["Brazilian Terrier","Brazil",8],["Japanese Terrier","Japan",4],["Biewer Terrier","Germany",3],["Patterdale Terrier","UK",7],["American Hairless Terrier","USA",6]]],["Scent hounds",5,4,[["Basset Hound","UK",27],["Bloodhound","Belgium",45],["American Foxhound","USA",30],["English Foxhound","UK",32],["Harrier","UK",24],["Otterhound","UK",45],["Black and Tan Coonhound","USA",35],["Bluetick Coonhound","USA",30],["Treeing Walker Coonhound","USA",28],["Redbone Coonhound","USA",28],["Plott Hound","USA",25],["Petit Basset Griffon Vendéen","France",16],["Basset Bleu de Gascogne","France",17],["Basset Fauve de Bretagne","France",17],["Dalmatian","Croatia",26],["Rhodesian Ridgeback","Southern Africa",36],["Long-Haired Dachshund","Germany",9],["Wire-Haired Dachshund","Germany",9],["Bavarian Mountain Hound","Germany",25],["Alpine Dachsbracke","Austria",17]]],["Sighthounds, primitive dogs",5,4,[["Greyhound","UK",30],["Whippet","UK",13],["Italian Greyhound","Italy",4.5],["Afghan Hound","Afghanistan",26],["Saluki","Middle East",22],["Borzoi","Russia",37],["Irish Wolfhound","Ireland",58],["Scottish Deerhound","UK",42],["Sloughi","Morocco",24],["Azawakh","Mali",20],["Spanish Galgo","Spain",26],["Pharaoh Hound","Malta",22],["Ibizan Hound","Spain",23],["Cirneco dell'Etna","Italy",11],["Portuguese Podengo","Portugal",6],["Basenji","Congo",10],["Canaan Dog","Israel",20],["Polish Greyhound","Poland",33],["Xoloitzcuintle","Mexico",15],["Peruvian Hairless","Peru",15]]],["Retrievers, spaniels, setters",5,4,[["Labrador Retriever","Canada",31],["Flat-Coated Retriever","UK",30],["Curly-Coated Retriever","UK",33],["Chesapeake Bay Retriever","USA",32],["Nova Scotia Duck Tolling Retriever","Canada",20],["English Cocker Spaniel","UK",13],["American Cocker Spaniel","USA",11],["English Springer Spaniel","UK",21],["Welsh Springer Spaniel","UK",18],["Clumber Spaniel","UK",30],["Field Spaniel","UK",20],["Sussex Spaniel","UK",18],["Boykin Spaniel","USA",15],["Brittany","France",16],["English Setter","UK",28],["Irish Setter","Ireland",29],["Gordon Setter","UK",28],["Irish Red and White Setter","Ireland",27],["English Pointer","UK",26],["German Shorthaired Pointer","Germany",28]]],["Pointers, small companions",5,4,[["German Wirehaired Pointer","Germany",30],["Weimaraner","Germany",32],["Vizsla","Hungary",24],["Wirehaired Vizsla","Hungary",25],["Bracco Italiano","Italy",33],["Spinone Italiano","Italy",33],["Wirehaired Pointing Griffon","Netherlands",26],["Small Munsterlander","Germany",21],["Large Munsterlander","Germany",30],["Kooikerhondje","Netherlands",10],["Stabyhoun","Netherlands",21],["Portuguese Pointer","Portugal",22],["Cavalier King Charles Spaniel","UK",7],["King Charles Spaniel","UK",5],["Papillon","France",4],["Phalène","France",4],["Chihuahua","Mexico",2],["Long-Haired Chihuahua","Mexico",2],["Brussels Griffon","Belgium",4.5],["Russian Toy","Russia",2.5]]],["Herding dogs, part two, and mountain guardians",8,5,[["Croatian Sheepdog","Croatia",17],["Berger Picard","France",27],["Smooth-Faced Pyrenean Shepherd","France",12],["Romanian Carpathian Shepherd","Romania",45],["Romanian Mioritic Shepherd","Romania",55],["South Russian Ovcharka","Russia",50],["Slovak Cuvac","Slovakia",38],["Majorca Shepherd","Spain",38],["Saarloos Wolfdog","Netherlands",40],["Bouvier des Ardennes","Belgium",25],["Belgian Laekenois","Belgium",27],["Austrian Pinscher","Austria",16],["Danish-Swedish Farmdog","Denmark",9],["Dutch Smoushond","Netherlands",10],["Broholmer","Denmark",60],["Cão Fila de São Miguel","Portugal",33],["Ca de Bou","Spain",35],["Cimarrón Uruguayo","Uruguay",38],["Tornjak","Bosnia",45],["Aidi","Morocco",24],["Castro Laboreiro Dog","Portugal",33],["Rafeiro do Alentejo","Portugal",50],["Bucovina Shepherd","Romania",70],["Karst Shepherd","Slovenia",35],["Pyrenean Mastiff","Spain",85],["Spanish Mastiff","Spain",80],["Karaman","North Macedonia",50],["Romanian Raven Shepherd","Romania",60],["Transmontano Mastiff","Portugal",58],["Bohemian Shepherd","Czechia",21],["Lancashire Heeler","UK",7],["Stumpy Tail Cattle Dog","Australia",19],["Continental Bulldog","Switzerland",25],["Campeiro Bulldog","Brazil",40],["Akbash","Türkiye",50],["Boerboel","Southern Africa",75],["American Bulldog","USA",45],["Alano Español","Spain",38],["Armenian Gampr","Armenia",60],["English Shepherd","USA",23]]],["European scent hounds",8,5,[["Billy","France",30],["French Tricolour Hound","France",34],["French White and Black Hound","France",33],["French White and Orange Hound","France",33],["Gascon Saintongeois","France",33],["Grand Griffon Vendéen","France",32],["Great Anglo-French Tricolour Hound","France",35],["Great Anglo-French White and Orange Hound","France",35],["Great Anglo-French White and Black Hound","France",35],["Grand Bleu de Gascogne","France",35],["Poitevin","France",30],["Ariégeois","France",26],["Artois Hound","France",28],["Beagle-Harrier","France",20],["Griffon Bleu de Gascogne","France",18],["Briquet Griffon Vendéen","France",23],["Griffon Fauve de Bretagne","France",20],["Griffon Nivernais","France",24],["Medium Anglo-French Hound","France",24],["Porcelaine","France",26],["Petit Bleu de Gascogne","France",20],["Grand Basset Griffon Vendéen","France",19],["Basset Artésien Normand","France",17],["Finnish Hound","Finland",23],["Halden Hound","Norway",23],["Hygen Hound","Norway",22],["Dunker","Norway",20],["Hamiltonstövare","Sweden",25],["Schillerstövare","Sweden",21],["Smålandsstövare","Sweden",17],["Drever","Sweden",15],["Estonian Hound","Estonia",15],["Swiss Hound","Switzerland",18],["Small Swiss Hound","Switzerland",13],["Hellenic Hound","Greece",18],["Spanish Hound","Spain",23],["Colombian Fino Hound","Colombia",20],["Rastreador Brasileiro","Brazil",24],["German Hound","Germany",18],["Westphalian Dachsbracke","Germany",16]]],["Eastern European hounds, pointing dogs",8,5,[["Ogar Polski","Poland",30],["Gonczy Polski","Poland",25],["Austrian Black and Tan Hound","Austria",19],["Styrian Hound","Austria",17],["Tyrolean Hound","Austria",19],["Bosnian Barak","Bosnia",20],["Istrian Shorthaired Hound","Croatia",18],["Istrian Wirehaired Hound","Croatia",20],["Posavac Hound","Croatia",20],["Transylvanian Hound","Hungary",28],["Wirehaired Segugio Italiano","Italy",23],["Shorthaired Segugio Italiano","Italy",22],["Montenegrin Mountain Hound","Montenegro",23],["Serbian Hound","Serbia",21],["Serbian Tricolour Hound","Serbia",22],["Slovensky Kopov","Slovakia",18],["Hanoverian Hound","Germany",35],["Apennine Hound","Italy",11],["Tatra Hound","Poland",22],["Segugio Maremmano","Italy",18],["Old Danish Pointer","Denmark",30],["Braque de l'Ariège","France",28],["Braque d'Auvergne","France",27],["Braque du Bourbonnais","France",20],["Braque Français Gascogne","France",28],["Braque Français Pyrénées","France",21],["Braque Saint-Germain","France",23],["German Roughhaired Pointer","Germany",28],["Pudelpointer","Germany",26],["Slovakian Wirehaired Pointer","Slovakia",30],["Burgos Pointer","Spain",28],["Blue Picardy Spaniel","France",20],["French Spaniel","France",25],["Picardy Spaniel","France",22],["Pont-Audemer Spaniel","France",21],["German Longhaired Pointer","Germany",30],["Drentse Patrijshond","Netherlands",25],["Český Fousek","Czechia",28],["German Spaniel","Germany",21],["Wetterhoun","Netherlands",25]]],["Laikas, small dogs, native dogs",8,5,[["Black Norwegian Elkhound","Norway",20],["East Siberian Laika","Russia",21],["Russo-European Laika","Russia",22],["West Siberian Laika","Russia",20],["Jämthund","Sweden",30],["Norrbottenspets","Sweden",12],["Lapponian Herder","Finland",24],["Swedish Lapphund","Sweden",20],["Volpino Italiano","Italy",4],["Thai Bangkaew","Thailand",20],["Podenco Canario","Spain",22],["Yakutian Laika","Russia",22],["Kintamani","Indonesia",15],["Andalusian Terrier","Spain",8],["Valencian Terrier","Spain",7],["Prague Ratter","Czechia",2.6],["Belgian Griffon","Belgium",5],["Petit Brabançon","Belgium",5],["Kromfohrländer","Germany",12],["Miniature Poodle","France",6],["Magyar Agár","Hungary",27],["Kazakh Tazy","Kazakhstan",22],["American Eskimo Dog","USA",9],["Alaskan Klee Kai","USA",7],["Bankhar","Mongolia",50],["Bolonka Tsvetnaya","Russia",4],["Toy Fox Terrier","USA",3],["Indian Pariah Dog","India",22],["Silken Windhound","USA",19],["Carolina Dog","USA",20],["Catahoula Leopard Dog","USA",30],["Black Mouth Cur","USA",30],["Chinook","USA",30],["New Zealand Huntaway","New Zealand",32],["Bulgae","Korea",22],["Jeju Dog","Korea",14],["Osu Dog","Korea",32],["New Guinea Singing Dog","New Guinea",11]]],["Korea and East Asia",5,4,[["Korean Shorthair","Korea",4.5],["Korean Bobtail","Korea",4],["Japanese Bobtail","Japan",3.5],["Dragon Li","China",5],["Jianzhou Cat","China",4.5],["Siamese","Thailand",4],["Thai","Thailand",4.5],["Korat","Thailand",3.8],["Khao Manee","Thailand",4],["Suphalak","Thailand",4],["Konja","Thailand",3.5],["Thai Lilac","Thailand",4],["Sam Sawet","Thailand",4],["Mekong Bobtail","Thailand, Russia",4],["Birman","Myanmar, France",4.5],["Burmese","Myanmar",4.5],["Singapura","Singapore",2.7],["Raas","Indonesia",5],["Ceylon","Sri Lanka",4]],"cat"],["Short hair",5,6,[["American Shorthair","USA",5],["British Shorthair","UK",5.5],["European Shorthair","Europe",5],["Brazilian Shorthair","Brazil",5],["Exotic Shorthair","USA",5],["Scottish Fold","UK",4.5],["Scottish Straight","UK",4.5],["Foldex","Canada",4.5],["Chartreux","France",5.5],["Russian Blue","Russia",4.5],["Russian White","Australia",4.5],["Russian Black","Australia",4.5],["Russian Tabby","Australia",4.5],["Bombay","USA",4.5],["Burmilla","UK",4.5],["Asian Smoke","UK",4.5],["Asian Tabby","UK",4.5],["Havana Brown","UK",4],["Suffolk","UK",4],["Snowshoe","USA",4.5],["Tonkinese","Canada, USA",4],["Isle of Man Shorthair","Isle of Man",5],["Ojos Azules","USA",4.5],["Aphrodite Giant","Cyprus",6.5],["Arabian Mau","Arabian Peninsula",5],["Australian Mist","Australia",4.5]],"cat"],["Long hair",5,5,[["Persian","Iran",4.5],["Chinchilla Persian","UK",4.5],["Himalayan","USA",4.5],["Maine Coon","USA",7],["Norwegian Forest Cat","Norway",6],["Siberian","Russia",6],["Neva Masquerade","Russia",6],["Ragdoll","USA",6.5],["Ragamuffin","USA",6.5],["Turkish Angora","Türkiye",4],["Turkish Van","Türkiye, UK",5.5],["Van Cat","Türkiye",5],["Somali","USA",4],["Nebelung","USA",4.5],["British Longhair","UK",5.5],["Tiffanie","UK",4.5],["Aegean","Greece",4.5],["American Curl","USA",4],["Highland Fold","UK",4.5],["Highland Straight","UK",4.5],["Chantilly-Tiffany","USA",4.5],["York Chocolate","USA",5],["German Longhair","Germany",5],["Isle of Man Longhair","Isle of Man",5]],"cat"],["Slender orientals",5,2,[["Colourpoint Shorthair","UK, USA",4],["Oriental Shorthair","UK",4],["Oriental Longhair","UK",4],["Oriental Bicolour","USA, UK",4],["Foreign White","UK",4],["Balinese","USA",4],["Javanese","USA",4],["Abyssinian","Ethiopia",4]],"cat"],["Curly and hairless cats",5,4,[["Cornish Rex","UK",3.5],["Devon Rex","UK",3.5],["Selkirk Rex","USA",5],["LaPerm","USA",4],["German Rex","Germany",4],["American Wirehair","USA",4.5],["Tennessee Rex","USA",4.5],["Ural Rex","Russia",4.5],["Sphynx","Canada",4],["Donskoy","Russia",4],["Peterbald","Russia",4],["Ukrainian Levkoy","Ukraine",4],["Lykoi","USA",3.8],["Elf Cat","USA",4],["Dwelf","USA",2.7],["Bambino","USA",3],["Minskin","USA",2.7]],"cat"],["Short tails and short legs",5,3,[["Manx","Isle of Man",5],["Cymric","Canada",5],["Kurilian Bobtail","Russia",5],["American Bobtail","USA",5.5],["Pixiebob","USA",5.5],["Karelian Bobtail","Russia",4.5],["Toybob","Russia",2],["Munchkin","USA",3.5],["Minuet","USA",3.5],["Kinkalow","USA",3],["Lambkin","USA",3],["Skookum","USA",3],["Genetta","USA",3.5]],"cat"],["Wild-looking coats",5,3,[["Bengal","USA",5.5],["Savannah","USA",7],["Chausie","USA",7],["Toyger","USA",5],["Egyptian Mau","Egypt",4.5],["Ocicat","USA",5],["Serengeti","USA",5],["Sokoke","Kenya",4],["California Spangled","USA",5],["Kanaani","Israel",5],["Highlander","USA",7]],"cat"],["Korean Shorthair coats",5,2,[["Ginger Korean Shorthair","Korea",4.5],["Tuxedo Korean Shorthair","Korea",4.5],["Calico Korean Shorthair","Korea",4.5],["Tortoiseshell Korean Shorthair","Korea",4.5],["Cow-patched Korean Shorthair","Korea",4.5],["All-black Korean Shorthair","Korea",4.5],["Grey Korean Shorthair","Korea",4.5],["White Korean Shorthair","Korea",4.5],["Dilute Calico Korean Shorthair","Korea",4.5]],"cat"],["Small parrots",5,3,[["Budgie","Australia",0.035],["English Budgie","UK",0.06],["Cockatiel","Australia",0.09],["Peach-Faced Lovebird","Namibia",0.055],["Fischer's Lovebird","Tanzania",0.05],["Yellow-Collared Lovebird","Tanzania",0.05],["Black-Cheeked Lovebird","Zambia",0.04],["Grey-Headed Lovebird","Madagascar",0.03],["Lilian's Lovebird","Malawi",0.035],["Pacific Parrotlet","Ecuador",0.03],["Green-Rumped Parrotlet","Brazil",0.025],["Lineolated Parakeet","Central America",0.05],["Quaker Parrot","Argentina",0.1],["Canary-winged Parakeet","Brazil",0.07],["Grey-cheeked Parakeet","Ecuador",0.06]],"bird"],["Conures",5,3,[["Green-Cheeked Conure","Bolivia",0.065],["Sun Conure","Guyana",0.11],["Jenday Conure","Brazil",0.12],["Nanday Conure","Paraguay",0.14],["Blue-crowned Conure","Argentina",0.17],["Patagonian Conure","Argentina",0.27],["Crimson-bellied Conure","Brazil",0.09],["Peach-fronted Conure","Brazil",0.085],["Cherry-headed Conure","Ecuador",0.18],["Mitred Conure","Peru",0.2],["Golden Conure","Brazil",0.25],["Maroon-bellied Conure","Brazil",0.075],["Brown-throated Conure","Venezuela",0.09]],"bird"],["Long tails and Australian parrots",5,5,[["Ring-Necked Parakeet","India",0.12],["Alexandrine Parakeet","India",0.25],["Plum-Headed Parakeet","India",0.07],["Red-Breasted Parakeet","Southeast Asia",0.15],["Derbyan Parakeet","China",0.3],["Bourke's Parakeet","Australia",0.045],["Scarlet-chested Parrot","Australia",0.04],["Turquoise Parrot","Australia",0.04],["Red-rumped Parrot","Australia",0.065],["Eastern Rosella","Australia",0.11],["Crimson Rosella","Australia",0.13],["Western Rosella","Australia",0.065],["Golden-mantled Rosella","Australia",0.11],["Pale-headed Rosella","Australia",0.11],["Princess Parrot","Australia",0.11],["Superb Parrot","Australia",0.14],["Regent Parrot","Australia",0.17],["Red-winged Parrot","Australia",0.14],["Hooded Parrot","Australia",0.055],["Elegant Parrot","Australia",0.045],["Port Lincoln Ringneck","Australia",0.15],["Australian King Parrot","Australia",0.23],["Kakariki","New Zealand",0.07]],"bird"],["Medium parrots",5,4,[["Congo African Grey","DR Congo",0.45],["Timneh African Grey","Liberia",0.32],["Male Eclectus","New Guinea",0.43],["Female Eclectus","New Guinea",0.43],["Black-Headed Caique","Brazil",0.15],["White-Bellied Caique","Brazil",0.16],["Senegal Parrot","Senegal",0.13],["Meyer's Parrot","East Africa",0.11],["Red-bellied Parrot","Ethiopia",0.13],["Jardine's Parrot","Cameroon",0.2],["Brown-headed Parrot","Mozambique",0.12],["Blue-Headed Pionus","Brazil",0.25],["Maximilian's Pionus","Brazil",0.26],["White-Crowned Pionus","Mexico",0.22],["Bronze-Winged Pionus","Colombia",0.2],["Dusky Pionus","Guyana",0.2],["Hawk-headed Parrot","Brazil",0.25]],"bird"],["Amazon parrots",5,2,[["Blue-fronted Amazon","Brazil",0.4],["Yellow-headed Amazon","Mexico",0.45],["Yellow-naped Amazon","Honduras",0.5],["Orange-winged Amazon","Brazil",0.36],["White-fronted Amazon","Mexico",0.22],["Mealy Amazon","Brazil",0.6],["Lilac-crowned Amazon","Mexico",0.31],["Red-lored Amazon","Mexico",0.35],["Green-cheeked Amazon","Mexico",0.32]],"bird"],["Macaws and cockatoos",5,4,[["Blue-and-gold Macaw","Brazil",1],["Green-winged Macaw","Brazil",1.2],["Scarlet Macaw","Brazil",1],["Hyacinth Macaw","Brazil",1.4],["Military Macaw","Mexico",0.95],["Hahn's Macaw","Brazil",0.16],["Severe Macaw","Brazil",0.36],["Yellow-collared Macaw","Bolivia",0.25],["Blue-throated Macaw","Bolivia",0.75],["Sulphur-Crested Cockatoo","Australia",0.8],["Citron-Crested Cockatoo","Indonesia",0.35],["Umbrella Cockatoo","Indonesia",0.6],["Moluccan Cockatoo","Indonesia",0.85],["Goffin's Cockatoo","Indonesia",0.3],["Galah","Australia",0.33],["Little Corella","Australia",0.5],["Long-Billed Corella","Australia",0.57],["Major Mitchell's Cockatoo","Australia",0.4],["Palm Cockatoo","New Guinea",0.95]],"bird"],["Lories",5,2,[["Rainbow Lorikeet","Australia",0.13],["Red Lory","Indonesia",0.17],["Black-capped Lory","New Guinea",0.23],["Chattering Lory","Indonesia",0.2],["Dusky Lory","New Guinea",0.16],["Goldie's Lorikeet","New Guinea",0.055]],"bird"],["Canaries",5,3,[["Border Canary","UK",0.02],["Fife Canary","UK",0.012],["Gloster Canary","UK",0.018],["Yorkshire Canary","UK",0.026],["Norwich Canary","UK",0.027],["Lizard Canary","UK",0.02],["Scotch Fancy Canary","UK",0.022],["Crested Canary","UK",0.026],["Irish Fancy Canary","Ireland",0.015],["Parisian Frill Canary","France",0.03],["Harz Roller Canary","Germany",0.018],["Red Factor Canary","Germany",0.02],["Waterslager Canary","Belgium",0.02],["Timbrado Canary","Spain",0.018],["Mosaic Canary","Italy",0.02]],"bird"],["Finches and small birds",5,8,[["Bengalese Finch","Japan",0.014],["Java Sparrow","Indonesia",0.025],["White Java Sparrow","Japan",0.025],["Zebra Finch","Australia",0.012],["Gouldian Finch","Australia",0.016],["Owl Finch","Australia",0.011],["Star Finch","Australia",0.011],["Long-tailed Finch","Australia",0.015],["Masked Finch","Australia",0.013],["Diamond Firetail","Australia",0.017],["Crimson Finch","Australia",0.015],["Plum-headed Finch","Australia",0.01],["Blue-faced Parrotfinch","Australia",0.015],["Red-headed Parrotfinch","New Caledonia",0.012],["Red-cheeked Cordon-bleu","Senegal",0.01],["Blue-capped Cordon-bleu","Tanzania",0.01],["Purple Grenadier","Kenya",0.013],["Strawberry Finch","India",0.009],["Orange-cheeked Waxbill","Senegal",0.008],["Lavender Waxbill","Senegal",0.009],["Golden-breasted Waxbill","South Africa",0.008],["Common Waxbill","South Africa",0.009],["Cut-throat Finch","Senegal",0.018],["Scaly-breasted Munia","India",0.013],["Chestnut Munia","India",0.012],["White-headed Munia","Indonesia",0.012],["Bronze Mannikin","South Africa",0.009],["Saffron Finch","Brazil",0.02],["Cuban Grassquit","Cuba",0.008],["European Goldfinch","Europe",0.016],["Eurasian Siskin","Europe, East Asia",0.013],["European Greenfinch","Europe",0.028],["Red Siskin","Venezuela",0.01],["Bullfinch","Europe, East Asia",0.025],["House Finch","Mexico",0.021],["Red-Billed Leiothrix","China",0.022],["White-Rumped Shama","India",0.03]],"bird"],["Doves and pigeons",5,2,[["Diamond Dove","Australia",0.035],["Ringneck Dove","Africa",0.15],["Fantail Pigeon","India",0.35],["Jacobin Pigeon","India",0.35],["Homing Pigeon","Belgium",0.45],["Pouter Pigeon","UK",0.5],["Tumbler Pigeon","UK",0.28],["King Pigeon","USA",0.9]],"bird"],["Chickens and quail",5,4,[["Korean Native Chicken","Korea",2.5],["Yeonsan Ogye","Korea",1.8],["Silkie","China",1.5],["Cochin Bantam","China",0.9],["Chabo","Japan",0.7],["Sebright","UK",0.6],["Polish Chicken","Netherlands",2.2],["Brahma","USA",4.5],["Leghorn","Italy",2.2],["Orpington","UK",4],["Serama","Malaysia",0.4],["Araucana","Chile",2.2],["Japanese Quail","Japan",0.12],["Button Quail","China",0.04],["Bobwhite Quail","USA",0.17],["Golden Pheasant","China",0.65]],"bird"],["Ducks and other birds",5,2,[["Call Duck","Netherlands",0.6],["Pekin Duck","China",3.8],["Indian Runner Duck","Indonesia",2],["Mandarin Duck","East Asia",0.55],["Embden Goose","Germany",9],["Indian Peafowl","India",5],["Hill Myna","India",0.2],["Common Myna","India",0.11],["Toco Toucan","Brazil",0.6],["Barn Owl","UK",0.35]],"bird"],["Very small rabbits",5,2,[["Netherland Dwarf","Netherlands",0.9],["Britannia Petite","UK",1],["Polish Rabbit","UK",1.3],["Dwarf Hotot","Germany",1.2],["Jersey Wooly","USA",1.4],["Lionhead Rabbit","Belgium",1.5],["Teddy Dwarf","Germany",1.2],["Mini Satin","USA",1.8],["Mini Rex","USA",1.8],["Miniature Papillon","UK",1.5]],"rabbit"],["Droopy ears",5,4,[["Holland Lop","Netherlands",1.7],["Mini Lop","Germany",2.5],["Dwarf Lop","Netherlands",2.2],["American Fuzzy Lop","USA",1.7],["Cashmere Lop","UK",2.2],["Mini Cashmere Lop","UK",1.6],["Mini Lion Lop","UK",1.6],["Teddy Lop","Germany",1.6],["Velveteen Lop","USA",2.6],["Plush Lop","Australia",2.5],["Mini Plush Lop","Australia",1.8],["Canadian Plush Lop","Canada",2.3],["English Lop","UK",4.8],["French Lop","France",4.5],["German Lop","Germany",3.2],["Meissner Lop","Germany",5]],"rabbit"],["Long and unusual fur",5,3,[["English Angora","Türkiye, UK",2.9],["French Angora","France",4.1],["German Angora","Germany",4],["Giant Angora","USA",4.5],["Satin Angora","Canada",3.6],["Swiss Fox","Switzerland",2.9],["Silver Fox","USA",4.8],["Jamora","Germany",2.1],["Rex","France",3.7],["Astrex","UK",3.2],["Opossum","Switzerland",3.2],["Dalmatian Rex","Germany",3.2],["Harlequin Rex","France",3.2],["Satin","USA",4.4]],"rabbit"],["Silvered and shaded fur",5,5,[["Champagne d'Argent","France",4.8],["Crème d'Argent","France",4.3],["Argente Bleu","France",2.7],["Argente Brun","UK",2.7],["Argente Noir","France",2.7],["Argente Clair","France",2.7],["Argente St Hubert","France",2.7],["Silver Rabbit","UK",2.5],["Giant Silver","France",4.8],["Trønder","Norway",5],["Swedish Fur","Sweden",3.4],["Silver Marten","USA",3.6],["Big Silver Marten","Croatia",4.5],["Tan Rabbit","UK",2.3],["Smoke Pearl","UK",2.7],["Giant Smoke Pearl","Germany",4.5],["Siamese Sable","UK",2.7],["American Sable","USA",3.9],["Armenian Marder","Armenia",4.2],["Thuringer","Germany",4.1],["Sallander","Netherlands",3.2],["Schwarzgrannen","Germany",2.6]],"rabbit"],["Patterned rabbits",5,5,[["Dutch Rabbit","UK",2.1],["Tricolour Dutch","UK",2],["Himalayan Rabbit","China",1.8],["English Spot","UK",2.9],["Tricolour English","UK",3.2],["Checkered Giant","Germany",5.5],["Giant Papillon","France",6],["Rhinelander","Germany",4.3],["Harlequin Rabbit","France",3.4],["Blanc de Hotot","France",4.3],["Mecklenburg Piebald","Germany",5],["Rhön Rabbit","Germany",2.9],["Czech Spot","Czechia",3.2],["Gotland Rabbit","Sweden",3.5],["Mellerud Rabbit","Sweden",3.2],["Güzelçamlı","Türkiye",2.9],["Zemmouri","Morocco",2.4],["Liptov Bald-spotted Rabbit","Slovakia",4.1],["Brazilian Rabbit","Brazil",4.1],["Criollo Rabbit","Mexico",1.6],["Californian","USA",4.2],["Nitra Rabbit","Slovakia",4.5],["Czech Solver","Czechia",3.8],["Czech Frosty","Czechia",4.5]],"rabbit"],["Very large rabbits",5,3,[["Flemish Giant","Belgium",7.5],["Continental Giant","Europe",7.5],["British Giant","UK",6.5],["Spanish Giant","Spain",6.2],["Hungarian Giant","Hungary",6],["Giant Chinchilla","USA",5.9],["Altex","USA",5.9],["Blanc de Bouscat","France",6],["Blue of Ham","Belgium",5.2],["Giant Havana","Sweden",4.8],["Giant Marburger","Denmark",4.8],["Japanese White","Japan",6.5]],"rabbit"],["White Rabbit",5,3,[["New Zealand White","USA",4.8],["Florida White","USA",2.3],["Hulstlander","Netherlands",2.3],["White Vienna","Austria",4.4],["Blanc de Termonde","Belgium",4.8],["Popielno White","Poland",4.5],["Pannon White","Hungary",3.4],["Czech White","Czechia",4.5],["Giza White","Egypt",3],["Baladi White","Egypt",1.9],["Bauscat","Egypt",3.6]],"rabbit"],["Brown and red",5,6,[["Havana","Netherlands",2.6],["New Zealand Red","USA",4.5],["Palomino","USA",4.4],["Cinnamon Rabbit","USA",4.6],["Fauve de Bourgogne","France",4.1],["Thrianta","Netherlands",2.7],["Sachsengold","Germany",3],["Belgian Hare","Belgium",3.9],["Swedish Hare","Sweden",2.3],["Deilenaar","Netherlands",2.9],["Golden Glavcot","UK",2.5],["Sussex Rabbit","UK",3.4],["Wheaten Rabbit","UK",2.8],["Wheaten Lynx","UK",2.8],["Beige Rabbit","UK",2.6],["Siberian Rabbit","UK",2.7],["Isabella Rabbit","Sweden",3.5],["Orange Rabbit","Sweden",2.9],["Brown Chestnut of Lorraine","France",2.2],["Czech Red","Czechia",2],["Baladi Red","Egypt",2.8],["Moshtohor","Egypt",3.2],["Cuban Brown","Cuba",4.8],["Phendula","South Africa",4.6],["San Juan","USA",1.8],["Stone Rabbit","Belgium",2.8],["Tadla","Morocco",2],["Kabyle","Algeria",2.5]],"rabbit"],["Black, blue, grey",5,5,[["Alaska Rabbit","Germany",3.6],["American Rabbit","USA",4.8],["Beveren","Belgium",4.5],["Pointed Beveren","Belgium",3.2],["Blue Vienna","Austria",4.4],["Lilac Rabbit","UK",2.9],["Marburger Feh","Germany",2.6],["Perlfee","UK",2.9],["Squirrel Rabbit","UK",2.7],["Lux","Germany",2.9],["Halle Pearl Grey","Belgium",2.9],["Gouwenaar","Netherlands",2.9],["Blue of Sint-Niklaas","Belgium",3.9],["Bourbonnais Grey","France",4.1],["Carmagnola Grey","Italy",4],["Slovenian Rabbit","Slovenia",4],["American Chinchilla","USA",4.8],["Standard Chinchilla","France",2.8],["Enderby Island","New Zealand",1.6],["Baladi Black","Egypt",2.7],["Gabali","Egypt",2.9]],"rabbit"],["Hamsters",5,2,[["Golden Hamster","Syria",0.13],["Long-Haired Golden Hamster","Syria",0.13],["Winter White Hamster","Siberia",0.04],["Pearl Hamster","Siberia",0.04],["Campbell's Hamster","Mongolia",0.04],["Roborovski Hamster","Mongolia",0.022],["Chinese Hamster","China",0.04]],"small"],["Mice, rats and gerbils",5,2,[["Mongolian Gerbil","Mongolia",0.07],["Fat-Tailed Gerbil","Egypt",0.05],["Fancy Mouse","UK",0.03],["Fancy Rat","UK",0.4],["Dumbo Rat","USA",0.4],["African Dormouse","Africa",0.03]],"small"],["Degus and chinchillas",5,1,[["Degu","Chile",0.25],["Chinchilla","Chile",0.55],["White Chinchilla","Chile",0.55]],"small"],["Guinea pigs",5,2,[["American Guinea Pig","Peru",1],["Abyssinian Guinea Pig","Peru",1],["Peruvian Guinea Pig","Peru",1],["Sheltie Guinea Pig","UK",1],["Texel Guinea Pig","UK",1],["Teddy Guinea Pig","USA",1],["Crested Guinea Pig","USA",1],["Skinny Pig","Canada",0.9]],"small"],["Hedgehogs, ferrets and other small animals",5,2,[["African Pygmy Hedgehog","Africa",0.4],["Cinnamon Hedgehog","Africa",0.4],["Sugar Glider","Australia",0.12],["Sable Ferret","Europe",1.2],["Albino Ferret","Europe",1.2],["Chipmunk","Korea",0.09],["Richardson's Ground Squirrel","Canada",0.35]],"small"],["Geckos",5,4,[["Leopard Gecko","Pakistan",0.06],["Albino Leopard Gecko","Pakistan",0.06],["Crested Gecko","New Caledonia",0.045],["Fat-tailed Gecko","West Africa",0.06],["Gargoyle Gecko","New Caledonia",0.06],["Chahoua Gecko","New Caledonia",0.06],["Leachianus Gecko","New Caledonia",0.25],["Tokay Gecko","Southeast Asia",0.2],["Satanic Leaf-Tailed Gecko","Madagascar",0.015],["Frog-eyed Gecko","Central Asia",0.04],["Viper Gecko","India",0.008],["Chinese Cave Gecko","China",0.04],["Helmeted Gecko","Morocco",0.015],["Golden Gecko","Vietnam",0.06],["Flying Gecko","Southeast Asia",0.02],["Yellow-Headed Gecko","Tanzania",0.005],["Mourning Gecko","Pacific islands",0.003]],"lizard"],["Day geckos and anoles",5,1,[["Giant Day Gecko","Madagascar",0.06],["Gold Dust Day Gecko","Madagascar",0.008],["Electric Blue Gecko","Tanzania",0.003],["Green Anole","USA",0.005],["Brown Anole","Cuba",0.006]],"lizard"],["Dragons and basilisks",5,2,[["Bearded Dragon","Australia",0.45],["Rankin's Dragon","Australia",0.12],["Frilled Lizard","Australia",0.6],["Chinese Water Dragon","China",0.5],["Australian Water Dragon","Australia",0.8],["Sailfin Dragon","Philippines",2],["Green Basilisk","Costa Rica",0.3]],"lizard"],["Chameleons",5,2,[["Veiled Chameleon","Yemen",0.15],["Panther Chameleon","Madagascar",0.16],["Jackson's Chameleon","Kenya",0.12],["Carpet Chameleon","Madagascar",0.04],["Four-horned Chameleon","Cameroon",0.05],["Pygmy Chameleon","Tanzania",0.005],["Meller's Chameleon","Tanzania",0.4]],"lizard"],["Iguanas and desert lizards",5,2,[["Green Iguana","Central America",4],["Rhinoceros Iguana","Hispaniola",7],["Desert Iguana","USA",0.07],["Chuckwalla","USA",0.3],["Uromastyx","North Africa",0.4],["Collared Lizard","USA",0.05],["Desert Horned Lizard","USA",0.04],["Blue Spiny Lizard","Mexico",0.08]],"lizard"],["Skinks and armoured lizards",5,2,[["Blue-Tongued Skink","Australia",0.5],["Shingleback Lizard","Australia",0.7],["Red-Eyed Crocodile Skink","New Guinea",0.04],["Fire Skink","West Africa",0.07],["Emerald Tree Skink","Indonesia",0.03],["Schneider's Skink","North Africa",0.08],["Monkey-Tailed Skink","Solomon Islands",0.8],["Armadillo Lizard","Southern Africa",0.03],["Sudan Plated Lizard","Africa",0.3]],"lizard"],["Grass lizards, tegus and monitors",5,2,[["Long-Tailed Grass Lizard","Southeast Asia",0.005],["Green Keel-Bellied Lizard","East Africa",0.01],["Jewelled Lizard","Spain",0.2],["Argentine Black and White Tegu","Argentina",4.5],["Red Tegu","Argentina",5],["Savannah Monitor","Africa",4],["Ackie Monitor","Australia",0.09],["Emerald Tree Monitor","New Guinea",0.3],["Water Monitor","Southeast Asia",15]],"lizard"],["Corn snakes and rat snakes",5,2,[["Corn Snake","USA",0.7],["Amelanistic Corn Snake","USA",0.7],["Anerythristic Corn Snake","USA",0.7],["Snow Corn Snake","USA",0.7],["Texas Rat Snake","USA",1.2],["Black Rat Snake","USA",1.3],["Yellow Rat Snake","USA",1.1],["Korean Rat Snake","Korea",1.2],["Beauty Snake","China",1.5],["Mandarin Rat Snake","China",0.5]],"snake"],["Kingsnakes and milk snakes",5,2,[["California Kingsnake","USA",0.8],["Mexican Black Kingsnake","Mexico",0.8],["Grey-banded Kingsnake","USA",0.5],["Florida Kingsnake","USA",1],["Ruthven's Kingsnake","Mexico",0.5],["Honduran Milk Snake","Honduras",0.9],["Pueblan Milk Snake","Mexico",0.5],["Sinaloan Milk Snake","Mexico",0.6]],"snake"],["Pythons",5,3,[["Ball Python","West Africa",1.6],["Banana Ball Python","West Africa",1.6],["Piebald Ball Python","West Africa",1.6],["Jungle Carpet Python","Australia",2.5],["Green Tree Python","New Guinea",1.3],["Blood Python","Indonesia",6],["Burmese Python","Myanmar",40],["Albino Burmese Python","Myanmar",40],["Reticulated Python","Southeast Asia",50],["Woma Python","Australia",3],["Children's Python","Australia",0.5],["Spotted Python","Australia",0.6],["White-lipped Python","New Guinea",3]],"snake"],["Boas",5,2,[["Boa Constrictor","South America",12],["Rosy Boa","USA",0.4],["Kenyan Sand Boa","Kenya",0.4],["Rainbow Boa","South America",2],["Brazilian Rainbow Boa","Brazil",2],["Emerald Tree Boa","Brazil",1.5],["Amazon Tree Boa","Brazil",0.7],["Dumeril's Boa","Madagascar",5],["Rubber Boa","USA",0.08]],"snake"],["Small snakes and others",5,2,[["Western Hognose Snake","USA",0.25],["Bullsnake","USA",2],["Garter Snake","USA",0.15],["Ribbon Snake","USA",0.06],["Rough Green Snake","USA",0.03],["African House Snake","Southern Africa",0.25],["African Egg-Eating Snake","Southern Africa",0.2]],"snake"],["Tortoises",5,3,[["Hermann's Tortoise","Greece",2.5],["Horsfield's Tortoise","Kazakhstan",1],["Greek Tortoise","Türkiye",2],["Sulcata Tortoise","Sahara",45],["Indian Star Tortoise","India",2.5],["Leopard Tortoise","Southern Africa",15],["Red-Footed Tortoise","Brazil",7],["Pancake Tortoise","Kenya",0.4],["Marginated Tortoise","Greece",4],["Egyptian Tortoise","Egypt",0.3],["Elongated Tortoise","Thailand",3],["Aldabra Giant Tortoise","Seychelles",200]],"turtle"],["Water turtles",5,3,[["Red-eared Slider","USA",2],["Yellow-bellied Slider","USA",2],["Reeves' Turtle","Korea",0.8],["Common Musk Turtle","USA",0.4],["Painted Turtle","USA",0.5],["Map Turtle","USA",1],["Eastern Box Turtle","USA",0.5],["Pig-Nosed Turtle","New Guinea",20],["Spotted Turtle","USA",0.25],["Diamondback Terrapin","USA",0.7],["Mata Mata","Brazil",12],["Softshell Turtle","Korea",1.5]],"turtle"],["Frogs that live in trees",5,2,[["White's Tree Frog","Australia",0.07],["Red-eyed Tree Frog","Costa Rica",0.01],["Japanese Tree Frog","Korea",0.005],["Amazon Milk Frog","Brazil",0.04],["American Green Tree Frog","USA",0.012],["Glass Frog","Ecuador",0.004],["Mossy Frog","Vietnam",0.03]],"amphibian"],["Frogs that live on land and in water",5,2,[["Pacman Frog","Argentina",0.3],["Tomato Frog","Madagascar",0.15],["Fire-Bellied Toad","Korea",0.012],["African Bullfrog","Southern Africa",1.2],["Budgett's Frog","Paraguay",0.2],["African Clawed Frog","Southern Africa",0.1]],"amphibian"],["Poison dart frogs",5,1,[["Blue Poison Dart Frog","Suriname",0.007],["Green and Black Poison Dart Frog","Costa Rica",0.006],["Yellow-banded Poison Dart Frog","Venezuela",0.004]],"amphibian"],["Salamanders and newts",5,2,[["Axolotl","Mexico",0.2],["Wild-Type Axolotl","Mexico",0.2],["Tiger Salamander","USA",0.12],["Fire Salamander","Germany",0.04],["Japanese Fire-bellied Newt","Japan",0.008],["Alpine Newt","Austria",0.005],["Crocodile Newt","China",0.02],["Marbled Newt","France",0.01]],"amphibian"],["Goldfish",5,3,[["Goldfish","China",0.2],["Comet Goldfish","USA",0.2],["Shubunkin","Japan",0.2],["Ryukin","Japan",0.25],["Oranda","Japan",0.3],["Ranchu","Japan",0.25],["Black Moor","China",0.15],["Pearlscale","China",0.15],["Fantail Goldfish","China",0.2],["Lionhead Goldfish","China",0.25],["Bubble Eye","China",0.12],["Butterfly Tail Goldfish","China",0.12]],"fish"],["Koi",5,1,[["Kohaku Koi","Japan",5],["Ogon Koi","Japan",5],["Showa Koi","Japan",5]],"fish"],["Bettas and gouramis",5,2,[["Halfmoon Betta","Thailand",0.004],["Crowntail Betta","Indonesia",0.004],["Plakat Betta","Thailand",0.004],["Koi Betta","Thailand",0.004],["Pearl Gourami","Malaysia",0.02],["Dwarf Gourami","India",0.005],["Honey Gourami","India",0.003]],"fish"],["Livebearers and ricefish",5,1,[["Guppy","Venezuela",0.001],["Platy","Mexico",0.003],["Swordtail","Mexico",0.006],["Sailfin Molly","USA",0.008],["Medaka","Japan",0.0005]],"fish"],["Tetras",5,2,[["Neon Tetra","Peru",0.0003],["Cardinal Tetra","Brazil",0.0005],["Rummy-nose Tetra","Brazil",0.0008],["Ember Tetra","Brazil",0.0002],["Black Neon Tetra","Brazil",0.0006],["Serpae Tetra","Paraguay",0.001],["Congo Tetra","Congo",0.006],["Lemon Tetra","Brazil",0.001],["Glowlight Tetra","Guyana",0.0006],["Silver Hatchetfish","Brazil",0.001]],"fish"],["Danios, barbs and rasboras",5,2,[["Zebra Danio","India",0.0006],["White Cloud Mountain Minnow","China",0.0005],["Celestial Pearl Danio","Myanmar",0.0002],["Cherry Barb","Sri Lanka",0.001],["Tiger Barb","Indonesia",0.004],["Denison Barb","India",0.015],["Harlequin Rasbora","Malaysia",0.0007]],"fish"],["Fish that live on the bottom",5,2,[["Corydoras","Brazil",0.004],["Panda Corydoras","Peru",0.002],["Otocinclus","Brazil",0.0005],["Bristlenose Pleco","Paraguay",0.02],["Clown Loach","Indonesia",0.1],["Kuhli Loach","Indonesia",0.002]],"fish"],["Cichlids and large tropical fish",5,2,[["Angelfish","Brazil",0.02],["Discus","Brazil",0.15],["Ram Cichlid","Venezuela",0.003],["Yellow Lab Cichlid","Malawi",0.03],["Frontosa","Lake Tanganyika",0.7],["Oscar","Peru",1],["Kribensis","Nigeria",0.01],["Boesemani Rainbowfish","Indonesia",0.01],["Peacock Gudgeon","New Guinea",0.001],["Asian Arowana","Indonesia",4]],"fish"],["Sea fish",5,1,[["Clownfish","Indonesia",0.015],["Blue Tang","Indonesia",0.3],["Yellow Tang","Hawaii",0.1]],"fish"],["Rhinoceros and stag beetles",5,2,[["Rhinoceros Beetle","Korea",0.01],["Hercules Beetle","Ecuador",0.035],["Atlas Beetle","Malaysia",0.02],["Giant Stag Beetle","Korea",0.012],["Saw Stag Beetle","Korea",0.005],["Flat Stag Beetle","Korea",0.008],["Golden Stag Beetle","Indonesia",0.004],["Flower Beetle","Korea",0.001]],"bug"],["Mantises and stick insects",5,1,[["Praying Mantis","Korea",0.005],["Orchid Mantis","Malaysia",0.004],["Giant Prickly Stick Insect","Australia",0.02],["Leaf Insect","Malaysia",0.01]],"bug"],["Spiders and scorpions",5,1,[["Chilean Rose Tarantula","Chile",0.03],["Mexican Red-knee Tarantula","Mexico",0.03],["Greenbottle Blue Tarantula","Venezuela",0.015],["Regal Jumping Spider","USA",0.0002],["Emperor Scorpion","Ghana",0.03]],"bug"],["Hermit crabs, shrimp and snails",5,1,[["Hermit Crab","Caribbean",0.05],["Cherry Shrimp","Taiwan",0.0002],["White Jade Snail","East Africa",0.1]],"bug"]],"data/new.json":{"kinds":[["Toy Poodle","dog",0,3,"poodle","",{}],["Pomeranian","dog",0,2.5,"pom","",{}],["Shih Tzu","dog",0,6,"shihtzu","",{}],["Labrador Retriever","dog",11,31,"haru","",{"base":"#e6c88f","light":"#f6e6c4","dark":"#cfa765","feather":0,"fl":0.2,"tail":"whip","s":1.14,"scarf":"#4f6fa8"}],["Pembroke Welsh Corgi","dog",0,12,"corgi","",{}],["Beagle","dog",0,11,"beagle","",{}],["Border Collie","dog",0,18,"border","",{}],["Siberian Husky","dog",0,23,"husky","",{}],["French Bulldog","dog",0,12,"frenchie","",{}],["Bichon Frise","dog",0,5,"poodle","plain",{"base":"#fbf8f1","light":"#fffefa","dark":"#f1ebdf","hr":8.4,"tail":"plume","scarf":"#5f86b5"}],["Jindo","dog",1,18,"bori","",{"base":"#dfae6d","light":"#f8ead0","dark":"#c98d4b","scarf":"#4f8f4a"}],["Sapsaree","dog",1,24,"sapsal","",{}],["Shiba Inu","dog",1,10,"shiba","",{}],["Pug","dog",1,7,"frenchie","",{"base":"#dcc095","light":"#eedcb8","dark":"#3f3532","ear":"fold","tail":"curl","s":0.72,"scarf":"#c43c35"}],["Pungsan","dog",1,25,"samoyed","",{"fl":0.5,"R":6.4,"leg":13.4,"s":1.1,"scarf":"#b8452d"}],["Donggyeongi","dog",1,16,"bori","",{"base":"#cf9350","light":"#ecd0a2","dark":"#b1743a","tail":"nub","s":0.98,"scarf":"#e0a52e"}],["Samoyed","dog",2,23,"samoyed","",{}],["Dobermann","dog",5,38,"dober","",{}],["Jack Russell Terrier","dog",8,6,"jack","",{}],["Dalmatian","dog",9,26,"dalma","",{}],["Greyhound","dog",10,30,"grey","",{"base":"#b08a5f","light":"#eadcc4","dark":"#8f6c47"}],["Chihuahua","dog",12,2,"shiba","",{"base":"#dcab6c","light":"#f6e4c3","dark":"#c18d50","s":0.54,"hr":8,"L":7,"R":5,"leg":10,"tail":"whip","fl":0.1,"scarf":"#d9738a"}],["Miniature Schnauzer","dog",6,7,"jack","beard",{"base":"#54565e","light":"#dcdad4","dark":"#44464e","fl":0.7,"hr":7.2,"mz":[3.4,3.2,5.6],"scarf":"#c43c35"}],["Yorkshire Terrier","dog",7,3,"dubu","york",{"base":"#5c6572","light":"#c98f52","dark":"#48505c","s":0.66,"scarf":"#8a6bb0"}],["American Cocker Spaniel","dog",11,12,"haru","",{"base":"#e6c591","light":"#f4dfb8","dark":"#d0a869","ear":"long","s":0.86,"tail":"nub","fl":1,"scarf":"#8a6bb0"}],["Black-and-white mix","dog",-1,9,"jack","patch",{"base":"#fbf8f0","light":"#fffefa","dark":"#37333a","s":0.92,"tail":"sickle","ear":"fold","scarf":"#4f6fa8"}],["Black mix","dog",-1,14,"bori","plain",{"base":"#3b383d","light":"#4a464b","dark":"#2c2a2f","s":0.96,"tail":"whip","scarf":"#e0a52e"}],["Curly mix","dog",-1,12,"sapsal","patch",{"base":"#f4ead8","light":"#fbf5e8","dark":"#a9794f","s":0.86,"fl":1.3,"leg":10,"scarf":"#3f8a86"}],["All-black Korean Shorthair","cat",24,4.5,"gyul","plain",{"base":"#37343d","light":"#37343d","dark":"#2b2931","eye":"#d8cf4a","scarf":"#e0b23a"}],["Ginger Korean Shorthair","cat",24,4.5,"gyul","patch",{"base":"#fbf5ea","light":"#fffaf0","dark":"#e0974a","scarf":"#3f8a86"}],["Tuxedo Korean Shorthair","cat",24,4.5,"gyul","tux",{"base":"#33313a","light":"#fbf8f2","dark":"#29272f","eye":"#b9cf5a","scarf":"#c43c35"}],["Calico Korean Shorthair","cat",24,4.5,"gyul","calico",{"base":"#fbf8f0","light":"#e0873c","dark":"#37323a","eye":"#c9b23f","scarf":"#4f6fa8"}],["Tortoiseshell Korean Shorthair","cat",24,4.5,"gyul","tortie",{"base":"#38312f","light":"#b96f35","dark":"#2c2625","eye":"#d8b23f","scarf":"#6f9a3f"}],["Cow-patched Korean Shorthair","cat",24,4.5,"gyul","patch",{"base":"#fbf9f3","light":"#fffefa","dark":"#33313a","eye":"#b9cf5a","scarf":"#d9738a"}],["Korean Shorthair, mackerel tabby","cat",24,4.5,"gyul","",{"base":"#8f8c88","light":"#f1ede4","dark":"#4c4a4b","eye":"#b9cf5a","scarf":"#e0a52e"}],["Russian Blue","cat",18,4.5,"gyul","plain",{"base":"#78808f","light":"#78808f","dark":"#67707f","eye":"#7fb35a","tip":0,"scarf":"#d9d4cb"}],["American Shorthair","cat",18,5,"gyul","",{"base":"#b3b3b3","light":"#e4e2dc","dark":"#4f4e52","eye":"#d8b23f","s":0.8,"R":5.4,"tip":0,"scarf":"#5f86b5"}],["White Korean Shorthair","cat",24,4.5,"gyul","plain",{"base":"#faf8f3","light":"#faf8f3","dark":"#efebe2","eye":"#d8b23f","scarf":"#5f86b5"}],["Dilute Calico Korean Shorthair","cat",24,4.5,"gyul","calico",{"base":"#fbf8f0","light":"#e6bd8d","dark":"#8f8f98","eye":"#b9cf5a","scarf":"#8a6bb0"}],["Turkish Van","cat",19,5.5,"gyul","van",{"base":"#fbf8f0","light":"#fffefa","dark":"#d98a48","eye":"#6fb4dc","fl":0.9,"tip":0,"scarf":"#3f8a86"}],["Netherland Dwarf","rabbit",37,0.9,"mochi","bun",{"base":"#cf8a45","light":"#f0d2a4","dark":"#b87536","s":0.56,"scarf":"#6f9a3f"}],["Lionhead Rabbit","rabbit",37,1.5,"mochi","bun",{"base":"#8f6a45","light":"#b98f63","dark":"#6f5034","fl":1.8,"scarf":"#e0a52e"}],["Dutch Rabbit","rabbit",41,2.1,"mochi","dutch",{"base":"#34323a","light":"#fbf8f2","dark":"#2a282f","scarf":"#c43c35"}],["Tricolour Dutch","rabbit",41,2,"mochi","dutch",{"base":"#b9713a","light":"#fbf8f2","dark":"#3c302c","scarf":"#4f6fa8"}],["Holland Lop","rabbit",38,1.7,"mochi","patch",{"base":"#fbf6ec","light":"#fffefa","dark":"#b07a4c","ear":"long","bun":1,"scarf":"#d9738a"}],["Havana","rabbit",44,2.6,"mochi","bun",{"base":"#5d4032","light":"#6b4b3b","dark":"#4c3328","scarf":"#8fc0b4"}],["Budgie","bird",25,0.035,"bird","",{"g":"#8cc152","dk":"#5d7d3a","li":"#b5d96a","ye":"#f3e05a","bar":"#e8e27a","cheek":"#4f6fa8","crest":0,"tip":"#3f7fa6","beak":"#8fa05a"}],["English Budgie","bird",25,0.06,"bird","",{"g":"#6aaedd","dk":"#5a6f88","li":"#9bcdec","ye":"#f7f5ee","bar":"#e9eef2","cheek":"#4a5f9a","crest":0,"tip":"#2f5f9a","beak":"#c9a94a"}],["Peach-Faced Lovebird","bird",25,0.055,"bird","",{"g":"#6fb04a","dk":"#4f8a3a","li":"#a8cf6a","ye":"#f0a08a","bar":"#5d9a42","cheek":"#ee8272","crest":0,"tip":"#5a9ac0","beak":"#d8c9a4"}],["Quaker Parrot","bird",25,0.1,"bird","",{"g":"#6fae4c","dk":"#4f8a3c","li":"#c3c8c0","ye":"#b9c0ba","bar":"#3f6f9a","cheek":"#c9cec8","crest":0,"tip":"#4f7fa6","beak":"#c98f72"}],["Sun Conure","bird",26,0.11,"bird","",{"g":"#f5b52e","dk":"#e0a024","li":"#f28a2e","ye":"#f29a35","bar":"#4f9a4a","cheek":"#e8642e","crest":0,"tip":"#5f8a3a","beak":"#3a3638"}],["Leopard Gecko","lizard",51,0.06,"lizard","",{"g":"#e8b53f","dk":"#4a3a32","li":"#f6ead0","top":"#f0c65a","beard":"#f6ead0","spike":0}],["Green Iguana","lizard",55,4,"lizard","",{"g":"#7aa84a","dk":"#4f7a35","li":"#c3d68c","top":"#92bb5c","beard":"#c9a84f","s":1.5}],["Blue-Tongued Skink","lizard",56,0.5,"lizard","",{"g":"#b98a60","dk":"#4f3d33","li":"#ecd9bd","top":"#c99d72","beard":"#d9bd98","spike":0,"s":1.1}],["Ball Python","snake",60,1.6,"snake","",{"base":"#4a3628","mark":"#b98a52","edge":"#2c211b","li":"#ecdcc0"}],["California Kingsnake","snake",59,0.8,"snake","",{"base":"#332e2e","mark":"#f3ecdc","edge":"#332e2e","li":"#f3ecdc"}]],"past":{"dog":[["Left behind in the yard when the family moved out. The neighbours shared their meals for three days.","Jumps up every time a gate creaks.","Seeing you go out and come back, again and again","Sleeps right on when I go out."],["Found at a highway rest stop, following cars of one particular colour around the parking lot.","Tries to hop in whenever a car door opens.","Walks on foot, no car","A car goes by and the grass is still more interesting."],["Lived for years in a cage at a puppy mill. The day of the rescue was the first time on soil.","Lifts one paw at a time when put down on grass.","Soft floors and a quiet path","Rolls all over the lawn."],["Guarded a factory's back yard. When it closed they took off the chain and left.","Patrols the yard alone at night.","A spot indoors that says the shift is over","First one under the blanket at sunset."],["Lived with a grandmother, just the two of them, until she moved to a care home.","Comes to sit next to you when a TV drama is on.","Some time sitting together every evening","Watches the whole episode with a chin on my lap."],["Washed down a stream in the rainy season and was fished out by someone out angling.","Walks a wide circle around the water bowl.","Shallow water first, with snacks","Splashes about in puddles."],["Came as a gift and was left at the door two months later, box and all.","Sees a box, gets in and sits.","A cushion instead of a box","Drags the cushion over and lays it beside me."],["Spent two winters on the street, on fish cakes from the back door of a snack bar.","Eats half and hides half under the blanket.","Meals at the same time every day","Nothing gets hidden now. I even get offered the snacks."],["A hunting dog afraid of gunshots, so they left without it.","Dives under the desk at the sound of a pot lid.","A home without loud noises","I dropped a lid and one ear moved. That was all."],["Adopted three times, returned three times. The file says “too lively”.","Keeps all belongings piled next to the bag.","Two good runs a day","Leaves toys all over the house."]],"cat":[["Born under a parked car. The others were adopted first; this one stayed to the last.","Stays under the bed, which is exactly as high as a car.","Meals delivered under the bed","Got up on the bed. Right in the middle."],["Lived outside a convenience store for three years, until new owners cleared everything out.","Hears a door chime and goes to sit by the door.","A seat with a view of the street","The chime rings and gets a yawn."],["Lived in an empty house on a street being torn down, with walls falling every day.","One slammed door means hiding all day.","Two good hiding places","When a door slams, the door gets glared at."],["Moved out to the balcony when a baby was born, then to the shelter.","Sleeps only in front of glass doors.","A home with no closed doors","Wants every single door in the house open."],["Came out of a pipe at a building site after five days. A firefighter did it with a can of tuna.","Comes out only for the sound of a can.","One small dark house, one can of tuna","Comes out without the sound now, to check for tuna."],["From a house with forty cats. Never had a bowl of one's own.","Swallows everything without chewing.","A bowl with a name on it","Takes a bite, has a rest, takes another."],["Found behind a stationery shop with a hurt tail. Three schoolkids pooled their pocket money for the vet.","Turns away when a hand gets near the tail.","Pats everywhere but the tail","Winds that tail round my leg."]],"rabbit":[["Let loose in a park. Pet rabbits don't know how to live outdoors.","Looks for a corner first on any lawn.","A safe pen with one solid side","Flops down right in the middle of the pen."],["Lived in a school hutch. Nobody came once the holidays started.","Ears go up at anything like a bell.","Mealtimes without holidays","Runs rings round my feet ten minutes before dinner."],["Grew up in a tiny cage and never learned to run.","In a big room, moves only as far as the cage used to be.","A wide floor that isn't slippery","Runs from one end of the room to the other."],["Got too big to sell at the supermarket. Grown up is all it was.","Flattens when a hand comes from above.","A hand from the side, never from above","Pushes that head under my hand."],["Couldn't eat because of overgrown teeth. Hay is what wears them down.","Pushes hay away with both paws.","Trying every kind of hay","Tours the house with a mouthful of hay."]],"bird":[["Landed on a balcony railing. Posters went up, but nobody called.","Only ever looks at the window.","Flying in a room with good screens","Flies past the window, to my shoulder."],["Alone with a mirror all day. Someone changed the water once a day.","Talks to the mirror and nobody else.","Someone who answers every day","Calls me first now. Peep!"],["Kept under a blanket for being loud, with no idea if it was day or night.","Startles when the light goes on.","Bright days and dark nights","Sings at sunrise, nods off at sunset."],["Had plucked out every chest feather. Birds do that when bored and anxious.","Goes to the far end of the perch when a hand comes near.","A pile of toys to tear apart","Down is growing back. The toys are all in pieces."],["Sang old songs with a grandfather who is now in hospital for a long stay.","Sings the first lines of the same song every evening.","Someone to sing the rest","Gets to the second verse now."]],"lizard":[["Left in a tank in an empty room after a move, lamp off.","Too cold to do more than open the eyes.","One warm spot and one cool one","Has claimed the warmest stone."],["Arrived in a parcel. The buyer sent it back: bigger than expected.","Keeps that nose in a corner of the box.","A home twice as long as the body","Walks it end to end three times a day."],["Lost the tail once. The new one is a slightly different colour.","Freezes when someone comes from behind.","A slow hello from the front","Dozes with that tail across my wrist."]],"snake":[["Found behind a washing machine. The whole street panicked, and the snake most of all.","Stays coiled up all day.","A hide that fits snugly","Rests a chin on the doorstep and watches."],["A rental for photo shoots. Hanging round people's necks was the job.","Goes stiff when a hand comes near.","A day round nobody's neck","Climbs up my arm, and calls it a visit."],["Stuck in an old skin. The room had been far too dry.","Won't leave the water bowl.","A tub of damp moss","Shed the whole skin in one go, nose to tail."]]},"voice":{"dog":[{"is":"Scared of a lot, curious about more","mind":[3,2,1,3,3],"pep":0.9,"like":["sit","snack","belly"],"wary":["hand","bath"],"hi":["You'll be there, right? Just checking."],"pet":"A flinch first, then leans into the hand.","fav":"Is this mine? All of it?","eat":"All gone. The bowl's clean too. Look.","bond":["I didn't hide today. Did you notice?","I know your footsteps now. The left one's louder.","That bag isn't scary. Only a bit scary.","Shall I go first? No, let's go together.","If something scary comes, stand behind me. I'll bark."],"rain":"The rain's loud. Can I stay next to you?","snow":"Something's falling from the sky. Can I eat it?","on":[["tilt","{} stops at a rustle, checks that it's a leaf, and walks on."],["eat","{} spent a long time on a strange stone. It's a stone."]],"meet":"{} says hello from behind my legs, nose only.","yard":[["near","sit","tilt","{} sits behind someone and pokes out a face."],["","stand","eat","{} inspects every new leaf in the yard."],["edge","lie","","{} lies with a wall behind. Safer that way."]]},{"is":"Likes everyone","mind":[4,5,5,4,2],"pep":1.1,"like":["hand","pet","belly"],"wary":[],"hi":["You're here! You're here! You're here!"],"pet":"Lift your hand and a head pushes it back.","fav":"I think I was born for this.","eat":"Thank you for the meal! Is there another?","bond":["I liked everyone I met today. You most.","I waited by the door. Not all the time. Nearly all the time.","I made friends with the delivery man. His hands smell of bread.","When you smile my tail knows first.","Where are we going next? I wanted to go there too."],"rain":"Rain! Let's go out! Why aren't we going out?","snow":"I ate snow! I'm having more!","on":[["bow","{} greets everyone who passes. The walk got half an hour longer."],["hop","{} jumped for joy. No reason given."]],"meet":"{} says hello tail first, and the rest follows.","yard":[["near","stand","bow","{} asks everyone to play, one after another. Someone will say yes."],["","stand","spin","{} spins round facing the gate. Someone's coming, apparently."],["near","sit","pet","{} taps someone with a paw. “Are you asleep?”"]]},{"is":"Stubborn and clever","mind":[3,2,5,3,5],"pep":1,"like":["ball","brush"],"wary":["bath"],"hi":["I wasn't calling you. I was just barking."],"pet":"Allows exactly ten strokes and stretches on the eleventh.","fav":"Good. We'll have this. Every day.","eat":"The taste was fine. The amount was the problem.","bond":["Sit? Let me hear your reasons.","I can open door handles now. It's a secret.","You hide snacks in three places, right? Oh, four.","Not this way. That way. It smells better.","I'll do it the first time you ask. Once a day."],"rain":"You can do today's walk.","snow":"My feet are cold. Carry me. That's an order.","on":[["tilt","{} won't move at the fork. Today it's that way."],["sit","{} sat down in the middle of the road. Time to negotiate."]],"meet":"{} waits for the other one to say hello first.","yard":[["far","sit","","{} got the best spot first and has no plans to move."],["","stand","eat","{} digs up yesterday's treasure and buries it somewhere else."],["edge","stand","tilt","{} checks the fence post by post, working out the exit."]]},{"is":"Quiet and slow","mind":[1,3,3,3,2],"pep":0.7,"like":["sit","brush","walk"],"wary":["run","zoom"],"hi":["There you are. I kept the seat warm."],"pet":"Lets out a big sigh and shuts both eyes.","fav":"I'll eat slowly. It's too good to finish.","eat":"Full. Let's lie down.","bond":["Sit down a bit. Nice breeze.","I dreamed about you. We were walking.","You can go slowly and still get there.","Your lap is warmer than the blanket.","Good day today. Three naps."],"rain":"Rainy days are for sleeping.","snow":"It's snowing. Let's watch from the window.","on":[["sit","{} would like a short rest in the sun."],["eat","{} smells one flower for a long, long time."]],"meet":"{} stands still and lets the other one sniff.","yard":[["","lie","","{} keeps moving with the sun. That's the fourth spot."],["near","lie","","{} flopped down next to someone."],["","sit","","{} sits looking at the sky. One cloud looks like a chew."]]}],"cat":[{"is":"Aloof and tidy","mind":[2,1,3,2,5],"pep":0.8,"like":["sit","wink","brush"],"wary":["hand","pet","belly"],"hi":["You called? I heard. I'm choosing not to come.","I put some of my fur on that shirt for you."],"pet":"Two strokes are fine. On the third, a lick makes you stop."},{"is":"Talks a lot, has opinions","mind":[4,4,4,4,3],"pep":1,"like":["talk","hand","play"],"wary":[],"hi":["Where were you? Who with? What did you eat?","Why do you shut the bathroom door?"],"pet":"Meows a full commentary while being stroked."},{"is":"Nervous, and a prankster","mind":[5,2,1,4,3],"pep":1.1,"like":["play","snack","zoom"],"wary":["hand","belly"],"hi":["I just caught your sock. You're safe now.","Did you see that shadow? Only me?"],"pet":"Ears go flat, but the purring starts first."}],"rabbit":[{"is":"Food comes first","mind":[3,3,3,5,3],"pep":0.9,"like":["snack","pet"],"wary":["hand"],"hi":["I heard a rustle. That's a bag, isn't it?","Carrots are a treat. So give me one."],"pet":"Puts that chin on the floor and wants more."},{"is":"Sensitive and exact","mind":[4,2,2,2,5],"pep":1,"like":["sit","zoom"],"wary":["hand","belly","talk"],"hi":["You moved my toilet. Move it back.","That thump was me. I have something to say."],"pet":"The forehead is allowed. The back, another time."}],"bird":[{"is":"Likes singing and doing voices","mind":[4,5,3,3,3],"pep":1,"like":["talk","sing"],"wary":[],"hi":["Phone's ringing! No, it's me.","I practised your laugh. Want to hear?"],"pet":"Bows that head low. There, right there."},{"is":"Curious, bites everything once","mind":[5,3,5,4,4],"pep":1.1,"like":["snack","hand"],"wary":["bath"],"hi":["Can I have that button?","Why don't you eat pencils?"],"pet":"Nibbles a finger, eyes closed."}],"lizard":[{"is":"Happy with a patch of sun","mind":[1,2,4,4,2],"pep":0.7,"like":["sit","hand"],"wary":["talk"],"hi":["Don't stand there. You're in my sun.","I walked three steps today."],"pet":"Eyes half shut. The other half is on the food bowl."}],"snake":[{"is":"Quiet, fine alone","mind":[2,1,3,1,2],"pep":0.7,"like":["sit","hand"],"wary":["talk","snack"],"hi":["It's warm up your sleeve.","I'm here. Thought I was the wall?"],"pet":"Goes once round my wrist, slowly."}]},"marks":[[28.8,22.5,40.8,22.5,34.5,30,76.2,36.2,79.5,25],[26.8,26.2,39.2,26.8,32.8,31,65.5,36.2,80,17.5],[24.8,23.2,38.8,23.2,31.5,27.8,73.8,41.2,72.5,22.5],[20,16.5,31.5,16.5,25.2,23.5,76.2,47.5,91.2,58],[21.5,26.5,34.5,26.5,27.8,35,86.2,47.5,90,62.5],[21.5,18.8,34.5,18.5,27.2,27,78,33.8,78,8.8],[21.5,19.2,31.8,19.5,26,27,79.5,50,91.2,65],[19,22.5,29.2,22.5,23.8,31,79.5,41.2,88,65.5],[18.8,27.8,36.5,27.5,27.8,32,75,32.5,78,37],[26.8,23.5,39.5,23.8,32.5,30.2,65.5,32.5,78.8,22.5],[20.2,21.2,30.8,21.2,25,28.5,75,35,61.2,25],[20.5,19.5,30.5,19.5,25.2,26.5,80,50,90,63.8,0,0],[20.5,21,30.8,21,24.8,27.8,61.2,32.5,72.5,20],[18.2,22.8,37,22.5,27.2,24.5,68,28,75,21.2],[21.8,21.2,32.2,21.2,26.2,27.8,63.8,30,75,17.5],[19.5,21.8,30,21.8,23.5,29.2,76.2,36.2,79.5,42.5],[24,22,34.5,21.8,28.8,27.8,60,28.8,80,15],[21.8,12.5,31,12.8,24.2,21.8,68.8,35,73,30],[21.8,19,35.2,19.8,26,31.8,75,36.2,76.2,13.8],[18,16,28.5,16,23,24.5,78,33.8,91.8,17.5],[10.5,14.2,19.8,14.8,9.5,23.2,77.5,45,91.2,61.5],[25.2,27.5,40.8,27.8,32.5,34.2,75,38.8,77.5,17.5],[20,22.5,32.5,22.5,21.5,28.8,73.8,36.2,74.2,20.5],[25.8,28.8,38.8,28.8,31.8,35.8,71.2,39.5,80.5,28.8],[21.2,23.2,33.2,23.2,27.5,28.2,73.8,38.8,81.2,36.2],[22.2,18.5,34.8,18.5,27.8,28,75,32.5,77.5,13.8],[16.5,22,25.5,22.2,15.5,30,72.5,35,76.2,12],[20,19,31.8,19,24,26.5,76.2,33.8,87.5,13.8],[14.2,20.2,22.5,20.2,16.8,24.5,76.2,45,87.5,17.5],[12.5,20.5,20.8,20.5,13.8,25.5,77.5,50,89.5,70.5],[14.5,20.5,22.5,20.5,15.5,26,76.2,46.2,83.8,16.2],[14.5,20.5,22.2,20.5,15.8,26,77.5,42.5,85,13.8],[13.8,20.5,21.8,20.5,15,25.5,77.5,45,86.2,17.5],[13.8,21,21.8,21,15,25.8,76.2,42.5,84.5,15],[12.8,25.8,21.2,25.8,14,30.5,78.8,55,91.2,73],[12.2,22,20.5,22,13.8,26.5,78,52.5,90.5,73],[13.8,22,24.2,22.2,16.8,27,81.2,55,90,73.8],[13,22.8,21.5,23,14.2,27.8,77.5,52.5,91.2,74.2],[12.8,22,21.8,22.5,14.5,27.2,78,53.8,90.5,73],[15.2,23,23.8,23,16.8,27.8,72.5,40,86.2,60],[22,35.8,34,35.8,20.5,43,78.8,75,82,77.5,0,1],[23.5,37.2,35.5,37.2,22.5,45,83.8,75,87.5,77,0,1],[19.2,36,31.2,36,18.2,43.8,81.2,77.5,83.8,79.5,0,1],[20,35.8,32,35.8,18.8,43.2,81.2,75,83.2,77.5,0,1],[24.8,25.8,36.8,25.8,21.8,35.8,88.8,72.5,91.5,75,0,1],[20.8,36,32.8,36,19.2,43.5,80.5,75,83,77.5,0,1],[13,15.5,23,15.5,13,18.8,57.5,72.5,88.8,88,0,1],[18.5,22.2,28.5,22.2,18,25.5,60,73.8,87.5,88,0,1],[17.2,15.2,27.2,15.2,16.5,21.2,62.5,77.5,86.2,87.5,0,1],[11.2,17.2,21.2,17.2,11.8,22,60,71.2,91.2,88,0,1],[13,14.8,23,14.8,13.8,19.5,62.5,70,89.5,87.5,0,1],[15,37.2,25,37.2,10,39.5,83.8,57.5,45,86.2,0,1],[14,13.5,24,13.5,10,14.5,86.2,53.8,22.5,87.5,0,1],[15.2,40,25.2,40,11.2,43.8,87.5,57.5,35,87.5,0,1],[16.8,19.5,26.8,19.5,15,18.8,70,70,74,68,0,0],[16.5,17,26.5,17,15.5,15.5,70,70,74,68,0,0]]}};
 // Shared by the page and check.mjs: derives walls and footprints from world.json.
 globalThis.Plan = {
+  // the villages one can live in; the other regions are for trips
+  towns: (W) => Object.entries(W.regions).filter(([, r]) => !r.trip),
   stage(int, s) {
     const on = (a, b) => s >= (a ?? 1) && s <= (b ?? 9);
     return {
@@ -224,6 +226,8 @@ globalThis.CARE = {
   water: { health: 3, energy: 4 },
   ball: { weight: -3, energy: -14, clean: -6, mood: 12 },
   nap: { energy: 100, health: 4 },
+  belly: { mood: 8 },
+  zoom: { weight: -0.5, energy: -6, mood: 10 },
   drill: { energy: -3, mood: 4 },
   run: { weight: -1.2, energy: -5, clean: -2, health: 1.5, mood: 9 },
   walk: { weight: -0.6, energy: -3, clean: -2, health: 1, mood: 7 },
@@ -240,6 +244,15 @@ globalThis.CARE = {
   pollack: { weight: 0.5, health: 4, energy: 4, mood: 5 },
   melon: { weight: 0.5, energy: 3, mood: 7 },
   bday: { weight: 4, mood: 14 },
+  // eaten by the other animals, whose condition is not tracked
+  kibble: {},
+  tuna: {},
+  hay: {},
+  seed: {},
+  greens: {},
+  link: {},
+  carrot: {},
+  millet: {},
 };
 // What time alone does, in hours. Two meals a day keep the weight. It is gentle on purpose: however long the player is away, nobody comes back ill, starved or filthy.
 const drift = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by));
@@ -295,6 +308,8 @@ const GAIN = (globalThis.GAINS = {
     train: 5,
     greet: 2,
     play: 5,
+    belly: 5,
+    zoom: 6,
     tussle: 6,
     rest: 3,
     chat: 3,
@@ -399,12 +414,36 @@ globalThis.tell = (t, a, b) =>
     const n = k == '2' ? b : a;
     return p ? jo(n, p, { 은: '는', 이: '가', 을: '를', 과: '와', 도: '도' }[p]) : n;
   });
-globalThis.tieText = (r) =>
-  `The bond is now ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}! Warmth +${r.up * 20}.`;
+globalThis.tieText = (r) => `The bond is now ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}!`;
+// One bag of food holds this many servings.
+globalThis.BAG = 3;
+globalThis.cleanFood = (q) =>
+  Object.fromEntries(
+    Object.entries(q || {})
+      .filter(([k, n]) => CARE[k] && Number.isInteger(n) && n > 0)
+      .map(([k, n]) => [k, Math.min(n, 999)]),
+  );
+globalThis.cleanMore = (l) =>
+  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,3}x\d{1,5}$/.test(id)).slice(0, 500);
+// a newcomer's age and the shape it arrives in, both settled by the number in its id
+const numOf = (id) => +id.split('x')[1];
+globalThis.yearsOf = (id) => 1 + (numOf(id) % (id[0] == 'd' ? 13 : 8));
+globalThis.newState = (id, n = numOf(id)) => ({
+  age: yearsOf(id),
+  weight: 84 + (n % 33),
+  clean: 35 + (n % 41),
+  energy: 60 + (n % 31),
+  health: 72 + (n % 23),
+  mood: 35 + (n % 27),
+  bond: 0,
+});
 // What the player owns. Kept in this browser only.
 globalThis.G = {
+  // earned only by helping neighbours (work.js); affection is counted apart and never pays
   coin: 120,
   own: [],
+  // servings left; everybody starts with one plain bag for each kind of animal
+  food: { dry: 3, jerky: 3, kibble: 3, hay: 3, seed: 3, greens: 3, link: 3 },
   st: {
     bori: { age: 3, weight: 97, clean: 72, energy: 80, health: 90, mood: 50, bond: 0 },
     dubu: { age: 6, weight: 95, clean: 80, energy: 70, health: 84, mood: 40, bond: 0 },
@@ -417,6 +456,8 @@ globalThis.G = {
   hex: {},
   // the dogs living with the player. Nobody at first: the first one is whoever the player takes in
   kin: [],
+  // everyone taken in from the shelter's daily newcomers, by id (newcomers.js)
+  more: [],
   take(id) {
     if (!this.kin.includes(id)) this.kin.push(id);
   },
@@ -431,7 +472,7 @@ globalThis.G = {
   read(id) {
     return readDog(this.st[id], this.KG[id]);
   },
-  // affection from one act; a new level also pays 온기
+  // affection from one act
   ways: {},
   lively(id) {
     return AWAKE[this.ways.home[id][0]][AIR.mood];
@@ -444,9 +485,7 @@ globalThis.G = {
     return feelOf(this.nature[id], act, bondOf((this.st[id] || this.tieOf('a:' + id)).bond).i > 1);
   },
   tie(id, act) {
-    const r = befriend(this.st[id], act, new Date().toDateString(), BOND, this.feel(id, act).mul);
-    if (r.up) this.coin += r.up * 20;
-    return r;
+    return befriend(this.st[id], act, new Date().toDateString(), BOND, this.feel(id, act).mul);
   },
   // ties other than the player's own with a dog: kept apart, so older saves stay as they are
   ties: (() => {
@@ -467,7 +506,6 @@ globalThis.G = {
       T,
       k.startsWith('a:') ? this.feel(k.slice(2), act).mul : 1,
     );
-    if (r.up) this.coin += r.up * 10;
     try {
       localStorage['ongine-ties'] = JSON.stringify(this.ties);
     } catch {}
@@ -475,7 +513,17 @@ globalThis.G = {
   },
   change() {
     try {
-      localStorage.ongine = JSON.stringify([this.coin, this.own, this.st, this.home, this.built, this.kin, this.tint]);
+      localStorage.ongine = JSON.stringify([
+        this.coin,
+        this.own,
+        this.st,
+        this.home,
+        this.built,
+        this.kin,
+        this.tint,
+        this.food,
+        this.more,
+      ]);
     } catch {}
     this.fn.forEach((f) => f());
   },
@@ -507,7 +555,7 @@ G.setTaste = (q) => {
   } catch {}
 };
 // 1 liked, 0 neither, -1 not wanted
-G.likes = (id) => G.taste[TASTE.find((t) => t[2].includes(id))[0]] || 0;
+G.likes = (id) => G.taste[TASTE.find((t) => t[2].includes(id))?.[0]] || 0;
 // House colours the player can pick, and the answers of the four setup pages. Both are checked when loaded.
 globalThis.HUES = {
   wall: ['#ecdfc2', '#f5efe0', '#f0c9b0', '#cfe0d2', '#c9d9e6', '#b5705a'],
@@ -553,9 +601,12 @@ G.setWho = (w) => {
 globalThis.birthday = (w, t = new Date()) => w?.m == t.getMonth() + 1 && w.d == t.getDate();
 globalThis.callOf = (w) => (w.age < 20 ? jo(w.name, '아', '야') : w.name + '');
 try {
-  const [a, b, c, h, u, k, q] = JSON.parse(localStorage.ongine);
+  const [a, b, c, h, u, k, q, f, m] = JSON.parse(localStorage.ongine);
+  G.more = cleanMore(m);
+  for (const id of G.more) if (id[0] == 'd') G.st[id] = newState(id);
   if (Array.isArray(k)) G.kin = Object.keys(G.st).filter((d) => k.includes(d));
   G.tint = cleanTint(q);
+  if (f) G.food = cleanFood(f);
   if (h?.hill && u?.cottage >= 0) Object.assign(G, { home: h, built: u });
   /* age was once a slider, so the saved one is not kept */ if (b.map && c.bori && c.kong && a >= 0)
     Object.assign(G, {
@@ -831,6 +882,7 @@ function rainOver(v) {
   };
   return {
     v,
+    c,
     draw(t) {
       const b = v.cv.getBoundingClientRect(),
         w = Math.max(2, (b.width / 2) | 0),
@@ -893,7 +945,13 @@ function sky({ $, apply }) {
     key = '';
   const set = () => {
     const n = cityNow(AIR.city),
-      [k, a] = pick.wx == 'now' ? (live ? skyOf(live.code, live.cloud) : ['clear', 1]) : [pick.wx, 1],
+      [k, a] = AIR.over
+        ? [AIR.over, 1]
+        : pick.wx == 'now'
+          ? live
+            ? skyOf(live.code, live.cloud)
+            : ['clear', 1]
+          : [pick.wx, 1],
       o = {
         kind: k,
         amt: a,
@@ -1342,7 +1400,8 @@ function mat(key) {
   if (PAPER) t.anisotropy = 4;
   t.colorSpace = T.SRGBColorSpace;
   t.repeat.set(16 / S, 16 / S);
-  if (kind == 'water') waters.push(t);
+  // ice looks like water but carries
+  if (kind == 'water' && c3 != 'ice') waters.push(t);
   if (own)
     drawn.push(() => {
       put();
@@ -2060,6 +2119,13 @@ class View {
     c.far = 180;
     c.updateProjectionMatrix();
     for (const l of this.lamps) l.visible = dark;
+    // a wide village has more lamp posts than lights: the nearest ones shine
+    const at = S.userData.posts;
+    if (at && dark) {
+      const [x, , z] = this.t,
+        l = at.map((p) => [Math.hypot(p[0] - x, p[2] - z), p]).sort((a, b) => a[0] - b[0]);
+      this.lamps.forEach((q, i) => l[i] && q.position.set(...l[i][1]));
+    }
     for (const g of glass) g.color.set(dark ? g.night : m.glass);
     S.updateMatrixWorld();
     S.matrixWorldAutoUpdate = false;
@@ -2311,6 +2377,7 @@ const ACTS = {
   pet: [3.2],
   paw: [2.6, 'sit'],
   roll: [4, 'lie'],
+  belly: [6.6, 'lie'],
   spin: [1.8, 'stand'],
   bow: [2.6, 'stand'],
   tilt: [2.2],
@@ -2698,10 +2765,13 @@ function dog(id, pose = 'stand', st) {
         l.position.z += (h * (d.skirt ? 2.5 : 0)) / per;
         head.rotation.z = -h * 0.16;
       }
-      if (n == 'roll') {
-        const g = ease(pr / 0.22) * ease((1 - pr) / 0.22);
-        rig.rotation.z = g * Math.PI;
-        rig.position.y = (g * R * 1.9 + S3(g * Math.PI) * R * 0.5) / per;
+      if (n == 'roll' || n == 'belly') {
+        const edge = 0.88 / c[0],
+          g = ease(pr / edge) * ease((1 - pr) / edge),
+          // a rabbit only flops over on its side
+          side = d.ear == 'bunny' || d.bun;
+        rig.rotation.z = g * (side ? 1.4 : Math.PI);
+        rig.position.y = (g * R * (side ? 0.9 : 1.9) + S3(g * Math.PI) * R * (side ? 0 : 0.5)) / per;
         head.position.y += (g * (R - hr * 0.85 - hy)) / per;
         head.position.z += (g * 3) / per;
         legs.forEach((l, i) => {
@@ -3158,21 +3228,29 @@ const PETS = {
 };
 Object.assign(DOGS, PETS);
 // Cockatiel, 32 cm from crest to tail. Same calls as dog().
-function bird() {
+// p: colours of another parrot, without the crest
+function bird(p = {}) {
   const per = 60,
     V = (f, c, lo, hi, sd) => vox(f, c, lo, hi, per, sd),
     root = new T.Group(),
     body = new T.Group(),
     head = new T.Group(),
-    g = '#9aa0a6',
-    dk = '#7b8188',
-    ye = '#f6dd6a';
+    {
+      g = '#9aa0a6',
+      dk = '#7b8188',
+      ye = '#f6dd6a',
+      li = '#b4b9bd',
+      bar = '#fbf9f3',
+      cheek = '#ee8236',
+      tip = '#c9c6a0',
+      beak: bk = '#8d8a86',
+    } = p;
   root.add(body);
   body.add(head);
   body.add(
     V(
       (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.7, 5.2, 3.6), ell(x, y, z, 0, 3.6, 1.2, 2.9, 3.2, 2.9), 2),
-      (x, y, z) => (z > 1.6 && y < 0 ? '#b4b9bd' : g),
+      (x, y, z) => (z > 1.6 && y < 0 ? li : g),
       [-6, -7, -6],
       [6, 9, 7],
       31,
@@ -3180,7 +3258,7 @@ function bird() {
   );
   const tail = V(
     (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -8, -7.5], 1.9, 0.7), Math.abs(x) - 1.7),
-    (x, y) => (y < -6 ? '#c9c6a0' : dk),
+    (x, y) => (y < -6 ? tip : dk),
     [-4, -11, -11],
     [4, 3, 3],
     32,
@@ -3190,7 +3268,7 @@ function bird() {
   const wings = [-1, 1].map((s) => {
     const w = V(
       (x, y, z) => ell(x, y, z, 0, -3.6, -0.6, 1, 5.6, 3),
-      (x, y, z) => (z > 0.5 && y < -0.5 ? '#fbf9f3' : dk),
+      (x, y, z) => (z > 0.5 && y < -0.5 ? bar : dk),
       [-3, -11, -5],
       [3, 3, 4],
       33,
@@ -3203,7 +3281,7 @@ function bird() {
   head.add(
     V(
       (x, y, z) => ell(x, y, z, 0, 0, 0, 3.2, 3.1, 3.2),
-      (x, y, z) => (Math.hypot(z - 0.1, y + 0.9) < 1.35 && Math.abs(x) > 1.8 ? '#ee8236' : z > -1.2 || y > 1 ? ye : g),
+      (x, y, z) => (Math.hypot(z - 0.1, y + 0.9) < 1.35 && Math.abs(x) > 1.8 ? cheek : z > -1.2 || y > 1 ? ye : g),
       [-5, -5, -5],
       [5, 5, 5],
       34,
@@ -3218,10 +3296,10 @@ function bird() {
     35,
   );
   crest.position.set(0, 2.4 / per, 0);
-  head.add(crest);
+  if (p.crest !== 0) head.add(crest);
   const beak = V(
     (x, y, z) => Math.max(ell(x, y, z, 0, 0, 0, 1.1, 1.6, 1.5), -z - 0.8),
-    () => '#8d8a86',
+    () => bk,
     [-3, -3, -3],
     [3, 3, 3],
     36,
@@ -3277,15 +3355,23 @@ function bird() {
   };
 }
 // Bearded dragon, 50 cm with its tail. It nods, and lifts one front foot to wave: that is how the real ones say they mean no harm.
-function lizard() {
+// p: colours of another lizard; spike 0 has smooth sides
+function lizard(p = {}) {
   const per = 60,
     V = (f, c, lo, hi, sd) => vox(f, c, lo, hi, per, sd),
     root = new T.Group(),
     rig = new T.Group(),
     head = new T.Group(),
-    g = '#d9a05a',
-    dk = '#a8693a',
-    li = '#f3dcb0';
+    {
+      g = '#d9a05a',
+      dk = '#a8693a',
+      li = '#f3dcb0',
+      top = '#e9bd7c',
+      beard = '#8a5a38',
+      spike: thorn = 1,
+      s: size = 1,
+    } = p;
+  rig.scale.setScalar(size);
   root.add(rig);
   rig.add(head);
   const spike = (x, y, z, s) =>
@@ -3295,10 +3381,9 @@ function lizard() {
       (x, y, z) =>
         Math.min(
           smin(ell(x, y, z, 0, 0, 0, 4.1, 2.1, 6.4), ell(x, y, z, 0, 0.3, 5.6, 2.3, 1.6, 2.6), 1.6),
-          Math.abs(z) < 5 ? spike(x, y + 0.1, z, x < 0 ? -1 : 1) : 9,
+          thorn && Math.abs(z) < 5 ? spike(x, y + 0.1, z, x < 0 ? -1 : 1) : 9,
         ),
-      (x, y, z) =>
-        y < -0.7 ? li : Math.abs(x) > 3.7 ? li : S3(z * 1.35) > 0.45 ? dk : Math.abs(x) < 0.8 ? '#e9bd7c' : g,
+      (x, y, z) => (y < -0.7 ? li : Math.abs(x) > 3.7 ? li : S3(z * 1.35) > 0.45 ? dk : Math.abs(x) < 0.8 ? top : g),
       [-7, -4, -8],
       [7, 4, 10],
       41,
@@ -3311,7 +3396,7 @@ function lizard() {
           smin(ell(x, y, z, 0, 0.5, 1.4, 2.7, 1.9, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.2),
           Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.4, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
         ),
-      (x, y, z) => (y < -1.2 && z < 3.4 ? '#8a5a38' : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : '#e0ab66'),
+      (x, y, z) => (y < -1.2 && z < 3.4 ? beard : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : top),
       [-5, -4, -3],
       [5, 4, 7],
       42,
@@ -3339,7 +3424,7 @@ function lizard() {
             cap(x, y, w, [s * 3.2, -0.2, i < 2 ? 0.6 : -0.8], [s * 3.6, -2.2, i < 2 ? 2 : 0.8], 0.9, 0.7),
             ell(x, y, w, s * 3.7, -2.3, i < 2 ? 2.8 : 1.6, 1.1, 0.6, 1.5),
           ),
-        (x, y) => (y < -1.9 ? '#8a5a38' : S3(x * 2) > 0.4 ? dk : g),
+        (x, y) => (y < -1.9 ? dk : S3(x * 2) > 0.4 ? dk : g),
         [-6, -4, -4],
         [6, 3, 6],
         43 + i,
@@ -3402,30 +3487,21 @@ function lizard() {
   };
 }
 // Corn snake, about 90 cm. The body is a chain laid on a curve: a coil at rest, a wave on the move.
-function snake() {
+// c: colours of another snake
+function snake(c = {}) {
   const per = 60,
     N = 34,
     GAP = 2.1,
     root = new T.Group(),
     head = new T.Group(),
-    or = '#e0813a',
-    rd = '#b23a24',
-    bk = '#3a211c';
+    { base: or = '#e0813a', mark: rd = '#b23a24', edge: bk = '#3a211c', li = '#f6e6cf' } = c;
   let k = 0,
     last = 0;
   const link = [or, rd].map((c, j) =>
       vox(
         (x, y, z) => ell(x, y, z, 0, 0, 0, 1.7, 1.6, 2.3),
         (x, y, z) =>
-          y < -0.6
-            ? Math.abs(x) < 1 && (z | 0) % 2
-              ? bk
-              : '#f6e6cf'
-            : j && y > -0.2
-              ? Math.abs(z) > 1
-                ? bk
-                : rd
-              : or,
+          y < -0.6 ? (Math.abs(x) < 1 && (z | 0) % 2 ? bk : li) : j && y > -0.2 ? (Math.abs(z) > 1 ? bk : rd) : or,
         [-3, -3, -3],
         [3, 3, 3],
         per,
@@ -3443,7 +3519,7 @@ function snake() {
   head.add(
     vox(
       (x, y, z) => Math.min(ell(x, y, z, 0, 0, 0, 1.75, 1.2, 2.3), ell(x, y, z, 0, -0.1, 1.9, 1.2, 0.9, 1.6)),
-      (x, y, z) => (y < -0.5 ? '#f6e6cf' : y > 0.7 && Math.abs(Math.abs(x) - 0.9) < 0.5 && z < 0.6 ? rd : or),
+      (x, y, z) => (y < -0.5 ? li : y > 0.7 && Math.abs(Math.abs(x) - 0.9) < 0.5 && z < 0.6 ? rd : or),
       [-3, -3, -4],
       [3, 3, 5],
       per,
@@ -3920,7 +3996,7 @@ function town(W, { scene, nav, still }) {
     keys = Object.keys(KIN),
     regs = Object.keys(W.regions);
   const here = (k) => {
-    const n = AIR.kind == 'rain' ? 2 : AIR.mood == 'night' || AIR.kind == 'snow' ? 3 : 5;
+    const n = AIR.kind == 'rain' ? 3 : AIR.mood == 'night' || AIR.kind == 'snow' ? 4 : 8;
     return (out[k]?.l || []).filter((w, i) => (w.root.visible = i < n));
   };
   // a smoothed way along free cells from where the owner stands to a random spot on a road
@@ -4047,11 +4123,11 @@ function town(W, { scene, nav, still }) {
         if (V.roads.some((r) => inb(r, x, z, p - 0.4)) && !(p && V.roads.some((r) => inb(r, x, z, 0.2))))
           R.road.push(i);
       }
-    const off = day * 5 + regs.indexOf(k) * 5,
+    const off = day * 5 + regs.indexOf(k) * 8,
       one = () => {
         const j = R.l.length,
           id = keys[(off + j) % keys.length],
-          [x, z] = N.at(R.road[(((j + 0.5) / 5 + 0.07 * S3(day + j)) * R.road.length) | 0]),
+          [x, z] = N.at(R.road[(((j + 0.5) / 8 + 0.04 * S3(day + j)) * R.road.length) | 0]),
           root = new T.Group(),
           way = G.ways.street[id],
           w = {
@@ -4081,7 +4157,7 @@ function town(W, { scene, nav, still }) {
         scene(k).add(root);
         here(k);
         put(w, 0);
-        if (j < 4) setTimeout(one, 120);
+        if (j < 7) setTimeout(one, 120);
       };
     setTimeout(one, 120);
   };
@@ -4144,6 +4220,165 @@ function town(W, { scene, nav, still }) {
     },
   };
 }
+
+;
+// Animals waiting at the shelter, as many as the player likes to take in.
+// Everything about one follows from its id: d (a dog) or p (another animal), its place in data/new.json, x, and a number that settles age, story and character.
+// So a save only needs the ids, and entries of new.json may be added at the end but never moved.
+const COATS = {
+  plain: (p, x, y, z, n, d) => (p == 'ear' && d.ear == 'cat' && n[2] > 0.5 ? '#d9a49a' : p == 'ear' ? d.dark : d.base),
+  beard: (p, x, y, z, n, d) =>
+    p == 'head'
+      ? z > 3.5 && (y < -0.6 || Math.hypot(Math.abs(x) - 2.8, y - 4.4) < 1.3)
+        ? d.light
+        : d.base
+      : (p == 'leg' && y < -2) || (p == 'body' && (y < -3 || (z > 8 && y < 0)))
+        ? d.light
+        : p == 'ear'
+          ? d.dark
+          : d.base,
+  york: (p, x, y, z, n, d) =>
+    p == 'head' || p == 'leg' ? d.light : p == 'ear' ? '#b57f45' : p == 'body' && (z > 6 || y < -5) ? d.light : d.base,
+  patch: (p, x, y, z, n, d) =>
+    p == 'ear'
+      ? d.dark
+      : p == 'head'
+        ? Math.abs(x) > 1.6 && y > -1.2 && z < 6
+          ? d.dark
+          : d.base
+        : p == 'tail'
+          ? d.dark
+          : p == 'body' && y > -2.5 && noise(x * 0.5 + 3, y * 0.4, z * 0.42 + 1) > 0.12
+            ? d.dark
+            : d.base,
+  tux: (p, x, y, z, n, d) =>
+    (p == 'head' && z > 1.5 && (y < -1.4 || (Math.abs(x) < 1 && y < 2))) ||
+    (p == 'body' && ((z > 6.5 && y < 3) || y < -3.2)) ||
+    (p == 'leg' && y < -5)
+      ? d.light
+      : p == 'ear' && n[2] > 0.5
+        ? '#8a6266'
+        : d.base,
+  calico: (p, x, y, z, n, d) => {
+    if (p == 'ear') return x > 0 ? d.light : d.dark;
+    if (p == 'head') return y > 0.6 && Math.abs(x) > 1 ? (x > 0 ? d.light : d.dark) : d.base;
+    if (p == 'leg' || y < -2.6) return d.base;
+    const v = noise(x * 0.5, y * 0.4 + 7, z * 0.45);
+    return p == 'tail' ? (y > 5 ? d.dark : d.light) : v > 0.18 ? d.light : v < -0.2 ? d.dark : d.base;
+  },
+  tortie: (p, x, y, z, n, d) => (noise(x * 0.8, y * 0.8 + 4, z * 0.8) > 0.12 ? d.light : p == 'ear' ? d.dark : d.base),
+  van: (p, x, y, z, n, d) =>
+    p == 'tail' || p == 'ear' || (p == 'head' && y > 3 && Math.abs(x) > 1) ? d.dark : p == 'leg' ? d.light : d.base,
+  bun: (p, x, y, z, n, d) =>
+    p == 'ear' ? (n[2] > 0.5 ? '#d9a9a0' : d.dark) : p == 'body' && y < -4 ? d.light : p == 'tail' ? d.light : d.base,
+  dutch: (p, x, y, z, n, d) =>
+    p == 'ear'
+      ? d.dark
+      : p == 'head'
+        ? Math.abs(x) < 1.6 || z > 5.5
+          ? d.light
+          : x > 0
+            ? d.dark
+            : d.base
+        : p == 'tail' || (p == 'body' && z < 0)
+          ? d.base
+          : d.light,
+};
+// which answer of the setup page an animal of new.json falls under
+const tasteOf = ([, k, , kg]) => (k == 'dog' ? (kg < 10 ? 'small' : kg < 25 ? 'mid' : 'big') : k);
+globalThis.newOf = (N, id) => {
+  const [i, s] = id.slice(1).split('x').map(Number),
+    q = N.kinds[i];
+  return q && (q[1] == 'dog') == (id[0] == 'd') ? { i, s, q } : null;
+};
+// n animals nobody has met yet, all of different breeds as long as there are enough
+globalThis.rollNew = (N, kind, n, taste = {}, r = Math.random) => {
+  const l = N.kinds.map((q, i) => [q, i]).filter(([q]) => (kind ? q[1] == kind : taste[tasteOf(q)] !== -1)),
+    out = [];
+  while (l.length && out.length < n) {
+    const m = l
+      .map((e) => [r(), e])
+      .sort((a, b) => a[0] - b[0])
+      .slice(0, n - out.length);
+    for (const [, [q, i]] of m) out.push(`${q[1] == 'dog' ? 'd' : 'p'}${i}x${(r() * 1e5) | 0}`);
+  }
+  return out;
+};
+function newcomers(W, X, N) {
+  const make = { bird, lizard, snake };
+  // makes an animal known to every part of the game, whether it moves in or not
+  G.known = (id) => {
+    const old = G.all.find((a) => a.id == id);
+    if (old) return old;
+    const e = newOf(N, id);
+    if (!e) return null;
+    const { i, s, q } = e,
+      [n, kind, sheet, kg, t, c, p] = q,
+      // a steady number from 0 to m - 1 for question k
+      h = (k, m) => {
+        let a = Math.imul(s * 37 + k + 1, 0x9e3779b1);
+        a = Math.imul(a ^ (a >>> 15), 0x85ebca6b);
+        return ((a ^ (a >>> 13)) >>> 0) % m;
+      },
+      of = (k, l) => l[h(k, l.length)],
+      [past, first, need, change] = of(1, N.past[kind]),
+      v = of(2, N.voice[kind]),
+      T0 = KIN[t] || DOGS[t],
+      a = {
+        id,
+        more: i,
+        kind: n,
+        get name() {
+          return NAMES[id] || n;
+        },
+        age: `Age ${yearsOf(id)}`,
+        size: kind == 'dog' ? sizeOf(kg) : W_KIND[kind],
+        past,
+        first,
+        need,
+        change,
+        fav: of(
+          3,
+          W.foods.filter((f) => f[6].includes(kind)),
+        )[0],
+        line: kind == 'dog' ? { ...v, hi: v.hi[0] } : undefined,
+      };
+    if (make[t]) BODY[id] = () => make[t](p);
+    else DOGS[id] = { ...T0, ...p, s: (p.s || T0.s) * (0.94 + h(4, 13) / 100), coat: COATS[c] || T0.coat };
+    if (kind != 'dog') SORT[id] = kind;
+    G.KG[id] = kg;
+    G.nature[id] = { ...v, say: {}, mind: v.mind.map((m, j) => Math.max(1, Math.min(5, m + h(5 + j, 3) - 1))) };
+    G.ways.home[id] = sheet < 0 ? G.ways.home.bori : wayOf(G.ways, n, sheet);
+    G.ways.walk[id] = [(v.mind[0] - 3) * 0.3 + 0.2, 0.65, 1.8 + v.mind[2] * 0.25];
+    G.ways.yard[id] = v.yard || [];
+    G.ways.yard.rest[id] = G.ways.yard[kind].rest;
+    PETSAY[id] = { hi: v.hi, pet: v.pet };
+    G.all.push(a);
+    return a;
+  };
+  G.join = (id) => {
+    if (!G.known(id) || G.more.includes(id)) return;
+    G.more.push(id);
+    if (id[0] == 'd') {
+      G.st[id] = newState(id);
+      G.take(id);
+    }
+  };
+  // background of an <i> that shows the animal
+  G.pic = (id) => {
+    const a = G.all.find((a) => a.id == id),
+      i = W.dogs.indexOf(a);
+    return a.more >= 0
+      ? cellCss('img/new.webp', 8, 7, a.more)
+      : i >= 0
+        ? cellCss('img/dog/px.webp', 3, 2, i)
+        : cellCss('img/pets.webp', 2, 3, X.pets.indexOf(a));
+  };
+  // an id of another version of the game is left out
+  G.more = G.more.filter(G.known);
+  G.kin = G.kin.filter((k) => G.all.some((a) => a.id == k));
+}
+const W_KIND = { cat: 'Cat', rabbit: 'Rabbit', bird: 'Bird', lizard: 'Lizard', snake: 'Snake' };
 
 ;
 // Furniture, buildings and plants. Furniture boxes are in 1/16 m inside the item's own footprint, front = +z.
@@ -5706,6 +5941,7 @@ function placeHome(W, r, S) {
   const V = W.regions[r],
     b = V.buildings.find((b) => b.id == 'home'),
     k = new Kit();
+  if (!b) return S;
   if (S.userData.house) S.remove(S.userData.house);
   homeOn(k, W, b, V);
   S.add((S.userData.house = k.done()));
@@ -6009,6 +6245,7 @@ function village(W) {
   }
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.hill(W, V, S);
   return S;
 }
 
@@ -6881,7 +7118,7 @@ function seaside(W) {
     const a = 43 + S3(i * 0.7) * 0.5 + S3(i * 0.31) * 0.6;
     k.box(i * 2, -1.6, 43, 2, 1.45, Math.max(0.1, a - 42), 'dirt:#c9b27c');
   }
-  k.box(0, -1.6, 43, V.w, 1.3, 15, 'plain:#3f7f92', 'water:#4fa3b8');
+  k.box(-12, -1.6, 43, V.w + 24, 1.3, 27, 'plain:#3f7f92', 'water:#4fa3b8');
   for (let i = 0; i < 64; i++) {
     const a = 44.2 + S3(i * 0.35) * 0.5 + S3(i * 0.155) * 0.6;
     if (i > 16 && (i < 56 || i > 62)) {
@@ -7059,6 +7296,7 @@ function seaside(W) {
   ]);
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.sea(W, V, S);
   return S;
 }
 function cityMap(W) {
@@ -7069,8 +7307,8 @@ function cityMap(W) {
     z = Object.fromEntries(V.zones.map((q) => [q.id, q])),
     O = (t, x, q, s = 1, y = 0.14) => k.add(tree(t, s), x, y, q, r() * 6),
     G = 'grass:#86ad57';
-  k.box(0, -1.6, 0, V.w, 1.6, V.d, 'stone:#8f8a7e', PV);
-  for (const q of [17, 58]) k.box(0, 0, q, V.w, 0.03, 6, AS);
+  k.box(0, -1.6, 0, 68, 1.6, V.d, 'stone:#8f8a7e', PV);
+  for (const q of [17, 58]) k.box(0, 0, q, 68, 0.03, 6, AS);
   k.box(29, 0, 0, 6, 0.035, V.d, AS);
   const cb = (x, q, w, d) => k.box(x, 0, q, w, 0.14, d, CC);
   cb(0, 16.8, 29, 0.2);
@@ -7340,13 +7578,1104 @@ function cityMap(W) {
   ]);
   S.add(k.done());
   S.userData = { lamps };
+  WIDE.city(W, V, S);
   return S;
 }
 const REGION = { hill: village, sea: seaside, city: cityMap };
 
 ;
+// The eastern halves of the three villages. Each builder also leaves what can be done there in userData.fun, next to where it is built, and what turns by itself in userData.move.
+// fun: {k: kind, at: [x, z] where the player stands, ...}; js/village/fun.js plays them.
+const landKit = (W, V, S) => {
+  const k = new Kit(),
+    r = rng(V.w * 7 + V.d),
+    u = (S.userData = { lamps: [], posts: [], fun: [], move: [], ...S.userData }),
+    y = (z) => lvl(V, z),
+    box = (...a) => k.box(...a),
+    zone = (id) => V.zones.find((q) => q.id == id),
+    P = (n, x, z, d = 0, v, h = y(z)) => prop(k, n, x, h, z, d, v),
+    O = (t, x, z, s = 1, h = y(z)) => k.add(tree(t, s), x, h, z, r() * 6),
+    fun = (o) => u.fun.push(o);
+  // evergreen, with fruit all year
+  const fruit = (x, z, leaf, c, h = y(z)) => {
+    box(x - 0.13, h, z - 0.13, 0.26, 1.1, 0.26, 'plain:#7a5238');
+    for (const [a, b, q, s] of [
+      [0, 1.65, 0, 2.3],
+      [0.5, 1.35, 0.25, 1.6],
+      [-0.45, 1.4, -0.3, 1.6],
+    ])
+      k.add(leafBall(leaf), x + a, h + b, z + q, r() * 6, s);
+    for (let i = 0; i < 9; i++) {
+      const a = i * 2.4,
+        e = 1.15 + (i % 4) * 0.24,
+        d = 0.82 - Math.abs(e - 1.5) * 0.5;
+      box(x + Math.cos(a) * d - 0.08, h + e, z + S3(a) * d - 0.08, 0.17, 0.17, 0.17, 'plain:' + c);
+    }
+  };
+  // dry stone wall along x with openings
+  const wall = (a, b, z, gaps = [], t = 'stone:#9c9484') => {
+    for (let x = a; x < b; x++)
+      if (!gaps.some(([p, q]) => x + 1 > p && x < q)) {
+        box(x, y(z), z, 1, 0.7, 0.35, t);
+        box(x, y(z) + 0.7, z - 0.06, 1, 0.14, 0.47, 'plain:#59636b');
+      }
+  };
+  const roads = (t) => {
+    for (const [x, z, w, d] of V.roads)
+      for (const [a, b, h] of V.levels) {
+        const z0 = Math.max(z, a),
+          z1 = Math.min(z + d, b);
+        if (z1 > z0) box(x, h, z0, w, 0.04, z1 - z0, t);
+      }
+    for (const [x, z, h] of V.stairs)
+      for (let i = 0; i < 4; i++) box(x, h - 1, z + i * 0.35, 3, 1 - i * 0.25, 0.35, 'stone:#b5ae9c');
+  };
+  const grass = (n, a, b, off) => {
+    for (let i = 0; i < n; i++) {
+      const x = a + r() * (b - a - 0.4),
+        z = r() * (V.d - 0.4),
+        h = y(z),
+        c = ['#fff6e0', '#f2cd69', '#e98590', '#b79ad6'][(r() * 4) | 0];
+      if (off(x, z)) continue;
+      box(x, h, z, 0.07, 0.3, 0.07, 'plain:#5f8f45');
+      if (i % 3) box(x + 0.12, h, z + 0.07, 0.07, 0.22, 0.07, 'plain:#9cc25e');
+      else box(x - 0.06, h + 0.28, z - 0.06, 0.19, 0.13, 0.19, 'plain:' + c);
+    }
+  };
+  // the lights themselves are few and go to the posts nearest to the player
+  const lamps = (list) => {
+    for (const [x, z] of list) {
+      prop(k, 'lamp', x - 0.2, y(z), z - 0.2);
+      u.posts.push([x + 0.3, y(z) + 2.8, z + 0.6]);
+    }
+    while (u.lamps.length < 8) {
+      const l = new T.PointLight('#ffb763', 16, 9, 1.5);
+      l.position.set(...u.posts[u.lamps.length % u.posts.length]);
+      u.lamps.push(l);
+      S.add(l);
+    }
+  };
+  // things lying about in a place; a full basket is thanked with a snack
+  const lying = (id, f, n, gift, pad = 1) => {
+    const q = zone(id);
+    fun({ k: 'pick', id, f, n, gift, in: [q.x + pad, q.z + pad, q.w - 2 * pad, q.d - 2 * pad] });
+  };
+  // moving parts are not in the way of anybody
+  const part = (build) => {
+    const q = new Kit();
+    build(q);
+    const g = q.done();
+    g.traverse((m) => (m.userData.walker = 1));
+    S.add(g);
+    return g;
+  };
+  const swing = (x, z, c = '#a8703f') => {
+    const h = y(z);
+    for (const a of [-1.1, 1.1]) {
+      box(x + a - 0.07, h, z - 0.6, 0.14, 2.5, 0.14, WD);
+      box(x + a - 0.07, h, z + 0.5, 0.14, 2.5, 0.14, WD);
+    }
+    box(x - 1.3, h + 2.45, z - 0.07, 2.6, 0.14, 0.14, WD);
+    const g = part((q) => {
+      for (const a of [-0.36, 0.33]) q.box(a, -2, -0.02, 0.03, 2, 0.04, DK);
+      q.box(-0.42, -2.05, -0.17, 0.84, 0.07, 0.36, 'plain:' + c);
+    });
+    g.position.set(x, h + 2.45, z);
+    fun({ k: 'rest', id: 'swing', at: [x, z + 1.5], sit: [x, h + 0.16, z], a: 0, dog: [x + 1.6, z + 1], swing: g });
+  };
+  const hammock = (x, z, h = y(z)) => {
+    for (const a of [-1.5, 1.4]) box(x + a, h, z - 0.06, 0.14, 1.5, 0.14, WK);
+    for (let i = -10; i < 10; i++) {
+      const t = (i + 0.5) / 9,
+        c = ((i + 10) >> 1) % 2 ? 'plain:#f2ecdd' : 'plain:#d9738a';
+      box(x + i * 0.14, h + 0.42 + t * t * 0.7, z - 0.38, 0.14, 0.14, 0.76, c);
+    }
+    fun({ k: 'rest', id: 'hammock', at: [x, z + 1], sit: [x, h + 0.4, z], a: 0.2, dog: [x + 0.7, z + 0.9] });
+  };
+  const campfire = (x, z) => {
+    const h = y(z);
+    prop(k, 'fire', x - 0.7, h, z - 0.7);
+    box(x - 1.9, h, z - 0.8, 0.45, 0.34, 1.6, WK);
+    box(x - 0.8, h, z + 1.2, 1.6, 0.34, 0.45, WK);
+    u.posts.push([x, h + 1.2, z]);
+    fun({
+      k: 'rest',
+      id: 'fire',
+      at: [x + 1.5, z + 0.5],
+      sit: [x + 1.2, h, z + 0.2],
+      a: -1.7,
+      dog: [x + 0.9, z + 1.05],
+    });
+  };
+  const picnic = (x, z, id = 'mat', c = '#d9738a') => {
+    const h = y(z);
+    box(x - 1.1, h, z - 0.85, 2.2, 0.05, 1.7, 'cloth:' + c + ':#f2ecdd');
+    box(x + 0.5, h + 0.05, z - 0.65, 0.42, 0.3, 0.34, 'plain:#c99a62');
+    fun({
+      k: 'rest',
+      id,
+      at: [x - 0.4, z + 1.2],
+      sit: [x - 0.35, h + 0.05, z],
+      a: 0.5,
+      dog: [x + 0.4, z + 0.2],
+    });
+  };
+  // an oval trip over water that ends where it began; ax and az are half the oval
+  const boat = (id, at, [cx, cz], ax, az, h, build, secs = 46) => {
+    const g = part(build),
+      a0 = Math.atan2((at[1] - cz) / az, (at[0] - cx) / ax),
+      on = (a) => [cx + Math.cos(a) * ax, cz + S3(a) * az];
+    const put = (s) => {
+      const a = a0 + s * Math.PI * 2,
+        [x, z] = on(a),
+        [x2, z2] = on(a + 0.02),
+        q = [x, h + 0.03 * S3(s * 160), z, Math.atan2(x2 - x, z2 - z)];
+      g.position.set(...q.slice(0, 3));
+      g.rotation.y = q[3];
+      return q;
+    };
+    put(0);
+    fun({ k: 'ride', id, at, put, T: secs, seat: 0.16, dog: [0, 0.16, 0.6] });
+  };
+  return {
+    ...{ k, r, u, y, box, zone, P, O, fruit, wall, roads, grass, lamps, fun, lying, part },
+    ...{ swing, hammock, campfire, picnic, boat },
+    done: () => S.add(k.done()),
+  };
+};
+const onRoad = (V, x, z, m = 0.3) => V.roads.some((q) => inR(x, z, q, m));
+const duck = (c) => (q) => {
+  q.box(-0.75, -0.1, -1.1, 1.5, 0.35, 2.3, 'plain:' + c);
+  for (const s of [-0.75, 0.6]) q.box(s, 0.25, -1.1, 0.15, 0.3, 2.1, 'plain:' + c);
+  q.box(-0.75, 0.25, -1.15, 1.5, 0.45, 0.15, 'plain:' + c);
+  q.box(-0.2, 0.2, 1.1, 0.4, 1, 0.35, 'plain:' + c);
+  q.box(-0.3, 1.1, 1, 0.6, 0.5, 0.6, 'plain:' + c);
+  q.box(-0.16, 1.2, 1.6, 0.32, 0.14, 0.28, 'plain:#ee7a2a');
+  for (const s of [-0.31, 0.27]) q.box(s, 1.36, 1.36, 0.05, 0.12, 0.12, DK);
+};
+const rowboat = (c) => (q) => {
+  q.box(-0.6, -0.15, -1.2, 1.2, 0.2, 2.4, 'plank:' + c);
+  for (const s of [-0.7, 0.56]) q.box(s, -0.1, -1.1, 0.14, 0.42, 2.2, 'plank:' + c);
+  for (const s of [-1.28, 1.14]) q.box(-0.55, -0.1, s, 1.1, 0.46, 0.14, 'plank:' + c);
+  q.box(-0.56, 0.1, -0.35, 1.12, 0.07, 0.4, WL);
+};
+const WIDE = {
+  hill(W, V, S) {
+    const L = landKit(W, V, S),
+      { k, r, u, box, zone, P, O, fruit, fun, lying, part } = L;
+    u.posts.push(...u.lamps.map((l) => l.position.toArray()));
+    const o = zone('orchard');
+    for (let i = 0; i < 5; i++)
+      for (let j = 0; j < 3; j++) fruit(o.x + 2.2 + i * 4.4, o.z + 2.2 + j * 4.4, '#5b9048', '#d8402f');
+    for (const x of [o.x + 3.4, o.x + 12.2]) P('crates', x, o.z + 12.4);
+    lying('orchard', 'apple', 6, 'sweet', 0.6);
+    // windmill and sunflowers
+    const m = zone('mill2'),
+      mx = m.x + 4,
+      mz = m.z + 4;
+    for (let i = 0; i < 6; i++) {
+      const e = 3.4 - i * 0.32;
+      box(mx - e / 2, 2 + i * 1.05, mz - e / 2, e, 1.05, e, i ? 'plain:#f5efe0' : 'stone:#a8a293');
+    }
+    k.gable(mx - 1.1, 8.3, mz - 1.1, 2.2, 2.2, 'z', 1, 'mine:roof:roof:#b8452d', 'plain:#f5efe0', 0.25);
+    box(mx - 0.5, 2, mz + 1.66, 1, 1.7, 0.12, WD);
+    const sail = part((q) => {
+      for (const [a, b, w, h] of [
+        [-0.06, -4, 0.12, 8],
+        [-4, -0.06, 8, 0.12],
+      ])
+        q.box(a, b, 0, w, h, 0.12, WD);
+      for (const [a, b, w, h] of [
+        [0.06, 1, 0.8, 2.8],
+        [-0.86, -3.8, 0.8, 2.8],
+        [1, -0.86, 2.8, 0.8],
+        [-3.8, 0.06, 2.8, 0.8],
+      ])
+        q.box(a, b, 0.03, w, h, 0.06, 'plain:#fffaf0');
+    });
+    sail.position.set(mx, 7.9, mz + 1.7);
+    u.move.push((t) => (sail.rotation.z = t * 0.5));
+    for (let i = 0; i < 70; i++) {
+      const x = m.x + 0.6 + (i % 10) * 1.35 + r() * 0.5,
+        z = m.z + 7.4 + ((i / 10) | 0) * 0.9 + r() * 0.3,
+        h = 1 + r() * 0.5;
+      if (i % 10 == 5) continue;
+      box(x, 2, z, 0.08, h, 0.08, 'plain:#6a9a48');
+      box(x - 0.17, 2 + h, z, 0.42, 0.42, 0.1, 'plain:#f2c22e');
+      box(x - 0.06, 2.11 + h, z + 0.06, 0.2, 0.2, 0.08, 'plain:#6b4630');
+    }
+    // sheep
+    const s = zone('ranch');
+    for (const q of [0, 10]) rail(box, s.x + q, 2, s.z + s.d - 0.4, 7, 0, WL);
+    for (const q of [0, 17]) rail(box, s.x + q, 2, s.z, 16, 1, WL);
+    rail(box, s.x, 2, s.z, 17, 0, WL);
+    box(s.x + 1, 2, s.z + 1, 5.4, 2.4, 4, 'plank:#b8452d');
+    k.gable(s.x + 1, 4.4, s.z + 1, 5.4, 4, 'x', 1.5, 'mine:roof:roof:#59636b', 'plank:#b8452d', 0.35);
+    box(s.x + 2.8, 2, s.z + 5, 1.8, 2, 0.06, WH);
+    for (const [a, b] of [
+      [12, 2],
+      [13.4, 2.2],
+      [12.7, 3.5],
+    ])
+      box(s.x + a, 2, s.z + b, 1.2, 0.8, 1.1, 'dirt:#e0bd5a');
+    const flock = [0, 1, 2, 3, 4].map((i) => ({
+      g: part((q) => {
+        q.box(-0.34, 0.28, -0.5, 0.68, 0.6, 1, 'plain:#fbf6ea');
+        q.box(-0.26, 0.82, -0.4, 0.52, 0.12, 0.8, 'plain:#fffdf6');
+        q.box(-0.17, 0.5, 0.48, 0.34, 0.4, 0.34, 'plain:#4a3f3c');
+        q.box(-0.2, 0.86, 0.46, 0.4, 0.14, 0.3, 'plain:#fffdf6');
+        for (const a of [-0.24, 0.12]) for (const b of [-0.4, 0.26]) q.box(a, 0, b, 0.12, 0.3, 0.12, 'plain:#4a3f3c');
+      }),
+      x: s.x + 5 + (i % 3) * 3.6,
+      z: s.z + 8 + (i % 2) * 3,
+      f: i * 1.7,
+    }));
+    u.move.push((t) => {
+      for (const { g, x, z, f } of flock) {
+        const a = t * 0.11 + f + 0.5 * S3(t * 0.4 + f);
+        g.position.set(x + Math.cos(a) * 1.5, 2 + Math.max(0, S3(t * 5 + f)) * 0.03, z + S3(a) * 1.5);
+        g.rotation.y = -a;
+      }
+    });
+    fun({ k: 'look', id: 'sheep', at: [s.x + 8.4, s.z + s.d - 2] });
+    const g = zone('garden');
+    for (let j = 0; j < 4; j++)
+      for (let i = 0; i < 30; i++) {
+        if (i == 14 || i == 15) continue;
+        const x = g.x + 0.8 + i * 0.53,
+          z = g.z + 1 + j * 2;
+        box(x, 1, z, 0.07, 0.4, 0.07, 'plain:#5f8f45');
+        box(x - 0.1, 1.38, z - 0.1, 0.27, 0.24, 0.27, 'plain:' + ['#d8402f', '#f2c22e', '#e98590', '#b79ad6'][j]);
+      }
+    lying('garden', 'daisy', 6, 'millet');
+    const c = zone('crop');
+    for (let i = 0; i < 5; i++) {
+      box(c.x + 1, 1, c.z + 0.8 + i * 1.6, 14, 0.18, 0.9, 'dirt:#7d5738');
+      for (let j = 0; j < 20; j++)
+        if ((i + j) % 4)
+          k.add(leafBall(i % 2 ? '#86b452' : '#5b8f50', 3), c.x + 1.5 + j * 0.68, 1.3, c.z + 1.25 + i * 1.6, j, 0.75);
+    }
+    P('scare', c.x + 7, c.z + 2);
+    lying('crop', 'carrot', 6, 'carrot');
+    const w = zone('swings');
+    L.swing(w.x + 3, w.z + 3);
+    L.swing(w.x + 8, w.z + 3, '#d9532c');
+    P('bench', w.x + 12, w.z + 2);
+    P('slide', w.x + 11, w.z + 5.5);
+    for (const [x, z] of [
+      [85, 17.6],
+      [110, 18],
+      [127, 18.4],
+      [128, 3],
+    ])
+      O('cherry', x, z, 1.3);
+    const b = zone('brook');
+    for (const x of [5.2, 12.2]) {
+      box(b.x + x - 1.2, 0.05, 42.2, 2.4, 0.14, 2.8, 'floor:#b98552');
+      fun({ k: 'fish', id: 'brook', at: [b.x + x, 43], to: [b.x + x, -0.45, 41.2] });
+    }
+    P('bench', b.x + 7.6, b.z + 4.6);
+    O('zelkova', b.x + 1.5, b.z + 5.6, 0.6);
+    const n = zone('picnic');
+    L.picnic(n.x + 3, n.z + 2.6);
+    L.picnic(n.x + 8, n.z + 4.6, 'mat', '#5f86b5');
+    L.campfire(n.x + 13, n.z + 3.4);
+    O('zelkova', n.x + 5.4, n.z + 1.3, 0.55);
+    const t = zone('oaks');
+    for (const [x, z, q] of [
+      [2, 1.6, 0.8],
+      [6.4, 4.6, 0.7],
+      [10, 1.4, 0.85],
+      [14.4, 4.4, 0.8],
+      [3, 6.4, 0.6],
+    ])
+      O('zelkova', t.x + x, t.z + z, q);
+    lying('oaks', 'acorn', 7, 'gum', 0.6);
+    for (const [x, z, t, q] of [
+      [86, 34.4, 'bush', 1],
+      [104, 30, 'hydra', 1.2],
+      [109.4, 28, 'pine', 1.3],
+      [127.6, 28, 'pine', 1.4],
+      [104, 46, 'bush', 1.2],
+      [109, 50, 'hydra', 1.2],
+      [127.4, 46, 'cherry', 1.3],
+      [147, 30, 'pine', 1.5],
+      [147, 46, 'pine', 1.3],
+      [84.8, 8, 'pine', 1.5],
+      [84.6, 29, 'bush', 1.3],
+    ])
+      O(t, x, z, q);
+    L.wall(84, 148, 23.6, [[105, 108]]);
+    P('sign', 108.6, 33.8);
+    P('busstop', 98, 33);
+    L.lamps([
+      [92.6, 20.6],
+      [108.6, 20.4],
+      [124.6, 20.6],
+      [104.4, 34.5],
+      [118, 34.4],
+      [140, 34.4],
+      [104.4, 51.5],
+      [126.6, 51.4],
+      [109, 43.6],
+    ]);
+    const full = [c, m, g].map((q) => [q.x, q.z, q.w, q.d]);
+    L.grass(
+      520,
+      85,
+      148,
+      (x, z) => onRoad(V, x, z) || (z > 39 && z < 43.5) || z > 55 || full.some((q) => inR(x, z, q)),
+    );
+    L.done();
+  },
+  sea(W, V, S) {
+    const L = landKit(W, V, S),
+      { k, r, u, box, zone, P, O, fruit, fun, lying } = L;
+    u.posts.push(...u.lamps.map((l) => l.position.toArray()));
+    for (let i = 32; i < 63; i++)
+      box(i * 2, -1.6, 43, 2, 1.45, Math.max(0.1, 1 + S3(i * 0.7) * 0.5 + S3(i * 0.31) * 0.6), 'dirt:#c9b27c');
+    for (let i = 64; i < 126; i++)
+      box(i, -0.3, 44.2 + S3(i * 0.35) * 0.5 + S3(i * 0.155) * 0.6, 1, 0.06, 0.28, 'plain:#f4fbf8');
+    for (let x = 64; x < 126; x += 2)
+      if (x + 2 <= 92 || x >= 95) {
+        rail(box, x, 2, 15.8, 2, 0, WH, 1);
+        rail(box, x, 1, 31.7, 2, 0, WH, 1);
+      }
+    const c = zone('citrus');
+    for (let i = 0; i < 5; i++)
+      for (let j = 0; j < 2; j++) fruit(c.x + 2.4 + i * 4.5, c.z + 2.6 + j * 4.8, '#3f7a44', '#f08a2c');
+    P('crates', c.x + 9, c.z + 9.4);
+    lying('citrus', 'citrus', 6, 'pollack', 0.6);
+    const v = zone('windy');
+    L.swing(v.x + 5, v.z + 5);
+    P('bench', v.x + 10, v.z + 8.4);
+    P('pavilion', v.x + 17, v.z + 2);
+    for (const [x, z, t, s] of [
+      [1.4, 2, 'pine', 1.5],
+      [13, 2, 'pine', 1.7],
+      [23.6, 8, 'bush', 1.3],
+      [1.6, 9.4, 'hydra', 1.2],
+      [25, 2, 'pine', 1.4],
+    ])
+      O(t, v.x + x, v.z + z, s);
+    const m = zone('shopst');
+    for (let i = 0; i < 6; i++) P('stall', m.x + 1 + (i % 3) * 7, m.z + 1 + ((i / 3) | 0) * 4.4, 0, i % 3);
+    for (const x of [4.4, 11.4]) P('parasol', m.x + x, m.z + 2.6);
+    P('fishrack', m.x + 18.4, m.z + 5);
+    fun({ k: 'look', id: 'market', at: [m.x + 9.6, m.z + 4] });
+    const d = zone('deck');
+    box(d.x + 1, 1, d.z + 1, 25, 0.1, 7, 'floor:#c9a878');
+    L.hammock(d.x + 5, d.z + 3.4, 1.1);
+    L.hammock(d.x + 12, d.z + 3.4, 1.1);
+    for (const x of [17, 22]) P('parasol', d.x + x, d.z + 2.4, 0, 0, 1.1);
+    for (const x of [0.4, 9, 24]) prop(k, 'palm', d.x + x, 1, d.z + 6.4, 0, x);
+    const h = zone('shells');
+    lying('shells', 'shell', 8, 'fish');
+    P('parasol', h.x + 4, h.z + 1);
+    for (let i = 0; i < 4; i++)
+      box(h.x + 15 + i * 1.5, 0, h.z + 3 + (i % 2), 1.1, 0.35 + (i % 3) * 0.2, 0.9, 'stone:#8f887a');
+    const p = zone('pier');
+    box(p.x + 2, 0, 41.2, 2.6, 0.16, 1, 'floor:#b98552');
+    box(p.x + 2, 0.16, 42, 2.6, 0.16, 12, 'floor:#b98552');
+    box(p.x + 0.4, 0.16, 51, 6, 0.16, 3, 'floor:#b98552');
+    for (let i = 0; i < 6; i++) for (const x of [2.05, 4.4]) box(p.x + x, -1.4, 43 + i * 2, 0.16, 1.6, 0.16, WK);
+    for (const [x, a] of [
+      [1.2, -2],
+      [5.6, 2],
+    ])
+      fun({ k: 'fish', id: 'pier', at: [p.x + x, 52.6], to: [p.x + x + a * 1.1, -0.28, 53.4] });
+    const q = zone('castle');
+    fun({ k: 'make', id: 'castle', at: [q.x + 5, q.z + 4.6], on: [q.x + 5, 0, q.z + 3.6] });
+    for (const x of [1.4, 9]) P('parasol', q.x + x, q.z + 1.4);
+    L.campfire(q.x + 13, q.z + 3);
+    box(q.x + 17, -0.1, 42, 2.2, 0.2, 5.5, 'floor:#b98552');
+    L.boat('duck', [q.x + 18, 47.2], [q.x + 6, 51.6], 14, 4.6, -0.3, duck('#fffaf0'));
+    u.fun.at(-1).at = [q.x + 18, 46.6];
+    for (const x of [66, 90.4, 100.4, 123]) prop(k, 'palm', x - 1, 0, 33, 0, x);
+    prop(k, 'boat', 76, -0.35, 51, 0, 1);
+    L.lamps([
+      [70, 26.2],
+      [84, 26.4],
+      [91.4, 26.2],
+      [96, 26.4],
+      [110, 26.2],
+      [122, 26.4],
+      [72, 12.4],
+      [96, 12.4],
+      [112, 12.4],
+      [91, 40],
+      [101.4, 40],
+    ]);
+    L.grass(700, 65, 126, (x, z) => z > 12.6 || onRoad(V, x, z));
+    for (let i = 0; i < 90; i++)
+      box(65 + r() * 60, 0, 33 + r() * 9, 0.14, 0.07, 0.14, ['plain:#f4efe2', 'plain:#e7a79a', 'plain:#c9b27c'][i % 3]);
+    L.done();
+  },
+  city(W, V, S) {
+    const L = landKit(W, V, S),
+      { k, r, u, box, zone, P, O, fun, lying, part } = L,
+      G = 'grass:#86ad57',
+      rv = zone('river');
+    u.posts.push(...u.lamps.map((l) => l.position.toArray()));
+    for (const [x, z, w, d] of [
+      [68, 0, 62, 26],
+      [68, 26, rv.x - 68, 30],
+      [68, 56, 62, 21],
+    ])
+      box(x, -1.6, z, w, 1.6, d, 'stone:#8f8a7e', PV);
+    box(rv.x, -1.6, 26, 26, 1.2, 30, 'stone:#6f7a78', 'water:#5fa9b8');
+    for (const z of [17, 58]) {
+      box(68, 0, z, 62, 0.03, 6, AS);
+      for (let x = 69.4; x < 129; x += 2.6) box(x, 0.03, z + 2.95, 1.4, 0.02, 0.12, 'plain:#e8c35a');
+      for (const q of [-0.2, 6]) box(68, 0, z + q, 62, 0.14, 0.2, CC);
+    }
+    for (const [x, z, d, v] of [
+      [78, 17.6, 2, 2],
+      [98, 20.8, 0, 1],
+      [116, 17.6, 2, 0],
+      [84, 61.8, 0, 3],
+      [108, 58.6, 2, 4],
+    ])
+      P('car', x, z, d, v, 0.03);
+    for (const x of [72, 80, 88, 96, 112, 120, 127])
+      for (const z of [15.9, 24.3, 65.2]) {
+        box(x - 0.5, 0, z - 0.5, 1, 0.16, 1, CC, 'plain:#5a3b28');
+        O(z < 20 ? 'zelkova' : 'cherry', x, z, z < 20 ? 0.42 : 0.8, 0.14);
+      }
+    // funfair: a big wheel
+    const f = zone('funfair'),
+      [wx, wy, wz] = [f.x + 9, 6.6, f.z + 5],
+      N = 8,
+      R = 5.2;
+    box(f.x, 0, f.z, f.w, 0.06, f.d, 'tile:#e6cfa8');
+    for (const z of [wz - 1.3, wz + 1.2]) {
+      for (const s of [-1, 1])
+        for (let i = 0; i < 22; i++)
+          box(wx + s * (2.4 - i * 0.11) - 0.14, i * 0.3, z, 0.28, 0.32, 0.16, 'plain:#f2ecdd');
+      box(wx - 0.3, wy - 0.3, z, 0.6, 0.6, 0.2, YEL);
+    }
+    const rim = part((q) => {
+        for (let i = 0; i < 96; i++) {
+          const a = (i / 96) * Math.PI * 2,
+            [c, s] = [Math.cos(a), S3(a)];
+          for (const z of [-0.95, 0.85])
+            q.box(c * R - 0.2, s * R - 0.2, z, 0.4, 0.4, 0.1, i % 12 ? 'plain:#d9532c' : 'glow:#ffe09a');
+          if (i % 12 == 0)
+            for (let j = 1; j < 18; j++)
+              q.box(c * j * 0.29 - 0.07, s * j * 0.29 - 0.07, -0.05, 0.15, 0.15, 0.1, 'plain:#f2ecdd');
+        }
+      }),
+      cabs = [...Array(N)].map((_, i) =>
+        part((q) => {
+          const c = 'plain:' + ['#d9532c', '#e8b53a', '#3f8a86', '#5f86b5'][i % 4];
+          q.box(-0.65, -1.25, -0.6, 1.3, 0.5, 1.2, c);
+          for (const x of [-0.65, 0.55]) for (const z of [-0.6, 0.5]) q.box(x, -0.75, z, 0.1, 0.8, 0.1, WH);
+          q.box(-0.75, 0.05, -0.7, 1.5, 0.14, 1.4, c);
+        }),
+      );
+    rim.position.set(wx, wy, wz);
+    // the clock of the fair and the moments the rides were boarded
+    const on = { t: 0, wheel: 0, train: 0 };
+    const wheel = () => {
+      const a = (on.t - on.wheel) * 0.16;
+      rim.rotation.z = a;
+      cabs.forEach((g, i) => {
+        const b = a - Math.PI / 2 + (i / N) * Math.PI * 2;
+        g.position.set(wx + Math.cos(b) * R, wy + S3(b) * R, wz);
+      });
+    };
+    fun({
+      k: 'ride',
+      id: 'wheel',
+      at: [wx, wz + 2.6],
+      T: (Math.PI * 2) / 0.16,
+      go: () => (on.wheel = on.t),
+      put() {
+        const p = cabs[0].position;
+        return [p.x, p.y - 0.95, p.z, 0];
+      },
+      seat: 0,
+      dog: [0.36, 0, 0.2],
+    });
+    // a merry-go-round
+    const [mx, mz] = [f.x + 24, f.z + 6],
+      horses = [...Array(6)].map((_, i) =>
+        part((q) => {
+          const c = 'plain:' + ['#fffaf0', '#c98d5c', '#f0c9b0'][i % 3];
+          q.box(-0.2, 0.55, -0.5, 0.4, 0.45, 1, c);
+          q.box(-0.15, 0.85, 0.4, 0.3, 0.6, 0.28, c);
+          q.box(-0.16, 1.25, 0.45, 0.32, 0.3, 0.5, c);
+          q.box(-0.06, 1, 0.3, 0.12, 0.55, 0.14, 'plain:#8a4a22');
+          for (const x of [-0.18, 0.08]) for (const z of [-0.45, 0.35]) q.box(x, 0.1, z, 0.1, 0.5, 0.1, c);
+          q.box(-0.23, 0.98, -0.2, 0.46, 0.08, 0.4, 'plain:#d8402f');
+          q.box(-0.03, 0, 0.2, 0.06, 2.6, 0.06, 'plain:#e8c35a');
+        }),
+      );
+    k.add(
+      turned('carousel', [
+        [0, 2, 34, 34, '#c99a62'],
+        [2, 28, 5, 5, '#e8b53a'],
+      ]),
+      mx,
+      0,
+      mz,
+    );
+    // the roof is taken off while the player rides below it
+    const roof = turned('carroof', [
+      [0, 2, 37, 36, '#d9532c'],
+      [2, 4, 36, 29, '#fffaf0'],
+      [4, 6, 29, 20, '#d9532c'],
+      [6, 8, 20, 10, '#fffaf0'],
+      [8, 11, 10, 3, '#e8b53a'],
+    ]);
+    roof.position.set(mx, 2.8, mz);
+    S.add(roof);
+    const horse = (i) => {
+      const a = -on.t * 0.55 + (i / 6) * Math.PI * 2;
+      return [
+        mx + Math.cos(a) * 2.5,
+        0.22 + 0.22 * S3(on.t * 2 + i * 2),
+        mz + S3(a) * 2.5,
+        Math.atan2(S3(a), -Math.cos(a)),
+      ];
+    };
+    fun({
+      k: 'ride',
+      id: 'horse',
+      at: [mx, mz + 4.6],
+      T: 23,
+      go: () => (roof.visible = false),
+      end: () => (roof.visible = true),
+      put: () => horse(0),
+      seat: 0.72,
+      dog: null,
+    });
+    // a small train
+    const [tx, tz] = [f.x + 41, f.z + 6.5],
+      track = (s) => [tx + Math.cos(s) * 9.5, 0.12, tz + S3(s) * 4.6];
+    for (let i = 0; i < 64; i++) {
+      const [x, , z] = track((i / 64) * Math.PI * 2);
+      box(x - 0.45, 0.06, z - 0.45, 0.9, 0.05, 0.9, i % 2 ? WK : 'plain:#a8a293');
+    }
+    O('cherry', tx - 3, tz, 1.2, 0.06);
+    O('cherry', tx + 3.4, tz + 0.4, 1.1, 0.06);
+    P('planter', tx - 0.8, tz + 1);
+    const cars = [0, 1, 2].map((i) =>
+      part((q) => {
+        const c = 'plain:' + ['#d8402f', '#3f8a86', '#e8b53a'][i];
+        q.box(-0.55, 0.15, -0.75, 1.1, 0.4, 1.5, c);
+        if (i) for (const z of [-0.75, 0.65]) q.box(-0.55, 0.55, z, 1.1, 0.35, 0.1, c);
+        else {
+          q.box(-0.42, 0.55, -0.1, 0.84, 0.5, 0.8, c);
+          q.box(-0.14, 1, 0.3, 0.28, 0.45, 0.28, DK);
+          q.box(-0.5, 0.55, -0.72, 1, 1, 0.4, 'plain:#39424c');
+        }
+        for (const x of [-0.6, 0.48]) for (const z of [-0.5, 0.25]) q.box(x, 0, z, 0.12, 0.3, 0.3, DK);
+      }),
+    );
+    const car = (i) => {
+      const s = Math.PI / 2 - (on.t - on.train) * 0.34 + i * 0.23,
+        [x, y, z] = track(s),
+        [a, , b] = track(s - 0.02);
+      return [x, y, z, Math.atan2(a - x, b - z)];
+    };
+    fun({
+      k: 'ride',
+      id: 'train',
+      at: [tx, tz + 5.7],
+      T: (Math.PI * 2) / 0.34,
+      go: () => (on.train = on.t),
+      put: () => car(1),
+      seat: 0.2,
+      dog: [0, 0.2, 0.5],
+    });
+    const turn = (t) => {
+      on.t = t;
+      wheel();
+      for (const [l, f] of [
+        [horses, horse],
+        [cars, car],
+      ])
+        l.forEach((g, i) => {
+          const [x, y, z, a] = f(i);
+          g.position.set(x, y, z);
+          g.rotation.y = a;
+        });
+    };
+    turn(0);
+    u.move.push(turn);
+    P('stall', f.x + 14.6, f.z + 9.6, 0, 1);
+    P('bench', f.x + 17.6, f.z + 11.4);
+    // riverside
+    box(68, 0, 25.4, rv.x - 68.6, 0.1, 30.6, CC, G);
+    const paths = [
+      [69, 40, 34.4, 1.8],
+      [84, 26, 2, 29],
+      [101.4, 26, 2, 29.4],
+    ];
+    for (const [x, z, w, d] of paths) box(x, 0.1, z, w, 0.03, d, 'tile:#e0d3b4');
+    for (let z = 26; z < 55; z++) if (![30, 31, 46, 47].includes(z)) rail(box, rv.x - 0.3, 0.1, z, 1, 1, WH, 0.8);
+    const l = zone('lawn');
+    L.swing(l.x + 4, l.z + 4);
+    L.picnic(l.x + 9, l.z + 9, 'mat', '#e8b53a');
+    L.picnic(l.x + 20, l.z + 4, 'kite', '#3f8a86');
+    const s = zone('riverside');
+    lying('riverside', 'daisy', 6, 'seed');
+    for (const [q, x, z, t, e] of [
+      [l, 8, 3, 'cherry', 1.3],
+      [l, 25, 10, 'cherry', 1.4],
+      [l, 2, 11, 'zelkova', 0.6],
+      [l, 27, 2.4, 'pine', 1.3],
+      [s, 3, 3, 'cherry', 1.3],
+      [s, 9, 9, 'hydra', 1.2],
+      [s, 20, 10, 'cherry', 1.2],
+      [s, 26, 3, 'bush', 1.3],
+    ])
+      O(t, q.x + x, q.z + z, e, 0.1);
+    P('bench', s.x + 5, s.z + 6, 0, 0, 0.1);
+    box(rv.x - 0.6, 0, 46, 3, 0.14, 2, 'floor:#b98552');
+    fun({ k: 'fish', id: 'river', at: [rv.x + 1.6, 47], to: [rv.x + 3.8, -0.36, 47.6] });
+    box(rv.x - 0.6, 0, 30, 4, 0.14, 2, 'floor:#b98552');
+    L.boat('duck', [rv.x + 3.4, 33.2], [rv.x + 13, 41], 10, 10.5, -0.36, duck('#f2c22e'), 52);
+    u.fun.at(-1).at = [rv.x + 2.6, 31.2];
+    // flea market and water jets
+    const m = zone('flea');
+    for (let i = 0; i < 6; i++) P('stall', m.x + 1 + i * 4.8, m.z + 1.4 + (i % 2) * 2.6, 0, i % 3);
+    fun({ k: 'look', id: 'flea', at: [m.x + 12, m.z + 6.6] });
+    const w = zone('skate');
+    box(w.x, 0, w.z, w.w, 0.05, w.d, 'tile:#9fc3cf');
+    const jets = [...Array(8)].map((_, i) => {
+      const g = part((q) => q.box(-0.09, 0, -0.09, 0.18, 1, 0.18, 'plain:#dff2f7'));
+      g.position.set(w.x + 4 + (i % 4) * 4, 0.05, w.z + 2 + ((i / 4) | 0) * 3.6);
+      return g;
+    });
+    u.move.push((t) => jets.forEach((g, i) => (g.scale.y = 0.05 + Math.max(0, S3(t * 1.3 + i * 0.9)) * 1.5)));
+    fun({ k: 'look', id: 'jets', at: [w.x + 10, w.z + 3.8] });
+    L.lamps([
+      [75, 14.6],
+      [92, 14.8],
+      [108, 14.6],
+      [124, 14.8],
+      [77, 24.8],
+      [95, 24.8],
+      [84, 39.4],
+      [100.4, 38.8],
+      [83, 50],
+      [78, 64.6],
+      [98, 64.6],
+      [118, 64.6],
+    ]);
+    for (let i = 0; i < 260; i++) {
+      const x = 69 + r() * 32,
+        z = 26 + r() * 29;
+      if (paths.some((q) => inR(x, z, q, 0.3))) continue;
+      box(x, 0.1, z, 0.07, 0.26, 0.07, 'plain:#5f8f45');
+      box(x + 0.12, 0.1, z + 0.07, 0.07, 0.2, 0.07, 'plain:#9cc25e');
+    }
+    L.done();
+  },
+};
+
+;
+// Places one travels to: a warm island, a lodge where it always snows and a lake in the woods. Built with the same tools as the eastern halves of the villages (lands.js).
+const SNOW = 'plain:#f3f7fb';
+// small houses for the look of a place; nobody opens
+const hut = (L, x, z, w, d, wall, roof, h = 2.5) => {
+  const y = L.y(z);
+  L.box(x, y, z, w, 0.3, d, 'stone:#a8a293');
+  L.box(x, y + 0.3, z, w, h, d, wall);
+  L.k.gable(x, y + 0.3 + h, z, w, d, w > d ? 'x' : 'z', 1.5, 'mine:roof:' + roof, wall, 0.5);
+  L.box(x + w / 2 - 0.5, y + 0.3, z + d, 1, 1.9, 0.08, WD);
+  for (const a of [0.7, w - 1.6]) {
+    L.box(x + a, y + 1.2, z + d, 0.9, 0.9, 0.08, WH);
+    L.box(x + a + 0.1, y + 1.3, z + d, 0.7, 0.7, 0.11, 'glow:#ffd27a');
+  }
+};
+const bed = (L, x, z) => {
+  L.box(x - 1.4, L.y(z), z, 2.8, 0.3, 2.2, 'plank:#b98552');
+  L.fun({
+    k: 'rest',
+    id: 'stars',
+    at: [x, z + 3],
+    sit: [x - 0.4, L.y(z) + 0.3, z + 1],
+    a: 0.3,
+    dog: [x + 0.5, z + 1.1],
+    dy: L.y(z) + 0.3,
+  });
+};
+const inZone = (V, x, z, m, but) => V.zones.some((q) => q.id != but && inR(x, z, [q.x, q.z, q.w, q.d], m));
+Object.assign(REGION, {
+  isle(W) {
+    const V = W.regions.isle,
+      S = new T.Scene(),
+      L = landKit(W, V, S),
+      { k, r, box, zone, P, fun, lying } = L;
+    box(-6, -1.6, -6, V.w + 12, 1.3, V.d + 12, 'plain:#2f93a8', 'water:#5cc3cf');
+    box(4, -1.2, 2, 88, 2.2, 24, 'stone:#b5ab90', 'dirt:#8fb86a');
+    box(4, -1.2, 26, 88, 1.2, 18, 'stone:#d9c48c', SN);
+    for (let i = 4; i < 92; i++) {
+      const e = Math.max(0.2, 1 + S3(i * 0.35) * 0.5 + S3(i * 0.155) * 0.6);
+      box(i, -1.2, 44, 1, 1.08, e, 'dirt:#e0cf9c');
+      box(i, -0.3, 44.4 + e, 1, 0.06, 0.28, 'plain:#f4fbf8');
+    }
+    L.roads('dirt:#e3cf9c');
+    L.wall(
+      4,
+      92,
+      25.6,
+      V.stairs.map((q) => [q[0], q[0] + 3]),
+      'stone:#c9bd9c',
+    );
+    const f = zone('fruits');
+    for (let i = 0; i < 5; i++)
+      for (let j = 0; j < 3; j++)
+        for (let q = 0; q < 5; q++)
+          box(
+            f.x + 2.4 + i * 5 + Math.cos(q * 1.26) * 0.3,
+            1,
+            f.z + 1.5 + j * 2.8 + S3(q * 1.26) * 0.3,
+            0.14,
+            0.55,
+            0.14,
+            'plain:#4f8f5a',
+          );
+    lying('fruits', 'pine', 6, 'melon', 0.5);
+    const h = zone('huts');
+    for (const [x, c, q] of [
+      [1, 'plank:#e8dcc0', 'roof:#3f8a86'],
+      [8.4, 'plank:#f0c9b0', 'roof:#d9772e'],
+      [15.8, 'plank:#cfe0d2', 'roof:#5f86b5'],
+    ])
+      hut(L, h.x + x, h.z + 1, 5, 4.4, c, q);
+    fun({ k: 'host', id: 'isle', at: [h.x + 10.9, h.z + 7.6], look: 3 });
+    const v = zone('view');
+    box(v.x + 14, 1, v.z + 1, 9, 0.12, 6, 'floor:#c9a878');
+    L.swing(v.x + 6, v.z + 4.6, '#d9738a');
+    P('bench', v.x + 17, v.z + 3, 0, 0, 1.12);
+    lying('shells', 'pink', 8, 'cheese');
+    const c = zone('castle');
+    fun({ k: 'make', id: 'castle', at: [c.x + 9, c.z + 6], on: [c.x + 9, 0, c.z + 5] });
+    P('parasol', c.x + 2, c.z + 2);
+    P('parasol', c.x + 13, c.z + 2);
+    const m = zone('hammock');
+    for (const [x, z] of [
+      [3.4, 3.4],
+      [9.6, 3.4],
+      [6.4, 8],
+    ])
+      L.hammock(m.x + x, m.z + z);
+    L.campfire(m.x + 12, m.z + 8);
+    const p = zone('port');
+    box(p.x + 1.8, 0, 43, 4.4, 0.16, 14, 'floor:#b98552');
+    for (let i = 0; i < 6; i++) for (const x of [1.9, 5.9]) box(p.x + x, -1.4, 44.6 + i * 2.2, 0.18, 1.5, 0.18, WK);
+    prop(k, 'boat', p.x + 6.8, -0.35, 50, 1, 0);
+    fun({ k: 'back', id: 'isle', at: [p.x + 5.2, 51] });
+    fun({ k: 'fish', id: 'isle', at: [p.x + 4, 56.2], to: [p.x + 4, -0.28, 58.4] });
+    L.boat('row', [p.x + 0.9, 48], [p.x - 13, 53], 14.2, 6, -0.3, rowboat('#d9772e'));
+    L.u.fun.at(-1).at = [p.x + 2.4, 48];
+    for (let i = 0; i < 46; i++) {
+      const x = 6 + r() * 84,
+        z = 3.5 + r() * 39;
+      if (inZone(V, x, z, 1) || onRoad(V, x, z, 1.2) || Math.abs(z - 26) < 1.6) continue;
+      prop(k, 'palm', x - 1, L.y(z), z - 1, 0, i);
+    }
+    for (const [x, z] of [
+      [35.4, 4],
+      [61, 5],
+      [72, 33],
+      [73, 40],
+      [51.6, 32],
+      [36.4, 36],
+      [90, 32],
+    ])
+      prop(k, 'palm', x - 1, L.y(z), z - 1, 0, x);
+    L.lamps([
+      [45, 19],
+      [50, 24],
+      [19, 19],
+      [80, 19],
+      [43, 33],
+      [51, 41],
+      [44, 42.6],
+      [34, 30.2],
+      [70, 30.2],
+    ]);
+    for (let i = 0; i < 140; i++)
+      box(5 + r() * 86, 0, 27 + r() * 16, 0.14, 0.07, 0.14, ['plain:#fffaf0', 'plain:#f0a9b4', 'plain:#d9c48c'][i % 3]);
+    L.done();
+    return S;
+  },
+  snow(W) {
+    const V = W.regions.snow,
+      S = new T.Scene(),
+      L = landKit(W, V, S),
+      { r, u, box, zone, P, O, fun, lying, part } = L,
+      road = 'dirt:#d5cdbd';
+    box(0, -1.6, 0, V.w, 5.6, 22, 'stone:#8f9aa5', SNOW);
+    box(0, -1.6, 22, V.w, 1.6, V.d - 22, 'stone:#8f9aa5', SNOW);
+    // two slopes down: one to walk, one to slide
+    for (const [x, w, d, t] of [
+      [15, 5, 12, road],
+      [55, 12, 16, SNOW],
+    ])
+      for (let i = 0; i < d * 4; i++)
+        box(x, 0, 22 + i * 0.25, w, 4 * (1 - (i + 1) / (d * 4)) + 0.02, 0.25, 'plain:#dfe9f0', t);
+    for (const [x, z, w, d] of V.roads) if (z != 22) box(x, L.y(z), z, w, 0.04, d, road);
+    box(15, 0, 34, 5, 0.04, 10, road);
+    const l = zone('lodge');
+    hut(L, l.x + 3, l.z + 1, 9, 6, 'plank:#a8784a', 'roof:#b8452d', 3);
+    box(l.x + 4, 8, l.z + 2, 0.9, 2.4, 0.9, 'brick:#b5654a');
+    P('crates', l.x + 13, l.z + 5);
+    L.campfire(l.x + 18, l.z + 8);
+    fun({ k: 'host', id: 'snow', at: [l.x + 10.6, l.z + 9], look: 4 });
+    const o = zone('onsen'),
+      [ox, oz] = [o.x + 9, o.z + 6];
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2;
+      box(ox + Math.cos(a) * 3.4 - 0.5, 4, oz + S3(a) * 2.5 - 0.45, 1, 0.45 + (i % 3) * 0.12, 0.9, 'stone:#8f887a');
+    }
+    for (let i = 0; i < 5; i++) {
+      const e = Math.sqrt(1 - ((i - 2) / 2.8) ** 2) * 3;
+      box(ox - e, 4, oz - 2.2 + i * 0.9, 2 * e, 0.34, 0.9, 'plain:#7fb9c4', 'water:#8fd0d8');
+    }
+    P('laundry', o.x + 1.4, o.z + 3);
+    fun({
+      k: 'rest',
+      id: 'onsen',
+      at: [ox, oz + 3.8],
+      sit: [ox - 0.4, 4, oz + 0.8],
+      a: 0,
+      dog: [ox + 0.6, oz + 0.9],
+      dy: 4.02,
+    });
+    const puffs = [...Array(6)].map(() => part((q) => q.box(-0.16, 0, -0.16, 0.32, 0.32, 0.32, 'plain:#ffffff')));
+    u.move.push((t) =>
+      puffs.forEach((g, i) => {
+        const s = (t * 0.25 + i / 6) % 1;
+        g.position.set(ox - 2 + ((i * 1.7) % 4), 4.4 + s * 1.8, oz - 1 + ((i * 0.9) % 2));
+        g.scale.setScalar(Math.max(0.01, S3(s * Math.PI)));
+      }),
+    );
+    const pines = zone('pines');
+    for (let i = 0; i < 14; i++)
+      O('pine', pines.x + 2 + (i % 7) * 4.4 + r(), pines.z + 2 + ((i / 7) | 0) * 7 + r(), 1.3 + r() * 0.6);
+    lying('pines', 'cone', 7, 'jerky');
+    const n = zone('snowman');
+    for (const [x, z] of [
+      [8, 8],
+      [17, 11],
+    ])
+      fun({ k: 'make', id: 'snowman', at: [n.x + x, n.z + z], on: [n.x + x, 0, n.z + z - 1] });
+    const s = zone('sled'),
+      sled = part((q) => {
+        for (const x of [-0.36, 0.28]) q.box(x, 0, -0.7, 0.08, 0.12, 1.5, 'plain:#c43c35');
+        q.box(-0.4, 0.12, -0.6, 0.8, 0.08, 1.2, 'plank:#d9b27a');
+      }),
+      at = [s.x + 7, 20];
+    const home = () => {
+      sled.position.set(at[0], 4, at[1] + 1);
+      sled.rotation.set(0, 0, 0);
+    };
+    home();
+    fun({
+      k: 'ride',
+      id: 'sled',
+      at,
+      T: 5.2,
+      seat: 0.1,
+      dog: [0, 0.2, 0.42],
+      out: [at[0], 42.6],
+      end: home,
+      put(q) {
+        // slow off the top, quick on the slope, then it runs out
+        const e = q < 0.7 ? (q / 0.7) ** 1.8 * 0.8 : 0.8 + 0.2 * (1 - (1 - (q - 0.7) / 0.3) ** 2),
+          z = 21 + e * 21.6,
+          y = z < 22 ? 4 : z < 38 ? 4 * (1 - (z - 22) / 16) : 0,
+          x = at[0] + S3(e * 9) * 0.7,
+          a = Math.cos(e * 9) * 0.25;
+        sled.position.set(x, y + 0.05, z);
+        sled.rotation.set(z > 22 && z < 38 ? 0.24 : 0, a, 0);
+        return [x, y + 0.05, z, a];
+      },
+    });
+    for (const x of [54.2, 67.6])
+      for (let i = 0; i < 6; i++) box(x, 0, 23 + i * 3, 0.14, 5.2 - i * 0.6, 0.14, i % 2 ? RED : YEL);
+    const g = zone('igloo');
+    for (const [x, z] of [
+      [4, 5],
+      [11.4, 4],
+    ])
+      for (let i = 0; i < 5; i++)
+        for (let j = 0; j < 14; j++) {
+          const a = (j / 14) * Math.PI * 2,
+            q = 2 * Math.sqrt(1 - (i / 5) ** 2);
+          if (i < 3 && Math.abs(a - Math.PI / 2) < 0.4) continue;
+          box(
+            g.x + x + Math.cos(a) * q - 0.42,
+            i * 0.44,
+            g.z + z + S3(a) * q - 0.42,
+            0.84,
+            0.46,
+            0.84,
+            (i + j) % 2 ? 'plain:#e8f1f8' : 'plain:#f7fbfe',
+          );
+        }
+    L.campfire(g.x + 8, g.z + 11);
+    const c = zone('ice');
+    for (let i = 0; i < 16; i++) {
+      const e = Math.sqrt(1 - ((i - 7.5) / 8.4) ** 2) * 14;
+      box(c.x + 17 - e, 0, c.z + 2 + i, 2 * e, 0.06, 1, 'water:#a9d3e2::ice');
+    }
+    for (const [x, z] of [
+      [11, 7],
+      [18, 12],
+      [24, 8],
+    ]) {
+      box(c.x + x - 0.4, 0.06, c.z + z - 0.4, 0.8, 0.03, 0.8, 'plain:#2f6f86');
+      box(c.x + x + 0.8, 0.06, c.z + z + 0.6, 0.6, 0.4, 0.5, 'plain:#d9532c');
+      fun({ k: 'fish', id: 'ice', at: [c.x + x, c.z + z + 1.2], to: [c.x + x, 0.1, c.z + z] });
+    }
+    P('tent', c.x + 30, c.z + 14);
+    const b = zone('stop');
+    P('busstop', b.x + 1, b.z + 1);
+    box(b.x + 0.4, 0, b.z + 3.4, 9, 0.24, 1.8, 'stone:#b5ae9c');
+    fun({ k: 'back', id: 'snow', at: [b.x + 7, b.z + 2] });
+    const e = zone('stars');
+    bed(L, e.x + 8, e.z + 8);
+    bed(L, e.x + 20, e.z + 8);
+    hut(L, e.x + 11.5, e.z + 2, 5, 4, 'plank:#b98552', 'roof:#4c6470');
+    for (let i = 0; i < 130; i++) {
+      const x = 1 + r() * 90,
+        z = 1 + r() * 72,
+        way = z > 20 && z < 45 && ((x > 52 && x < 70) || (x > 12 && x < 22));
+      if (inZone(V, x, z, 0.6) || onRoad(V, x, z, 1.4) || way || Math.abs(z - 22) < 1.2) continue;
+      O('pine', x, z, 1.2 + r() * 0.7);
+    }
+    L.lamps([
+      [14, 17.6],
+      [21, 35],
+      [30, 17.6],
+      [51, 17.6],
+      [42, 43.6],
+      [53, 43.6],
+      [70, 43.6],
+      [86, 17.4],
+      [56, 48.4],
+    ]);
+    L.done();
+    return S;
+  },
+  lake(W) {
+    const V = W.regions.lake,
+      S = new T.Scene(),
+      L = landKit(W, V, S),
+      { r, box, zone, P, O, fun, lying } = L,
+      G = 'grass:#7fa653',
+      [cx, cz, ax, az] = [49, 40, 19, 14.5],
+      wet = (x, z, m = 0) => ((x - cx) / (ax + m)) ** 2 + ((z - cz) / (az + m)) ** 2 < 1;
+    box(0, -1.6, 0, V.w, 2.6, 20, 'stone:#948c7c', G);
+    box(0, -1.6, 20, V.w, 1.6, cz - az - 20, 'stone:#948c7c', G);
+    box(0, -1.6, cz + az, V.w, 1.6, V.d - cz - az, 'stone:#948c7c', G);
+    for (let z = cz - az; z < cz + az; z++) {
+      const e = ax * Math.sqrt(Math.max(0, 1 - ((z + 0.5 - cz) / az) ** 2)) * (1 + 0.03 * S3(z * 1.7));
+      box(0, -1.6, z, cx - e, 1.6, 1, 'dirt:#a58a5c', G);
+      box(cx + e, -1.6, z, V.w - cx - e, 1.6, 1, 'dirt:#a58a5c', G);
+    }
+    box(cx - ax - 1, -1.6, cz - az, 2 * ax + 2, 1.25, 2 * az, 'plain:#3f7f92', 'water:#5fa9b8');
+    L.roads('dirt:#d9bf8f');
+    L.wall(
+      0,
+      V.w,
+      19.6,
+      V.stairs.map((q) => [q[0], q[0] + 3]),
+    );
+    const t = zone('tents');
+    for (const [x, z, v] of [
+      [2, 2, 0],
+      [8, 1.4, 1],
+      [14, 2.2, 0],
+      [21, 1.6, 1],
+    ])
+      P('tent', t.x + x, t.z + z, 0, v);
+    L.campfire(t.x + 7, t.z + 8);
+    L.campfire(t.x + 18.4, t.z + 8);
+    fun({ k: 'host', id: 'lake', at: [t.x + 25.6, t.z + 8], look: 1 });
+    const b = zone('berry');
+    for (let i = 0; i < 12; i++) {
+      const x = b.x + 2 + (i % 6) * 4.3,
+        z = b.z + 2.6 + ((i / 6) | 0) * 5.6;
+      O('bush', x, z, 1.1);
+      for (let j = 0; j < 6; j++)
+        box(x - 0.4 + r() * 1, 1.3 + r() * 0.5, z + 0.5 + r() * 0.2, 0.1, 0.1, 0.1, 'plain:#d8304a');
+    }
+    lying('berry', 'berry', 7, 'cheese', 0.6);
+    const m = zone('mush');
+    for (let i = 0; i < 8; i++) O('zelkova', m.x + 2 + (i % 4) * 7.6, m.z + 2 + ((i / 4) | 0) * 7, 0.7 + r() * 0.25);
+    lying('mush', 'acorn', 7, 'gum', 0.6);
+    // jetties
+    box(cx + 9, -0.1, cz + 9, 2.4, 0.2, 7, 'floor:#b98552');
+    box(cx - 12, -0.1, cz + 8, 2.4, 0.2, 6.6, 'floor:#b98552');
+    L.boat('row', [cx + 12.4, cz + 9], [cx, cz], 14.6, 10.4, -0.32, rowboat('#3f8a86'), 56);
+    L.u.fun.at(-1).at = [cx + 10.2, cz + 10.4];
+    fun({ k: 'fish', id: 'lake', at: [cx - 10.8, cz + 9], to: [cx - 10.4, -0.33, cz + 6.8] });
+    const h = zone('rest');
+    L.hammock(h.x + 5, h.z + 5);
+    L.hammock(h.x + 12, h.z + 8);
+    L.swing(h.x + 6, h.z + 14);
+    P('bench', h.x + 10, h.z + 20);
+    O('zelkova', h.x + 3, h.z + 23, 0.8);
+    O('zelkova', h.x + 14, h.z + 2, 0.7);
+    const o = zone('bloom');
+    lying('bloom', 'daisy', 7, 'greens');
+    L.picnic(o.x + 5, o.z + 5);
+    L.picnic(o.x + 12, o.z + 18, 'mat', '#5f86b5');
+    for (let i = 0; i < 260; i++) {
+      const x = o.x + r() * 17.6,
+        z = o.z + r() * 29.6;
+      box(x, 0, z, 0.07, 0.3, 0.07, 'plain:#5f8f45');
+      box(
+        x - 0.07,
+        0.28,
+        z - 0.07,
+        0.21,
+        0.15,
+        0.21,
+        'plain:' + ['#fff6e0', '#f2cd69', '#e98590', '#b79ad6', '#7fa6e0'][i % 5],
+      );
+    }
+    const s = zone('stop');
+    P('busstop', s.x + 1, s.z + 1);
+    P('sign', s.x + 9, s.z + 3.6);
+    fun({ k: 'back', id: 'lake', at: [s.x + 7, s.z + 2] });
+    const e = zone('stars');
+    for (const x of [6, 15, 24]) bed(L, e.x + x, e.z + 2);
+    for (let i = 0; i < 110; i++) {
+      const x = 1 + r() * 96,
+        z = 1 + r() * 72;
+      if (inZone(V, x, z, 0.6, 'lakeside') || wet(x, z, 2.4) || onRoad(V, x, z, 1.4) || Math.abs(z - 20) < 1.2)
+        continue;
+      O(i % 3 ? 'pine' : 'zelkova', x, z, i % 3 ? 1.3 + r() * 0.6 : 0.6);
+    }
+    L.lamps([
+      [21, 15.6],
+      [40, 15.6],
+      [60, 15.6],
+      [84, 15.6],
+      [21.4, 36],
+      [77, 36],
+      [30, 58.6],
+      [60, 58.6],
+      [84, 58.6],
+    ]);
+    L.grass(520, 0, V.w, (x, z) => wet(x, z, 0.6) || onRoad(V, x, z) || (z > 19 && z < 21));
+    L.done();
+    return S;
+  },
+});
+
+;
 // Our house: five types on any of the three lots, each extended step by step, in the player's colours, with the furniture where the player puts it.
-// Looking is free; moving in and extending cost 온기. The first house, chosen on the setup pages, is free.
+// Looking is free; moving in and extending cost coins. The first house, chosen on the setup pages, is free.
 const FLAT = { levels: [[-9, 99, 0]] };
 // how tall a house is
 const hiOf = (h) =>
@@ -7472,7 +8801,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
       go = own != null && !here && n <= own;
     $('hact').innerHTML =
       buy || go
-        ? `<button type="button" data-a="${go ? 'go' : 'buy'}"${buy && G.coin < p ? ' disabled' : ''}>${go ? 'Put this house here' : `${n ? 'Extend' : 'Build'} for ${p} warmth`}</button>${buy && G.coin < p ? `<span>You're ${p - G.coin} warmth short. Odd jobs and walks earn more.</span>` : ''}`
+        ? `<button type="button" data-a="${go ? 'go' : 'buy'}"${buy && G.coin < p ? ' disabled' : ''}>${go ? 'Put this house here' : `${n ? 'Extend' : 'Build'} for ${p} coins`}</button>${buy && G.coin < p ? `<span>You need ${p - G.coin} more coins. Help a neighbour to earn some.</span><button type="button" data-a="work">Find work</button>` : ''}`
         : `<span>${own == null || n > own ? 'The stage before this comes first.' : n == own ? 'You live here now.' : 'Already built.'}</span>`;
     $('hcoin').textContent = G.coin;
     $('hdeco').hidden = !mine();
@@ -7541,7 +8870,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
     n = G.built[t.id] ?? 0;
     seg(
       'hreg',
-      Object.entries(W.regions).map(([k, q]) => [k, q.name]),
+      Plan.towns(W).map(([k, q]) => [k, q.name]),
       r,
       at,
     );
@@ -7562,6 +8891,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
   $('hact').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
+    if (a == 'work') return G.work();
     if (a == 'buy') {
       const p = t.steps[n][1];
       if (G.coin < p) return;
@@ -8820,7 +10150,8 @@ globalThis.groundOf = (V, k, x, z) => {
       const q = V.zones.find((q) => q.id == id);
       return !!q && inside([q.x, q.z, q.w, q.d]);
     };
-  if (V.bridges?.some(inside)) return 'wood';
+  if (V.bridges?.some(inside) || ((zone('pier') || zone('port')) && z > 42)) return 'wood';
+  if (V.ground) return V.roads.some(inside) ? V.path : V.ground;
   if (k == 'city')
     return zone('ground') || zone('dogrun')
       ? 'lawn'
@@ -9094,7 +10425,7 @@ const SND = (globalThis.SND = {
   },
   where() {
     const w = globalThis.book?.wk;
-    return w?.nav() ? w.rid() : G.who?.region || 'hill';
+    return w?.nav() ? w.like() : G.who?.region || 'hill';
   },
   // the place: rain, sea, birds, crickets or a street, softer when a page is open and from under the roof at home
   place() {
@@ -9369,7 +10700,7 @@ function soundRoom({ $, seg }) {
 }
 
 ;
-// Walk: steer a person with a leashed dog through the region scenes. Sniff spots give 온기, distance improves the dog's state.
+// Walk: steer a person with a leashed dog through the region scenes. Sniff spots bring them closer, distance improves the dog's state.
 const CELL = 0.25,
   STEP = 0.36;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
@@ -9511,6 +10842,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     trail = [],
     order = null,
     bent = 0,
+    posed = false,
     room = null;
   const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
   const leash = new T.Mesh(new T.BufferGeometry(), new T.MeshToonMaterial({ color: '#c43c35', gradientMap: ramp }));
@@ -9527,7 +10859,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         ppm: 40,
         minTh: 0.1,
         roll: 0.8,
-        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1),
+        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
       },
       () => {
         const t = performance.now() / 1000;
@@ -9541,6 +10873,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       },
     ),
     tags = street.tags(cv.parentNode);
+  // on a boat, a swing or a wheel the height is not that of the ground
+  const yo = (o) => o.y ?? nav.y(o.x, o.z);
   const draw = v.draw.bind(v);
   // the walkers live in the shared region scene but show only in this view
   v.draw = () => {
@@ -9559,7 +10893,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     draw();
     team.visible = false;
     for (const m of cut) m.visible = true;
-    const p = v.project(D.x, nav.y(D.x, D.z) + 1.15, D.z);
+    const p = v.project(D.x, yo(D) + 1.15, D.z);
     $('wtag').style.transform = `translate(${p[0] | 0}px,${p[1] | 0}px) translate(-50%,-100%)`;
     const used = self.folk?.label(v, rid) || [];
     if (!room) tags(v, rid, [...(solo ? [] : [[p[0], p[1] - 11, $('wtag').offsetWidth / 2, 11]]), ...used]);
@@ -9567,11 +10901,11 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   // what the last act did for the bond, shown above the dog
   const tie = (act) => {
       const r = G.tie(id, act),
-        p = v.project(D.x, nav.y(D.x, D.z) + 1.6, D.z);
+        p = v.project(D.x, yo(D) + 1.6, D.z);
       pop(cv.parentNode, r, p[0], p[1]);
       return r.up ? ' ' + tieText(r) : '';
     },
-    nm = () => W.dogs.find((d) => d.id == id).name;
+    nm = () => G.all.find((d) => d.id == id).name;
   const navFor = (k) => {
     if (!navs[k]) {
       const p = team.parent;
@@ -9662,7 +10996,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       mk.clear();
       spots = [];
       if (!room) for (let i = 0; i < 6; i++) drop();
-      v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+      v.t = [P.x, yo(P) + 0.8, P.z];
       for (const n in dogs) dogs[n].root.visible = !solo && n == id;
       leash.visible = mk.visible = !solo;
       last = 0;
@@ -9670,6 +11004,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       hud();
     },
     leave = () => {
+      self.halt?.();
       const r = room;
       room = null;
       if (r) {
@@ -9688,8 +11023,13 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         if (o.userData.tree) crowns.push(o.children.at(-1));
       });
       const h = V.buildings.find((b) => b.id == 'home'),
-        dr = Plan.out(Plan.bint(W, h))[0];
-      stand(...(at || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+        dr = h && Plan.out(Plan.bint(W, h))[0];
+      stand(...(at || V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+      // a place far away has a sky of its own
+      if (AIR.over != V.sky) {
+        AIR.over = V.sky;
+        self.sky?.();
+      }
     },
     // r: {S, w, d, at, tick, things, done}. The town around it stays the current one
     into = (r) => {
@@ -9738,6 +11078,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     if (pl && ([...'udlr'].some((k) => keys.has(k)) || self.stick[0] || self.stick[1])) pl.stop = 1;
     const busyHands = self.touch?.tick(now, dt);
     if (busyHands) v.need = true;
+    self.fun?.tick(now, dt);
     if (self.hold) {
       path = [];
       keys.clear();
@@ -9766,7 +11107,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       }
     }
     const l = Math.hypot(dx, dz);
-    const rush = self.run || keys.has('s') || self.dash,
+    // a far tap is run, unless the dog is too tired for it
+    const long = path.length > 24 && !room && (solo || !weary(G.st[id])),
+      rush = self.run || keys.has('s') || self.dash || long,
       worn = rush && !room && !solo && weary(G.st[id]);
     if (worn && l > 0.01 && worn != was.w) self.tired(id);
     was.w = worn;
@@ -9833,13 +11176,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       G.change();
     }
     // dog: pulled by the leash, drawn to a near smell
-    if (self.play) busy = now + 0.1;
+    if (mv || !self.shoot) posed = false;
+    if (self.play || posed) busy = now + 0.1;
     const told = order && now < order.until ? order.k : '';
     const [ahead, aside, nose] = G.ways.walk[id] || [0.5, 0.75, 2.4];
-    let s = !solo && told != 'come' && spots.find((s) => Math.hypot(s.x - P.x, s.z - P.z) < nose),
+    let s = !solo && !self.shoot && told != 'come' && spots.find((s) => Math.hypot(s.x - P.x, s.z - P.z) < nose),
       tx = P.x + S3(P.a) * ahead + Math.cos(P.a) * aside,
       tz = P.z + Math.cos(P.a) * ahead - S3(P.a) * aside;
-    if (!free(tx, tz, nav.y(P.x, P.z))) {
+    if (!free(tx, tz, yo(P))) {
       tx = P.x;
       tz = P.z;
     }
@@ -9877,21 +11221,20 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       spots = spots.filter((x) => x != s);
       mk.remove(s.g);
       found++;
-      G.coin += 5;
       d.act('bow', 1);
-      $('wsay').textContent = `${nm()} has a busy nose. Warmth +5.` + tie('sniff');
+      $('wsay').textContent = `${nm()} has a busy nose.` + tie('sniff');
       drop();
       G.change();
       hud();
     }
     const act = self.play,
       own2 = act?.o.mate && act;
-    pp.root.position.set(D.x, nav.y(D.x, D.z) + (own2 ? own2.lift : 0), D.z);
+    pp.root.position.set(D.x, yo(D) + (own2 ? own2.lift : 0), D.z);
     pp.root.rotation.y = D.a;
     d.gait = own2 ? own2.gait : gait;
     me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
     leash.visible = !solo && !own2;
-    me.root.position.set(P.x, nav.y(P.x, P.z), P.z);
+    me.root.position.set(P.x, yo(P), P.z);
     me.root.rotation.y = P.a;
     me.p.indoor = !!room;
     if (!act && !self.touch?.handing?.()) {
@@ -9903,7 +11246,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
             (s) =>
               new T.Vector3(
                 P.x + S3(P.a) * 0.34 - Math.cos(P.a) * 0.07 * s,
-                nav.y(P.x, P.z) + 0.06,
+                yo(P) + 0.06,
                 P.z + Math.cos(P.a) * 0.34 + S3(P.a) * 0.07 * s,
               ),
           )
@@ -9911,7 +11254,10 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     }
     if (gait || now < busy) rest = now;
     const ps =
-      own2?.pose || { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] || (now - rest > 3 ? 'sit' : 'stand');
+      own2?.pose ||
+      self.still ||
+      { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] ||
+      (now - rest > 3 ? 'sit' : 'stand');
     if (pp.p != ps) pp.pose(ps);
     me.tick(now);
     pp.tick(now);
@@ -9920,7 +11266,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       s.g.rotation.y = now * 1.4 + i;
       s.g.position.y = nav.y(s.x, s.z) + 0.08 * S3(now * 3 + i);
     });
-    const hy = nav.y(P.x, P.z) + 0.62,
+    const hy = yo(P) + 0.62,
       H = [P.x + Math.cos(P.a) * 0.24 + S3(P.a) * 0.12, hy, P.z - S3(P.a) * 0.24 + Math.cos(P.a) * 0.12],
       n = d.headY(),
       C = [n.x, n.y - 0.1, n.z],
@@ -9939,7 +11285,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     );
     const c = Math.min(1, dt * 6);
     v.yaw += (yaw - v.yaw) * c;
-    const aim = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+    const aim = [P.x, yo(P) + 0.8, P.z];
     if (room) {
       const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
       aim[0] = V.w / 2 + (P.x - V.w / 2) * f;
@@ -9962,28 +11308,55 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     ShiftRight: 's',
   };
   let tap = {};
-  cv.onkeydown = (e) => {
+  // the keys work wherever the focus is, as long as the game is what is on the screen
+  addEventListener('keydown', (e) => {
+    if (
+      G.at != 'play' ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) ||
+      document.querySelector('dialog[open]')
+    )
+      return;
     const k = KEY[e.code];
+    if (self.shoot && !k) {
+      if ((e.code == 'Space' || e.code == 'Enter') && e.target.tagName != 'BUTTON') self.shoot();
+      return;
+    }
     if (k) {
+      if (self.hold) {
+        if (self.play?.fun && k != 's') self.play.stop = 1;
+        return;
+      }
       if (!e.repeat && k != 's') {
         if (tap.k == k && e.timeStamp - tap.t < 280) self.dash = true;
         tap = { k, t: e.timeStamp };
       }
       keys.add(k);
       e.preventDefault();
-    } else if ((e.code == 'Enter' || e.code == 'Space') && self.folk?.key()) e.preventDefault();
-  };
-  cv.onkeyup = (e) => {
+      v.need = true;
+    } else if (/^Digit[1-9]$/.test(e.code)) $('chat').querySelectorAll('button')[e.code[5] - 1]?.click();
+    else if (e.code == 'KeyE' || ((e.code == 'Enter' || e.code == 'Space') && e.target.tagName != 'BUTTON')) {
+      const b = $('chat').querySelector('button');
+      if (b) {
+        b.click();
+        e.preventDefault();
+      }
+    }
+  });
+  addEventListener('keyup', (e) => {
     keys.delete(KEY[e.code]);
-    if (![...'udlr'].some((k) => keys.has(k))) self.dash = false;
-  };
-  cv.onblur = () => {
+    if (KEY[e.code] && ![...'udlr'].some((k) => keys.has(k))) self.dash = false;
+  });
+  addEventListener('blur', () => {
     keys.clear();
     self.dash = false;
-  };
+  });
   cv.onclick = (e) => {
     if (self.play) {
-      self.play.stop = 1;
+      if (self.play.tap) self.play.tap();
+      else self.play.stop = 1;
       return;
     }
     if (self.hold || performance.now() - self.slid < 150) return;
@@ -9993,7 +11366,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       X = e.clientX - b.left,
       Y = e.clientY - b.top;
     let g = null;
-    for (const y of [2, 1, 0.5, 0.1, 0]) {
+    for (const y of [4, 3, 2, 1, 0.5, 0.1, 0]) {
       const [x, z] = v.ground(X, Y, y),
         i = nav.I(x, z);
       if (i >= 0 && Math.abs(nav.H[i] - y) < 0.3) {
@@ -10010,7 +11383,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   };
   seg(
     'wreg',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     (k) => {
       if (self.hold) return void mark();
@@ -10068,12 +11441,32 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const was = {},
     self = {
       stick: [0, 0],
+      look: 1, // how near the player has pulled the camera
       dash: false,
       slid: -999,
       // lean over a spot, hands on the work
       bend([x, , z]) {
         P.a = Math.atan2(x - P.x, z - P.z);
         bent = performance.now() / 1000 + 0.7;
+      },
+      // for a photo: no smells to follow, and both look into the camera
+      quiet(on) {
+        mk.visible = !on && !solo;
+      },
+      face() {
+        const a = (v.yaw * Math.PI) / 180;
+        path = [];
+        posed = true;
+        const x = P.x + Math.cos(a) * 0.75,
+          z = P.z - S3(a) * 0.75;
+        if (!solo && free(x, z, yo(P))) {
+          D.x = x;
+          D.z = z;
+        }
+        P.a = a + 0.12;
+        D.a = a - 0.12;
+        me.p.wave = performance.now() / 1000 + 1.6;
+        v.need = true;
       },
       // a learned cue: the dog leaves what it is doing
       cue(k) {
@@ -10112,6 +11505,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       with: mate,
       mate: () => (solo ? '' : id),
       rid: () => rid,
+      like: () => W.regions[rid].like || rid,
       room: () => room,
       into,
       things: () => [],
@@ -10122,13 +11516,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       },
       // far targets: cut to about seven metres before them, then walk
       jump(x, z) {
+        self.halt?.();
         path = route(x, z);
         if (path.length > 30) {
           [P.x, P.z] = path[path.length - 28];
           [D.x, D.z] = path[path.length - 30];
           trail = [];
           path = path.slice(-28);
-          v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+          v.t = [P.x, yo(P) + 0.8, P.z];
         }
         v.need = true;
       },
@@ -10186,7 +11581,7 @@ globalThis.onward = (t, gain = 0) => {
 };
 const TAGC = ['#b3303c', '#2f6f5e', '#8a4a1f', '#3b5f94', '#7a4a86'];
 function story(W, X, { $, scene, wk, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     F = Object.fromEntries(
       X.folk.map((f) => [f[0], { id: f[0], n: f[1], k: f[2], at: f[3], look: f[4], idle: f[5], i: 0, ...f[6] }]),
@@ -10389,7 +11784,6 @@ function story(W, X, { $, scene, wk, still }) {
     if (dogId(t.id)) e == 'home' ? G.take(t.id) : G.part(t.id);
     if (first) {
       m.paid = 1;
-      G.coin += 30;
       if (e == 'home' && dogId(t.id)) G.st[t.id].bond = Math.min(BOND.at(-1)[1], bondOf(G.st[t.id].bond).p + m.b);
     }
     save();
@@ -10401,7 +11795,7 @@ function story(W, X, { $, scene, wk, still }) {
         [
           ...(q ? [] : [t[e][1]]),
           ...(t[e][2] ? [`>A few days later, a letter comes. “${t[e][2]}”`] : []),
-          `>${e == 'home' ? `${jo(a.name, '과', '와')} is family now.` : `News of ${a.name} is pinned in the meeting notebook.`}${first ? ' Warmth +30.' : ''}`,
+          `>${e == 'home' ? `${jo(a.name, '과', '와')} is family now.` : `News of ${a.name} is pinned in the meeting notebook.`}`,
         ],
         [],
         () => {
@@ -10420,9 +11814,7 @@ function story(W, X, { $, scene, wk, still }) {
       return {
         r,
         end: r.up
-          ? [
-              `>You and ${jo(f.n, '과', '와')} are now ‘${r.name}’. Warmth +${r.up * 10}.${r.name == 'Friends' ? " They're coming round to your yard." : ''}`,
-            ]
+          ? [`>You and ${jo(f.n, '과', '와')} are now ‘${r.name}’.${r.name == 'Friends' ? " They're coming round to your yard." : ''}`]
           : [],
         done: () => {
           pop(host, r);
@@ -10442,10 +11834,10 @@ function story(W, X, { $, scene, wk, still }) {
         const can = X.gifts.filter((g) => g[2] <= G.coin);
         speak(
           f.id,
-          [can.length ? `>What will you give? You have ${G.coin} warmth.` : '>Not enough warmth. Walks earn some.'],
+          [can.length ? `>What would you like to give? You have ${G.coin} coins.` : '>Not enough coins. Help a neighbour to earn some.'],
           [
             ...can.map(([k, n, c]) => [
-              `${n}, ${c} warmth`,
+              `${n}, ${c} coins`,
               () => {
                 G.coin -= c;
                 const hit = k == f.fav;
@@ -10467,15 +11859,12 @@ function story(W, X, { $, scene, wk, still }) {
       cake = birthday(w) && w.cake != new Date().getFullYear();
     if (cake) {
       G.setWho({ ...w, cake: new Date().getFullYear() });
-      G.coin += 50;
       G.change();
     }
     speak(
       f.id,
       [
-        ...(cake
-          ? [`>It's ${w.name}'s birthday today! ${jo(f.n, '이', '가')} already knew and says happy birthday. Warmth +50.`]
-          : []),
+        ...(cake ? [`>It's ${w.name}'s birthday today! ${jo(f.n, '이', '가')} already knew and says happy birthday.`] : []),
         (w && (!kid || w.age < 20) && f.i % 2 == 0 ? callOf(w) + ', ' : '') + f.idle[f.i % f.idle.length],
       ],
       [
@@ -10760,17 +12149,7 @@ function story(W, X, { $, scene, wk, still }) {
     };
   const face = (id, dark) => {
     if (dark) return "<i class=\"dim\" role=\"img\" aria-label=\"An animal you haven't met yet\">?</i>";
-    const i = W.dogs.findIndex((d) => d.id == id);
-    return `<i style="${
-      i >= 0
-        ? cellCss('img/dog/px.webp', 3, 2, i)
-        : cellCss(
-            'img/pets-px.webp',
-            2,
-            3,
-            X.pets.findIndex((p) => p.id == id),
-          )
-    }" role="img" aria-label="${who(id).name}"></i>`;
+    return `<i style="${G.pic(id)}" role="img" aria-label="${who(id).name}"></i>`;
   };
   const paint = () => {
     for (const k in reg) if (reg[k]?.put) for (const t of L) if (t.region == k) reg[k].put(t);
@@ -11157,7 +12536,7 @@ function work(W, X, { $, scene, wk, tale }) {
       }, 9000);
       G.coin += JOB_PAY;
       G.change();
-      tale.told(f, [J[6], `>Warmth +${JOB_PAY}.`], 'help');
+      tale.told(f, [J[6], `>You got ${JOB_PAY} coins.`], 'help');
     }
     paint();
     wk.v.need = true;
@@ -11196,6 +12575,13 @@ function work(W, X, { $, scene, wk, tale }) {
       start(b.dataset.k);
       wk.menu?.(false);
     }
+  };
+  // from a page where the coins fall short to the jobs in the menu
+  G.work = () => {
+    if (!wk.nav()) wk.open(G.who.region);
+    G.page('play');
+    wk.menu(true);
+    $('wjobs').parentNode.scrollIntoView();
   };
   wk.job = { start, act, paint, stops: (r) => (j?.r == r ? j.left : []), verb: () => j.J[4], now: () => j };
   paint();
@@ -11237,13 +12623,89 @@ function bigPlay({ $, wk }) {
       knob(0, 0);
       st.style.left = st.style.top = '';
     };
+  // two fingers or the wheel bring the camera closer
+  const look = (k) => {
+      wk.look = Math.min(1.9, Math.max(0.65, k));
+      wk.v.need = true;
+    },
+    fingers = new Map(),
+    span = () => {
+      const [a, b] = [...fingers.values()];
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    };
+  let pinch = null;
+  cv.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      look(wk.look * Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
+    },
+    { passive: false },
+  );
+  for (const n of ['pointerup', 'pointercancel'])
+    cv.addEventListener(n, (e) => {
+      fingers.delete(e.pointerId);
+      if (pinch && fingers.size < 2) {
+        pinch = null;
+        wk.slid = performance.now();
+      }
+    });
+  // the mouse held down leads the way; a click still walks to the spot
+  let lead = null;
+  const led = (e) => {
+    const [x, y] = wk.v.project(wk.P.x, wk.nav().y(wk.P.x, wk.P.z) + 0.5, wk.P.z),
+      b = cv.getBoundingClientRect(),
+      dx = e.clientX - b.left - x,
+      dy = e.clientY - b.top - y,
+      d = Math.hypot(dx, dy);
+    wk.stick = d < 20 ? [0, 0] : [dx / d, dy / d];
+    wk.dash = d > 260;
+    wk.v.need = true;
+  };
+  const unled = () => {
+    if (!lead) return;
+    clearTimeout(lead.t);
+    cancelAnimationFrame(lead.r);
+    if (lead.on) {
+      wk.slid = performance.now();
+      wk.stick = [0, 0];
+      wk.dash = false;
+    }
+    lead = null;
+  };
+  addEventListener('pointerup', unled);
+  addEventListener('blur', unled);
   cv.addEventListener('pointerdown', (e) => {
     menu(false);
-    if (f || e.pointerType == 'mouse' || wk.grab?.(e)) return;
+    if (e.pointerType == 'mouse') {
+      if (e.button || !wk.nav() || wk.hold || wk.play || cv.style.cursor == 'grab') return;
+      unled();
+      const l = (lead = { e });
+      l.t = setTimeout(() => {
+        l.on = 1;
+        const go = () => {
+          if (wk.hold) return unled();
+          led(l.e);
+          l.r = requestAnimationFrame(go);
+        };
+        go();
+      }, 220);
+      return;
+    }
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size == 2) {
+      if (f) end({ pointerId: f.id });
+      pinch = { d: span(), k: wk.look };
+      return;
+    }
+    if (f || pinch || wk.grab?.(e)) return;
     f = { id: e.pointerId, x: e.clientX, y: e.clientY };
     cv.setPointerCapture(e.pointerId);
   });
   cv.addEventListener('pointermove', (e) => {
+    if (lead) lead.e = e;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && fingers.size == 2) return look((pinch.k * span()) / Math.max(20, pinch.d));
     if (f?.id != e.pointerId) return;
     const x = e.clientX - f.x,
       y = e.clientY - f.y,
@@ -11255,7 +12717,7 @@ function bigPlay({ $, wk }) {
       st.style.top = f.y - 55 + 'px';
     }
     const r = Math.max(d, 48);
-    /* pushed well past the ring: run */ wk.dash = d > (wk.dash ? 70 : 84);
+    /* pushed to the ring: run */ wk.dash = d > (wk.dash ? 46 : 58);
     st.classList.toggle('dash', wk.dash);
     wk.stick = [x / r, y / r];
     knob(x / r, y / r);
@@ -11345,7 +12807,7 @@ function herd(X, name, Z) {
     Z.paid(
       mingleSay(X.mingle, act, a, b, count++, name) +
         (r.up
-          ? ` ${jo(name(a.id), '과', '와')} and ${jo(name(b.id), '은', '는')} are now ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}! Warmth +${r.up * 10}.`
+          ? ` ${jo(name(a.id), '과', '와')} and ${jo(name(b.id), '은', '는')} are now ‘${r.name}’${jo(r.name, '이에요', '예요').slice(r.name.length)}!`
           : ''),
       r,
       meet,
@@ -11412,7 +12874,7 @@ function herd(X, name, Z) {
   const put = (a, x, z) => a.o.root.position.set(x, Z.N.y(x, z), z);
   const walkOn = (a, dt) => {
     const r = a.o.root.position;
-    let s = (PACE[kindOf(a.id)] || 1.15) * (0.55 + 0.15 * G.mind(a.id)[0]) * (meet ? 1.5 : 1) * dt;
+    let s = (PACE[kindOf(a.id)] || 1.15) * (0.55 + 0.15 * G.mind(a.id)[0]) * (a.rush ? 2.8 : meet ? 1.5 : 1) * dt;
     a.late += dt;
     while (a.path.length && s > 0) {
       const [x, z] = a.path[0],
@@ -11478,6 +12940,16 @@ function herd(X, name, Z) {
       .map((c) => [k == 'near' ? far(f, c) : -Math.hypot(c[0] - Z.T0[0], c[1] - Z.T0[2]), c])
       .sort((a, b) => a[0] - b[0]);
     return r[(Math.random() * Math.min(5, r.length)) | 0]?.[1];
+  };
+  // off at a run to a spot across the yard
+  const dash = (a) => {
+    const c = spot(a, Z.here(), 'far');
+    if (c) route(a, ...c);
+  };
+  const tattle = (a, line) => {
+    if (now - heard < 9) return;
+    heard = now;
+    Z.say?.(tell(line, name(a.id)));
   };
   const start = (a, b, act, mine) => {
     Z.ready?.();
@@ -11566,7 +13038,12 @@ function herd(X, name, Z) {
       const busy = meet && (meet.a == a || meet.b == a),
         run = busy && meet.t && meet.act == 'play' && !apart(meet.a.id, meet.b.id) && meet.t < 4.4;
       if (a.path.length) walkOn(a, dt);
-      a.body().gait = a.path.length || run ? (kindOf(a.id) == 'dog' || run ? 1 : 0.75) : 0;
+      if (a.rush && !busy && a.path.length < 3) {
+        if (a.rush--) dash(a);
+        else a.path = [];
+      }
+      if (busy) a.rush = 0;
+      a.body().gait = a.path.length || run ? (a.rush ? 1.35 : kindOf(a.id) == 'dog' || run ? 1 : 0.75) : 0;
       if (a.path.length) pose(a, 'stand');
       if (busy) a.do = null;
       else if (!a.path.length) {
@@ -11586,6 +13063,20 @@ function herd(X, name, Z) {
           const up = G.lively(a.id);
           const [vim, soc] = G.mind(a.id);
           a.wait = (6 + Math.random() * 12) / (0.4 + 0.6 * up) / (0.4 + 0.2 * vim);
+          if (['dog', 'cat', 'rabbit'].includes(kindOf(a.id))) {
+            const p = Math.random();
+            if (p < 0.03 * vim * up) {
+              a.rush = 4;
+              dash(a);
+              tattle(a, '{} suddenly got the zoomies.');
+              continue;
+            }
+            if (p > 0.93) {
+              a.body().act('roll', t);
+              tattle(a, '{} is wriggling around on its back.');
+              continue;
+            }
+          }
           if (Math.random() < 0.6) {
             a.do = habitOf(G.ways.yard, a.id, up, Math.random(), Math.random(), AIR.kind, AIR.mood);
             const to = spot(a, L, a.do[0]);
@@ -11629,7 +13120,7 @@ const MINGLE = [
   ['rest', 'Rest together'],
 ];
 function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     acts = {},
     say = $('palsay');
@@ -11669,7 +13160,7 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
   };
   // everyone to their place: called when the yard moves to another region, and for a newcomer
   const seat = (o) => {
-    if (rid == 'hill') {
+    if (rid == 'hill' && HOMEAT[o.id]) {
       const [x, z, r] = HOMEAT[o.id];
       o.root.position.set(x, 2, z);
       o.root.rotation.y = r;
@@ -11899,15 +13390,17 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
 ;
 // Being with an animal right where it stands. Walk up, pick what to do, and the person does it with their own hands: kneels, strokes, throws, pours. Stroking also follows the finger or the mouse.
 const TOUCH = (globalThis.TOUCH = {
-    dog: ['pet', 'snack', 'ball', 'brush', 'meal', 'water', 'bath', 'nap', 'sit'],
-    cat: ['pet', 'wand', 'snack', 'brush', 'nap', 'sit'],
-    rabbit: ['pet', 'snack', 'brush', 'sit'],
-    bird: ['pet', 'snack', 'perch', 'sit'],
-    lizard: ['pet', 'snack', 'perch', 'sit'],
-    snake: ['pet', 'perch', 'sit'],
+    dog: ['pet', 'belly', 'zoom', 'ball', 'snack', 'meal', 'brush', 'water', 'bath', 'nap', 'sit'],
+    cat: ['pet', 'belly', 'zoom', 'wand', 'snack', 'meal', 'brush', 'nap', 'sit'],
+    rabbit: ['pet', 'belly', 'zoom', 'snack', 'meal', 'brush', 'sit'],
+    bird: ['pet', 'perch', 'zoom', 'snack', 'meal', 'sit'],
+    lizard: ['pet', 'snack', 'meal', 'perch', 'sit'],
+    snake: ['pet', 'meal', 'perch', 'sit'],
   }),
   TOUCHNAME = (globalThis.TOUCHNAME = {
     pet: 'Pet',
+    belly: 'Belly rub',
+    zoom: 'Zoomies',
     snack: 'Give a treat',
     ball: 'Throw a ball',
     brush: 'Brush',
@@ -11923,6 +13416,8 @@ const TOUCH = (globalThis.TOUCH = {
   TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play' }),
   TOUCHTIME = (globalThis.TOUCHTIME = {
     pet: 3.6,
+    belly: 7,
+    zoom: 8,
     snack: 3,
     ball: 14,
     brush: 5,
@@ -11937,6 +13432,8 @@ const TOUCH = (globalThis.TOUCH = {
   }),
   TOUCHSAY = (globalThis.TOUCHSAY = {
     pet: '{} pushes head first into your palm.',
+    belly: '{} flopped over, back legs kicking. Right there. Yes, there.',
+    zoom: "{} tore around you in circles, then slammed on the brakes. Even {} doesn't know why.",
     snack: '{} finishes the lot, then checks your fingers.',
     ball: '{} brings the ball back and drops it at your feet.',
     brush: '{} leans into the brush.',
@@ -11954,6 +13451,18 @@ const TOUCH = (globalThis.TOUCH = {
     lizard: '{} climbs up onto the back of your hand. It must be warm there.',
     snake: '{} winds slowly round your wrist and stays there.',
   },
+  // some kinds do the same thing in their own way
+  KINDSAY = {
+    perch: PERCH,
+    belly: {
+      cat: '{} showed you its belly, then grabbed your hand. You could look. Nobody said touch.',
+      rabbit: '{} flopped onto its side. Rabbits do that when they feel safe.',
+    },
+    zoom: {
+      rabbit: "{} twisted in mid-air while running. That's a very happy rabbit.",
+      bird: '{} circled over your head and landed back where it started.',
+    },
+  },
   TREATS = { cat: '#c98a5a', rabbit: '#a9b86a', bird: '#4a4038', lizard: '#7fae5a', dog: '#a8693a' };
 // small cubes that fly, fall and fade: crumbs, foam, drops, loose fur, dust
 function bits(S) {
@@ -11965,6 +13474,7 @@ function bits(S) {
       for (let i = 0; i < n; i++) {
         const m = new T.Mesh(geo, (mats[c] ||= new T.MeshToonMaterial({ color: c, gradientMap: ramp })));
         m.position.set(x, y, z);
+        m.scale.setScalar(0.001); // until the next tick: a full cube is a metre wide
         m.userData.walker = 1;
         S().add(m);
         l.push({
@@ -12096,7 +13606,7 @@ const THING = {
   rod: () => new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshToonMaterial({ color: '#7a4c2e', gradientMap: ramp })),
 };
 function hands(W, X, { $, wk, tale, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     P = wk.P,
     D = wk.D,
@@ -12176,12 +13686,15 @@ function hands(W, X, { $, wk, tale, still }) {
           },
         ],
       ];
-    if (page == 'snack' || page == 'meal')
+    if (page == 'snack' || page == 'meal') {
+      const l = foodsOf(W, k).filter((f) => (f[2] == 'Food') == (page == 'meal'));
       return [
-        ...W.foods.filter((f) => (f[2] == 'Food') == (page == 'meal')).map((f) => [f[1], to(page, f)]),
+        ...l.filter((f) => G.food[f[0]]).map((f) => [`${f[1]} ${G.food[f[0]]}`, to(page, f)]),
+        ['Go and buy some', () => G.shop(l.find((f) => !G.food[f[0]])?.[0] || l[0][0])],
         ['Back', turn('')],
       ];
-    const b = (a) => [TOUCHNAME[a], (a == 'snack' || a == 'meal') && k == 'dog' ? turn(a) : to(a)],
+    }
+    const b = (a) => [TOUCHNAME[a], a == 'snack' || a == 'meal' ? turn(a) : to(a)],
       n = 4;
     return page == 'more'
       ? [...L.slice(n).map(b), ['Back', turn('')]]
@@ -12345,6 +13858,8 @@ function hands(W, X, { $, wk, tale, still }) {
       s = G.st[id];
     if (s && readDog(s, G.KG[id]).look == 'ill' && act == 'ball')
       return say(tell('{} is ill. No ball today, just rest.', who(id).name));
+    if (s && act == 'zoom' && (weary(s) || readDog(s, G.KG[id]).look == 'ill'))
+      return say(tell('{} has no running left today. Let it nap first.', who(id).name));
     if (s && act == 'ball' && weary(s)) return say(tell('{} is worn out. Sleep first, then throw.', who(id).name));
     const y = (v.yaw * Math.PI) / 180,
       R = [Math.cos(y), -S3(y)],
@@ -12352,7 +13867,7 @@ function hands(W, X, { $, wk, tale, still }) {
       [ax, ay, az] = o.p,
       h = o.body().headY(),
       hl = Math.min(0.6, Math.max(0.06, Math.hypot(h.x - ax, h.z - az))),
-      side = act == 'brush' || act == 'bath',
+      side = act == 'brush' || act == 'bath' || act == 'belly',
       flank = act == 'sit' || act == 'nap';
     // in front of its nose, or at its far side so that the animal stays in view
     let best = null;
@@ -12398,7 +13913,7 @@ function hands(W, X, { $, wk, tale, still }) {
       phase: 0,
       dur: TOUCHTIME[act],
       pose:
-        act == 'nap'
+        act == 'nap' || act == 'belly'
           ? 'lie'
           : act == 'sit' || act == 'pet' || act == 'snack' || act == 'perch' || act == 'paw'
             ? 'sit'
@@ -12421,9 +13936,18 @@ function hands(W, X, { $, wk, tale, still }) {
       finish();
     }
   };
+  // a pleased animal that knows the player sometimes goes on by itself: over on its back, or off at a run
+  const joyOf = (id, act, p, q) => {
+    const k = kindOf(id),
+      s = G.st[id];
+    if (!['pet', 'brush', 'snack'].includes(act) || !TOUCH[k].includes('belly') || p > 0.35) return '';
+    if (bondOf((s || G.tieOf('a:' + id)).bond).i < 1 || (s && readDog(s, G.KG[id]).look == 'ill')) return '';
+    return q < G.mind(id)[0] / 6 && !(s && weary(s)) ? 'zoom' : 'belly';
+  };
   const finish = () => {
     const o = pl.o,
-      b = o.body();
+      b = o.body(),
+      joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
     wk.me.p.low = wk.me.p.lean = 0;
     b.gait = 0;
@@ -12440,6 +13964,7 @@ function hands(W, X, { $, wk, tale, still }) {
     v.cv.parentNode.classList.remove('hands');
     v.need = true;
     tale.hush(null);
+    if (joy) run(o, joy);
   };
   const award = () => {
     if (pl.paid) return;
@@ -12450,6 +13975,7 @@ function hands(W, X, { $, wk, tale, still }) {
       own = G.feel(id, n),
       fav = f && who(id).fav == f[0],
       name = who(id).name;
+    if (f) G.food[f[0]]--;
     if (s) {
       if (f) care(s, f[0], G.mind(id));
       else if (CARE[act]) care(s, act, G.mind(id));
@@ -12462,10 +13988,8 @@ function hands(W, X, { $, wk, tale, still }) {
     say(
       (line
         ? `${name}: “${line}”`
-        : tell(
-            (own.line && own.line.replace(/^>/, '')) || (act == 'perch' && PERCH[kindOf(id)]) || TOUCHSAY[act],
-            name,
-          )) + (r.up ? ' ' + tieText(r) : ''),
+        : tell((own.line && own.line.replace(/^>/, '')) || KINDSAY[act]?.[kindOf(id)] || TOUCHSAY[act], name)) +
+        (r.up ? ' ' + tieText(r) : ''),
     );
     wk.scenes?.count(id);
     G.change();
@@ -12519,6 +14043,108 @@ function hands(W, X, { $, wk, tale, still }) {
       wk.me.p.at = [V3(x, y, z), null];
       kneel(H.y);
     },
+    // over on its back, with a hand on the belly
+    belly(e, now) {
+      const { o, hl, mem: m } = pl,
+        b = o.body(),
+        H = b.headY(),
+        [ax, ay, az] = o.p,
+        a = o.a;
+      if (!m.on) {
+        m.on = 1;
+        b.act('belly', now);
+        SND.act('pet', o.id);
+      }
+      const g = ease2((e - 1) / 0.5) * (1 - ease2((e - 5.6) / 0.4)),
+        s = hl * (0.3 * S3(e * 5) - 0.1),
+        x = ax + S3(a) * s,
+        z = az + Math.cos(a) * s,
+        y = (skin(x, z, ay + 0.2) ?? ay + 0.2) + 0.015;
+      wk.me.p.at = [g > 0.1 ? V3(x, y + (1 - g) * 0.25, z) : null, null];
+      kneel(y);
+      if (e > 1.6 && e > (m.h || 0)) {
+        m.h = e + 0.9;
+        navigator.vibrate?.(6);
+        dust.at(ax, y + 0.12, az, '#e8788a', 1, 0.3, 2, 0.05);
+        if (kindOf(o.id) == 'dog') dust.at(H.x, H.y, H.z, '#f2c94c', 1, 0.3, 2, 0.04);
+      }
+    },
+    // round and round the player as fast as it can; where something is in the way it turns back
+    zoom(e, now, dt) {
+      const { o, mem: m } = pl,
+        b = o.body(),
+        k = kindOf(o.id),
+        fly = k == 'bird',
+        [ax, , az] = o.p,
+        n = 20,
+        at = (i, r = m.r) => [P.x + S3((i / n) * 6.2832) * r, P.z + Math.cos((i / n) * 6.2832) * r];
+      if (!m.ok) {
+        // the widest circle with the longest free stretch
+        for (const r of fly ? [0.8] : wk.room() ? [1.1, 0.8] : [1.9, 1.5, 1.1]) {
+          const ok = Array.from({ length: n }, (_, i) => fly || wk.free(...at(i, r), pl.from[1]));
+          if (!m.ok || ok.filter(Boolean).length > m.ok.filter(Boolean).length + 2) {
+            m.ok = ok;
+            m.r = r;
+          }
+        }
+        const d = (i) => Math.hypot(at(i)[0] - ax, at(i)[1] - az);
+        m.i = m.ok
+          .map((q, i) => (q ? i : -1))
+          .filter((i) => i >= 0)
+          .sort((i, j) => d(i) - d(j))[0];
+        m.d = 1;
+        m.v = 2.9 + 0.45 * G.mind(o.id)[0];
+        b.act('bow', now);
+        SND.cry(o.id, 0.4);
+      }
+      wk.me.p.at = [null, null];
+      wk.me.p.low += (0.25 - wk.me.p.low) * Math.min(1, dt * 5);
+      P.a = turnTo(P.a, Math.atan2(ax - P.x, az - P.z), Math.min(1, dt * 7));
+      const back = e > pl.dur - 2.4,
+        t = back ? [pl.from[0], pl.from[2]] : m.i == null ? [ax, az] : at(m.i),
+        d = Math.hypot(t[0] - ax, t[1] - az);
+      if (e < 0.7) return;
+      if (!m.go) {
+        m.go = 1;
+        b.act(null, 0);
+      }
+      m.up = (m.up || 0) + ((fly && !m.end ? 1 : 0) - (m.up || 0)) * Math.min(1, dt * 3);
+      const lift = fly
+        ? m.up * (0.95 + 0.08 * S3(e * 5))
+        : k == 'rabbit'
+          ? Math.abs(S3(e * 6)) * 0.16
+          : Math.abs(S3(e * 9)) * 0.04;
+      if (m.end || (back && d < 0.08)) {
+        if (!m.end) {
+          m.end = 1;
+          o.gait(0);
+          b.act('hop', now);
+        }
+        o.put(t[0], t[1], turnTo(o.a, pl.look, Math.min(1, dt * 9)), fly ? lift : 0);
+        return;
+      }
+      const s = Math.min(d, m.v * dt);
+      if (d < 0.25 && !back && m.i != null) {
+        let j = (m.i + m.d + n) % n;
+        if (!m.ok[j]) {
+          m.d = -m.d;
+          j = (m.i + m.d + n) % n;
+        }
+        if (m.ok[j]) m.i = j;
+      }
+      o.put(
+        ax + ((t[0] - ax) / (d || 1)) * s,
+        az + ((t[1] - az) / (d || 1)) * s,
+        d > 0.02 ? turnTo(o.a, Math.atan2(t[0] - ax, t[1] - az), Math.min(1, dt * 14)) : null,
+        lift,
+      );
+      o.gait(fly ? 0 : 1.35);
+      if (fly && !(e * 2 - (m.f || 0) < 1)) {
+        m.f = e * 2;
+        b.act('hop', now);
+      }
+      if (!fly && Math.random() < 0.3) dust.at(ax, o.p[1] + 0.03, az, '#c9b08a', 2, 0.5);
+    },
     paw(e, now) {
       const { o, mem: m } = pl,
         b = o.body(),
@@ -12547,8 +14173,15 @@ function hands(W, X, { $, wk, tale, still }) {
       if (!m.t) {
         m.t = THING.treat(
           pl.f?.[2] == 'Treats'
-            ? { melon: '#e0604c', cheese: '#f0c94a', sweet: '#d98a3a', pollack: '#e8d9b0', bday: '#f4c6d0' }[pl.f[0]] ||
-                TREATS.dog
+            ? {
+                melon: '#e0604c',
+                cheese: '#f0c94a',
+                sweet: '#d98a3a',
+                pollack: '#e8d9b0',
+                bday: '#f4c6d0',
+                carrot: '#e8843a',
+                millet: '#d9c07a',
+              }[pl.f[0]] || TREATS.dog
             : TREATS[k] || TREATS.dog,
         );
         wk.me.p.grip[0].add(m.t);
@@ -12619,7 +14252,17 @@ function hands(W, X, { $, wk, tale, still }) {
       DO.dish(
         e,
         now,
-        { fish: '#e0937a', senior: '#f0e2c0', can: '#8a4a38', fresh: '#c9b25a' }[pl.f?.[0]] || '#a8693a',
+        {
+          fish: '#e0937a',
+          senior: '#f0e2c0',
+          can: '#8a4a38',
+          fresh: '#c9b25a',
+          tuna: '#e0b8a0',
+          hay: '#c9c070',
+          seed: '#d8b878',
+          greens: '#6f9a4a',
+          link: '#8a4038',
+        }[pl.f?.[0]] || '#a8693a',
         'eat',
       );
     },
@@ -13118,7 +14761,7 @@ globalThis.sceneDue = (list, seen, n, level) => {
   return i >= 0 ? i : n >= (seen.length ? 5 : 2) ? list.findIndex((s, i) => !s.at && !seen.includes(i)) : -1;
 };
 function scenes(W, X, SC, { $, wk, tale, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     touch = wk.touch,
     P = wk.P,
@@ -13316,7 +14959,7 @@ function scenes(W, X, SC, { $, wk, tale, still }) {
   };
   // the album on the family page
   const paint = () => {
-    const l = all.filter((a) => metOf(a.id).sc?.length),
+    const l = all.filter((a) => MET[a.id]?.sc?.length),
       n = l.reduce((n, a) => n + metOf(a.id).sc.length, 0);
     $('albn').textContent = `${n} / ${Object.values(SC).flat().length}`;
     $('album').innerHTML = l.length
@@ -13460,7 +15103,7 @@ globalThis.stepOf = (p) => Math.min(3, (p / 3) | 0);
 // when the click came, against the moment it should name
 globalThis.judge = (e, T, win) => (e < T - 0.05 ? 'early' : e <= T + win ? 'good' : 'late');
 function training(W, { $, view, live, seg, still, wk }) {
-  const ids = W.dogs.map((d) => d.id),
+  const ids = Object.keys(G.st),
     by = Object.fromEntries(CUES.map((c) => [c.id, c]));
   let raw = null;
   try {
@@ -13508,9 +15151,9 @@ function training(W, { $, view, live, seg, still, wk }) {
   bun.root.rotation.y = 0.5;
   S.add(ground.done(), mat2, me.root, bun.root);
   const pet = () => (dogs[id] ||= live(id, 'stand', S, () => {})),
-    name = () => W.dogs.find((d) => d.id == id).name,
+    name = () => G.all.find((d) => d.id == id).name,
     now = () => performance.now() / 1000,
-    pts = () => skill[id][c.id],
+    pts = () => (skill[id] ||= cleanSkill(null, [id])[id])[c.id],
     step = () => stepOf(pts());
   const v = view(
     $('trainc'),
@@ -13723,7 +15366,7 @@ function training(W, { $, view, live, seg, still, wk }) {
     bun.root.visible = (c.id != 'noise' && st == 3 && c.steps == LURE) || (c.id == 'paw' && st == 3);
     mat2.visible = c.id == 'bed';
     for (const b of $('tcue').children) {
-      const q = skill[id][b.dataset.k];
+      const q = skill[id]?.[b.dataset.k] || 0;
       b.setAttribute('aria-pressed', b.dataset.k == c.id);
       b.innerHTML = `${by[b.dataset.k].n} <small>${q >= CUE_FULL ? 'Learned' : `${q}/${CUE_FULL}`}</small>`;
     }
@@ -13850,6 +15493,10 @@ const TRICK = [
   ['sniff', 'Sniff'],
   ['play', "Let's play"],
 ];
+// pictures in img/tools.webp that show a bowl or a can; the rest is eaten from the hand
+const BOWLS = [0, 1, 2, 3, 4, 9, 23],
+  toolAt = (i) => `--x:${i % 5};--y:${(i / 5) | 0}`,
+  foodsOf = (globalThis.foodsOf = (W, kind) => W.foods.filter((f) => f[6].includes(kind)));
 const DID = {
   tilt: 'Head to one side. Wondering what you said, by the look of it.',
   bow: 'Head right down, then up again.',
@@ -13864,14 +15511,14 @@ const DID = {
   nap: 'Out like a light.',
   water: 'Lap, lap, lap goes the water.',
 };
-// The other animals: one picture each in img/pets.webp. m = eyes, nose, tail root and tip in percent of its cell; in a side view one eye is only a helper point and eye says which lids exist. Snakes have none.
+// The other animals: eyes, nose, tail root and tip in percent of the picture. In a side view one eye is only a helper point; the last two numbers then say which lids exist. The shelter's newcomers have theirs in data/new.json.
 const PETPIC = {
-  gyul: { m: [44.6, 39, 56.7, 39, 50.6, 46, 72, 87, 85.6, 81.7] },
-  bam: { m: [37.7, 40.4, 50, 40.4, 44, 47.5, 61, 87.5, 68.5, 86.5] },
-  chorong: { m: [51.6, 28.7, 59.6, 28.7, 66.3, 31.7, 32.7, 67.3, 16.3, 77.3], eye: [0, 1] },
-  mochi: { m: [38.5, 36.2, 52.1, 36.2, 45.2, 42.5, 62, 86, 66, 84] },
-  draco: { m: [25.8, 24, 35.8, 24, 11.5, 23, 76.9, 84.6, 41.3, 87.5], eye: [1, 0] },
-  corn: { m: [31.2, 27.3, 39.2, 27.3, 20.8, 25.4, 70, 70, 74, 68], eye: [0, 0], still: 1 },
+  gyul: [12.5, 20.5, 21.2, 20.5, 14.2, 25.8, 78, 53.8, 88.8, 73.2],
+  bam: [12.5, 34.2, 21.5, 34.2, 14.5, 38.8, 75, 59.5, 95, 32],
+  chorong: [13, 28.5, 23, 28.5, 14.5, 33.8, 62.5, 76.2, 86.2, 87.5, 0, 1],
+  mochi: [20, 33.2, 32, 33.2, 20.5, 41.2, 79.5, 77.5, 82, 79.5, 0, 1],
+  draco: [13, 16.2, 23, 16.2, 7.5, 17.5, 82.5, 53.8, 42.5, 87.5, 0, 1],
+  corn: [18, 18.2, 28, 18.2, 16.5, 17, 70, 70, 74, 68, 0, 0],
 };
 const PETACT = {
   cat: [
@@ -14107,7 +15754,7 @@ const pic = (u) =>
     i.onerror = n;
     i.src = u;
   });
-async function closeup(W, X, { $, view, seg, still, family }) {
+async function closeup(W, X, N, { $, view, seg, still, family }) {
   const marks = await (await fetch('img/dog/marks.json')).json(),
     cv = $('close'),
     ctx = cv.getContext('2d'),
@@ -14131,7 +15778,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     love = -9,
     bub = [];
   const P = { tilt: 0, x: 0, y: 0, wag: 0, l: 0, r: 0, ear: 0 },
-    all = [...W.dogs, ...X.pets],
+    all = G.all,
     who = (k) => all.find((d) => d.id == k),
     info = () => who(id),
     isDog = (k = id) => !!G.st[k],
@@ -14169,7 +15816,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     dotT.needsUpdate = true;
   };
   const worn = () => {
-    if (!isDog()) return -1;
+    if (!isDog() || who(id).more >= 0) return -1;
     const r = G.read(id),
       i = W.shop.find((s) => s[0] == (st().wear == 'mine' ? 'cool' : st().wear));
     return i && r.fits ? i[6] : -1;
@@ -14177,18 +15824,21 @@ async function closeup(W, X, { $, view, seg, still, family }) {
   // pick the picture that fits the state, then cross-fade to it
   const pts = (m) => [0, 1, 2, 3, 4].map((i) => new T.Vector2(m[2 * i] / 100, m[2 * i + 1] / 100)),
     petPic = async (k) => {
-      const i = X.pets.findIndex((p) => p.id == k),
-        p = PETPIC[k];
+      const n = who(k).more ?? -1,
+        i = n < 0 ? X.pets.findIndex((p) => p.id == k) : n,
+        [cols, rows] = n < 0 ? [2, 3] : [8, 7],
+        p = n < 0 ? PETPIC[k] : N.marks[n];
       return {
         id: k,
-        t: await tex('img/pets.webp'),
+        t: await tex(n < 0 ? 'img/pets.webp' : 'img/new.webp'),
         look: 'adult',
         w: -1,
         own: 0,
-        c: [(i % 2) / 2, ((i / 2) | 0) / 3, 0.5, 1 / 3],
-        m: pts(p.m),
-        eye: p.eye || [1, 1],
-        still: p.still,
+        c: [(i % cols) / cols, ((i / cols) | 0) / rows, 1 / cols, 1 / rows],
+        m: pts(p),
+        eye: p[11] == null ? [1, 1] : p.slice(10),
+        still: /lizard|snake|rabbit/.test(kindOf(k)),
+        near: 0.64, // any closer and a dot of the picture is larger than a dot of the canvas
       };
     };
   const refresh = async () => {
@@ -14213,8 +15863,18 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     if (own) cloth();
     show(r);
     if (B?.key == key) return;
-    const me = ++run,
-      t = await tex(`img/dog/${id}-${w < 0 ? r.look : 'wear'}.webp`);
+    const me = ++run;
+    if (who(id).more >= 0) {
+      const n = { ...(await petPic(id)), key };
+      if (me != run) return;
+      A = B;
+      B = n;
+      mix = A && !still ? 0 : 1;
+      $('brew').hidden = true;
+      v.need = true;
+      return;
+    }
+    const t = await tex(`img/dog/${id}-${w < 0 ? r.look : 'wear'}.webp`);
     if (me != run) return;
     const m = w < 0 ? marks[id][r.look] : marks[id].wear[w],
       n = {
@@ -14284,10 +15944,11 @@ async function closeup(W, X, { $, view, seg, still, family }) {
       d = info(),
       dg = isDog();
     for (const e of document.querySelectorAll('#closeup .dogonly')) e.hidden = !dg;
+    larder();
     if (dg) for (const k of ['weight', 'clean', 'energy', 'health', 'mood']) $('v-' + k).value = s[k];
     $('bond').innerHTML =
       `${hearts(b.p)}<b>${b.name}</b><i style="--f:${b.part * 100}%"></i><span>${b.next ? `${b.next - b.p} to go` : 'As close as can be'}</span>`;
-    $('ties').innerHTML = LEARN.filter(([, k]) => dg || (k != 'fav' && k != 'bond'))
+    $('ties').innerHTML = LEARN.filter(([, k]) => dg || k != 'bond')
       .map(([t, k], i) => {
         const on = i <= b.i,
           v = k == 'fav' ? W.foods.find((f) => f[0] == d.fav)[1] : k == 'bond' ? d.line.bond[4] : d[k];
@@ -14344,12 +16005,24 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     } else start(n, does ?? DID[n]);
   };
   const feed = (f) => {
-    food = W.foods.indexOf(f);
+    if (act == 'eat') return;
+    if (!G.food[f[0]]) return G.shop(f[0]);
+    G.food[f[0]]--;
+    food = f[7];
     const fav = info().fav == f[0],
-      me = id;
+      me = id,
+      l = info().line;
     if (fav) love = now + 2.6;
-    care(st(), f[0], G.mind(id));
-    start('eat', fav ? info().line.fav : info().line.eat);
+    if (isDog()) care(st(), f[0], G.mind(id));
+    start(
+      'eat',
+      l
+        ? fav
+          ? l.fav
+          : l.eat
+        : tell(fav ? '{} got to the bowl first. Nobody can resist this one.' : '{} ate every last bit.', info().name),
+    );
+    G.change();
     setTimeout(
       () => {
         tie(fav ? 'fav' : f[2] == 'Food' ? 'meal' : 'snack', me);
@@ -14366,12 +16039,23 @@ async function closeup(W, X, { $, view, seg, still, family }) {
       const b = e.target.closest('button');
       if (b && B) doAct(b.dataset.k);
     };
-  $('foods').innerHTML = ['Food', 'Treats']
-    .map(
-      (t) =>
-        `<div><h3>${t}</h3><div class="fgrid">${W.foods.map((f, i) => (f[2] == t ? `<button type="button" data-k="${f[0]}"><i class="tool" style="--x:${i % 5};--y:${(i / 5) | 0}"></i><b>${f[1]}</b><span>${f[3]}</span><span>${f[4]}</span></button>` : '')).join('')}</div></div>`,
-    )
-    .join('');
+  // what this animal can eat, with the servings left
+  const larder = () => {
+    const l = foodsOf(W, kindOf(id));
+    $('foods').innerHTML = ['Food', 'Treats']
+      .filter((t) => l.some((f) => f[2] == t))
+      .map(
+        (t) =>
+          `<div><h3>${t}</h3><div class="fgrid">${l
+            .filter((f) => f[2] == t)
+            .map(
+              (f) =>
+                `<button type="button" data-k="${f[0]}"><i class="tool" style="${toolAt(f[7])}"></i><b>${f[1]}</b><span>${f[3]}</span><span>${G.food[f[0]] ? `${G.food[f[0]]} left` : 'Go and buy some'}</span></button>`,
+            )
+            .join('')}</div></div>`,
+      )
+      .join('');
+  };
   $('foods').onclick = (e) => {
     const b = e.target.closest('button');
     if (b && B) feed(W.foods.find((f) => f[0] == b.dataset.k));
@@ -14447,7 +16131,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         asp = w / h;
       const wide = n == 'play' || n == 'bath' || n == 'brush' || n == 'ball' || n == 'shake',
         full = Math.max(1.22, (Math.abs(tb.x - hx) + d * 5) / asp),
-        near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp),
+        near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp, B.near || 0),
         vh = wide ? full : near,
         k = (x) => (still ? 1 : 1 - Math.exp(-dt * x));
       const C = wide
@@ -14546,7 +16230,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
           wag = 0.3 * S3(t * 17);
         }
         if (n == 'eat' || n == 'water') {
-          const b = n == 'water' || food < 5 || food == 9;
+          const b = n == 'water' || BOWLS.includes(food);
           y = f * (b ? 0.028 + 0.007 * S3(t * 9) : 0.008 + 0.006 * S3(t * 9));
           chew = f * (0.5 + 0.5 * S3(t * (b ? 9 : 13)));
           l = rr = b ? f * 0.55 : q > 0.75 ? f : 0;
@@ -14626,7 +16310,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         [nx, ny] = at(no.x + P.x * 0.45, no.y + P.y * 0.2);
       if (n == 'eat' || n == 'water') {
         const i = n == 'water' ? 19 : food,
-          b = n == 'water' || food < 5 || food == 9,
+          b = n == 'water' || BOWLS.includes(food),
           S = D * (food == 3 && n == 'eat' ? 3.2 : 4.3),
           up = 1 - f;
         if (b) {
@@ -14817,7 +16501,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
   let M = null,
     mt = 0,
     mrun = 0;
-  view(mini, null, {}, (t) => (mt = t), {
+  const mv = view(mini, null, {}, (t) => (mt = t), {
     cv: mini,
     fast: true,
     need: true,
@@ -14828,7 +16512,7 @@ async function closeup(W, X, { $, view, seg, still, family }) {
         [el, er] = M.m,
         d = el.distanceTo(er),
         hy = (el.y + er.y) / 2 + d * 0.7,
-        vh = d * 6.4,
+        vh = Math.max(d * 6.4, M.near ? 0.44 : 0),
         b = S3(t * 0.83) > 0.985 || S3(t * 1.31 + 2) > 0.993 ? 1 : 0,
         talk = mini.closest('[aria-busy]') ? 1 : 0;
       if (mini.width != s) mini.width = mini.height = s;
@@ -14862,13 +16546,16 @@ async function closeup(W, X, { $, view, seg, still, family }) {
     if (!host) return;
     const me = ++mrun;
     if (M?.id == k) return void host.append(mini);
-    const r = isDog(k) && G.read(k),
+    const r = isDog(k) && !(who(k).more >= 0) && G.read(k),
       n = r
         ? { id: k, t: await tex(`img/dog/${k}-${r.look}.webp`), c: [0, 0, 1, 1], m: pts(marks[k][r.look]), eye: [1, 1] }
         : await petPic(k);
     if (me != mrun) return;
     M = n;
     host.append(mini);
+    // the canvas still holds the animal before this one
+    mv.draw();
+    mv.need = true;
   };
   // the row of animals to choose from: whoever lives here now
   const crew = () => {
@@ -14958,6 +16645,45 @@ const KINDS = {
     bug: ['Insect · spider', 'Insects and spiders', [0.005, 0.015, 0.03]],
   },
   sizeOf = (kg, k = 'dog') => ['Small', 'Medium', 'Large', 'Giant'][KINDS[k][2].filter((m) => kg >= m).length];
+// the newcomers: a fresh handful as often as the player likes, and each of them can move in
+function shelter(N, { $, seg, meet, family }) {
+  const SHOWN = 10;
+  let kind = '',
+    L = [];
+  const paint = () => {
+      const home = family();
+      $('newc').innerHTML = L.map((id) => {
+        const a = G.known(id);
+        return `<button type="button" data-k="${id}"${home.includes(id) ? ' class="ours"' : ''}><i style="${G.pic(id)}" role="img" aria-label="${a.kind}"></i><b data-who="${id}">${a.name}</b><span>${home.includes(id) ? 'Our family' : `${a.kind == a.name ? '' : a.kind + ', '}${a.age}`}</span><span>${G.nature[id].is}</span></button>`;
+      }).join('');
+      $('newn').textContent = home.length ? `Family now: ${home.length}` : '';
+    },
+    roll = () => {
+      L = rollNew(N, kind, SHOWN, G.taste);
+      paint();
+    };
+  seg('newk', [['', 'All'], ...Object.keys(N.past).map((k) => [k, KINDS[k][0]])], '', (k) => {
+    kind = k;
+    roll();
+  });
+  $('newr').onclick = roll;
+  // after a move-in the list stays, so the next one can be picked right away
+  $('newc').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b)
+      meet(b.dataset.k, () => {
+        paint();
+        $('newc').querySelector(`[data-k=${b.dataset.k}]`)?.focus({ preventScroll: true });
+      });
+  };
+  G.fn.push(() => {
+    if (G.at == 'pick') paint();
+  });
+  roll();
+  // the few that sit in the shelter building today
+  G.waiting = rollNew(N, '', 5, G.taste);
+  G.meet = meet;
+}
 async function picker(W, { $, seg }, choose) {
   const L = (globalThis.TEXTS?.['data/breeds.json'] ?? (await (await fetch('data/breeds.json')).json())).flatMap(
     ([g, c, r, l, k = 'dog'], s) =>
@@ -15057,37 +16783,52 @@ async function picker(W, { $, seg }, choose) {
   ).observe($('pick'));
   return { L, draw };
 }
+const FEEDS = { dog: 'Dog', cat: 'Cat', rabbit: 'Rabbit', bird: 'Bird', lizard: 'Lizard', snake: 'Snake' };
 function shop(W, { $, seg }, dog) {
-  const S = W.shop,
-    by = Object.fromEntries(S.map((s) => [s[0], s]));
-  let cat = 'Clothes',
+  // food runs out and is bought again and again, goods are bought once
+  const S = [...W.foods, ...W.shop],
+    by = Object.fromEntries(S.map((s) => [s[0], s])),
+    isFood = (s) => W.foods.includes(s),
+    cost = (s) => (isFood(s) ? s[5] : s[3]);
+  let cat = 'Food',
     cur = S.find((s) => s[2] == cat),
     gift = '';
-  const g = (s) => cellCss('img/goods.webp', 8, 7, s[5]);
+  const icon = (s, more = '') =>
+    isFood(s)
+      ? `<i class="tool" style="${toolAt(s[7])}"${more}></i>`
+      : `<i style="${cellCss('img/goods.webp', 8, 7, s[5])}"${more}></i>`;
   const list = () => {
     $('goods').innerHTML = S.filter((s) => s[2] == cat)
       .map(
         (s) =>
-          `<button type="button" data-k="${s[0]}" aria-pressed="${s == cur}"><i style="${g(s)}"></i><b>${s[1]}</b><span>${G.own.includes(s[0]) ? 'Bought' : s[3] + ' warmth'}</span></button>`,
+          `<button type="button" data-k="${s[0]}" aria-pressed="${s == cur}">${icon(s)}<b>${s[1]}</b><span>${G.own.includes(s[0]) ? 'Bought' : `${cost(s)} coins`}</span>${G.food[s[0]] ? `<span>${G.food[s[0]]} left</span>` : ''}</button>`,
       )
       .join('');
   };
   const show = () => {
     const s = cur,
+      food = isFood(s),
+      c = cost(s),
       own = G.own.includes(s[0]),
       id = dog(),
-      d = W.dogs.find((d) => d.id == id),
+      d = G.all.find((d) => d.id == id),
       st = G.st[id],
       r = id && G.read(id),
-      can = s.length > 6,
+      can = !food && s.length > 6,
       on = id && st.wear == s[0],
       w = id && by[st.wear];
     $('coin').textContent = G.coin;
     $('item').innerHTML =
-      `<i style="${g(s)}" role="img" aria-label="${s[1]}"></i><h3>${s[1]}</h3><p>${s[4]}.</p><p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>Already bought.</span>' : can ? `<button type="button" data-a="wear">${on ? 'Take off' : d.name + ' wears it'}</button>` : '<span>In use at home and on walks.</span>') : `<button type="button" data-a="buy"${G.coin < s[3] ? ' disabled' : ''}>Buy for ${s[3]} warmth</button>${G.coin < s[3] ? `<span>${s[3] - G.coin} warmth short.</span>` : ''}`}</div>`;
-    $('model').hidden = !id;
-    if (!id) return;
+      `${icon(s, ` role="img" aria-label="${s[1]}"`)}<h3>${s[1]}</h3><p>${food ? `Food for: ${s[6].map((k) => FEEDS[k]).join(', ')}. ${s[3]}` : s[4]}.</p>${food ? `<p>You have enough for ${G.food[s[0]] || 0} more.</p>` : ''}<p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>Already bought.</span>' : can ? `<button type="button" data-a="wear">${on ? 'Take off' : d.name + ' wears it'}</button>` : '<span>In use at home and on walks.</span>') : `<button type="button" data-a="buy"${G.coin < c ? ' disabled' : ''}>Buy for ${c} coins</button>${G.coin < c ? `<span>You need ${c - G.coin} more coins.</span><button type="button" data-a="work">Find work</button>` : ''}`}</div>`;
+    $('model').hidden = !id || food;
+    if (!id || food) return;
     const i = can ? s[6] : w ? w[6] : -1;
+    // the shelter's newcomers have one picture each, without clothes: theirs show in the village
+    if (d.more >= 0) {
+      $('model').innerHTML =
+        `<i style="${G.pic(id)}" role="img" aria-label="${d.name}"></i><p>${can && !r.fits ? `${d.name}: doesn't fit right now. Try again once they're in better shape.` : `${d.name}. Clothes show in the village.`}</p>`;
+      return;
+    }
     $('model').innerHTML =
       `<canvas width="96" height="96" role="img" aria-label="${d.name}"></canvas><p>${can && !r.fits ? `${d.name}: doesn't fit right now. Try again once they're in better shape.` : i < 0 ? `${d.name}, right now` : `${d.name}${on || !can ? ', wearing it' : ', trying it for size'}`}</p>`;
     // the photograph is drawn small and shown enlarged, like the close-up
@@ -15127,20 +16868,32 @@ function shop(W, { $, seg }, dog) {
   $('item').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
+    if (a == 'work') return G.work();
     if (a == 'buy') {
-      if (G.coin < cur[3] || G.own.includes(cur[0])) return;
-      G.coin -= cur[3];
-      G.own.push(cur[0]);
-      const r = dog() && G.tie(dog(), 'gift');
-      gift = !r
-        ? 'Bought. You can use it once you have a family.'
-        : `Given to ${W.dogs.find((d) => d.id == dog()).name}. ${r.add ? `Bond +${r.add}.` : "That's enough presents for today."}${r.up ? ' ' + tieText(r) : ''}`;
+      if (G.coin < cost(cur) || G.own.includes(cur[0])) return;
+      G.coin -= cost(cur);
+      if (isFood(cur)) G.food[cur[0]] = (G.food[cur[0]] || 0) + BAG;
+      else G.own.push(cur[0]);
+      const r = !isFood(cur) && dog() && G.tie(dog(), 'gift');
+      gift = isFood(cur)
+        ? 'Bought one bag.'
+        : !r
+          ? 'Bought. You can use it once you have a family.'
+          : `Given to ${G.all.find((d) => d.id == dog()).name}. ${r.add ? `Bond +${r.add}.` : "That's enough presents for today."}${r.up ? ' ' + tieText(r) : ''}`;
     } else {
       const st = G.st[dog()];
       st.wear = st.wear == cur[0] ? null : cur[0];
     }
     G.change();
     gift = '';
+  };
+  // straight to one thing in the shop
+  G.shop = (id) => {
+    cur = by[id];
+    cat = cur[2];
+    for (const b of $('scat').children) b.setAttribute('aria-pressed', b.dataset.k == cat);
+    G.page('shop');
+    all();
   };
   G.fn.push(all);
   all();
@@ -15159,6 +16912,7 @@ const PAGES = [
     ['craft', 'Draw your own'],
     ['pick', 'Shelter and breeds'],
     ['notes', 'Notebooks'],
+    ['photos', 'Photo album'],
     ['mine', 'My character'],
     ['set', 'Settings'],
     ['sound', 'Sound'],
@@ -15231,7 +16985,7 @@ function setup(W, { $, view, seg, scene, street, roomOf, enter }) {
   const ho = houseView(view, $('shouse')),
     hi = roomView(view, $('sroom'));
   const town = () => {
-    $('stowns').innerHTML = Object.entries(W.regions)
+    $('stowns').innerHTML = Plan.towns(W)
       .map(
         ([k, r]) =>
           `<button type="button" class="card" data-k="${k}" aria-pressed="${k == d.region}"><b>${r.name}</b><span>${r.intro}</span></button>`,
@@ -15546,7 +17300,8 @@ function doors({ $, seg, wk, enter }) {
   $('anewno').onclick = () => $('anew').close();
   $('anewok').onclick = () => {
     for (const k of Object.keys(localStorage))
-      if (k.startsWith('ongine') && (all || !/city|live|sound|todo|art|lang/.test(k))) localStorage.removeItem(k);
+      if (k.startsWith('ongine') && (all || SAVE.includes(k))) localStorage.removeItem(k);
+    if (all) indexedDB.deleteDatabase('ongine.photos');
     location.reload();
   };
   // the look of the world is read while loading, so a change starts the page again
@@ -15607,9 +17362,345 @@ function doors({ $, seg, wk, enter }) {
 }
 
 ;
+// Carrying the game to another device: as a file, or through an account once CLOUD is filled in (server/setup.sql makes the other side).
+// Everything that belongs to the game itself. City, weather, sound, language and art style stay with the device.
+globalThis.SAVE = [
+  'ongine',
+  ...['who', 'me', 'met', 'names', 'ties', 'taste', 'skill', 'craft', 'room', 'found'].map((k) => 'ongine-' + k),
+];
+// the address of the Supabase project and its publishable key (never the secret one); without them there is no login
+globalThis.CLOUD ??= { url: '', key: '' };
+globalThis.packSave = () => Object.fromEntries(SAVE.map((k) => [k, stored(k)]).filter(([, v]) => v != null));
+// A file may come from anyone and its texts end up in the page: whatever could act as markup is refused, not repaired.
+globalThis.readSave = (d) => {
+  const plain = (v) =>
+    typeof v == 'string'
+      ? !/[<>&"'`]/.test(v)
+      : !v || typeof v != 'object' || Object.entries(v).every(([k, q]) => plain(k) && plain(q));
+  try {
+    const out = {};
+    for (const k of SAVE)
+      if (d[k] != null) {
+        if (typeof d[k] != 'string' || d[k].length > 4e5 || !plain(JSON.parse(d[k]))) return null;
+        out[k] = d[k];
+      }
+    const [coin, own, st, , , kin] = JSON.parse(out.ongine);
+    return cleanWho(JSON.parse(out['ongine-who']))?.done &&
+      Number.isFinite(coin) &&
+      coin >= 0 &&
+      Array.isArray(own) &&
+      Array.isArray(kin) &&
+      st.bori
+      ? out
+      : null;
+  } catch {
+    return null;
+  }
+};
+const putSave = (d) => {
+  for (const k of SAVE) d[k] == null ? localStorage.removeItem(k) : localStorage.setItem(k, d[k]);
+};
+// Tells whether two games differ by something the player did: hunger, energy and the like change by themselves and do not count.
+globalThis.sumSave = (d) => {
+  const q = { ...d };
+  try {
+    const a = JSON.parse(q.ongine);
+    a[2] = Object.entries(a[2]).map(([k, s]) => [k, s.bond, s.wear]);
+    q.ongine = JSON.stringify(a);
+  } catch {}
+  let h = 2166136261;
+  for (const c of SAVE.map((k) => q[k] ?? '').join('\n')) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  return h;
+};
+// What to do when the account and this device meet: 'push' this game, 'take' the other one, 'ask' or nothing.
+// `last` is the state both agreed on before: its number and its sum.
+globalThis.meetSave = (row, last, mine, sum) => {
+  if (!row) return mine ? 'push' : '';
+  if (last?.rev == row.rev) return mine && last.sum != sum ? 'push' : '';
+  return !mine || last?.sum == sum ? 'take' : 'ask';
+};
+const briefSave = (d) => {
+  const a = JSON.parse(d.ongine);
+  return `${cleanName(JSON.parse(d['ongine-who']).name)}, family of ${a[5].length}, ${a[0]} coins`;
+};
+function carry({ $ }) {
+  // a page inside another page, like the design book, cannot go to the login page and back
+  if (self != top) CLOUD.url = '';
+  const box = $('carry'),
+    say = (t) => ($('carrysay').textContent = t),
+    mine = () => readSave(packSave());
+  // two ways and a way out: true, false, or null when the dialog was only closed
+  const which = (q, p, a, b) =>
+    new Promise((ok) => {
+      const d = $('which');
+      $('whichq').textContent = q;
+      $('whichp').textContent = p;
+      let r = null;
+      for (const [id, t, v] of [
+        ['whicha', a, true],
+        ['whichb', b, false],
+      ]) {
+        $(id).textContent = t;
+        $(id).onclick = () => {
+          r = v;
+          d.close();
+        };
+      }
+      d.onclose = () => ok(r);
+      if (!d.open) d.showModal();
+    });
+  // the whole game is read while loading, so a new one starts the page again
+  const put = (d) => {
+    const old = packSave();
+    try {
+      putSave(d);
+    } catch {
+      putSave(old);
+      say("There wasn't enough room to load it. Your old save is still here.");
+      return false;
+    }
+    location.reload();
+    return true;
+  };
+  const open = () => {
+    say('');
+    $('saveout').disabled = !mine();
+    paint();
+    box.showModal();
+  };
+  for (const b of document.querySelectorAll('[data-carry]')) {
+    b.onclick = open;
+    if (CLOUD.url) b.textContent = $('carryq').textContent = 'Sign in and save';
+  }
+  $('carryno').onclick = () => box.close();
+  $('saveout').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify({ game: 'ongine', at: new Date().toISOString(), data: mine() })], {
+        type: 'application/json',
+      }),
+    );
+    a.download = `ongine-${new Date().toLocaleDateString('sv')}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    say('Saved as a file. On the other device, press ‘Load a file’ and pick it.');
+  };
+  $('savein').onclick = () => $('savefile').click();
+  $('savefile').onchange = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    let d = null;
+    try {
+      if (f.size < 2e6) d = readSave(JSON.parse(await f.text()).data);
+    } catch {}
+    if (!d) return say("This isn't an Ongine save, or the file is damaged.");
+    const m = mine();
+    if (
+      m &&
+      !(await which(
+        'Load this save?',
+        `New save: ${briefSave(d)}\nCurrent save: ${briefSave(m)}\nThe current one will be erased.`,
+        'Load',
+        'No',
+      ))
+    )
+      return;
+    put(d);
+  };
+
+  // ---- the account ----
+  const load = (k) => {
+      try {
+        return JSON.parse(stored(k));
+      } catch {
+        return null;
+      }
+    },
+    keep = (k, v) => {
+      try {
+        v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k);
+      } catch {}
+    },
+    me = () => load('ongine-login'),
+    forget = () => {
+      keep('ongine-login');
+      keep('ongine-sync');
+    };
+  const paint = () => {
+    const u = me();
+    $('acc').hidden = !CLOUD.url;
+    $('accp').textContent = u
+      ? `Signed in as ${u.mail}. Your game uploads by itself.`
+      : 'Sign in to carry on with your game on another phone or PC. You can play everything without signing in.';
+    $('accin').hidden = !!u;
+    $('accout').hidden = $('accdel').hidden = !u;
+  };
+  if (!CLOUD.url) return;
+  for (const p of document.querySelectorAll('[data-cloud]')) p.hidden = false;
+  const call = (path, o = {}, at) =>
+      fetch(CLOUD.url + path, {
+        ...o,
+        headers: {
+          apikey: CLOUD.key,
+          'Content-Type': 'application/json',
+          ...(at && { Authorization: 'Bearer ' + at }),
+          ...o.headers,
+        },
+      }),
+    enter = async (kind, body) => {
+      const r = await call('/auth/v1/token?grant_type=' + kind, { method: 'POST', body: JSON.stringify(body) });
+      if (!r.ok) {
+        // refused for good, unlike a busy or unreachable server
+        if (r.status >= 400 && r.status < 500 && r.status != 429) forget();
+        throw Error(r.status);
+      }
+      const q = await r.json();
+      const u = {
+        id: q.user.id,
+        mail: q.user.email,
+        at: q.access_token,
+        re: q.refresh_token,
+        till: Date.now() + q.expires_in * 1000,
+      };
+      keep('ongine-login', u);
+      return u;
+    },
+    // one tab at a time, because a refresh token works once
+    token = () => {
+      const f = async () => {
+        const u = me();
+        if (!u) throw Error('out');
+        return u.till - Date.now() > 60000 ? u.at : (await enter('refresh_token', { refresh_token: u.re })).at;
+      };
+      return navigator.locks ? navigator.locks.request('ongine-login', f) : f();
+    },
+    api = async (path, o) => {
+      const r = await call('/rest/v1/' + path, o, await token());
+      if (!r.ok) throw Error(r.status);
+      return r.status == 204 ? null : r.json();
+    };
+  const b64 = (a) =>
+    btoa(String.fromCharCode(...new Uint8Array(a)))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=/g, '');
+  $('accin').onclick = async () => {
+    const v = b64(crypto.getRandomValues(new Uint8Array(48)));
+    keep('ongine-pkce', v);
+    location.href =
+      `${CLOUD.url}/auth/v1/authorize?` +
+      new URLSearchParams({
+        provider: 'google',
+        redirect_to: location.origin + location.pathname,
+        code_challenge: b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))),
+        code_challenge_method: 's256',
+      });
+  };
+  let busy = false,
+    later = false;
+  const agreed = (rev, d) => keep('ongine-sync', { id: me()?.id, rev, sum: sumSave(d) });
+  const send = async (rev, o) => {
+    const d = packSave(),
+      body = JSON.stringify({ data: d, rev: rev + 1, at: new Date().toISOString() }),
+      q = { body, headers: { Prefer: 'return=representation' }, keepalive: !!o?.last && body.length < 2e4 };
+    // only over the state this device knows, so that another device is never written over unseen
+    const r = rev
+      ? await api(`saves?rev=eq.${rev}&select=rev`, { ...q, method: 'PATCH' })
+      : await api('saves?select=rev', { ...q, method: 'POST' });
+    if (r.length) agreed(r[0].rev, d);
+  };
+  const sync = async (o) => {
+    if (busy || later || !me()) return;
+    busy = true;
+    try {
+      const last = load('ongine-sync'),
+        known = last?.id == me().id ? last : null,
+        sum = sumSave(packSave());
+      // nothing new here: only ask the server when the page is looked at again
+      if (known && known.sum == sum && !o?.look) return;
+      const [row] = o?.last && known ? [known] : await api('saves?select=rev,data'),
+        m = mine();
+      let what = meetSave(row, known, !!m, sum);
+      const other = what == 'take' || what == 'ask' ? readSave(row.data) : null;
+      if (!what || (what != 'push' && !other)) return;
+      // a page that is being played is not swapped without a word
+      if (what == 'take' && m && G.at != 'title') what = 'ask';
+      if (what == 'ask') {
+        const a = await which(
+          'Which save do you want?',
+          `This device: ${briefSave(m)}\nAccount: ${briefSave(other)}\nThe one you don't pick will be erased.`,
+          'Account save',
+          'This device',
+        );
+        if (a == null) return (later = true);
+        what = a ? 'take' : 'push';
+      }
+      if (what == 'push') await send(row?.rev || 0, o);
+      else {
+        agreed(row.rev, other);
+        put(other);
+      }
+    } catch {
+      // no connection or a signed-out account: the game goes on here and the next round tries again
+    } finally {
+      busy = false;
+      paint();
+    }
+  };
+  $('accout').onclick = async () => {
+    await sync();
+    try {
+      await call('/auth/v1/logout?scope=local', { method: 'POST' }, await token());
+    } catch {}
+    forget();
+    paint();
+    say('Signed out. The save on this device is still here.');
+  };
+  $('accdel').onclick = async () => {
+    if (
+      !(await which(
+        'Delete your account?',
+        "Your account and the save in it will be erased. This can't be undone. The save on this device stays.",
+        'Delete account',
+        'No',
+      ))
+    )
+      return;
+    try {
+      await api('rpc/delete_me', { method: 'POST', body: '{}' });
+      forget();
+      say('Account deleted.');
+    } catch {
+      say("Couldn't delete it just now. Check your connection and try again.");
+    }
+    paint();
+  };
+  setInterval(sync, 20000);
+  document.addEventListener('visibilitychange', () => sync(document.hidden ? { last: true } : { look: true }));
+  // back from the login page, or an ordinary start
+  (async () => {
+    const q = new URLSearchParams(location.search),
+      v = load('ongine-pkce');
+    if (v && (q.has('code') || q.has('error'))) {
+      keep('ongine-pkce');
+      history.replaceState(null, '', location.pathname);
+      try {
+        if (!q.has('code')) throw Error('no');
+        await enter('pkce', { auth_code: q.get('code'), code_verifier: v });
+      } catch {
+        open();
+        return say("Sign-in didn't work. Please try again.");
+      }
+    }
+    sync({ look: true });
+  })();
+}
+
+;
 // The page of the player's own animals with everyone's affection, and outings: a walk or a run with one of the dogs.
-// metres to go and the 온기 at the end; stopping early costs nothing
-globalThis.TRIPS = { walk: ['Walk', 150, 15], run: ['Run', 120, 20] };
+// metres to go; stopping early costs nothing
+globalThis.TRIPS = { walk: ['Walk', 150], run: ['Run', 120] };
 // how far an animal without a family trusts the player, up to TRUST
 globalThis.STRAY = [
   ['Never met before', 0],
@@ -15627,7 +17718,7 @@ globalThis.tripStep = (t, m, run) => {
   return t.m >= TRIPS[t.k][1];
 };
 function kinRoom(W, X, { $, wk, tale, care, family }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     bond = (id) => (G.st[id] || G.tieOf('a:' + id)).bond,
     left = (b, u) => (b.next ? `${b.next - b.p} to the next step` : u);
@@ -15725,13 +17816,12 @@ function kinRoom(W, X, { $, wk, tale, care, family }) {
       return draw();
     }
     if (!tripStep(t, m, run)) return draw();
-    const [n, far, pay] = TRIPS[t.k],
+    const [n, far] = TRIPS[t.k],
       me = name();
     t = null;
     pace(false);
     draw();
-    G.coin += pay;
-    say(`${jo(n, '을', '를')} with ${jo(me, '과', '와')}, ${far} m, done! Warmth +${pay}.` + wk.tie('trip'));
+    say(`${jo(n, '을', '를')} with ${jo(me, '과', '와')}, ${far} m, done!` + wk.tie('trip'));
     G.change();
   };
   wk.tired = (id) => {
@@ -15766,9 +17856,14 @@ globalThis.INSIDE = {
   clinic: [3, 'Nurse', "Who's poorly? Or is it just a weigh-in? Those are free.", ['Check health', 'closeup']],
   bath: [0, 'Bathhouse owner', "Test the water on your wrist. Lukewarm is right. Palms can't be trusted.", ['Go for a wash', 'closeup']],
   wood: [4, 'Carpenter', "One leg of this chair is too short. I've trimmed it three times and there's still one too short.", ['Decorate the house', 'home']],
-  store: [2, "Shopkeeper's son", "Mum's outside. For beans, just help yourself with the measuring scoop. I'm not much good at sums."],
+  store: [
+    2,
+    "Shopkeeper's son",
+    "Mum's outside. For beans, just help yourself with the measuring scoop. I'm not much good at sums.",
+    ['See the goods', 'shop'],
+  ],
   photo: [1, 'Photo studio assistant', "The light's prettiest if you sit here. Chin down a touch."],
-  conv: [2, 'Convenience store clerk', 'Dog treats are on the bottom shelf. They like to pick their own.'],
+  conv: [2, 'Convenience store clerk', 'Dog treats are on the bottom shelf. They like to pick their own.', ['See the goods', 'shop']],
   cafe: [0, 'Café owner', 'Sandy feet get washed in the back. No charge for the water.'],
   hall: [3, 'Village elder', "Shoes off and come in. I've just steamed some sweet potatoes."],
   mill: [4, "Miller's apprentice", "Thump, thump, hear it? I can't get to sleep without it now."],
@@ -15797,7 +17892,7 @@ globalThis.freeSpots = (N, [x, z], n, off = [], gap = 1.5) => {
   return out;
 };
 function indoors(W, X, { $, wk, tale, family, still }) {
-  const all = [...W.dogs, ...X.pets],
+  const all = G.all,
     who = (id) => all.find((a) => a.id == id);
   let memo = null;
   // every door of a town, on the nearest ground one can stand on; b.id + door number
@@ -15924,10 +18019,9 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         verb: 'Talk',
         go() {
           me.root.rotation.y = Math.atan2(wk.P.x - p[0], wk.P.z - p[2]);
-          const none = b.id == 'shelter' && !X.tales.some((t) => tale.denOf(t) == k);
           tale.speak(
             'in-' + b.id,
-            [none ? "Nobody's waiting here right now. They've all gone to homes!" : I[2]],
+            [I[2]],
             [
               ...(I[3]
                 ? [
@@ -15955,6 +18049,27 @@ function indoors(W, X, { $, wk, tale, family, still }) {
             .filter((t) => tale.denOf(t) == k)
             .sort((a, b) => G.likes(b.id) - G.likes(a.id))
             .map((t) => [t.id, { stray: 1, verb: 'Go closer', on: () => tale.denOf(t) == k, go: () => tale.soft(t) }])
+            .concat(
+              G.waiting
+                .filter((id) => G.known(id) && !family().includes(id))
+                .map((id) => [
+                  id,
+                  {
+                    stray: 1,
+                    verb: 'Say hello',
+                    on: () => !family().includes(id),
+                    go: () =>
+                      G.meet(
+                        id,
+                        () =>
+                          ($('wsay').textContent = tell(
+                            '{} has joined the family and is already waiting at home.',
+                            who(id).name,
+                          )),
+                      ),
+                  },
+                ]),
+            )
         : b.id == 'home'
           ? family()
               .filter((a, i) => i % F.length == f)
@@ -16090,7 +18205,7 @@ globalThis.placesOf = (W, k, doors) => {
 };
 function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   const box = $('wmap'),
-    all = [...W.dogs, ...X.pets],
+    all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     who = (id) => X.folk.find((f) => f[0] == id),
     here = () => wk.rid();
@@ -16151,10 +18266,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
       const h = on && wk.nav() ? rows(todoShort(quests(here()), metOf)) : '';
       if (h == was) return;
       was = h;
-      $('wtodo').innerHTML =
-        h &&
-        `<div><b>To do</b><button type="button" data-a="all">See all</button><button type="button" data-a="off" aria-label="Turn off the to-do list">Off</button></div>` +
-          h;
+      $('wtodo').innerHTML = h && `<div><b>To do</b><button type="button" data-a="all">See all</button></div>` + h;
     },
     flip = (v) => {
       on = v;
@@ -16169,8 +18281,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   $('todoon').onclick = () => flip(!on);
   $('wtodo').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
-    if (a == 'off') flip(false);
-    else if (a == 'all') open();
+    if (a == 'all') open();
     else goQuest(e);
   };
   const old = wk.job.paint;
@@ -16192,6 +18303,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     setTimeout(() => {
       mp.scene = scene(k);
       mp.t = [V.w / 2, 0, V.d / 2];
+      mp.rad = Math.hypot(V.w, V.d) / 2 + 4;
       mp.need = true;
       P = placesOf(W, k, doorsOf(k));
       const pets = tale.live().filter((t) => !metOf(t.id).e),
@@ -16241,7 +18353,9 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     wk.menu(false);
     seg(
       'mreg',
-      Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+      Object.entries(W.regions)
+        .filter(([k, r]) => !r.trip || k == here())
+        .map(([k, r]) => [k, r.name]),
       here(),
       show,
     );
@@ -16273,10 +18387,1227 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
 }
 
 ;
+// Photos: a quiet screen with only a shutter, and the album that keeps what was taken. The pictures stay in this browser and can be saved as files.
+const PHOTOS = {
+  MAX: 200,
+  // a picture taken at this size at most, so that two hundred of them still fit
+  size(w, h, max = 1440) {
+    const k = Math.min(1, max / Math.max(w, h));
+    return [Math.round(w * k), Math.round(h * k)];
+  },
+  file: (p) =>
+    `ongine-${new Date(p.t - new Date(p.t).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}-${p.id}.jpg`,
+  open: () =>
+    new Promise((y, n) => {
+      const r = indexedDB.open('ongine.photos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id', autoIncrement: true });
+      r.onsuccess = () => y(r.result);
+      r.onerror = () => n(r.error);
+    }),
+  // one request in its own transaction; settled when it is really written
+  async run(mode, f) {
+    const db = await (PHOTOS.db ||= PHOTOS.open().catch((e) => {
+      PHOTOS.db = null;
+      throw e;
+    }));
+    return new Promise((y, n) => {
+      const t = db.transaction('p', mode),
+        r = f(t.objectStore('p'));
+      t.oncomplete = () => y(r.result);
+      t.onabort = t.onerror = () => n(t.error);
+    });
+  },
+};
+globalThis.PHOTOS = PHOTOS;
+function album(W, { $, seg, wk, cl, family }) {
+  const who = (id) => G.all.find((a) => a.id == id)?.name || '',
+    el = $('play'),
+    say = (s) => ($('phsay').textContent = s);
+  // draws the layers on top of each other and puts the picture in the album
+  const keep = async (layers, pixel, note, back = '#f7efe0', night = false) => {
+    if ((await PHOTOS.run('readonly', (s) => s.count())) >= PHOTOS.MAX)
+      throw Object.assign(new Error('full'), { full: 1 });
+    const a = layers[0],
+      [w, h] = pixel ? [a.width * 8, a.height * 8] : PHOTOS.size(a.width, a.height),
+      c = document.createElement('canvas'),
+      g = c.getContext('2d');
+    c.width = w;
+    c.height = h;
+    g.imageSmoothingEnabled = !pixel;
+    g.fillStyle = back;
+    g.fillRect(0, 0, w, h);
+    for (const l of layers) if (l.width && l.height) g.drawImage(l, 0, 0, w, h);
+    if (night) {
+      // a longer exposure: the picture laid over itself
+      g.globalCompositeOperation = 'screen';
+      g.globalAlpha = 0.45;
+      g.drawImage(c, 0, 0);
+    }
+    const b = await new Promise((y) => c.toBlob(y, 'image/jpeg', 0.9));
+    if (!b) throw new Error('no picture');
+    navigator.storage?.persist?.().catch(() => {});
+    return PHOTOS.run('readwrite', (s) => s.add({ t: Date.now(), b, w, h, ...note }));
+  };
+  const fail = (e) => {
+    console.error(e);
+    return e.full
+      ? 'The album is full. Delete a few to take more.'
+      : 'The photo could not be kept. Please check that the device has room.';
+  };
+  const flash = () => {
+    SND.fx('shutter', { v: 0.5 });
+    const f = $('flash');
+    f.classList.remove('on');
+    void f.offsetWidth;
+    f.classList.add('on');
+  };
+  // the camera in the village
+  const POSE = ['stand', 'sit', 'lie'];
+  let old = 1,
+    n = 0,
+    busy = false;
+  const shoot = (on) => {
+    if (on == !!wk.shoot || (on && (((wk.hold || wk.play) && !wk.play?.fun) || !wk.nav()))) return;
+    wk.shoot = on ? snap : null;
+    wk.still = '';
+    n = 0;
+    wk.menu(false);
+    wk.quiet(on);
+    el.classList.toggle('shoot', on);
+    el.classList.toggle('dark', on && dark());
+    if (on) {
+      old = wk.look;
+      wk.look = Math.max(old, 1.5);
+      say('');
+      $('phsnap').focus({ preventScroll: true });
+    } else {
+      wk.look = old;
+      $('walkc').focus({ preventScroll: true });
+    }
+    wk.v.need = true;
+  };
+  const snap = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      flash();
+      const rid = wk.rid(),
+        ids = [
+          wk.mate(),
+          ...wk
+            .things()
+            .filter((o) => o.touch && !o.touch.mate && seen(o.p))
+            .map((o) => o.touch.id),
+        ].filter(Boolean);
+      await keep(
+        [wk.v.cv, ...(!wk.room() && wk.v.fall ? [wk.v.fall.c] : [])],
+        false,
+        {
+          at: W.regions[rid].name,
+          who: ids.map(who).filter(Boolean),
+        },
+        wk.room() ? '#3a302b' : skyHex(),
+        dark(),
+      );
+      say("Click! It's in the album.");
+    } catch (e) {
+      say(fail(e));
+    }
+    busy = false;
+  };
+  const dark = () => !wk.room() && wk.v.mood == 'night',
+    seen = (p) => {
+      const [x, y] = wk.v.project(...p),
+        c = wk.v.cv;
+      return x > 0 && y > 0 && x < c.clientWidth && y < c.clientHeight;
+    };
+  $('wphoto').onclick = () => shoot(true);
+  $('phsnap').onclick = snap;
+  $('phout').onclick = () => shoot(false);
+  $('phpose').onclick = () => {
+    wk.still = POSE[++n % 3];
+    wk.v.need = true;
+  };
+  $('phlook').onclick = () => wk.face();
+  $('phturn').onclick = () => $('turn').click();
+  addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key == 'Escape' && wk.shoot) {
+        e.stopImmediatePropagation();
+        shoot(false);
+      }
+    },
+    true,
+  );
+  // the close-up has its own shutter
+  $('clphoto').onclick = async () => {
+    const b = $('clphoto');
+    b.disabled = true;
+    try {
+      flash();
+      await keep([cl.v.cv], !PAPER, { at: 'Home', who: [who(cl.id())] });
+      b.textContent = "It's in the album";
+    } catch (e) {
+      b.textContent = fail(e);
+    }
+    setTimeout(() => {
+      b.disabled = false;
+      b.textContent = 'Take a photo';
+    }, 1600);
+  };
+  // the album
+  let L = [],
+    U = [],
+    open = null;
+  const day = (t) => new Intl.DateTimeFormat(globalThis.LANG || 'ko', { dateStyle: 'long' }).format(t),
+    line = (p) => [day(p.t), p.at, p.who.join(', ')].filter(Boolean).join(' · ');
+  const paint = async () => {
+    try {
+      L = (await PHOTOS.run('readonly', (s) => s.getAll())).reverse();
+    } catch (e) {
+      console.error(e);
+      $('phnone').hidden = false;
+      $('phnone').textContent = 'The album does not work in this browser. If this is a private window, please open a normal one.';
+      return;
+    }
+    U.forEach(URL.revokeObjectURL);
+    U = L.map((p) => URL.createObjectURL(p.b));
+    $('phn').textContent = L.length ? `${L.length} / ${PHOTOS.MAX}` : '';
+    $('phnone').hidden = !!L.length;
+    $('phgrid').replaceChildren(
+      ...L.map((p, i) => {
+        const b = document.createElement('button'),
+          m = new Image();
+        b.type = 'button';
+        m.loading = 'lazy';
+        m.src = U[i];
+        m.alt = line(p);
+        const s = document.createElement('span');
+        s.textContent = p.who.join(', ') || p.at;
+        b.append(m, s);
+        b.onclick = () => look(i);
+        return b;
+      }),
+    );
+  };
+  const look = (i) => {
+    open = i;
+    $('phimg').src = U[i];
+    $('phimg').alt = $('phcap').textContent = line(L[i]);
+    $('phdel').textContent = 'Delete';
+    $('phprev').disabled = !i;
+    $('phnext').disabled = i == L.length - 1;
+    if (!$('photo').open) $('photo').showModal();
+  };
+  $('phprev').onclick = () => look(open - 1);
+  $('phnext').onclick = () => look(open + 1);
+  $('phclose').onclick = () => $('photo').close();
+  $('phdel').onclick = async () => {
+    const b = $('phdel');
+    // asked on the button itself: the second press deletes
+    if (b.textContent != 'Yes, delete it') return void (b.textContent = 'Yes, delete it');
+    await PHOTOS.run('readwrite', (s) => s.delete(L[open].id));
+    $('photo').close();
+    paint();
+  };
+  $('phsave').onclick = async () => {
+    const p = L[open],
+      f = new File([p.b], PHOTOS.file(p), { type: 'image/jpeg' });
+    // a phone's own sheet puts it in its gallery
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] }))
+      return void navigator.share({ files: [f] }).catch(() => {});
+    const a = document.createElement('a');
+    a.href = U[open];
+    a.download = f.name;
+    a.click();
+  };
+  onShow.photos = paint;
+  return { shoot, snap, paint };
+}
+
+;
+// Things to do outdoors and trips. The places come from the scenes (userData.fun in lands.js and trips.js); here is what happens there.
+// pick: gather what lies about, once a day. fish: wait, then pull in time. make: build something step by step. rest: sit down somewhere. ride: be carried along. look, host: a talk. back: go home.
+// Little pictures, ten dots wide. a main colour, b light, c dark, k eye, l leaf
+const SHAPE = {
+  fish: ['....bb....', 'c.baaaab..', 'ccaaaaaka.', 'ccaaaaaaaa', 'c.aaaaaa..', '....cc....'],
+  long: ['c..bbbbbb.', 'ccaaaaaaka', 'c..aaaaaa.'],
+  ball: [
+    '....ll....',
+    '...ll.....',
+    '..aabbaa..',
+    '.aabbaaaa.',
+    '.aabaaaaa.',
+    '.aaaaaaac.',
+    '.aaaaaacc.',
+    '..aaaccc..',
+  ],
+  flower: [
+    '...aa.....',
+    '.aaaaaa...',
+    '.aabbaa...',
+    '.aabbaa...',
+    '.aaaaaa...',
+    '...aal....',
+    '....l.ll..',
+    '....lll...',
+    '....l.....',
+  ],
+  root: [
+    '..l.l.l...',
+    '...lll....',
+    '..aaaaa...',
+    '..abaaa...',
+    '...aaac...',
+    '...abac...',
+    '....ac....',
+    '....a.....',
+  ],
+  nut: ['....c.....', '..cccccc..', '.cccccccc.', '..abaaaa..', '..abaaaa..', '..aaaaaa..', '...aaaa...', '....aa....'],
+  shell: ['...abab...', '.abababab.', 'abababbaba', 'abababbaba', '.abababab.', '..ababab..', '...cccc...'],
+  pine: [
+    '..l.l.l...',
+    '..lllll...',
+    '...lll....',
+    '..abacab..',
+    '..bacaba..',
+    '..acabac..',
+    '..cabaca..',
+    '...baca...',
+  ],
+  cone: [
+    '....a.....',
+    '...aba....',
+    '..cacac...',
+    '..babab...',
+    '.cacacac..',
+    '.bababab..',
+    '..cacac...',
+    '...aba....',
+  ],
+  berry: [
+    '...lll....',
+    '..l.l.l...',
+    '..abaaa...',
+    '.aaabaaa..',
+    '.abaaaba..',
+    '..aabaa...',
+    '...aba....',
+    '....a.....',
+  ],
+  boot: ['..aaaa....', '..abaa....', '..abaa....', '..abaa....', '..aaaaaa..', '..aaaaaaa.', '..ccccccc.'],
+  bottle: ['....cc....', '....aa....', '...abba...', '..abbbba..', '..abbbba..', '..abbbba..', '..aaaaaa..'],
+};
+// name, shape, colours [main, light, dark]
+globalThis.FINDS = {
+  apple: ['Apple', 'ball', '#d8402f', '#f08a6a', '#9c2a24'],
+  daisy: ['Wildflower', 'flower', '#f2ecdd', '#f2c22e', '#c9bfa5'],
+  carrot: ['Carrot', 'root', '#ee7a2a', '#f6a85e', '#b85518'],
+  acorn: ['Acorn', 'nut', '#b9803f', '#dcab6a', '#6b4630'],
+  citrus: ['Tangerine', 'ball', '#f08a2c', '#f9c070', '#c0641a'],
+  shell: ['Shell', 'shell', '#f4e6d0', '#e0b48e', '#b98a68'],
+  pink: ['Pink shell', 'shell', '#f6c3ca', '#e88fa0', '#b9647a'],
+  pine: ['Pineapple', 'pine', '#e8b53a', '#f6d878', '#b07d24'],
+  cone: ['Pine cone', 'cone', '#8a5a3a', '#b98552', '#5a3b28'],
+  berry: ['Raspberry', 'berry', '#d8304a', '#f2869a', '#96203a'],
+  minnow: ['Minnow', 'long', '#9fb6c2', '#dfeaf0', '#5f7f92'],
+  loach: ['Loach', 'long', '#8a6a48', '#b9946a', '#5a4330'],
+  catfish: ['Catfish', 'fish', '#5a5f58', '#8a8f84', '#3a3e3a'],
+  mackerel: ['Mackerel', 'fish', '#4f7f9c', '#a9cfe0', '#2c5570'],
+  rockfish: ['Rockfish', 'fish', '#6b5a50', '#978474', '#453830'],
+  bream: ['Black sea bream', 'fish', '#8f99a3', '#d3dae0', '#4c5660'],
+  crucian: ['Crucian carp', 'fish', '#b59a5a', '#e0cb8a', '#7a6636'],
+  carp: ['Carp', 'fish', '#d9772e', '#f6b878', '#96481a'],
+  parrot: ['Blue parrotfish', 'fish', '#2fa8b0', '#8fe0d8', '#d9738a'],
+  clown: ['Clownfish', 'fish', '#f07a2c', '#fffaf0', '#39424c'],
+  flying: ['Flying fish', 'long', '#4f86c6', '#cfe4f6', '#2c5590'],
+  smelt: ['Smelt', 'long', '#cfdde4', '#ffffff', '#8fa8b5'],
+  trout: ['Masu trout', 'fish', '#a8a078', '#e3dcb4', '#6f6a48'],
+  rainbow: ['Rainbow trout', 'fish', '#8fb0a8', '#f0a0a8', '#4f7068'],
+  perch: ['Mandarin fish', 'fish', '#c9a24a', '#f0d488', '#7a5a24'],
+  boot: ['One welly', 'boot', '#3f8a86', '#7fc0b8', '#285a58'],
+  bottle: ['Letter in a bottle', 'bottle', '#8fc7b0', '#f6efd8', '#8a5a3a'],
+};
+// where the rest is gathered: region and place
+globalThis.GROWS = {
+  apple: ['hill', 'orchard'],
+  daisy: ['hill', 'garden'],
+  carrot: ['hill', 'crop'],
+  acorn: ['hill', 'oaks'],
+  citrus: ['sea', 'citrus'],
+  shell: ['sea', 'shells'],
+  pink: ['isle', 'shells'],
+  pine: ['isle', 'fruits'],
+  cone: ['snow', 'pines'],
+  berry: ['lake', 'berry'],
+};
+// what bites where: [what, share, smallest and biggest in cm]
+globalThis.WATER = {
+  brook: [
+    ['minnow', 6, 7, 14],
+    ['loach', 4, 8, 18],
+    ['catfish', 1, 25, 60],
+    ['boot', 1],
+  ],
+  river: [
+    ['crucian', 6, 12, 28],
+    ['carp', 3, 30, 75],
+    ['catfish', 1, 30, 80],
+    ['boot', 1],
+  ],
+  pier: [
+    ['mackerel', 6, 18, 38],
+    ['rockfish', 4, 15, 35],
+    ['bream', 1, 25, 52],
+    ['bottle', 1],
+  ],
+  isle: [
+    ['clown', 5, 5, 11],
+    ['parrot', 4, 20, 55],
+    ['flying', 2, 18, 35],
+    ['bottle', 1],
+  ],
+  ice: [
+    ['smelt', 7, 6, 14],
+    ['trout', 3, 15, 35],
+    ['boot', 1],
+  ],
+  lake: [
+    ['crucian', 5, 12, 30],
+    ['rainbow', 3, 22, 60],
+    ['perch', 2, 18, 48],
+    ['bottle', 1],
+  ],
+};
+// r: 0..1 twice, for the kind and the size; small ones are common
+globalThis.bite = (where, q, r) => {
+  const l = WATER[where];
+  let s = q * l.reduce((a, b) => a + b[1], 0);
+  const [id, , lo, hi] = l.find((b) => (s -= b[1]) < 0) || l[0];
+  return [id, lo ? Math.round((lo + (hi - lo) * r * r) * 10) / 10 : 0];
+};
+// {n: how many of each, max: the biggest, day, got: gathered today per place, trip: visits}
+globalThis.cleanFound = (d) => {
+  const o = { n: {}, max: {}, day: typeof d?.day == 'string' ? d.day : '', got: {}, trip: {} },
+    num = (v) => Number.isFinite(v) && v > 0;
+  for (const k of ['n', 'max']) for (const i in FINDS) if (num(d?.[k]?.[i])) o[k][i] = d[k][i];
+  for (const i in d?.got || {}) if (/^[\w/]+$/.test(i) && num(d.got[i])) o.got[i] = d.got[i];
+  for (const i of ['isle', 'snow', 'lake']) if (num(d?.trip?.[i])) o.trip[i] = d.trip[i];
+  return o;
+};
+// name, what the button says, lines while it lasts (with an animal they alternate with `pal`)
+const REST = {
+  swing: [
+    'Swing',
+    'Have a go on the swings',
+    ['One push with my feet and up it goes. Quite high, too.', 'The wind has blown my fringe right off my face.', "One more push, then I'll get down."],
+    ["{}'s eyes follow my toes, there and back.", '{} takes one step back every time the swing comes.'],
+  ],
+  hammock: [
+    'Hammock',
+    'Lie in a hammock',
+    ["I lay down and straight away didn't want to get up.", 'The hammock creaks and sways.', 'I was only going to lie down for ten minutes.'],
+    ['{} has settled in the shade under the hammock.', '{} is snoring before I am.'],
+  ],
+  fire: [
+    'Campfire',
+    'Warm up by the fire',
+    ['A log goes pop and spits a spark.', 'Should have put a sweet potato in there.', 'My knees are roasting and my back is freezing.'],
+    ['{} rolls over to toast the tummy side.', '{} stares into the fire too.'],
+  ],
+  mat: [
+    'Picnic mat',
+    'Sit on the mat',
+    [
+      "I can smell gimbap. It isn't ours.",
+      'An ant came to the edge of the mat and turned back.',
+      "Shoes off. Oh, that's better.",
+    ],
+    ['{} has taken half the mat.', "{}'s nose is pressed to the basket lid."],
+  ],
+  kite: [
+    'Kite-watching spot',
+    'Sit and watch the kites',
+    ['One stingray kite is up higher than the flats.', 'Two kite strings are in a tangle, and so are their owners.', 'A kite has just got stuck in a tree.'],
+    ["{} tilts their head at a kite's tail.", '{} gets ready to run for a falling kite.'],
+  ],
+  onsen: [
+    'Open-air hot spring',
+    'Get in the hot spring',
+    ['In up to my shoulders, and a groan came out.', "Snow is piling up on my head. I'm still not cold.", 'My fingers have gone all wrinkly.'],
+    ['{} has dipped in exactly one front paw.', '{} looks at the steaming water and yawns.'],
+  ],
+  stars: [
+    'Wooden deck',
+    'Lie down and look at the sky',
+    ["From down here it's all treetops.", 'A plane went over.', 'These boards are digging into my back. Still not getting up.'],
+    ['{} is pressed right up against my side.', '{} is watching the treat bag, not the sky.'],
+  ],
+};
+const RIDE = {
+  duck: [
+    'Duck boat',
+    'Ride a duck boat',
+    ['The pedals are heavier than they look.', 'A real duck is staring at us.', 'Getting back is harder.'],
+    ['{} stands at the front like the captain.', '{} looks at the face in the water.'],
+  ],
+  row: [
+    'Rowing boat',
+    'Row',
+    ['The oars keep missing the water.', 'You can see all the weeds down there.', 'My arms are starting to ache.'],
+    ['{} got splashed by an oar and shook it off.', '{} jumped up at a fish, then sat back down.'],
+  ],
+  wheel: [
+    'Big wheel',
+    'Ride the big wheel',
+    ['The ground slides away under my feet.', "We're at the top now. You can see the whole high street.", 'Coming down is scarier.'],
+    ['{} squeezes up against my knees.', '{} has locked eyes with a pigeon outside.'],
+  ],
+  horse: [
+    'Merry-go-round',
+    'Ride a horse',
+    ['I picked the white horse. The name tag says Tofu.', 'The music skips at the same spot every time.'],
+    ['Every time I come round, {} wags at me from the fence.', "{} can't work out why I keep coming back."],
+  ],
+  train: [
+    'Little train',
+    'Ride the little train',
+    ['The choo-choo comes out of a speaker.', "My knees touch my chin. It's meant for children, apparently."],
+    ['{} has their tongue out in the wind.', '{} tries to get off at every station. There is one station.'],
+  ],
+  sled: ['Sledge', 'Sledge down', ['Here we go!'], ["{}'s ears are blown right back!"]],
+};
+const LOOK = {
+  sheep: [
+    'Flock of sheep',
+    'Look at the sheep',
+    [
+      '>Five sheep are eating grass. Only one of them looks this way.',
+      '>I started counting the sheep, got sleepy and gave up.',
+      ">The wool looked like a cloud, so I touched it. It's a bit damp.",
+    ],
+  ],
+  market: [
+    'Seaside market',
+    'Look round',
+    [
+      '>Squid are hanging in a row on a line. It looks like the washing.',
+      ">Buy one bundle of seaweed, get one free. There's already a lot of seaweed at home.",
+      '>I got three fish names right. Out of twelve.',
+    ],
+  ],
+  flea: [
+    'Flea market',
+    'Have a browse',
+    [
+      ">I tried on some shoes that wouldn't fit. They didn't.",
+      '>Someone is selling their doodles for 500 won. Two have gone already.',
+      ">There's a cat-shaped money box. It has ten won in it.",
+    ],
+  ],
+  jets: [
+    'Ground fountains',
+    'Get wet',
+    ['>I stepped on it thinking nothing would come out. It came out.', '>Even my socks are wet. It is nice and cool, though.', ">The children all dodge it. I'm the only one who got hit."],
+  ],
+};
+const MAKE = {
+  castle: [
+    'Sandcastle',
+    ['Heap up the sand', 'Add the towers', 'Build the wall round it', 'Plant the flag'],
+    "The sandcastle is done! It's our house until the tide comes in.",
+    "{}'s tail swept away one side of the wall. We've decided that's the door.",
+    'Build a new one',
+  ],
+  snowman: [
+    'Snowman',
+    ['Roll the snow', 'Put the body on', 'Put the head on', 'Stick in the carrot nose'],
+    'The snowman is done! A little shorter than me.',
+    '{} is eyeing up the carrot nose. It needs guarding.',
+    'Make a new one',
+  ],
+};
+// who looks after the place; one of the first three is said each time
+const HOST = {
+  isle: [
+    'Hut keeper',
+    [
+      "You left your watch on the boat, I hope? You won't need it here.",
+      'You can pick up to six pineapples. At number seven, I cry.',
+      "Yesterday's guest slept five hours in the hammock. That's the record.",
+    ],
+    'There are lots of pink shells on the sand to the left, and flying fish bite off the end of the jetty. Help yourself to the rowing boat.',
+    "Don't drink the sea water. {} has already had a mouthful, mind you.",
+  ],
+  snow: [
+    'Lodge keeper',
+    [
+      "Cold on the way here? It's warm inside. The door I'm still mending.",
+      "Thirty years I've been clearing snow, and for thirty years it's come back.",
+      'There was one more snowman yesterday. Nobody says they made it.',
+    ],
+    "Sledging is at the far right of the upper path. When you're frozen, the hot spring is right next to it. The smelt are biting at the ice lake.",
+    'Tell me if snow balls up on those paws. {} could do with some boots too.',
+  ],
+  lake: [
+    'Campsite warden',
+    [
+      "Use any tent that's free. One zip has never closed.",
+      "If something rustles at night, it's a raccoon dog. Give it a biscuit and it'll go. Then it'll come back for another.",
+      'That boat is called the Speedboat. Yes, the rowing boat.',
+    ],
+    "Raspberries are halfway along the upper path, and acorns in the wood next to it. There are mandarin fish in the lake too. I've yet to see one.",
+    'Keep the lead short, please. {} gets a look in the eye when there are ducks about.',
+  ],
+};
+const WAYTO = { hill: 'bus', sea: 'dock', city: 'subway' };
+function fun(W, { $, scene, wk, tale, still }) {
+  const { v, P, D } = wk,
+    who = (id) => G.all.find((a) => a.id == id),
+    say = (t) => ($('wsay').textContent = t),
+    nm = () => who(wk.mate()).name,
+    data = cleanFound(
+      (() => {
+        try {
+          return JSON.parse(localStorage['ongine-found']);
+        } catch {}
+      })(),
+    ),
+    save = () => {
+      try {
+        localStorage['ongine-found'] = JSON.stringify(data);
+      } catch {}
+      paint();
+    },
+    today = () => {
+      const d = new Date().toLocaleDateString('sv');
+      if (data.day != d) {
+        data.day = d;
+        data.got = {};
+      }
+      return data.got;
+    },
+    pick = (l) => l[(Math.random() * l.length) | 0],
+    count = (id, cm = 0) => {
+      const best = cm && cm > (data.max[id] || 0);
+      data.n[id] = (data.n[id] || 0) + 1;
+      if (best) data.max[id] = cm;
+      save();
+      return best && data.n[id] > 1;
+    },
+    bond = (act) => {
+      if (!wk.mate()) return '';
+      const s = wk.tie(act);
+      G.change();
+      return s;
+    };
+  // the little pictures as things in the world and as icons
+  const toonMat = new T.MeshToonMaterial({ vertexColors: true, gradientMap: ramp }),
+    geos = {},
+    icons = {},
+    tone = (id, c) => {
+      const [, , a, b, d] = FINDS[id];
+      return { a, b, c: d, k: '#39424c', l: '#5b8f45' }[c];
+    },
+    dots = (id) => {
+      const R = SHAPE[FINDS[id][1]];
+      return R.flatMap((l, y) => [...l].map((c, x) => [x, y, c, R.length]).filter((q) => q[2] != '.'));
+    },
+    thingOf = (id) => {
+      geos[id] ||= (() => {
+        const p = [],
+          n = [],
+          c = [];
+        for (const [x, y, t, h] of dots(id)) {
+          const g = new T.BoxGeometry(0.04, 0.04, 0.09).toNonIndexed(),
+            q = new T.Color(tone(id, t));
+          g.translate((x - 4.5) * 0.04, (h - y - 0.5) * 0.04, 0);
+          p.push(...g.attributes.position.array);
+          n.push(...g.attributes.normal.array);
+          for (let i = 0; i < 36; i++) c.push(q.r, q.g, q.b);
+        }
+        const g = new T.BufferGeometry();
+        for (const [k, a] of [
+          ['position', p],
+          ['normal', n],
+          ['color', c],
+        ])
+          g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
+        return g;
+      })();
+      const m = new T.Mesh(geos[id], toonMat);
+      m.castShadow = true;
+      m.userData.walker = 1;
+      return m;
+    },
+    iconOf = (id) =>
+      (icons[id] ||= (() => {
+        const c = document.createElement('canvas'),
+          x = c.getContext('2d');
+        c.width = c.height = 10;
+        for (const [a, y, t, h] of dots(id)) {
+          x.fillStyle = tone(id, t);
+          x.fillRect(a, y + ((10 - h) >> 1), 1, 1);
+        }
+        return c.toDataURL();
+      })());
+  // one thing at a time keeps the player: {k, f, o, t, say, n}
+  let pl = null;
+  const hush = () => {
+      wk.me.p.at = [null, null];
+      wk.me.p.low = wk.me.p.lean = 0;
+    },
+    begin = (f, more) => {
+      if (wk.play || wk.hold || tale.talking()) return false;
+      const mate = wk.mate();
+      pl = wk.play = {
+        fun: 1,
+        f,
+        t: 0,
+        n: 0,
+        next: 1.2,
+        lift: 0,
+        gait: 0,
+        pose: 'sit',
+        o: { mate: !!mate },
+        back: [P.x, P.z],
+        was: [D.x, D.z],
+        ...more,
+      };
+      wk.hold = true;
+      wk.me.p.busy = true;
+      v.cv.parentNode.classList.add('hands');
+      v.need = true;
+      return true;
+    },
+    end = () => {
+      if (!pl) return;
+      const { f, back, gear, was } = pl;
+      gear?.removeFromParent();
+      f.end?.();
+      if (f.swing) f.swing.rotation.x = 0;
+      [P.x, P.z] = back;
+      if (f.sit || f.put) [D.x, D.z] = pl.far ? back : was;
+      P.y = D.y = undefined;
+      hush();
+      pl = wk.play = null;
+      wk.hold = false;
+      wk.me.p.busy = false;
+      v.cv.parentNode.classList.remove('hands');
+      v.need = true;
+      tale.hush(null);
+    };
+  // lines in turn, the player's and the animal's
+  const chatter = (T, gap) => {
+    if (pl.t < pl.next) return;
+    const l = wk.mate() ? T[2].flatMap((a, i) => [a, T[3][i]]).filter(Boolean) : T[2];
+    if (pl.n < l.length) say(wk.mate() ? tell(l[pl.n], nm()) : l[pl.n]);
+    pl.n++;
+    pl.next += gap;
+  };
+  const DO = {
+    rest(now) {
+      const { f } = pl,
+        [x, y, z] = f.sit,
+        s = f.swing ? 0.42 * Math.min(1, pl.t / 3) * S3(pl.t * 2.1) : 0;
+      if (f.swing) f.swing.rotation.x = -s;
+      P.x = x;
+      P.z = z + 2 * S3(s);
+      P.y = y + 2 * (1 - Math.cos(s));
+      P.a = f.a;
+      const lie = ['hammock', 'stars'].includes(f.id);
+      wk.me.p.low = f.swing ? 0.75 : 1;
+      wk.me.p.lean = lie ? -0.5 : f.swing ? -s * 0.6 : 0.08;
+      wk.me.p.at =
+        f.id == 'fire' && pl.t % 6 < 3
+          ? [1, -1].map(
+              (q) => new T.Vector3(x + S3(f.a) * 0.36 + q * 0.06, y + 0.42, z + Math.cos(f.a) * 0.36 - q * 0.06),
+            )
+          : [null, null];
+      [D.x, D.z] = f.dog;
+      D.y = f.dy;
+      D.a = f.a + (f.swing ? -1.4 : 0.1);
+      pl.pose = lie || f.id == 'fire' ? 'lie' : 'sit';
+      chatter(REST[f.id], 7);
+      if (pl.t > 6 && !pl.paid) {
+        pl.paid = 1;
+        if (wk.mate()) $('wsay').textContent += bond('rest');
+      }
+    },
+    ride() {
+      const { f } = pl,
+        s = Math.min(1, pl.t / f.T),
+        [x, y, z, a] = f.put(s);
+      P.x = x;
+      P.y = y + f.seat;
+      P.z = z;
+      P.a = a;
+      wk.me.p.low = 0.8;
+      wk.me.p.lean = f.id == 'sled' ? -0.25 : 0.05;
+      if (f.id == 'row') {
+        const q = S3(pl.t * 2.4);
+        wk.me.p.lean = 0.2 * q;
+        if (q > 0.97 && !pl.oar) SND.fx('splash', { v: 0.12 });
+        pl.oar = q > 0.97;
+      }
+      if (f.dog) {
+        const [p, h, q] = f.dog;
+        D.x = x + Math.cos(a) * p + S3(a) * q;
+        D.z = z - S3(a) * p + Math.cos(a) * q;
+        D.y = y + h;
+        D.a = a;
+      }
+      chatter(RIDE[f.id], f.T < 9 ? 1.6 : 6);
+      if (s == 1) {
+        if (f.out) {
+          pl.back = f.out;
+          pl.far = 1;
+        }
+        const b = bond('play');
+        end();
+        if (f.id == 'sled') say('We stopped with a flump in the snow. Once more?' + b);
+        else if (b) say(b.trim());
+      }
+    },
+    fish(now) {
+      const { f, gear } = pl,
+        [x, y, z] = f.to,
+        sunk = pl.step == 'bite' ? 0.12 + 0.05 * S3(now * 22) : 0.02 * S3(now * 2.4);
+      P.a = Math.atan2(x - P.x, z - P.z);
+      const h = new T.Vector3(P.x + S3(P.a) * 0.32, nyp() + 0.6, P.z + Math.cos(P.a) * 0.32),
+        up = pl.step == 'done' ? 0.5 : 0,
+        tip = new T.Vector3(P.x + S3(P.a) * 1.15, nyp() + 1.5 + up, P.z + Math.cos(P.a) * 1.15),
+        end = pl.step == 'done' ? new T.Vector3(tip.x, tip.y - 0.75, tip.z) : new T.Vector3(x, y - sunk, z),
+        [rod, line, bob, got] = gear.children;
+      for (const [m, a, b] of [
+        [rod, h, tip],
+        [line, tip, end],
+      ]) {
+        m.position.copy(a).add(b).multiplyScalar(0.5);
+        m.scale.z = a.distanceTo(b);
+        m.lookAt(b);
+      }
+      bob.position.copy(end);
+      bob.visible = pl.step != 'done';
+      if (got) {
+        got.position.copy(end);
+        got.position.y -= 0.12;
+        got.rotation.y = v.yaw * (Math.PI / 180) + 0.3 * S3(now * 3);
+      }
+      wk.me.p.at = [h, null];
+      wk.me.p.low = 0;
+      if (pl.step == 'wait' && pl.t > pl.until) {
+        pl.step = 'bite';
+        pl.until = pl.t + 1.6;
+        SND.fx('plop', { v: 0.5 });
+        navigator.vibrate?.(40);
+        say('The float went under!');
+        if (wk.mate()) wk.pet().d.act('tilt', now);
+      } else if (pl.step == 'bite' && pl.t > pl.until) {
+        say(pick(['It ate the bait and left.', 'A moment too late.', 'I think something down there just laughed.']));
+        cast();
+      }
+    },
+  };
+  const nyp = () => P.y ?? wk.nav().y(P.x, P.z);
+  const cast = () => {
+    pl.step = 'wait';
+    pl.until = pl.t + 2 + Math.random() * 4;
+    pl.gear.children[3]?.removeFromParent();
+  };
+  const pull = () => {
+    if (pl.step == 'done') return;
+    if (pl.step == 'wait') {
+      say('Nothing on the line yet. Pull when the float goes under.');
+      return cast();
+    }
+    const [id, cm] = bite(pl.f.id, Math.random(), Math.random()),
+      best = count(id, cm),
+      n = FINDS[id][0];
+    pl.step = 'done';
+    pl.gear.add(thingOf(id));
+    SND.fx('splash', { v: 0.35 });
+    SND.fx('good', { v: 0.35, at: 0.15 });
+    say(
+      (id == 'boot'
+        ? 'Up came one welly. The other one can wait for next time.'
+        : id == 'bottle'
+          ? "There's a letter in the bottle. “Whoever finds this is silly.”"
+          : `Got one: ${jo(n, '을', '를')}, ${cm}cm${best ? ', the biggest yet!' : '.'} Had a look at its face and let it go.`) +
+        (pl.paid ? '' : bond('play')),
+    );
+    pl.paid = 1;
+  };
+  const START = {
+    rest: (f) => begin(f),
+    ride(f) {
+      if (!begin(f)) return;
+      f.go?.();
+      SND.fx('bell', { v: 0.25 });
+    },
+    fish(f) {
+      if (!begin(f, { step: 'wait', until: 2 + Math.random() * 3, tap: pull })) return;
+      const g = (pl.gear = new T.Group()),
+        bar = (w, c) => {
+          const m = new T.Mesh(new T.BoxGeometry(w, w, 1), new T.MeshToonMaterial({ color: c, gradientMap: ramp }));
+          m.userData.walker = 1;
+          return m;
+        };
+      g.add(bar(0.04, '#8a5a3a'), bar(0.012, '#f2ecdd'));
+      const b = new T.Mesh(
+        new T.BoxGeometry(0.11, 0.14, 0.11),
+        new T.MeshToonMaterial({ color: '#d8402f', gradientMap: ramp }),
+      );
+      b.userData.walker = 1;
+      g.add(b);
+      v.scene.add(g);
+      say('Pull when the float goes right under.');
+    },
+  };
+  // the list of things for a region, made once
+  const reg = {};
+  const build = (k) => {
+    const S = scene(k),
+      N = wk.navFor(k),
+      R = (reg[k] = { k, l: [], lie: [], folk: [], day: '' }),
+      at = ([x, z]) => {
+        const [a, b] = N.at(N.snap(x, z, N.main));
+        return [a, N.y(a, b), b];
+      },
+      one = (n, verb) => (R.l.push({ ...n, menu: () => [[verb(), n.go]], key: verb }), n);
+    (S.userData.fun || []).forEach((f, i) => {
+      const id = '%' + k + i;
+      if (f.k == 'pick') return R.lie.push(f);
+      const p = at(f.at),
+        base = { id, p, h: 1.3, f };
+      if (f.k == 'make') {
+        const M = MAKE[f.id],
+          g = new T.Group();
+        let s = 0,
+          busy = 0;
+        g.userData.walker = 1;
+        S.add(g);
+        one(
+          {
+            ...base,
+            n: M[0],
+            go() {
+              if (busy) return;
+              if (s == 4) {
+                g.clear();
+                s = 0;
+                SND.fx('sand', { v: 0.4 });
+                return;
+              }
+              busy = 1;
+              wk.bend(f.on);
+              SND.fx('sand', { v: 0.4 });
+              setTimeout(() => {
+                const q = new Kit();
+                PARTS[f.id](q, s++);
+                const m = q.done();
+                m.position.set(...f.on);
+                m.traverse((o) => (o.userData.walker = 1));
+                g.add(m);
+                busy = 0;
+                v.need = true;
+                if (s < 4) return;
+                SND.fx('good', { v: 0.4 });
+                say(wk.mate() ? `${M[2]} ${tell(M[3], nm())}${bond('play')}` : M[2]);
+              }, 420);
+            },
+          },
+          () => M[1][s] || M[4],
+        );
+      } else if (f.k == 'look') {
+        let n = (Math.random() * 3) | 0;
+        one(
+          {
+            ...base,
+            n: LOOK[f.id][0],
+            go: () => tale.speak('%' + f.id, [LOOK[f.id][2][n++ % 3]], [], null, { n: LOOK[f.id][0] }),
+          },
+          () => LOOK[f.id][1],
+        );
+      } else if (f.k == 'host') {
+        const H = HOST[f.id],
+          me = person(DRESS[f.look]);
+        let n = 0;
+        me.root.position.set(...p);
+        me.root.rotation.y = 0.78;
+        me.root.traverse((m) => (m.userData.walker = 1));
+        S.add(me.root);
+        R.folk.push(me);
+        const as = { n: H[0], me, look: DRESS[f.look] },
+          talk = (l, e) => tale.speak('host-' + f.id, [l], e, null, as);
+        one(
+          {
+            ...base,
+            n: H[0],
+            h: 1.62,
+            go() {
+              me.root.rotation.y = Math.atan2(P.x - p[0], P.z - p[2]);
+              me.wave = performance.now() / 1000 + 1.3;
+              const l = n++ % 4;
+              talk(l == 3 ? (wk.mate() ? tell(H[3], nm()) : H[1][0]) : H[1][l], [
+                ['What is there to do here?', () => talk(H[2], [])],
+                ["I'd like to go home", home],
+                ["I'll be off", tale.close],
+              ]);
+            },
+          },
+          () => tell('Talk to {}', H[0]),
+        );
+      } else if (f.k == 'back') one({ ...base, n: W.regions[k].by + ' stop', go: home }, () => 'Go home');
+      else {
+        const T = f.k == 'fish' ? ['Fishing spot', 'Go fishing'] : (f.k == 'rest' ? REST : RIDE)[f.id];
+        one({ ...base, n: T[0], go: () => (say(''), START[f.k](f)) }, () => T[1]);
+      }
+    });
+    const z = W.regions[k].zones.find((z) => z.id == WAYTO[k]);
+    if (z)
+      one(
+        { id: '%go' + k, n: 'Trips leave here', p: at([z.x + z.w * 0.75, z.z + z.d + 0.5]), h: 1.5, go: trips },
+        () => 'Go on a trip',
+      );
+  };
+  const PARTS = {
+    castle(q, s) {
+      const c = 'dirt:#dcc07e';
+      if (!s) q.box(-0.6, 0, -0.5, 1.2, 0.22, 1, c);
+      if (s == 1)
+        for (const [x, z, h] of [
+          [-0.5, -0.4, 0.5],
+          [0.2, -0.4, 0.5],
+          [-0.17, -0.3, 0.8],
+        ])
+          q.box(x, 0.2, z, 0.34, h, 0.34, c);
+      if (s == 2) for (let i = 0; i < 6; i++) q.box(-0.6 + i * 0.21, 0.2, 0.36, 0.12, 0.2, 0.12, c);
+      if (s == 3) {
+        q.box(-0.02, 1, -0.15, 0.03, 0.4, 0.03, 'plain:#7a5238');
+        q.box(0.01, 1.24, -0.15, 0.24, 0.16, 0.03, 'plain:#d8402f');
+      }
+    },
+    snowman(q, s) {
+      const w = 'plain:#f7fbfe',
+        ball = (y, r) => {
+          for (let i = 0; i < 5; i++) {
+            const e = r * Math.sqrt(1 - ((i - 2) / 2.7) ** 2);
+            q.box(-e, y + i * r * 0.4, -e, 2 * e, r * 0.4, 2 * e, w);
+          }
+        };
+      if (!s) ball(0, 0.42);
+      if (s == 1) ball(0.74, 0.31);
+      if (s == 2) {
+        ball(1.28, 0.23);
+        for (const x of [-0.13, 0.07]) q.box(x, 1.54, 0.22, 0.06, 0.06, 0.03, 'plain:#39424c');
+      }
+      if (s == 3) {
+        q.box(-0.03, 1.45, 0.22, 0.06, 0.06, 0.26, 'plain:#ee7a2a');
+        q.box(-0.26, 1.2, -0.26, 0.52, 0.1, 0.52, 'plain:#d8402f');
+      }
+    },
+  };
+  // what lies on the ground today: as many as are left
+  const lay = (R) => {
+    const day = (today(), data.day);
+    if (R.day == day) return;
+    R.day = day;
+    const N = wk.navFor(R.k),
+      r = rng([...day].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0);
+    R.up = [];
+    for (const f of R.lie) {
+      const key = R.k + '/' + f.id,
+        [x, z, w, d] = f.in;
+      f.left?.forEach((o) => o.m.removeFromParent());
+      f.left = [];
+      for (let i = data.got[key] || 0, n = 0; i < f.n && n < 200; n++) {
+        const a = N.I(x + r() * w, z + r() * d),
+          [p, q] = N.at(a);
+        if (a < 0 || N.main[a] < 0 || f.left.some((o) => Math.hypot(o.p[0] - p, o.p[2] - q) < 1.6)) continue;
+        const m = thingOf(f.f),
+          o = {
+            id: '%' + key + i,
+            n: FINDS[f.f][0],
+            p: [p, N.y(p, q), q],
+            h: 0.7,
+            last: 1,
+            verb: tell('Pick up: {}', FINDS[f.f][0]),
+            m,
+          };
+        i++;
+        m.position.set(...o.p);
+        scene(R.k).add(m);
+        o.go = () => {
+          const got = today();
+          got[key] = (got[key] || 0) + 1;
+          wk.bend(o.p);
+          m.removeFromParent();
+          f.left = f.left.filter((q) => q != o);
+          count(f.f);
+          SND.fx('pick', { v: 0.45 });
+          if (f.left.length) return say(`${o.n} ${got[key]} / ${f.n}`);
+          G.food[f.gift] = (G.food[f.gift] || 0) + 1;
+          const g = W.foods.find((q) => q[0] == f.gift)[1];
+          SND.fx('good', { v: 0.4 });
+          say(`The basket's full. Swapped it at the honesty stall: ${jo(g, '으로', '로')}. Come back tomorrow.` + bond('play'));
+          G.change();
+        };
+        f.left.push(o);
+      }
+    }
+  };
+  const list = () => {
+    const k = wk.rid();
+    if (wk.room() || !wk.nav()) return [];
+    if (pl) {
+      const M = { wait: [['Pull', pull]], bite: [['Pull now!', pull]], done: [['Cast again', cast]] }[pl.step] || [],
+        quit = [pl.f.k == 'ride' ? 'Get off' : pl.f.k == 'rest' ? 'Get up' : 'Stop', end];
+      return [
+        {
+          id: '%on',
+          n: pl.f.k == 'fish' ? 'Fishing spot' : '',
+          p: [P.x, nyp(), P.z],
+          h: 1.6,
+          last: 1,
+          touch: pl.o,
+          go: quit[1],
+          menu: () => [...M, quit],
+          key: () => pl?.step || '',
+        },
+      ];
+    }
+    const R = reg[k];
+    return R?.l ? [...R.l, ...R.lie.flatMap((f) => f.left || [])] : [];
+  };
+  const doors = wk.things;
+  wk.things = () => (pl ? list() : [...doors(), ...list()]);
+  wk.halt = end;
+  wk.fun = {
+    list,
+    playing: () => pl,
+    tick(now, dt) {
+      if (wk.room()) return;
+      const k = wk.rid(),
+        S = scene(k);
+      if (!reg[k]) {
+        reg[k] = {};
+        return void setTimeout(() => {
+          build(k);
+          v.need = true;
+        }, 300);
+      }
+      if (reg[k].l) {
+        lay(reg[k]);
+        if (!still) {
+          for (const f of reg[k].folk) f.tick(now);
+          for (const f of reg[k].lie)
+            f.left.forEach((o, i) => {
+              o.m.rotation.y = now * 1.2 + i;
+              o.m.position.y = o.p[1] + 0.06 + 0.05 * S3(now * 2.6 + i);
+            });
+        }
+      }
+      if (!still || pl) for (const f of S.userData.move || []) f(now);
+      if (!pl) return;
+      pl.t += dt;
+      if (pl.stop) return end();
+      DO[pl.f.k](now);
+    },
+  };
+  // trips
+  const box = $('trip'),
+    ALL = Object.entries(W.regions).filter(([, r]) => r.trip);
+  let from = null;
+  const trips = () => {
+      if (tale.talking() || document.querySelector('dialog[open]:not(#wmap)')) return;
+      if ($('wmap').open) $('wmap').close();
+      wk.menu(false);
+      $('tripc').textContent = `You have ${G.coin} coins`;
+      $('tripl').innerHTML = ALL.map(([k, r]) => {
+        const here = wk.rid() == k,
+          lack = r.fare - G.coin;
+        return `<article><img src="img/trip-${k}.webp" alt="" width="640" height="400"><div><h4>${r.name}</h4><p>${r.intro}</p><small>By ${r.by}. ${data.trip[k] ? `Trips so far: ${data.trip[k]}.` : 'Not been yet.'}</small><div class="seg">${here ? '<span>You are here</span>' : lack > 0 ? `<button type="button" data-a="work">Go to work</button><span>${lack} coins short</span>` : `<button type="button" data-k="${k}">Go for ${r.fare} coins</button>`}</div></div></article>`;
+      }).join('');
+      $('triphome').hidden = !W.regions[wk.rid()].trip;
+      box.showModal();
+      box.scrollTop = 0;
+    },
+    leave = (text, k, at) => {
+      if (tale.talking()) tale.close();
+      if (box.open) box.close();
+      end();
+      veil(text, () => {
+        wk.enter(k, at);
+        wk.open(k);
+        $('walkc').focus({ preventScroll: true });
+      });
+    },
+    home = () => {
+      const [k, at] = from || [G.who?.region || 'hill'];
+      from = null;
+      leave('Heading home', k, at);
+      SND.fx('door', { v: 0.3 });
+    };
+  box.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (e.target == box || b?.id == 'tripno') return box.close();
+    if (b?.id == 'triphome') return home();
+    if (b?.dataset.a == 'work') {
+      box.close();
+      return G.work();
+    }
+    const k = b?.dataset.k,
+      r = W.regions[k];
+    if (!r || G.coin < r.fare) return;
+    G.coin -= r.fare;
+    data.trip[k] = (data.trip[k] || 0) + 1;
+    save();
+    if (!W.regions[wk.rid()].trip && !wk.room()) from = [wk.rid(), [P.x, P.z]];
+    SND.fx('coin', { v: 0.4 });
+    leave(`Off we go by ${r.by}`, k);
+    setTimeout(() => {
+      say(`We're at ${r.name}.` + (wk.mate() ? ' ' + tell('{} got off first.', nm()) : ''));
+      G.change();
+    }, 300);
+  };
+  $('mtrip').onclick = trips;
+  // the page with everything found so far
+  const spot = (id) => {
+    for (const k in WATER)
+      if (WATER[k].some((b) => b[0] == id))
+        return {
+          brook: 'Brook',
+          river: 'River',
+          pier: 'Fishing pier',
+          isle: 'Palm Island',
+          ice: 'Snowflake Lodge',
+          lake: 'Lakeside Campsite',
+        }[k];
+    const [k, z] = GROWS[id];
+    return W.regions[k].zones.find((q) => q.id == z).name;
+  };
+  const paint = () => {
+    const ids = Object.keys(FINDS);
+    $('findn').textContent = `${ids.filter((i) => data.n[i]).length} / ${ids.length}`;
+    $('finds').innerHTML = ids
+      .map((i) => {
+        const n = data.n[i],
+          m = data.max[i];
+        return `<div${n ? '' : ' class="dim"'}><img src="${iconOf(i)}" alt="" width="40" height="40"><b>${n ? FINDS[i][0] : '?'}</b><small>${n ? `×${n}${m ? `, ${m}cm` : ''}` : spot(i)}</small></div>`;
+      })
+      .join('');
+  };
+  paint();
+  return { trips, data, paint, reg, home };
+}
+
+;
 (async () => {
   const $ = (id) => document.getElementById(id),
-    [W, X, ways, SC] = await Promise.all(
-      ['data/world.json', 'data/tales.json', 'data/ways.json', 'data/scenes.json'].map(
+    [W, X, ways, SC, N] = await Promise.all(
+      ['data/world.json', 'data/tales.json', 'data/ways.json', 'data/scenes.json', 'data/new.json'].map(
         async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json(),
       ),
     ),
@@ -16284,14 +19615,17 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   G.nature = X.nature;
   G.ways = ways;
   // until the player names an animal it goes by what it looks like (the name in the data)
-  for (const a of [...W.dogs, ...X.pets]) {
+  G.all = [...W.dogs, ...X.pets];
+  for (const a of G.all) {
     const call = a.name;
     Object.defineProperty(a, 'name', { get: () => NAMES[a.id] || call });
   }
+  // from here on G.all has every animal the game knows, also those that come to the shelter later
+  newcomers(W, X, N);
   G.ask = (id, done) => {
     const d = $('namer'),
       i = $('namein'),
-      a = [...W.dogs, ...X.pets].find((a) => a.id == id),
+      a = G.all.find((a) => a.id == id),
       set = () => {
         const n = cleanName(i.value);
         if (!n) return i.focus();
@@ -16315,7 +19649,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   };
   G.fn.push(() => {
     for (const e of document.querySelectorAll('[data-who]'))
-      e.textContent = [...W.dogs, ...X.pets].find((a) => a.id == e.dataset.who).name;
+      e.textContent = G.all.find((a) => a.id == e.dataset.who).name;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-name]');
@@ -16371,7 +19705,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
 
   await document.fonts.load('bold 12px Galmuri11', 'Ongi Station').catch(() => {});
   // the dogs living here, in the order they came
-  G.dogs = () => G.kin.map((k) => W.dogs.find((d) => d.id == k));
+  G.dogs = () => G.kin.map((k) => G.all.find((d) => d.id == k));
   for (const t of X.tales) if (G.st[t.id] && metOf(t.id).e == 'home') G.take(t.id);
   let rid = G.who?.region || 'hill';
   const regs = {},
@@ -16445,24 +19779,41 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   bigPlay({ $, wk });
   // animals taken in through a story join the yard
   const guests = {},
-    family = () => [...G.kin, ...X.pets.filter((p) => metOf(p.id).e == 'home').map((p) => p.id)],
+    family = () => [
+      ...G.kin,
+      ...X.pets.filter((p) => metOf(p.id).e == 'home').map((p) => p.id),
+      ...G.more.filter((id) => id[0] == 'p'),
+    ],
+    // shortcut: at most 14 are outside at once, another set each day; raise it once the animals are drawn as one mesh
+    YARD = 14,
     yd = yard(W, X, { $, view, scene, wk, cast, guests, still });
   const settle = () => {
     const L = family(),
       k = L + '';
     if (settle.k == k) return;
+    // whoever came last is always there
+    const from = L.length > YARD ? (Math.floor(Date.now() / 864e5) * 5) % L.length : 0,
+      fresh = settle.l ? L.filter((id) => !settle.l.includes(id)) : [],
+      out = [...new Set([...fresh, ...L.slice(from), ...L])].slice(0, YARD);
     settle.k = k;
-    for (const p of X.pets) {
-      const home = L.includes(p.id);
-      if (home && !guests[p.id]) {
-        const g = (guests[p.id] = animal(p.id, 'sit'));
-        g.id = p.id;
+    settle.l = L;
+    for (const id of new Set([...Object.keys(guests), ...out])) {
+      const home = out.includes(id);
+      if (home && G.st[id] && !cast.some((c) => c.id == id)) {
+        const c = live(id, 'sit', vs, () => {}, false);
+        yd.join(c);
+        cast.push(c);
+      }
+      if (G.st[id]) continue;
+      if (home && !guests[id]) {
+        const g = (guests[id] = animal(id, 'sit'));
+        g.id = id;
         yd.join(g);
       }
-      if (guests[p.id]) guests[p.id].root.visible = home;
+      if (guests[id]) guests[id].root.visible = home;
     }
     for (const c of cast) {
-      const on = G.kin.includes(c.id);
+      const on = out.includes(c.id);
       if (on && !c.root.visible) {
         c.root.visible = true;
         c.make();
@@ -16544,6 +19895,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     V = W.regions[k];
     const S = scene(k);
     mv.scene = S;
+    mv.rad = Math.hypot(V.w, V.d) / 2 + 4;
     mv.lamps = S.userData.lamps;
     spots = [
       ...V.buildings.map((b) => {
@@ -16679,7 +20031,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   };
   seg(
     'regs',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     (k) => {
       $('map').classList.add('busy');
@@ -16995,7 +20347,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   };
   seg(
     'itabs',
-    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    Plan.towns(W).map(([k, r]) => [k, r.name]),
     rid,
     inner,
   );
@@ -17010,7 +20362,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     .map(([n, t, w]) => `<div><span class="px">${n}</span><i style="width:${w / 38.4}%">${t}</i></div>`)
     .join('');
 
-  const cl = await closeup(W, X, { $, view, seg, still, family }),
+  const cl = await closeup(W, X, N, { $, view, seg, still, family }),
     sh = shop(W, { $, seg }, cl.dog);
   $('cdog').addEventListener('click', () => sh.all());
   let tr;
@@ -17038,21 +20390,23 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     sh.all();
     G.page('closeup');
   };
-  await picker(W, { $, seg }, (k) => {
-    if (G.kin.includes(k)) return care2(k);
-    const a = W.dogs.find((d) => d.id == k);
+  const meet = (k, then = care2) => {
+    if (family().includes(k)) return care2(k);
+    const a = G.all.find((d) => d.id == k);
     $('adname').textContent = a.name;
     $('adkind').textContent = `${a.kind}, ${a.age}, ${a.size}`;
     $('adpast').textContent = a.past;
     $('adfirst').textContent = a.first;
     $('adneed').textContent = a.need;
+    $('adpic').style = '';
     cl.portrait($('adpic'), k);
     $('adopt').showModal();
     $('adok').onclick = () => {
       $('adopt').close();
-      G.take(k);
       SND.fx('family', { v: 0.5, at: 0.2 });
-      const m = metOf(k);
+      if (a.more >= 0) G.join(k);
+      else G.take(k);
+      const m = a.more >= 0 ? { e: 'home' } : metOf(k);
       if (m.e != 'home') {
         const t = X.tales.find((t) => t.id == k);
         Object.assign(m, { s: t.steps.length - 1, e: 'home', q: 1 });
@@ -17063,11 +20417,13 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
       }
       G.ask(k, () => {
         G.change();
-        wk.with(k);
-        care2(k);
+        if (G.st[k] && then == care2) wk.with(k);
+        then(k);
       });
     };
-  });
+  };
+  await picker(W, { $, seg }, meet);
+  shelter(N, { $, seg, meet, family });
   $('adno').onclick = () => $('adopt').close();
   const enter = (r) => {
     scene(r);
@@ -17081,12 +20437,15 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   setup(W, { $, view, seg, scene, street, roomOf, enter });
   webapp($);
   doors({ $, seg, wk, enter });
+  carry({ $ });
   tastes(W, X, { $, view });
   const kr = kinRoom(W, X, { $, wk, tale, care: care2, family }),
     ins = indoors(W, X, { $, wk, tale, family, still }),
     touch = hands(W, X, { $, wk, tale, still }),
+    outing = fun(W, { $, scene, wk, tale, still }),
     acts = scenes(W, X, SC, { $, wk, tale, still }),
-    map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf });
+    map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf }),
+    snaps = album(W, { $, seg, wk, cl, family });
   let rz;
   const ro = new ResizeObserver(() => {
     heroFit();
@@ -17098,6 +20457,7 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   ro.observe(document.body);
   addEventListener('resize', heroFit);
   const wx = sky({ $, apply: air });
+  wk.sky = wx.set;
   $('wait').remove();
   setInterval(() => {
     G.pass();
@@ -17143,6 +20503,8 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     kr,
     ins,
     map,
+    snaps,
+    outing,
     hm,
     family,
     rooms,

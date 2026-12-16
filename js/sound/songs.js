@@ -598,7 +598,8 @@ globalThis.groundOf = (V, k, x, z) => {
       const q = V.zones.find((q) => q.id == id);
       return !!q && inside([q.x, q.z, q.w, q.d]);
     };
-  if (V.bridges?.some(inside)) return 'wood';
+  if (V.bridges?.some(inside) || ((zone('pier') || zone('port')) && z > 42)) return 'wood';
+  if (V.ground) return V.roads.some(inside) ? V.path : V.ground;
   if (k == 'city')
     return zone('ground') || zone('dogrun')
       ? 'lawn'
