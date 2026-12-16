@@ -1,0 +1,777 @@
+// Walk: steer a person with a leashed dog through the region scenes. Sniff spots give 온기, distance improves the dog's state.
+const CELL = 0.25,
+  STEP = 0.36;
+// Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
+function navOf(S, V) {
+  const w = Math.ceil(V.w / CELL),
+    d = Math.ceil(V.d / CELL),
+    H = new Float32Array(w * d).fill(-99),
+    wet = new Float32Array(w * d).fill(-99),
+    lo = [0, 0, 0],
+    hi = [0, 0, 0];
+  S.updateMatrixWorld(true);
+  S.traverse((m) => {
+    if (!m.isMesh || m.userData.walker) return;
+    const P = m.geometry.attributes.position.array,
+      X = m.geometry.index?.array,
+      n = X ? X.length : P.length / 3,
+      M = m.matrixWorld.elements,
+      water = waters.includes(m.material.map);
+    for (let i = 0; i < n; i += 3) {
+      lo.fill(1e9);
+      hi.fill(-1e9);
+      for (let j = 0; j < 3; j++) {
+        const q = (X ? X[i + j] : i + j) * 3;
+        for (let k = 0; k < 3; k++) {
+          const v = M[k] * P[q] + M[k + 4] * P[q + 1] + M[k + 8] * P[q + 2] + M[k + 12];
+          if (v < lo[k]) lo[k] = v;
+          if (v > hi[k]) hi[k] = v;
+        }
+      }
+      const y = lvl(V, (lo[2] + hi[2]) / 2);
+      if (lo[1] > y + 1.7 || hi[1] < -1 || (hi[0] - lo[0] < 0.36 && hi[2] - lo[2] < 0.36 && hi[1] < y + 0.42)) continue;
+      const e = 0.01,
+        x0 = Math.max(0, Math.floor((lo[0] + e) / CELL)),
+        x1 = Math.min(w - 1, Math.floor((hi[0] - e) / CELL)),
+        z0 = Math.max(0, Math.floor((lo[2] + e) / CELL)),
+        z1 = Math.min(d - 1, Math.floor((hi[2] - e) / CELL)),
+        F = water ? wet : H;
+      for (let z = z0; z <= Math.max(z0, z1) && z < d; z++)
+        for (let x = x0; x <= Math.max(x0, x1) && x < w; x++) if (hi[1] > F[x + z * w]) F[x + z * w] = hi[1];
+    }
+  });
+  const ok = new Uint8Array(w * d),
+    near = [
+      [0, 0],
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [1, 1],
+      [-1, 1],
+      [1, -1],
+      [-1, -1],
+    ];
+  for (let z = 1; z < d - 1; z++)
+    for (let x = 1; x < w - 1; x++) {
+      const h = H[x + z * w];
+      ok[x + z * w] = near.every(([p, q]) => {
+        const i = x + p + (z + q) * w;
+        return H[i] > -1 && wet[i] < H[i] && Math.abs(H[i] - h) <= STEP;
+      });
+    }
+  const I = (x, z) => (x < 0 || z < 0 || x >= V.w || z >= V.d ? -1 : ((x / CELL) | 0) + ((z / CELL) | 0) * w),
+    at = (i) => [((i % w) + 0.5) * CELL, (((i / w) | 0) + 0.5) * CELL];
+  // breadth-first from a cell; `stop` ends early. Returns the parent table.
+  const flood = (s, stop = -1) => {
+    const from = new Int32Array(w * d).fill(-1),
+      q = [s];
+    from[s] = s;
+    for (let i = 0; i < q.length; i++) {
+      const c = q[i];
+      if (c == stop) break;
+      for (const n of [c + 1, c - 1, c + w, c - w, c + w + 1, c + w - 1, c - w + 1, c - w - 1])
+        if (ok[n] && from[n] < 0 && Math.abs(H[n] - H[c]) <= STEP) {
+          from[n] = c;
+          q.push(n);
+        }
+    }
+    return { from, q };
+  };
+  const snap = (x, z, set) => {
+    let best = -1,
+      bd = 1e9;
+    for (let i = 0; i < ok.length; i++)
+      if (ok[i] && (!set || set[i] >= 0)) {
+        const [a, b] = at(i),
+          e = (a - x) ** 2 + (b - z) ** 2;
+        if (e < bd) {
+          bd = e;
+          best = i;
+        }
+      }
+    return best;
+  };
+  // the biggest connected area is the outdoors; pockets behind hedges and inside walls are not used
+  let main = null,
+    top = 0;
+  const done = new Uint8Array(w * d);
+  for (let i = 0; i < ok.length; i++)
+    if (ok[i] && !done[i]) {
+      const f = flood(i);
+      for (const c of f.q) done[c] = 1;
+      if (f.q.length > top) {
+        top = f.q.length;
+        main = f.from;
+      }
+    }
+  return { main, ok, H, I, at, flood, snap, y: (x, z) => H[I(x, z)] };
+}
+function walk(W, { $, view, seg, scene, live, first, street }) {
+  const cv = $('walkc'),
+    team = new T.Group(),
+    me = player(),
+    dogs = {},
+    navs = {},
+    mk = new T.Group(),
+    keys = new Set(),
+    P = { x: 0, z: 0, a: 0 },
+    D = { x: 0, z: 0, a: 0 };
+  let id = first || W.dogs[0].id,
+    solo = !first,
+    rid = 'hill',
+    V,
+    nav,
+    reach,
+    path = [],
+    spots = [],
+    dist = 0,
+    log = 0,
+    own = 0,
+    owns = 0,
+    raced = 0,
+    found = 0,
+    yaw = 45,
+    busy = 0,
+    last = 0,
+    mv = 0,
+    rest = 0,
+    crowns = [],
+    trail = [],
+    order = null,
+    bent = 0,
+    room = null;
+  const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
+  const leash = new T.Mesh(new T.BufferGeometry(), new T.MeshToonMaterial({ color: '#c43c35', gradientMap: ramp }));
+  team.add(me.root, leash, mk);
+  team.visible = false;
+  const v = view(
+      cv,
+      new T.Scene(),
+      {
+        air: 1,
+        px: 1.5,
+        rad: 21,
+        sm: 2048,
+        ppm: 40,
+        minTh: 0.1,
+        roll: 0.8,
+        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1),
+      },
+      () => {
+        const t = performance.now() / 1000;
+        if (room) room.tick(t);
+        else {
+          street.tick(rid);
+          self.folk?.tick(rid, t);
+          self.yard?.(rid, t);
+        }
+        tick();
+      },
+    ),
+    tags = street.tags(cv.parentNode);
+  const draw = v.draw.bind(v);
+  // the walkers live in the shared region scene but show only in this view
+  v.draw = () => {
+    if (!nav) return draw();
+    const y = (v.yaw * Math.PI) / 180,
+      cut = crowns.filter((m) => {
+        const e = m.getWorldPosition(new T.Vector3()),
+          a = e.x - P.x,
+          b = e.z - P.z,
+          f = a * S3(y) + b * Math.cos(y);
+        return f > -0.6 && f < 9 && Math.abs(a * Math.cos(y) - b * S3(y)) < 2.4;
+      });
+    cut.push(...(self.twins?.(solo ? '' : id) || []).filter((m) => m.visible));
+    for (const m of cut) m.visible = false;
+    team.visible = true;
+    draw();
+    team.visible = false;
+    for (const m of cut) m.visible = true;
+    const p = v.project(D.x, nav.y(D.x, D.z) + 1.15, D.z);
+    $('wtag').style.transform = `translate(${p[0] | 0}px,${p[1] | 0}px) translate(-50%,-100%)`;
+    const used = self.folk?.label(v, rid) || [];
+    if (!room) tags(v, rid, [...(solo ? [] : [[p[0], p[1] - 11, $('wtag').offsetWidth / 2, 11]]), ...used]);
+  };
+  // what the last act did for the bond, shown above the dog
+  const tie = (act) => {
+      const r = G.tie(id, act),
+        p = v.project(D.x, nav.y(D.x, D.z) + 1.6, D.z);
+      pop(cv.parentNode, r, p[0], p[1]);
+      return r.up ? ' ' + tieText(r) : '';
+    },
+    nm = () => W.dogs.find((d) => d.id == id).name;
+  const navFor = (k) => {
+    if (!navs[k]) {
+      const p = team.parent;
+      team.removeFromParent();
+      navs[k] = navOf(scene(k), W.regions[k]);
+      p?.add(team);
+    }
+    return navs[k];
+  };
+  const pet = () =>
+      (dogs[id] ||= live(id, 'stand', team, (g) => {
+        g.visible = !solo;
+      })),
+    hud = () => {
+      $('wd').textContent = Math.round(dist) + ' m';
+      $('wf').textContent = found;
+      $('wc').textContent = G.coin;
+      crew();
+      // a mark when it is up to something; the tag itself opens its choices
+      const up = self.scenes?.due(id);
+      $('wtag').innerHTML = nm() + (up ? ' ! ' : ' ') + hearts(G.st[id].bond);
+      $('wtag').classList.toggle('on', !!up);
+      $('wtag').style.visibility = solo ? 'hidden' : '';
+      self.cues?.();
+      self.job?.paint();
+    };
+  // the dogs to choose from are the ones living here
+  const crew = () => {
+    if (crew.k == G.kin + '') return;
+    crew.k = G.kin + '';
+    seg(
+      'wdog',
+      [...G.dogs().map((d) => [d.id, `<span data-who="${d.id}">${d.name}</span>`]), ['', '혼자']],
+      solo ? '' : id,
+      mate,
+    );
+    if (!solo && !G.kin.includes(id)) mate('');
+  };
+  // '' walks alone: the dog, its leash and the smells are put away
+  const mate = (k) => {
+    solo = !k;
+    if (k) id = k;
+    pet();
+    for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+    leash.visible = mk.visible = !solo;
+    for (const b of $('wdog').children) b.setAttribute('aria-pressed', b.dataset.k == k);
+    hud();
+    v.need = true;
+  };
+  const drop = () => {
+    const q = reach.filter((i) => {
+      const [x, z] = nav.at(i),
+        e = Math.hypot(x - P.x, z - P.z);
+      return e > 5 && e < 26 && !spots.some((s) => Math.hypot(s.x - x, s.z - z) < 5);
+    });
+    if (!q.length) return;
+    const [x, z] = nav.at(q[(Math.random() * q.length) | 0]),
+      g = new T.Group();
+    for (let i = 0; i < 3; i++) {
+      const c = foot.clone();
+      c.position.set([-0.16, 0.16, 0][i], 0.2 + i * 0.2, [0.1, 0.1, -0.1][i]);
+      g.add(c);
+    }
+    g.position.set(x, nav.y(x, z), z);
+    mk.add(g);
+    spots.push({ x, z, g });
+  };
+  const show = (S, inside) => {
+      v.scene = S;
+      S.add(team);
+      v.lamps = S.userData.lamps || [];
+      v.air = inside ? 0 : 1;
+      v.roll = inside ? 0 : 0.8;
+      v.mood = inside ? 'day' : AIR.mood;
+      cv.parentNode.classList.toggle('indoor', !!inside);
+      crowns = [];
+    },
+    // put the person and the dog on the ground near a point and look there
+    stand = (x, z) => {
+      const s = nav.snap(x, z, nav.main),
+        f = nav.flood(s);
+      reach = f.q;
+      [P.x, P.z] = nav.at(s);
+      const b = nav.at(f.q[Math.min(30, f.q.length - 1)]);
+      [D.x, D.z] = b;
+      path = [];
+      trail = [];
+      mk.clear();
+      spots = [];
+      if (!room) for (let i = 0; i < 6; i++) drop();
+      v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+      for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+      leash.visible = mk.visible = !solo;
+      last = 0;
+      v.need = true;
+      hud();
+    },
+    leave = () => {
+      const r = room;
+      room = null;
+      if (r) {
+        team.removeFromParent();
+        r.done();
+      }
+    },
+    enter = (k, at) => {
+      leave();
+      rid = k;
+      V = W.regions[k];
+      const S = scene(k);
+      show(S);
+      nav = navFor(k);
+      S.traverse((o) => {
+        if (o.userData.tree) crowns.push(o.children.at(-1));
+      });
+      const h = V.buildings.find((b) => b.id == 'home'),
+        dr = Plan.out(Plan.bint(W, h))[0];
+      stand(...(at || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+    },
+    // r: {S, w, d, at, tick, things, done}. The town around it stays the current one
+    into = (r) => {
+      leave();
+      room = r;
+      V = { w: r.w, d: r.d, levels: [[0, 99, 0]] };
+      nav = navOf(r.S, V);
+      show(r.S, 1);
+      yaw = v.yaw = 45;
+      stand(...r.at);
+    };
+  const free = (x, z, y) => {
+    const i = nav.I(x, z);
+    return i >= 0 && nav.ok[i] && Math.abs(nav.H[i] - y) <= STEP;
+  };
+  const move = (o, dx, dz) => {
+    const y = nav.y(o.x, o.z);
+    let m = 0;
+    if (free(o.x + dx, o.z + dz, y)) {
+      o.x += dx;
+      o.z += dz;
+      m = 1;
+    } else if (free(o.x + dx, o.z, y)) {
+      o.x += dx;
+      m = Math.abs(dx) > 1e-4;
+    } else if (free(o.x, o.z + dz, y)) {
+      o.z += dz;
+      m = Math.abs(dz) > 1e-4;
+    }
+    return m;
+  };
+  const turn = (o, a, k) => {
+    let e = ((((a - o.a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    o.a += e * k;
+  };
+  function tick() {
+    const now = performance.now() / 1000,
+      dt = Math.min(0.1, last ? now - last : 0.016);
+    last = now;
+    if (!nav) return;
+    const pp = pet(),
+      d = pp.d;
+    let dx = 0,
+      dz = 0;
+    const pl = self.play;
+    if (pl && ([...'udlr'].some((k) => keys.has(k)) || self.stick[0] || self.stick[1])) pl.stop = 1;
+    const busyHands = self.touch?.tick(now, dt);
+    if (busyHands) v.need = true;
+    if (self.hold) {
+      path = [];
+      keys.clear();
+      self.stick = [0, 0];
+    }
+    const [jx, jy] = self.stick,
+      run = Math.hypot(jx, jy),
+      kx = (keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0) + jx,
+      ky = (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0) + jy;
+    if (kx || ky) {
+      path = [];
+      const y = (v.yaw * Math.PI) / 180;
+      dx = kx * Math.cos(y) + ky * S3(y);
+      dz = -kx * S3(y) + ky * Math.cos(y);
+    } else if (path.length) {
+      let [x, z] = path[0];
+      while (path.length > 1 && Math.hypot(x - P.x, z - P.z) < (self.run || keys.has('s') || self.dash ? 0.45 : 0.25)) {
+        path.shift();
+        [x, z] = path[0];
+      }
+      dx = x - P.x;
+      dz = z - P.z;
+      if (Math.hypot(dx, dz) < 0.12) {
+        path = [];
+        dx = dz = 0;
+      }
+    }
+    const l = Math.hypot(dx, dz);
+    const rush = self.run || keys.has('s') || self.dash,
+      worn = rush && !room && !solo && weary(G.st[id]);
+    if (worn && l > 0.01 && worn != was.w) self.tired(id);
+    was.w = worn;
+    const sp = PACE_ME * dt * (run ? Math.max(0.4, run) : 1) * paceOf(rush, room, worn);
+    mv = 0;
+    if (l > 0.01) {
+      const ox = P.x,
+        oz = P.z;
+      mv = move(
+        P,
+        (dx / l) * Math.min(sp, path.length ? Math.max(l, 0.05) : 9),
+        (dz / l) * Math.min(sp, path.length ? Math.max(l, 0.05) : 9),
+      );
+      const s = Math.hypot(P.x - ox, P.z - oz);
+      const stride = rush ? 1.3 : 0.8;
+      if (Math.floor(dist / stride) != Math.floor((dist + s) / stride))
+        SND.step(room ? 'wood' : groundOf(V, rid, P.x, P.z));
+      dist += s;
+      if (!room && !solo) {
+        if (rush && !worn) raced += s;
+        else log += s;
+        self.trip?.(s, rush);
+      }
+      const q = trail.at(-1);
+      if (!q || Math.hypot(q[0] - P.x, q[1] - P.z) > 0.3) trail.push([P.x, P.z]);
+      turn(P, Math.atan2(dx, dz), Math.min(1, dt * 12));
+      if (!mv) path = [];
+    }
+    // halfway between two such rounds the dog does something of its own
+    if (log >= 30 && !own && !solo && now > busy) {
+      own = 1;
+      const [n, l] = G.nature[id].on[owns++ % 2];
+      busy = now + 1.8;
+      d.act(n, now);
+      $('wsay').textContent = tell(l, nm());
+    }
+    if (log >= 60 && !solo) {
+      log = 0;
+      own = 0;
+      const s = G.st[id],
+        wet = AIR.kind == 'rain' && s.wear != 'raincoat',
+        was = s.clean;
+      care(s, 'walk', G.mind(id));
+      if (wet) s.clean = Math.max(0, s.clean - 12);
+      $('wsay').textContent =
+        (wet && was >= 30 && s.clean < 30
+          ? `비 맞고 흙투성이가 됐어요. 집에 가면 목욕부터.`
+          : tell(G.feel(id, 'walk').line, nm())) + tie('walk');
+      G.change();
+    }
+    if (raced >= 40) {
+      raced = 0;
+      care(G.st[id], 'run', G.mind(id));
+      $('wsay').textContent = tell(G.feel(id, 'run').line, nm()) + tie('run');
+      G.change();
+    }
+    const pal = !room && !solo && !self.hold && street.near(rid, D.x, D.z, now);
+    if (pal) {
+      busy = now + 2;
+      D.a = Math.atan2(pal.D.x - D.x, pal.D.z - D.z);
+      d.act('bow', now);
+      $('wsay').textContent =
+        `${jo(pal.n, '을', '를')} 만났어요. ${pal.way[3]} ${tell(G.nature[id].meet, nm())}` + tie('meet');
+      G.change();
+    }
+    // dog: pulled by the leash, drawn to a near smell
+    if (self.play) busy = now + 0.1;
+    const told = order && now < order.until ? order.k : '';
+    const [ahead, aside, nose] = G.ways.walk[id] || [0.5, 0.75, 2.4];
+    let s = !solo && told != 'come' && spots.find((s) => Math.hypot(s.x - P.x, s.z - P.z) < nose),
+      tx = P.x + S3(P.a) * ahead + Math.cos(P.a) * aside,
+      tz = P.z + Math.cos(P.a) * ahead - S3(P.a) * aside;
+    if (!free(tx, tz, nav.y(P.x, P.z))) {
+      tx = P.x;
+      tz = P.z;
+    }
+    if (s && now > busy) {
+      tx = s.x;
+      tz = s.z;
+    }
+    // left behind a fence or a corner: walk in the person's footsteps
+    const far = Math.hypot(P.x - D.x, P.z - D.z);
+    if (far < 1.3) trail = trail.slice(-1);
+    else if (!s && now > busy && trail.length) {
+      while (trail.length > 1 && Math.hypot(trail[0][0] - D.x, trail[0][1] - D.z) < 0.35) trail.shift();
+      [tx, tz] = trail[0];
+      if (far > 3) {
+        D.x = tx;
+        D.z = tz;
+      }
+    }
+    const ex = tx - D.x,
+      ez = tz - D.z,
+      e = Math.hypot(ex, ez),
+      stop = s ? 0.35 : tx == P.x ? 0.9 : 0.25;
+    let gait = 0;
+    if (now < busy);
+    else if (e > stop) {
+      const q = Math.min(e - stop * 0.5, (e > 1.6 ? 5.6 : 3.7) * (mv && rush ? 1.8 : 1) * dt);
+      if (move(D, (ex / e) * q, (ez / e) * q)) gait = mv && rush ? 1.3 : e > 1.6 ? 1 : 0.75;
+      else if (e > 3.5) {
+        D.x = P.x;
+        D.z = P.z;
+      }
+      turn(D, Math.atan2(ex, ez), Math.min(1, dt * 10));
+    } else if (s) {
+      busy = now + 1.6;
+      spots = spots.filter((x) => x != s);
+      mk.remove(s.g);
+      found++;
+      G.coin += 5;
+      d.act('bow', 1);
+      $('wsay').textContent = `${nm()} 코가 바빠요. 온기 5 벌었어요.` + tie('sniff');
+      drop();
+      G.change();
+      hud();
+    }
+    const act = self.play,
+      own2 = act?.o.mate && act;
+    pp.root.position.set(D.x, nav.y(D.x, D.z) + (own2 ? own2.lift : 0), D.z);
+    pp.root.rotation.y = D.a;
+    d.gait = own2 ? own2.gait : gait;
+    me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
+    leash.visible = !solo && !own2;
+    me.root.position.set(P.x, nav.y(P.x, P.z), P.z);
+    me.root.rotation.y = P.a;
+    me.p.indoor = !!room;
+    if (!act && !self.touch?.handing?.()) {
+      const k = now < bent;
+      me.p.low = k ? 0.8 : 0;
+      me.p.lean = k ? 0.55 : 0;
+      me.p.at = k
+        ? [1, -1].map(
+            (s) =>
+              new T.Vector3(
+                P.x + S3(P.a) * 0.34 - Math.cos(P.a) * 0.07 * s,
+                nav.y(P.x, P.z) + 0.06,
+                P.z + Math.cos(P.a) * 0.34 + S3(P.a) * 0.07 * s,
+              ),
+          )
+        : [null, null];
+    }
+    if (gait || now < busy) rest = now;
+    const ps =
+      own2?.pose || { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] || (now - rest > 3 ? 'sit' : 'stand');
+    if (pp.p != ps) pp.pose(ps);
+    me.tick(now);
+    pp.tick(now);
+    pp.root.updateMatrixWorld(true);
+    spots.forEach((s, i) => {
+      s.g.rotation.y = now * 1.4 + i;
+      s.g.position.y = nav.y(s.x, s.z) + 0.08 * S3(now * 3 + i);
+    });
+    const hy = nav.y(P.x, P.z) + 0.62,
+      H = [P.x + Math.cos(P.a) * 0.24 + S3(P.a) * 0.12, hy, P.z - S3(P.a) * 0.24 + Math.cos(P.a) * 0.12],
+      n = d.headY(),
+      C = [n.x, n.y - 0.1, n.z],
+      g = Math.hypot(H[0] - C[0], H[2] - C[2]),
+      sag = Math.max(0.02, 0.34 - g * 0.14);
+    leash.geometry.dispose();
+    leash.geometry = new T.TubeGeometry(
+      new T.QuadraticBezierCurve3(
+        new T.Vector3(...H),
+        new T.Vector3((H[0] + C[0]) / 2, (H[1] + C[1]) / 2 - sag, (H[2] + C[2]) / 2),
+        new T.Vector3(...C),
+      ),
+      8,
+      0.018,
+      4,
+    );
+    const c = Math.min(1, dt * 6);
+    v.yaw += (yaw - v.yaw) * c;
+    const aim = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+    if (room) {
+      const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
+      aim[0] = V.w / 2 + (P.x - V.w / 2) * f;
+      aim[2] = V.d / 2 + (P.z - V.d / 2) * f;
+    }
+    v.t = v.t.map((q, i) => q + (aim[i] - q) * c);
+    hud.n = (hud.n || 0) + 1;
+    if (mv && hud.n % 10 == 0) hud();
+  }
+  const KEY = {
+    ArrowUp: 'u',
+    KeyW: 'u',
+    ArrowDown: 'd',
+    KeyS: 'd',
+    ArrowLeft: 'l',
+    KeyA: 'l',
+    ArrowRight: 'r',
+    KeyD: 'r',
+    ShiftLeft: 's',
+    ShiftRight: 's',
+  };
+  let tap = {};
+  cv.onkeydown = (e) => {
+    const k = KEY[e.code];
+    if (k) {
+      if (!e.repeat && k != 's') {
+        if (tap.k == k && e.timeStamp - tap.t < 280) self.dash = true;
+        tap = { k, t: e.timeStamp };
+      }
+      keys.add(k);
+      e.preventDefault();
+    } else if ((e.code == 'Enter' || e.code == 'Space') && self.folk?.key()) e.preventDefault();
+  };
+  cv.onkeyup = (e) => {
+    keys.delete(KEY[e.code]);
+    if (![...'udlr'].some((k) => keys.has(k))) self.dash = false;
+  };
+  cv.onblur = () => {
+    keys.clear();
+    self.dash = false;
+  };
+  cv.onclick = (e) => {
+    if (self.play) {
+      self.play.stop = 1;
+      return;
+    }
+    if (self.hold || performance.now() - self.slid < 150) return;
+    self.dash = e.timeStamp - tap.c < 350;
+    tap.c = e.timeStamp;
+    const b = cv.getBoundingClientRect(),
+      X = e.clientX - b.left,
+      Y = e.clientY - b.top;
+    let g = null;
+    for (const y of [2, 1, 0.5, 0.1, 0]) {
+      const [x, z] = v.ground(X, Y, y),
+        i = nav.I(x, z);
+      if (i >= 0 && Math.abs(nav.H[i] - y) < 0.3) {
+        g = [x, z];
+        break;
+      }
+      if (y == 0 && !g) g = [x, z];
+    }
+    const s = nav.I(P.x, P.z),
+      all = nav.flood(s),
+      t = nav.snap(...g, all.from);
+    path = [];
+    for (let i = t; i != s && i >= 0; i = all.from[i]) path.unshift(nav.at(i));
+  };
+  seg(
+    'wreg',
+    Object.entries(W.regions).map(([k, r]) => [k, r.name]),
+    rid,
+    (k) => {
+      if (self.hold) return void mark();
+      cv.parentNode.classList.add('busy');
+      setTimeout(() => {
+        enter(k);
+        cv.parentNode.classList.remove('busy');
+      }, 40);
+    },
+  );
+  const mark = () => {
+    for (const b of $('wreg').children) b.setAttribute('aria-pressed', b.dataset.k == rid);
+  };
+  crew();
+  $('turn').onclick = () => {
+    if (room) return;
+    yaw += 90;
+    spin = performance.now() + 1200;
+  };
+  let spin = 0;
+  G.fn.push(hud);
+  let on = false;
+  new IntersectionObserver(
+    (es) => {
+      on = es.at(-1).isIntersecting;
+      if (on && !nav) enter(G.who?.region || 'hill');
+    },
+    { rootMargin: '200px' },
+  ).observe(cv);
+  const loop = () => {
+    requestAnimationFrame(loop);
+    if (
+      on &&
+      (self.play ||
+        (keys.size && !(keys.size == 1 && keys.has('s'))) ||
+        self.stick[0] ||
+        self.stick[1] ||
+        performance.now() / 1000 < bent + 0.1 ||
+        path.length ||
+        performance.now() < spin ||
+        performance.now() / 1000 < busy + 0.3 ||
+        mv)
+    )
+      v.need = true;
+  };
+  loop();
+  const route = (x, z) => {
+    const s = nav.I(P.x, P.z),
+      a = nav.flood(s),
+      t = nav.snap(x, z, a.from),
+      c = [];
+    for (let i = t; i != s && i >= 0; i = a.from[i]) c.unshift(nav.at(i));
+    return c;
+  };
+  const was = {},
+    self = {
+      stick: [0, 0],
+      dash: false,
+      slid: -999,
+      // lean over a spot, hands on the work
+      bend([x, , z]) {
+        P.a = Math.atan2(x - P.x, z - P.z);
+        bent = performance.now() / 1000 + 0.7;
+      },
+      // a learned cue: the dog leaves what it is doing
+      cue(k) {
+        if (solo || !nav) return;
+        const n = performance.now() / 1000;
+        order = { k, until: n + ({ stay: 8, come: 4, spin: 2 }[k] || 3) };
+        busy = k == 'come' ? 0 : order.until;
+        if (k == 'paw' && !self.play) self.touch.run(self.touch.list()[0].touch, 'paw');
+        else {
+          if (k == 'spin') pet().d.act(k, n);
+          me.p.wave = n + 0.7;
+        }
+        $('wsay').textContent = tell(
+          {
+            sit: '{이} 바로 앉았어요.',
+            down: '{이} 납작 엎드렸어요.',
+            spin: '{이} 빙글 돌았어요.',
+            paw: '{이} 앞발을 척 올려요.',
+            stay: '{이} 꼼짝 않고 기다려요.',
+            come: '{이} 냄새 맡다 말고 달려와요.',
+          }[k],
+          nm(),
+        );
+        v.need = true;
+      },
+      v,
+      P,
+      D,
+      me,
+      pet,
+      free: (x, z, y) => free(x, z, y),
+      enter,
+      navFor,
+      run: false,
+      tie,
+      with: mate,
+      mate: () => (solo ? '' : id),
+      rid: () => rid,
+      room: () => room,
+      into,
+      things: () => [],
+      hold: false,
+      open: (k) => {
+        if (k != rid || !nav || room) enter(k);
+        mark();
+      },
+      // far targets: cut to about seven metres before them, then walk
+      jump(x, z) {
+        path = route(x, z);
+        if (path.length > 30) {
+          [P.x, P.z] = path[path.length - 28];
+          [D.x, D.z] = path[path.length - 30];
+          trail = [];
+          path = path.slice(-28);
+          v.t = [P.x, nav.y(P.x, P.z) + 0.8, P.z];
+        }
+        v.need = true;
+      },
+      moved: (k) => {
+        delete navs[k];
+        if (k == rid && nav && !room) enter(k);
+      },
+      nav: () => nav,
+      reach: () => reach,
+      go(x, z) {
+        path = route(x, z);
+        v.need = true;
+        return path.at(-1);
+      },
+    };
+  return self;
+}
