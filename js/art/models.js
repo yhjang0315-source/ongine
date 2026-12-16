@@ -1080,15 +1080,35 @@ Object.assign(FURN, {
     b(4, 11, 5, 8, 0.6, 2, DK);
   },
 });
-function furnish(k, cat, [t, x, z, r], y = 0) {
-  const [w, d] = cat[t];
+// under: places [x, z, w, d] on its top that hold something else, so what usually lies there is left out
+function furnish(k, cat, [t, x, z, r], y = 0, under = []) {
+  const [w, d, , , top] = cat[t];
   k.at(x, y, z, r, w, d);
   FURN[t](
-    (X, Y, Z, A, B, C, tx) =>
-      k.box(X / 16, Y / 16, Z / 16, A / 16, B / 16, C / 16, k.own ? tx : tx.replace(/^mine:\w+:/, '')),
-    (c, X, Y, Z, R) => k.add(leafBall(c, R), x + X / 16, y + Y / 16, z + Z / 16),
+    (X, Y, Z, A, B, C, tx) => {
+      const f = [X / 16, Z / 16, A / 16, C / 16];
+      if (Y >= top && under.some((u) => Plan.lap(Plan.spin(r, w, d, f), u))) return;
+      k.box(f[0], Y / 16, f[1], f[2], B / 16, f[3], k.own ? tx : tx.replace(/^mine:\w+:/, ''));
+    },
+    (c, X, Y, Z, R) => {
+      const [a, b] = Plan.spin(r, w, d, [X / 16, Z / 16, 0, 0]);
+      k.add(leafBall(c, R), x + a, y + Y / 16, z + b);
+    },
   );
   k.at(0, 0, 0);
+}
+// one piece among the others of its floor, with what stands on it or what it stands on
+function place(k, cat, items, i, X = 0, Y = 0, Z = 0) {
+  furnish(
+    k,
+    cat,
+    [i[0], X + i[1], Z + i[2], i[3]],
+    Y + Plan.lift(cat, items, i),
+    Plan.riders(cat, items, i).map((o) => {
+      const f = Plan.foot(cat, o);
+      return [f[0] - i[1], f[1] - i[2], f[2], f[3]];
+    }),
+  );
 }
 // Dollhouse cutaway: back walls full height, inner walls waist high, near walls as a low kerb.
 function interior(W, id, s = 1) {
@@ -1121,10 +1141,7 @@ function interior(W, id, s = 1) {
         at(-c0, -0.3, o, L + c0, H + 0.3, 0.16, wl);
         at(0, 0, 0, L, 0.16, 0.05, tr);
         at(-c0, H, o, L + c0, 0.1, 0.18, tr);
-        const n = Math.floor(L / 2.6),
-          wide = Plan.at(int, e.x + 0.3, e.z + 0.3)?.[4] == '햇살방' ? 2 : 1.2;
-        for (let i = 0; i < n; i++) {
-          const c = ((i + 0.5) * L) / n - wide / 2;
+        for (const [c, wide] of Plan.panes(int, e)) {
           at(c - 0.08, 1.05, 0, wide + 0.16, 1.2, 0.07, WH);
           at(c, 1.13, 0.05, wide, 1.04, 0.04, 'glow:#ffd98a');
           at(c + wide / 2 - 0.04, 1.13, 0.07, 0.08, 1.04, 0.04, WH);
@@ -1151,7 +1168,7 @@ function interior(W, id, s = 1) {
       at(0, 0.2, 0, L, 0.06, 0.18, tr);
     }
   }
-  for (const i of int.items) furnish(k, W.catalog, i);
+  for (const i of int.items) place(k, W.catalog, int.items, i);
   const S = new T.Scene();
   S.add(k.done());
   S.userData = { w: iw, d: ih, int };
@@ -1447,9 +1464,12 @@ function building(k, W, b, V) {
       for (let a = 0; a < vd; a++)
         for (const p of [x, x + vw]) if (open(p == x ? x + 0.1 : p - 0.1, z + a + 0.5)) R(p, z + a, 1);
       const up = h?.floors[fl + st];
-      if (up)
-        for (const i of Plan.stage(W.interiors[up[0]], up[1]).items)
-          if (open(i[1] + 0.2, i[2] + 0.2)) furnish(k, W.catalog, [i[0], X + i[1], Z + i[2], i[3]], T0 + 0.2);
+      if (up) {
+        const its = Plan.stage(W.interiors[up[0]], up[1]).items;
+        for (const i of its)
+          if (Plan.kind(W.catalog, i) !== 1 && open(i[1] + 0.2, i[2] + 0.2))
+            place(k, W.catalog, its, i, X, T0 + 0.2, Z);
+      }
     }
     for (const [cx, cz] of [
       [x, z + vd],
@@ -1521,8 +1541,15 @@ function building(k, W, b, V) {
     for (const [p, q, w, d] of h.decks) {
       k.box(X + p, y, Z + q, w, 0.35, d, 'plank:#b98552');
       for (const i of int.items)
-        if (i[1] >= p && i[1] < p + w && i[2] >= q && i[2] < q + d && !in_(i[1] + 0.1, i[2] + 0.1, 0))
-          furnish(k, W.catalog, [i[0], X + i[1], Z + i[2], i[3]], y + 0.35);
+        if (
+          Plan.kind(W.catalog, i) !== 1 &&
+          i[1] >= p &&
+          i[1] < p + w &&
+          i[2] >= q &&
+          i[2] < q + d &&
+          !in_(i[1] + 0.1, i[2] + 0.1, 0)
+        )
+          place(k, W.catalog, int.items, i, X, y + 0.35, Z);
     }
   if (h?.t.id == 'cottage') {
     k.box(X + 1, y, Z + 7, 3.6, 0.5, 1, 'plank:#b98552');

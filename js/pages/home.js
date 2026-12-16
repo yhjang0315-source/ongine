@@ -244,18 +244,21 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
       frame.add(m);
       return m;
     });
+  const kind = (it) => Plan.kind(W.catalog, it),
+    // everything but piece i and the things standing on it, which move along
+    rest = (i) => {
+      const L = int().items,
+        on = L[i] ? Plan.riders(W.catalog, L, L[i]) : [];
+      return L.filter((o, j) => j != i && !on.includes(o));
+    },
+    fits = (it, i) => it[1] >= 0 && it[2] >= 0 && Plan.fits(W.catalog, int(), it, rest(i));
   const mark = (it = int().items[sel]) => {
     frame.removeFromParent();
     if (!edit || !it) return void (ro.need = true);
-    const L = int().items,
-      [x, z, w, d] = Plan.foot(W.catalog, it),
-      good = Plan.fits(
-        W.catalog,
-        int(),
-        it,
-        L.filter((_, i) => i != sel),
-      ),
+    const [x, z, w, d] = Plan.foot(W.catalog, it),
+      good = fits(it, sel),
       b = 0.09;
+    frame.position.y = kind(it) === 1 ? (W.catalog[it[0]][4] ? 2.4 : 1.25) : Plan.lift(W.catalog, rest(sel), it);
     [
       [x, z, w, b],
       [x, z + d - b, w, b],
@@ -279,19 +282,29 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
       SND.fx('place', { v: 0.6 });
     },
     put = (i, it) => {
-      const L = [...int().items];
+      const L = [...int().items],
+        was = Plan.foot(W.catalog, L[i]),
+        now = Plan.foot(W.catalog, it),
+        t = (it[3] - L[i][3] + 4) % 4;
+      for (const o of Plan.riders(W.catalog, L, L[i])) {
+        const f = Plan.foot(W.catalog, o),
+          [a, b] = Plan.spin(t, was[2], was[3], [f[0] - was[0], f[1] - was[1], f[2], f[3]]);
+        L[L.indexOf(o)] = [o[0], now[0] + a, now[1] + b, (o[3] + t) % 4];
+      }
       L[i] = it;
       write(L);
     },
     tell_ = (x) => ($('hsay').textContent = x),
     label = (i) => W.catalog[i[0]][2];
-  // indoors everything used in the homes can be had, as many as fit
-  const SORTS = [...new Set(ids.flatMap((id) => W.interiors[id].items.map((i) => i[0])))]
-    .filter((k) => !Plan.FIXED.includes(k))
-    .sort((a, b) => W.catalog[a][2].localeCompare(W.catalog[b][2], 'ko'));
+  // everything here can be had, as many as fit
   $('hadd').innerHTML =
     '<option value="">가구 더 놓기</option>' +
-    SORTS.map((k) => `<option value="${k}">${W.catalog[k][2]}</option>`).join('');
+    W.decor
+      .map(
+        ([n, l]) =>
+          `<optgroup label="${n}">${l.map((k) => `<option value="${k}">${W.catalog[k][2]}</option>`).join('')}</optgroup>`,
+      )
+      .join('');
   const tools = () => {
     const L = int().items;
     $('hedit').textContent = edit ? '다 꾸몄어요' : '가구 옮기기';
@@ -306,22 +319,28 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
       ).join('');
     $('hturn').disabled = $('hoff').disabled = sel < 0;
   };
+  const HOW = {
+    1: '벽을 따라 끌면 움직여요. 돌리기를 누르면 옆 벽으로 가요.',
+    2: '탁자나 선반 위로 끌면 올라가요.',
+  };
   const choose = (i) => {
     sel = i;
     mark();
     tools();
-    if (i >= 0) tell_(`${label(int().items[i])} 골랐어요. 끌어서 옮기세요.`);
+    if (i < 0) return;
+    const it = int().items[i];
+    tell_(`${label(it)} 골랐어요. ${HOW[kind(it)] || '끌어서 옮기세요.'}`);
   };
+  const hang = (q) => (kind(q) === 1 ? Plan.hang(W.catalog, int(), q) : q);
   // the nearest free place around a wish, up to a metre away
   const nudge = (it, i) => {
-    const L = int().items.filter((_, j) => j != i);
     let best = null,
       bd = 9;
     for (let a = -1; a <= 1; a += 0.5)
       for (let b = -1; b <= 1; b += 0.5) {
-        const q = [it[0], it[1] + a, it[2] + b, it[3]],
+        const q = hang([it[0], it[1] + a, it[2] + b, it[3]]),
           e = Math.hypot(a, b);
-        if (e < bd && q[1] >= 0 && q[2] >= 0 && Plan.fits(W.catalog, int(), q, L)) {
+        if (e < bd && fits(q, i)) {
           bd = e;
           best = q;
         }
@@ -332,15 +351,7 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
     const it = int().items[sel];
     if (!it) return;
     const q = [it[0], it[1] + dx, it[2] + dz, it[3]];
-    if (
-      Plan.fits(
-        W.catalog,
-        int(),
-        q,
-        int().items.filter((_, j) => j != sel),
-      )
-    )
-      put(sel, q);
+    if (fits(q, sel)) put(sel, q);
     else tell_('거긴 자리가 안 나요.');
   };
   $('hedit').onclick = () => {
@@ -354,11 +365,15 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
   $('hitem').onchange = (e) => choose(+e.target.value);
   $('hturn').onclick = () => {
     const it = int().items[sel],
-      q = nudge([it[0], it[1], it[2], (it[3] + 1) % 4], sel);
+      wall = kind(it) === 1,
+      q = wall
+        ? Plan.spot(W.catalog, { ...int(), items: rest(sel) }, it[0], [1 - it[3]])
+        : nudge([it[0], it[1], it[2], (it[3] + 1) % 4], sel);
     if (q) {
       put(sel, q);
-      tell_('돌렸어요.');
-    } else tell_('돌리기엔 좁아요. 넓은 데로 옮긴 다음 돌려 주세요.');
+      tell_(wall ? '옆 벽에 걸었어요.' : '돌렸어요.');
+    } else if (wall) tell_('옆 벽에는 걸 자리가 없어요.');
+    else tell_('돌리기엔 좁아요. 넓은 데로 옮긴 다음 돌려 주세요.');
   };
   $('hoff').onclick = () => {
     const L = [...int().items],
@@ -381,29 +396,52 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
     e.target.value = '';
     if (!k) return;
     const q = Plan.spot(W.catalog, int(), k);
-    if (!q) return tell_(`${jo(W.catalog[k][2], '을', '를')} 놓을 자리가 없어요. 다른 가구부터 옮겨 주세요.`);
+    const o = jo(W.catalog[k][2], '을', '를'),
+      wall = kind([k]) === 1;
+    if (!q)
+      return tell_(
+        wall
+          ? `${o} 걸 자리가 없어요. 벽에 걸린 것부터 옮겨 주세요.`
+          : `${o} 놓을 자리가 없어요. 다른 가구부터 옮겨 주세요.`,
+      );
     const L = [...int().items, q];
     sel = L.length - 1;
     write(L);
-    tell_(`${jo(W.catalog[k][2], '을', '를')} 놓았어요. 끌어서 옮기세요.`);
+    const how = HOW[kind(q)] || '끌어서 옮기세요.';
+    tell_(wall ? `${o} 걸었어요. ${how}` : `${o} 놓았어요. ${how}`);
   };
   const ray = new T.Raycaster(),
     xy = (e) => {
       const b = cv.getBoundingClientRect();
       return [e.clientX - b.left, e.clientY - b.top, b];
     };
-  const pick = (e) => {
+  // the point of the room under the pointer, just inside what is seen there
+  const touch = (e) => {
     const [X, Y, b] = xy(e);
     ray.setFromCamera(new T.Vector2((X / b.width) * 2 - 1, 1 - (Y / b.height) * 2), ro.cam);
     const h = ray.intersectObject(ro.scene, true).find((h) => h.object.parent != frame);
-    if (!h) return -1;
-    const p = h.point.addScaledVector(ray.ray.direction, 0.06);
-    let best = -1;
-    int().items.forEach((it, i) => {
+    return h && h.point.addScaledVector(ray.ray.direction, 0.06);
+  };
+  const pick = (p) => {
+    if (!p) return -1;
+    const L = int().items;
+    let best = -1,
+      top = 0;
+    L.forEach((it, i) => {
       if (Plan.FIXED.includes(it[0])) return;
       const [x, z, w, d] = Plan.foot(W.catalog, it),
-        soft = W.catalog[it[0]][3] === 0;
-      if (p.x > x - 0.06 && p.x < x + w + 0.06 && p.z > z - 0.06 && p.z < z + d + 0.06 && (!soft || best < 0)) best = i;
+        k = kind(it),
+        // the wall behind a piece is not the piece
+        e = k === 1 ? 0.06 : 0;
+      if (p.x < x - e || p.x > x + w + 0.06 || p.z < z - e || p.z > z + d + 0.06) return;
+      // a picture is only its thin front, a small thing only what is above the table it stands on, a rug only what nothing covers
+      if (k === 1 && (p.y < 1.05 || p.y > 2.35 != !!W.catalog[it[0]][4] || (it[3] ? p.x - x : p.z - z) > 0.32)) return;
+      if (k === 2 && p.y < Plan.lift(W.catalog, L, it) - 0.08) return;
+      const n = k === 0 ? 1 : k ? 3 : 2;
+      if (n >= top) {
+        top = n;
+        best = i;
+      }
     });
     return best;
   };
@@ -413,14 +451,17 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
   };
   cv.onpointerdown = (e) => {
     if (!edit || e.button) return;
-    const i = pick(e),
+    const p = touch(e),
+      i = pick(p),
       [x, z] = spot(e);
     if (i < 0) {
       if (sel >= 0) {
         const it = int().items[sel],
           [, , w, d] = Plan.foot(W.catalog, it),
+          // a picture goes to the spot of the wall that was tapped
+          [a, c] = kind(it) === 1 && p ? [p.x, p.z] : [x, z],
           q = nudge(
-            [it[0], Math.max(0, Math.round((x - w / 2) * 2) / 2), Math.max(0, Math.round((z - d / 2) * 2) / 2), it[3]],
+            [it[0], Math.max(0, Math.round((a - w / 2) * 2) / 2), Math.max(0, Math.round((c - d / 2) * 2) / 2), it[3]],
             sel,
           );
         if (q) put(sel, q);
@@ -436,12 +477,12 @@ function homes(W, { $, view, seg, plan, roomOf, fresh, moved }) {
   cv.onpointermove = (e) => {
     if (!drag) return;
     const [x, z] = spot(e),
-      q = [
+      q = hang([
         drag.it[0],
         Math.max(0, Math.round((x - drag.x) * 2) / 2),
         Math.max(0, Math.round((z - drag.z) * 2) / 2),
         drag.it[3],
-      ];
+      ]);
     drag.to = q + '' == drag.it + '' ? null : q;
     drag.ok = mark(q);
   };

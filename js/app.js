@@ -613,7 +613,8 @@
     o.push(`<path d="${g}" stroke="var(--ink)" stroke-width="1" opacity=".13"/>`);
     int.items.forEach((i, n) => {
       const [x, z, a, b] = Plan.foot(W.catalog, i),
-        soft = W.catalog[i[0]][3] === 0,
+        k = Plan.kind(W.catalog, i),
+        soft = k === 0,
         cx = X(x + a / 2),
         cy = Z(z + b / 2),
         f = [
@@ -623,6 +624,15 @@
           [-1, 0],
         ][i[3]],
         e = 2.5;
+      // on the wall a strip, on a table a dot
+      if (k) {
+        o.push(
+          k === 2
+            ? `<circle cx="${cx}" cy="${cy}" r="4" fill="#c9440f"/>`
+            : `<rect x="${X(x) + 3}" y="${Z(z) + 3}" width="${i[3] ? 4 : a * u - 6}" height="${i[3] ? b * u - 6 : 4}" fill="#c9440f"/>`,
+        );
+        return;
+      }
       o.push(
         `<rect x="${X(x) + e}" y="${Z(z) + e}" width="${a * u - 2 * e}" height="${b * u - 2 * e}" fill="${soft ? 'none' : '#fffdf6'}" stroke="#17302c" stroke-width="1.5" ${soft ? 'stroke-dasharray="5 4"' : ''}/>`,
       );
@@ -710,7 +720,9 @@
           n = G.kin[i % (G.kin.length || 1)];
           if (
             int.items.some(
-              (i) => W.catalog[i[0]][3] !== 0 && Plan.lap([x - 0.35, z - 0.35, 0.7, 0.7], Plan.foot(W.catalog, i)),
+              (i) =>
+                ![0, 1].includes(Plan.kind(W.catalog, i)) &&
+                Plan.lap([x - 0.35, z - 0.35, 0.7, 0.7], Plan.foot(W.catalog, i)),
             )
           ) {
             const q = Plan.spot(W.catalog, int, 'dogbed');
