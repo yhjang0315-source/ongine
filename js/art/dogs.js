@@ -222,13 +222,25 @@ function dog(id, pose = 'stand', st) {
     tail = new T.Group();
   root.add(rig);
   rig.add(body);
-  const fz = (x, y, z) => d.fl * noise(x, y, z);
+  const fz = (x, y, z) => d.fl * noise(x, y, z),
+    tints = {},
+    tint = (c, f) => (tints[c + f] ||= css2(shade(c, f))),
+    // the bare inside of an ear that stands up
+    pink = css2(hex(DOGS[id].light).map((v, i) => Math.round(v * 0.45 + [233, 150, 150][i] * 0.55)));
   const V = (f, c, lo, hi, sd) => vox(f, c, lo.map(Math.floor), hi.map(Math.ceil), per, sd);
   const q = (p, e) => (x, y, z, n, r) => {
     const o = e && e(x, y, z, n);
     if (o) return o;
-    const j = p == 'head' ? 0.35 : 1;
-    return d.coat(p, x + (r() - 0.5) * j, y + (r() - 0.5) * 1.6 * j, z + (r() - 0.5) * j, n, d);
+    const j = p == 'head' ? 0.35 : 1,
+      c = d.coat(p, x + (r() - 0.5) * j, y + (r() - 0.5) * 1.6 * j, z + (r() - 0.5) * j, n, d);
+    // lighter under the belly, a darker line along the back
+    return p != 'body' || c[0] != '#'
+      ? c
+      : y < -R * 0.45
+        ? tint(c, 1.14)
+        : y > R * 0.8 && Math.abs(x) < R * 0.4
+          ? tint(c, 0.88)
+          : c;
   };
   const BF = (x, y, z) => {
     let s = smin(
@@ -394,7 +406,22 @@ function dog(id, pose = 'stand', st) {
           long: (x, y, z) => ell(x, y, z, s * 1.5, -5, 0, 2, 7.4, 3.5) + fz(x, y, z) * 0.6,
           hound: (x, y, z) => ell(x, y, z, s * 1.2, -4.4, 0.6, 1.4, 5.8, 3.5),
         }[d.ear];
-      g.add(V(f, q('ear'), [-7, -14, -6], [7, 15, 6], 7));
+      g.add(
+        V(
+          f,
+          q('ear', (x, y, z) => {
+            if (d.ear == 'bunny') return z > -0.6 && y > 0 && y < 12 && Math.abs(x - s * 0.8) < 0.9 ? pink : 0;
+            if (d.ear != 'prick' && d.ear != 'cat') return 0;
+            const k = d.ear == 'prick' ? [3.5, 7.8, 0.12, 0.16] : [3.2, 6.4, 0.16, 0];
+            return z > y * k[3] + 0.5 && y > -1 && Math.abs(x - s * (y + 1) * k[2]) < k[0] * (1 - (y + 1) / k[1]) - 1.3
+              ? pink
+              : 0;
+          }),
+          [-7, -14, -6],
+          [7, 15, 6],
+          7,
+        ),
+      );
       g.position.set((s * Math.round(hr * ET[0])) / per, Math.round(hr * ET[1]) / per, Math.round(ET[2]) / per);
       g.rotation.z = up ? -s * 0.08 : s * 0.1;
       head.add(g);
@@ -568,13 +595,16 @@ function dog(id, pose = 'stand', st) {
         head.rotation.z = S3(k * 0.45) > 0.72 ? 0.2 : S3(k * 0.45) < -0.85 ? -0.16 : 0;
         head.position.y += (S3(k * 1.3) > 0 ? 0.5 : 0) / per;
       } else {
+        // the whole back end goes along with a happy tail
         wag = 14;
-        amp *= 1.3;
+        amp *= 1.7;
+        body.rotation.y = S3(t * wag) * 0.05;
       }
       if (n == 'pet') {
         happy = true;
-        head.rotation.z = h * S3(t * 5) * 0.14;
-        head.rotation.x -= h * 0.16;
+        head.rotation.z = h * S3(t * 5) * 0.22;
+        head.rotation.x -= h * 0.2;
+        ears[1].rotation.x = -h * 0.3;
         head.position.y -= (h * (0.6 + 0.5 * S3(t * 10))) / per;
       }
       if (n == 'paw') {

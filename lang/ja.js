@@ -2582,13 +2582,25 @@ function dog(id, pose = 'stand', st) {
     tail = new T.Group();
   root.add(rig);
   rig.add(body);
-  const fz = (x, y, z) => d.fl * noise(x, y, z);
+  const fz = (x, y, z) => d.fl * noise(x, y, z),
+    tints = {},
+    tint = (c, f) => (tints[c + f] ||= css2(shade(c, f))),
+    // the bare inside of an ear that stands up
+    pink = css2(hex(DOGS[id].light).map((v, i) => Math.round(v * 0.45 + [233, 150, 150][i] * 0.55)));
   const V = (f, c, lo, hi, sd) => vox(f, c, lo.map(Math.floor), hi.map(Math.ceil), per, sd);
   const q = (p, e) => (x, y, z, n, r) => {
     const o = e && e(x, y, z, n);
     if (o) return o;
-    const j = p == 'head' ? 0.35 : 1;
-    return d.coat(p, x + (r() - 0.5) * j, y + (r() - 0.5) * 1.6 * j, z + (r() - 0.5) * j, n, d);
+    const j = p == 'head' ? 0.35 : 1,
+      c = d.coat(p, x + (r() - 0.5) * j, y + (r() - 0.5) * 1.6 * j, z + (r() - 0.5) * j, n, d);
+    // lighter under the belly, a darker line along the back
+    return p != 'body' || c[0] != '#'
+      ? c
+      : y < -R * 0.45
+        ? tint(c, 1.14)
+        : y > R * 0.8 && Math.abs(x) < R * 0.4
+          ? tint(c, 0.88)
+          : c;
   };
   const BF = (x, y, z) => {
     let s = smin(
@@ -2754,7 +2766,22 @@ function dog(id, pose = 'stand', st) {
           long: (x, y, z) => ell(x, y, z, s * 1.5, -5, 0, 2, 7.4, 3.5) + fz(x, y, z) * 0.6,
           hound: (x, y, z) => ell(x, y, z, s * 1.2, -4.4, 0.6, 1.4, 5.8, 3.5),
         }[d.ear];
-      g.add(V(f, q('ear'), [-7, -14, -6], [7, 15, 6], 7));
+      g.add(
+        V(
+          f,
+          q('ear', (x, y, z) => {
+            if (d.ear == 'bunny') return z > -0.6 && y > 0 && y < 12 && Math.abs(x - s * 0.8) < 0.9 ? pink : 0;
+            if (d.ear != 'prick' && d.ear != 'cat') return 0;
+            const k = d.ear == 'prick' ? [3.5, 7.8, 0.12, 0.16] : [3.2, 6.4, 0.16, 0];
+            return z > y * k[3] + 0.5 && y > -1 && Math.abs(x - s * (y + 1) * k[2]) < k[0] * (1 - (y + 1) / k[1]) - 1.3
+              ? pink
+              : 0;
+          }),
+          [-7, -14, -6],
+          [7, 15, 6],
+          7,
+        ),
+      );
       g.position.set((s * Math.round(hr * ET[0])) / per, Math.round(hr * ET[1]) / per, Math.round(ET[2]) / per);
       g.rotation.z = up ? -s * 0.08 : s * 0.1;
       head.add(g);
@@ -2928,13 +2955,16 @@ function dog(id, pose = 'stand', st) {
         head.rotation.z = S3(k * 0.45) > 0.72 ? 0.2 : S3(k * 0.45) < -0.85 ? -0.16 : 0;
         head.position.y += (S3(k * 1.3) > 0 ? 0.5 : 0) / per;
       } else {
+        // the whole back end goes along with a happy tail
         wag = 14;
-        amp *= 1.3;
+        amp *= 1.7;
+        body.rotation.y = S3(t * wag) * 0.05;
       }
       if (n == 'pet') {
         happy = true;
-        head.rotation.z = h * S3(t * 5) * 0.14;
-        head.rotation.x -= h * 0.16;
+        head.rotation.z = h * S3(t * 5) * 0.22;
+        head.rotation.x -= h * 0.2;
+        ears[1].rotation.x = -h * 0.3;
         head.position.y -= (h * (0.6 + 0.5 * S3(t * 10))) / per;
       }
       if (n == 'paw') {
@@ -11935,10 +11965,43 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     order = null,
     bent = 0,
     posed = false,
-    room = null;
+    room = null,
+    // the rest of the family walks along too
+    all = stored('ongine-pack') == '1';
+  // where each of those is, and its leash
+  const F = {};
   const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
   const leash = new T.Mesh(new T.BufferGeometry(), new T.MeshToonMaterial({ color: '#c43c35', gradientMap: ramp }));
   team.add(me.root, leash, mk);
+  // who walks along besides the one in front: at most three, so the leashes stay apart
+  const along = () =>
+    solo || !all
+      ? []
+      : G.dogs()
+          .map((a) => a.id)
+          .filter((k) => k != id)
+          .slice(0, 3);
+  const shown = () => {
+    const l = along();
+    for (const n in dogs) dogs[n].root.visible = !solo && (n == id || l.includes(n));
+    for (const n in F) F[n].l.visible = l.includes(n);
+  };
+  // a leash from the hand to a collar
+  const rope = (l, H, n) => {
+    const C = [n.x, n.y - 0.1, n.z],
+      sag = Math.max(0.02, 0.34 - Math.hypot(H[0] - C[0], H[2] - C[2]) * 0.14);
+    l.geometry.dispose();
+    l.geometry = new T.TubeGeometry(
+      new T.QuadraticBezierCurve3(
+        new T.Vector3(...H),
+        new T.Vector3((H[0] + C[0]) / 2, (H[1] + C[1]) / 2 - sag, (H[2] + C[2]) / 2),
+        new T.Vector3(...C),
+      ),
+      8,
+      0.018,
+      4,
+    );
+  };
   team.visible = false;
   const v = view(
       cv,
@@ -11986,7 +12049,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
           Math.abs(a * Math.cos(y) - b * S3(y)) < (v.lens ? 1.8 : 2.4)
         );
       });
-    cut.push(...(self.twins?.(solo ? '' : id) || []).filter((m) => m.visible));
+    cut.push(...(self.twins?.(solo ? [] : [id, ...along()]) || []).filter((m) => m.visible));
     for (const m of cut) m.visible = false;
     team.visible = true;
     draw();
@@ -12042,13 +12105,24 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       mate,
     );
     if (!solo && !G.kin.includes(id)) mate('');
+    $('wall').hidden = G.dogs().length < 2;
+    $('wall').setAttribute('aria-pressed', all);
+  };
+  $('wall').onclick = () => {
+    all = !all;
+    try {
+      localStorage['ongine-pack'] = all ? '1' : '';
+    } catch {}
+    $('wall').setAttribute('aria-pressed', all);
+    shown();
+    v.need = true;
   };
   // '' walks alone: the dog, its leash and the smells are put away
   const mate = (k) => {
     solo = !k;
     if (k) id = k;
     pet();
-    for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+    shown();
     leash.visible = mk.visible = !solo;
     for (const b of $('wdog').children) b.setAttribute('aria-pressed', b.dataset.k == k);
     hud();
@@ -12098,7 +12172,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       spots = [];
       if (!room) for (let i = 0; i < 6; i++) drop();
       v.t = [P.x, yo(P) + 0.8, P.z];
-      for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+      shown();
       leash.visible = mk.visible = !solo;
       last = 0;
       v.need = true;
@@ -12381,21 +12455,49 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     });
     const hy = yo(P) + 0.62,
       H = [P.x + Math.cos(P.a) * 0.24 + S3(P.a) * 0.12, hy, P.z - S3(P.a) * 0.24 + Math.cos(P.a) * 0.12],
-      n = d.headY(),
-      C = [n.x, n.y - 0.1, n.z],
-      g = Math.hypot(H[0] - C[0], H[2] - C[2]),
-      sag = Math.max(0.02, 0.34 - g * 0.14);
-    leash.geometry.dispose();
-    leash.geometry = new T.TubeGeometry(
-      new T.QuadraticBezierCurve3(
-        new T.Vector3(...H),
-        new T.Vector3((H[0] + C[0]) / 2, (H[1] + C[1]) / 2 - sag, (H[2] + C[2]) / 2),
-        new T.Vector3(...C),
-      ),
-      8,
-      0.018,
-      4,
-    );
+      pack = along();
+    rope(leash, H, d.headY());
+    // the others come along in a file, each a step behind the one before it and a little to one side
+    let lead = D;
+    pack.forEach((k, i) => {
+      const m = (dogs[k] ||= live(k, 'stand', team, () => {})),
+        f = (F[k] ||= { x: D.x, z: D.z, a: D.a, rest: 0, l: new T.Mesh(new T.BufferGeometry(), leash.material) });
+      if (!f.l.parent) team.add(f.l);
+      m.root.visible = true;
+      if (!m.d) return;
+      // the one the hands are on stays where it is
+      const mine = act?.o.id == k;
+      f.l.visible = !mine;
+      if (mine) {
+        f.x = m.root.position.x;
+        f.z = m.root.position.z;
+        f.a = m.root.rotation.y;
+      } else {
+        const q = i % 2 ? 0.3 : -0.3,
+          ex = lead.x - S3(lead.a) * 0.55 + Math.cos(lead.a) * q - f.x,
+          ez = lead.z - Math.cos(lead.a) * 0.55 - S3(lead.a) * q - f.z,
+          e = Math.hypot(ex, ez);
+        let g = 0;
+        if (Math.hypot(P.x - f.x, P.z - f.z) > 4 || !free(f.x, f.z, yo(P))) {
+          f.x = P.x;
+          f.z = P.z;
+        } else if (e > 0.3 && !act) {
+          const s = Math.min(e - 0.15, (e > 1.6 ? 5.6 : 3.7) * (mv && rush ? 1.8 : 1) * dt);
+          if (move(f, (ex / e) * s, (ez / e) * s)) g = mv && rush ? 1.3 : e > 1.6 ? 1 : 0.75;
+          turn(f, Math.atan2(ex, ez), Math.min(1, dt * 10));
+        }
+        if (g) f.rest = now;
+        m.root.position.set(f.x, yo(f), f.z);
+        m.root.rotation.y = f.a;
+        m.d.gait = g;
+        const p = self.still || (now - f.rest > 3 ? 'sit' : 'stand');
+        if (m.p != p) m.pose(p);
+      }
+      m.tick(now);
+      m.root.updateMatrixWorld(true);
+      rope(f.l, H, m.d.headY());
+      lead = f;
+    });
     const c = Math.min(1, dt * 6);
     swing = self.sight?.tick(now, dt, run ? jx : kx, mv ? (kx || ky ? 'stick' : 'path') : kx ? 'stick' : '');
     // pushing on without moving an inch, with nothing free around: help without being asked
@@ -12656,6 +12758,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       tie,
       with: mate,
       mate: () => (solo ? '' : id),
+      along,
+      one: (k) => dogs[k],
       rid: () => rid,
       like: () => W.regions[rid].like || rid,
       room: () => room,
@@ -15217,7 +15321,8 @@ function hands(W, X, { $, wk, tale, still }) {
   };
   // who can be touched here: the one walking along, and the family in the yard. Rooms add their own.
   let mate = null,
-    yard = [];
+    yard = [],
+    file = [];
   const list = () => {
     if (!wk.nav()) return [];
     const id = wk.mate(),
@@ -15227,9 +15332,18 @@ function hands(W, X, { $, wk, tale, still }) {
       if (mate?.touch.m != m) mate = thing(wrap(id, m, true), { last: 1 });
       o.push(mate);
     } else mate = null;
+    // the ones that walk along on their own leashes
+    const pack = wk.along();
+    for (const k of pack) {
+      const m = wk.one(k);
+      if (!m?.d) continue;
+      let t = file.find((t) => t.touch.m == m);
+      if (!t) file.push((t = thing(wrap(k, m))));
+      o.push(t);
+    }
     if (!wk.room())
       for (const a of wk.herd?.(wk.rid()) || []) {
-        if (a.id == id) continue;
+        if (a.id == id || pack.includes(a.id)) continue;
         let t = yard.find((t) => t.touch.m == a.o);
         if (!t) yard.push((t = thing(Object.assign(wrap(a.id, a.o), { act: a }))));
         o.push(t);
@@ -16142,7 +16256,7 @@ function hands(W, X, { $, wk, tale, still }) {
     tick(now, dt) {
       const some = [handing(dt), dust.tick(dt)].some(Boolean),
         // closer for the small ones
-        z = pl && pl.phase ? (pl.hl < 0.3 ? 2.5 : 1.75) : 1;
+        z = !pl || !pl.phase ? 1 : /ball|wand|zoom/.test(pl.act) ? (pl.hl < 0.3 ? 2.5 : 1.75) : pl.hl < 0.3 ? 3.2 : 2.4;
       zoom += (z - zoom) * Math.min(1, dt * 4);
       if (Math.abs(zoom - z) < 0.004) zoom = z;
       wk.zoom = zoom;
@@ -16179,6 +16293,12 @@ function hands(W, X, { $, wk, tale, still }) {
       }
       const e = now - pl.t0;
       DO[pl.act](e, now, dt);
+      // a small heart off the head now and then: it likes this
+      if (/pet|belly|brush|paw/.test(pl.act) && e - (pl.mem.hp || 0) > 0.8) {
+        pl.mem.hp = e;
+        const h = o.body().headY();
+        dust.at(h.x, h.y + 0.14, h.z, '#e8788a', 2, 0.3, 2, 0.05);
+      }
       if (!o.mate) {
         if (pl.pose != pl.was) {
           pl.was = pl.pose;
@@ -21253,7 +21373,7 @@ function fun(W, { $, scene, wk, tale, still }) {
   wk.yard = (r, t) => {
     if (r == yd.rid()) yd.tick(t);
   };
-  wk.twins = (id) => [me.root, ...cast.filter((a) => a.id == id).map((a) => a.root)];
+  wk.twins = (ids) => [me.root, ...cast.filter((a) => ids.includes(a.id)).map((a) => a.root)];
   const tale = story(W, X, { $, scene, wk, still });
   work(W, X, { $, scene, wk, tale });
   sight(W, { $, seg, wk });

@@ -351,7 +351,8 @@ function hands(W, X, { $, wk, tale, still }) {
   };
   // who can be touched here: the one walking along, and the family in the yard. Rooms add their own.
   let mate = null,
-    yard = [];
+    yard = [],
+    file = [];
   const list = () => {
     if (!wk.nav()) return [];
     const id = wk.mate(),
@@ -361,9 +362,18 @@ function hands(W, X, { $, wk, tale, still }) {
       if (mate?.touch.m != m) mate = thing(wrap(id, m, true), { last: 1 });
       o.push(mate);
     } else mate = null;
+    // the ones that walk along on their own leashes
+    const pack = wk.along();
+    for (const k of pack) {
+      const m = wk.one(k);
+      if (!m?.d) continue;
+      let t = file.find((t) => t.touch.m == m);
+      if (!t) file.push((t = thing(wrap(k, m))));
+      o.push(t);
+    }
     if (!wk.room())
       for (const a of wk.herd?.(wk.rid()) || []) {
-        if (a.id == id) continue;
+        if (a.id == id || pack.includes(a.id)) continue;
         let t = yard.find((t) => t.touch.m == a.o);
         if (!t) yard.push((t = thing(Object.assign(wrap(a.id, a.o), { act: a }))));
         o.push(t);
@@ -1276,7 +1286,7 @@ function hands(W, X, { $, wk, tale, still }) {
     tick(now, dt) {
       const some = [handing(dt), dust.tick(dt)].some(Boolean),
         // closer for the small ones
-        z = pl && pl.phase ? (pl.hl < 0.3 ? 2.5 : 1.75) : 1;
+        z = !pl || !pl.phase ? 1 : /ball|wand|zoom/.test(pl.act) ? (pl.hl < 0.3 ? 2.5 : 1.75) : pl.hl < 0.3 ? 3.2 : 2.4;
       zoom += (z - zoom) * Math.min(1, dt * 4);
       if (Math.abs(zoom - z) < 0.004) zoom = z;
       wk.zoom = zoom;
@@ -1313,6 +1323,12 @@ function hands(W, X, { $, wk, tale, still }) {
       }
       const e = now - pl.t0;
       DO[pl.act](e, now, dt);
+      // a small heart off the head now and then: it likes this
+      if (/pet|belly|brush|paw/.test(pl.act) && e - (pl.mem.hp || 0) > 0.8) {
+        pl.mem.hp = e;
+        const h = o.body().headY();
+        dust.at(h.x, h.y + 0.14, h.z, '#e8788a', 2, 0.3, 2, 0.05);
+      }
       if (!o.mate) {
         if (pl.pose != pl.was) {
           pl.was = pl.pose;

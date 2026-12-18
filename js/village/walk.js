@@ -142,10 +142,43 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     order = null,
     bent = 0,
     posed = false,
-    room = null;
+    room = null,
+    // the rest of the family walks along too
+    all = stored('ongine-pack') == '1';
+  // where each of those is, and its leash
+  const F = {};
   const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
   const leash = new T.Mesh(new T.BufferGeometry(), new T.MeshToonMaterial({ color: '#c43c35', gradientMap: ramp }));
   team.add(me.root, leash, mk);
+  // who walks along besides the one in front: at most three, so the leashes stay apart
+  const along = () =>
+    solo || !all
+      ? []
+      : G.dogs()
+          .map((a) => a.id)
+          .filter((k) => k != id)
+          .slice(0, 3);
+  const shown = () => {
+    const l = along();
+    for (const n in dogs) dogs[n].root.visible = !solo && (n == id || l.includes(n));
+    for (const n in F) F[n].l.visible = l.includes(n);
+  };
+  // a leash from the hand to a collar
+  const rope = (l, H, n) => {
+    const C = [n.x, n.y - 0.1, n.z],
+      sag = Math.max(0.02, 0.34 - Math.hypot(H[0] - C[0], H[2] - C[2]) * 0.14);
+    l.geometry.dispose();
+    l.geometry = new T.TubeGeometry(
+      new T.QuadraticBezierCurve3(
+        new T.Vector3(...H),
+        new T.Vector3((H[0] + C[0]) / 2, (H[1] + C[1]) / 2 - sag, (H[2] + C[2]) / 2),
+        new T.Vector3(...C),
+      ),
+      8,
+      0.018,
+      4,
+    );
+  };
   team.visible = false;
   const v = view(
       cv,
@@ -193,7 +226,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
           Math.abs(a * Math.cos(y) - b * S3(y)) < (v.lens ? 1.8 : 2.4)
         );
       });
-    cut.push(...(self.twins?.(solo ? '' : id) || []).filter((m) => m.visible));
+    cut.push(...(self.twins?.(solo ? [] : [id, ...along()]) || []).filter((m) => m.visible));
     for (const m of cut) m.visible = false;
     team.visible = true;
     draw();
@@ -249,13 +282,24 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       mate,
     );
     if (!solo && !G.kin.includes(id)) mate('');
+    $('wall').hidden = G.dogs().length < 2;
+    $('wall').setAttribute('aria-pressed', all);
+  };
+  $('wall').onclick = () => {
+    all = !all;
+    try {
+      localStorage['ongine-pack'] = all ? '1' : '';
+    } catch {}
+    $('wall').setAttribute('aria-pressed', all);
+    shown();
+    v.need = true;
   };
   // '' walks alone: the dog, its leash and the smells are put away
   const mate = (k) => {
     solo = !k;
     if (k) id = k;
     pet();
-    for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+    shown();
     leash.visible = mk.visible = !solo;
     for (const b of $('wdog').children) b.setAttribute('aria-pressed', b.dataset.k == k);
     hud();
@@ -305,7 +349,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       spots = [];
       if (!room) for (let i = 0; i < 6; i++) drop();
       v.t = [P.x, yo(P) + 0.8, P.z];
-      for (const n in dogs) dogs[n].root.visible = !solo && n == id;
+      shown();
       leash.visible = mk.visible = !solo;
       last = 0;
       v.need = true;
@@ -588,21 +632,49 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     });
     const hy = yo(P) + 0.62,
       H = [P.x + Math.cos(P.a) * 0.24 + S3(P.a) * 0.12, hy, P.z - S3(P.a) * 0.24 + Math.cos(P.a) * 0.12],
-      n = d.headY(),
-      C = [n.x, n.y - 0.1, n.z],
-      g = Math.hypot(H[0] - C[0], H[2] - C[2]),
-      sag = Math.max(0.02, 0.34 - g * 0.14);
-    leash.geometry.dispose();
-    leash.geometry = new T.TubeGeometry(
-      new T.QuadraticBezierCurve3(
-        new T.Vector3(...H),
-        new T.Vector3((H[0] + C[0]) / 2, (H[1] + C[1]) / 2 - sag, (H[2] + C[2]) / 2),
-        new T.Vector3(...C),
-      ),
-      8,
-      0.018,
-      4,
-    );
+      pack = along();
+    rope(leash, H, d.headY());
+    // the others come along in a file, each a step behind the one before it and a little to one side
+    let lead = D;
+    pack.forEach((k, i) => {
+      const m = (dogs[k] ||= live(k, 'stand', team, () => {})),
+        f = (F[k] ||= { x: D.x, z: D.z, a: D.a, rest: 0, l: new T.Mesh(new T.BufferGeometry(), leash.material) });
+      if (!f.l.parent) team.add(f.l);
+      m.root.visible = true;
+      if (!m.d) return;
+      // the one the hands are on stays where it is
+      const mine = act?.o.id == k;
+      f.l.visible = !mine;
+      if (mine) {
+        f.x = m.root.position.x;
+        f.z = m.root.position.z;
+        f.a = m.root.rotation.y;
+      } else {
+        const q = i % 2 ? 0.3 : -0.3,
+          ex = lead.x - S3(lead.a) * 0.55 + Math.cos(lead.a) * q - f.x,
+          ez = lead.z - Math.cos(lead.a) * 0.55 - S3(lead.a) * q - f.z,
+          e = Math.hypot(ex, ez);
+        let g = 0;
+        if (Math.hypot(P.x - f.x, P.z - f.z) > 4 || !free(f.x, f.z, yo(P))) {
+          f.x = P.x;
+          f.z = P.z;
+        } else if (e > 0.3 && !act) {
+          const s = Math.min(e - 0.15, (e > 1.6 ? 5.6 : 3.7) * (mv && rush ? 1.8 : 1) * dt);
+          if (move(f, (ex / e) * s, (ez / e) * s)) g = mv && rush ? 1.3 : e > 1.6 ? 1 : 0.75;
+          turn(f, Math.atan2(ex, ez), Math.min(1, dt * 10));
+        }
+        if (g) f.rest = now;
+        m.root.position.set(f.x, yo(f), f.z);
+        m.root.rotation.y = f.a;
+        m.d.gait = g;
+        const p = self.still || (now - f.rest > 3 ? 'sit' : 'stand');
+        if (m.p != p) m.pose(p);
+      }
+      m.tick(now);
+      m.root.updateMatrixWorld(true);
+      rope(f.l, H, m.d.headY());
+      lead = f;
+    });
     const c = Math.min(1, dt * 6);
     swing = self.sight?.tick(now, dt, run ? jx : kx, mv ? (kx || ky ? 'stick' : 'path') : kx ? 'stick' : '');
     // pushing on without moving an inch, with nothing free around: help without being asked
@@ -863,6 +935,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       tie,
       with: mate,
       mate: () => (solo ? '' : id),
+      along,
+      one: (k) => dogs[k],
       rid: () => rid,
       like: () => W.regions[rid].like || rid,
       room: () => room,

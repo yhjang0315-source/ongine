@@ -167,7 +167,7 @@
   wk.yard = (r, t) => {
     if (r == yd.rid()) yd.tick(t);
   };
-  wk.twins = (id) => [me.root, ...cast.filter((a) => a.id == id).map((a) => a.root)];
+  wk.twins = (ids) => [me.root, ...cast.filter((a) => ids.includes(a.id)).map((a) => a.root)];
   const tale = story(W, X, { $, scene, wk, still });
   work(W, X, { $, scene, wk, tale });
   sight(W, { $, seg, wk });
