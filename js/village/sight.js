@@ -169,9 +169,8 @@ function sight(W, { $, seg, wk }) {
       S.m = m;
       tilt = 0;
       if (m == 'top') {
-        // back to one of the four corners; a room is open on one side only
-        wk.yaw = wk.room() ? 45 : Math.round((wk.yaw - 45) / 90) * 90 + 45;
-        v.yaw = wk.yaw;
+        // back to the corner the towns and rooms are built to be seen from: from another one a roof can hide the player
+        wk.yaw = v.yaw = 45;
         v.lens = null;
         wk.me.p.head.visible = true;
       } else if (above) {

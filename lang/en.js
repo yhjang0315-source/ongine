@@ -3109,6 +3109,22 @@ const GLASS = {
     );
   },
 };
+// The small things of a face, in the head's voxels: eyes two wide and three tall with a glint, a brow a row above them, cheeks and a smile. The fringe's lower edge stays above the brows.
+const LOOKS = {
+  fringe: (x) => 4.3 + Math.abs(((x + 10.2) % 3.4) - 1.7) * 0.8,
+  face(x, y) {
+    const a = Math.abs(x);
+    if (Math.abs(a - 3.3) < 0.9 && y > -1 && y < 1.9) return y > 0.9 && (x > 0 ? x < 3 : x < -3) ? 'glint' : 'eye';
+    if (Math.abs(a - 3) < 0.9 && y > 3 && y < 4) return 'brow';
+    if (Math.hypot(a - 5.2, y + 2.2) < 1.3) return 'blush';
+    if (a < 1.9 && Math.abs(y + 3.4 - (a > 1 ? 0.9 : 0)) < 0.5) return 'mouth';
+    return '';
+  },
+  // eyes shut for an eighth of a second, every four seconds or so
+  blink: (t, ph) => (t * 0.23 + ph) % 1 < 0.03,
+  // where a ponytail or pigtails are tied: above this height, where they leave the head
+  tie: { pony: 3.4, twin: 0.3 },
+};
 // A person: legs, a trunk that bends at the hips, two arms that can reach for a spot in the world. `at` holds the spots for [right, left] hand, `low` how far they kneel, `lean` how far they bend, `grip` what is in each hand.
 const DOWN = new T.Vector3(0, -1, 0);
 function person(o) {
@@ -3132,17 +3148,36 @@ function person(o) {
       glass: '',
       ...o,
     },
+    // a lighter edge of a cloth, or a darker one where the cloth is already light
+    trim = (k, f = 1.28) => css2(shade(k, hex(k)[1] > 190 ? 2 - f : f)),
+    ovD = css2(shade(c.ov, 0.74)),
+    ovL = trim(c.ov, 1.22),
+    topL = trim(c.top),
     legs = [-1, 1].map((e) => {
       const m = vox(
         (x, y, z) =>
           Math.min(cap(x, y, z, [0, -10, 0], [-0.2 * e, 0, 0], 2.3), ell(x, y, z, 0.1 * e, -10.5, 1, 2.6, 1.9, 3.6)),
-        (x, y) => (y < -8 ? c.boot : c.bot == 'skirt' || (c.bot == 'short' && y < -3.5) ? c.skin : c.ov),
+        (x, y, z) => {
+          // boots with a sole, a cuff and laces
+          if (y < -8)
+            return y < -11.4
+              ? css2(shade(c.boot, 0.6))
+              : y > -9
+                ? trim(c.boot)
+                : z > 1.4 && z < 2.6 && Math.abs(x) < 0.6 && y > -10
+                  ? '#f2ecdd'
+                  : c.boot;
+          // socks on bare legs, a rolled cuff on trousers, a hem on shorts
+          if (c.bot == 'skirt' || (c.bot == 'short' && y < -3.5)) return y < -6 ? '#f4efe2' : c.skin;
+          return y < -7 || (c.bot == 'short' && y < -2.5) ? ovL : c.ov;
+        },
         [-5, -13, -5],
         [5, 4, 7],
         per,
         21,
       );
       m.position.set((e * 2.6) / per, 12 / per, 0);
+      m.receiveShadow = false;
       rig.add(m);
       return m;
     }),
@@ -3152,30 +3187,60 @@ function person(o) {
           cap(x, y, z, [0, 12, 0], [0, 19, 0], 5.2, 4.3),
           c.bot == 'skirt' ? Math.max(Math.hypot(x, z) - 5.4 - (14 - y) * 0.5, y - 14, 6 - y) : 9,
         ),
-      (x, y, z) =>
-        (c.bot == 'skirt' && y < 14.5) || y < 14.5
-          ? c.ov
-          : c.bot == 'bib' && z > 2 && Math.abs(x) < 2.6 && y < 18
-            ? c.ov
-            : c.top,
+      (x, y, z) => {
+        const a = Math.abs(x),
+          bib = c.bot == 'bib';
+        if (y < 14.5) {
+          // a waistband and a hem on a skirt; a belt with a buckle on trousers; two pockets behind
+          if (c.bot == 'skirt') return y > 13.4 || y < 7.3 ? ovL : c.ov;
+          if (!bib && y > 13.4) return z > 3 && a < 1 ? '#e3c07a' : ovD;
+          return z < -2.6 && Math.abs(a - 2.3) < 1.2 && y > 10.9 && y < 12.6 ? ovD : c.ov;
+        }
+        if (bib) {
+          // the bib with its pocket, a button on each corner, and straps over the shoulders and down the back
+          if (z > 2 && Math.abs(a - 2.5) < 0.4 && Math.abs(y - 17.5) < 0.6) return '#f2cd69';
+          if (z > 2 && a < 2.6 && y < 18) return a < 1.6 && y > 15.9 && y < 16.9 ? ovD : c.ov;
+          if (Math.abs(a - 2.1) < 0.8) return c.ov;
+        } else if (z > 3 && x > 0 && x < 1 && y < 19 && Math.floor(y) % 2 == 0) return topL;
+        // a collar that opens in front
+        return y > (z > 0 ? 18.6 + a * 0.6 : 19.4) ? topL : c.top;
+      },
       [-11, 5, -11],
       [11, 26, 11],
       per,
       21,
     );
+  b.receiveShadow = false;
   g.add(rig);
   rig.add(up);
   up.add(b);
   up.position.y = 12 / per;
   const arm = vox(
       (x, y, z) => Math.min(cap(x, y, z, [0, 0, 0], [0, -7.4, 0], 1.9, 1.7), ell(x, y, z, 0, -8.8, 0.2, 1.9, 1.8, 2)),
-      (x, y) => (y < -7 ? c.skin : c.top),
+      (x, y) => (y < -7 ? c.skin : y < -5.9 ? topL : c.top),
       [-3, -12, -3],
       [3, 3, 3],
       per,
       24,
     ),
     grip = [],
+    // hair lies on the head down to a toothed fringe in front and to a slanting line behind the ears
+    hairAt = (x, y, z) =>
+      Math.min(
+        Math.max(
+          ell(x, y, z, 0, 1.2, -0.8, 9.2, 8.6, 8.8),
+          Math.min(z - 4.2 + Math.max(0, 4 - y) * 1.3, LOOKS.fringe(x) - y),
+        ),
+        HAIR[c.hs](x, y, z),
+      ),
+    hairD = css2(shade(c.hair, 0.8)),
+    paint = {
+      eye: c.eye,
+      glint: '!#fff6e8',
+      brow: css2(shade(c.hair, 0.72).map((v, i) => Math.round(v * 0.55 + hex(c.skin)[i] * 0.45))),
+      blush: css2(hex(c.skin).map((v, i) => Math.round(v * 0.6 + [236, 112, 110][i] * 0.4))),
+      mouth: '#a8503f',
+    },
     rest = [-1, 1].map((e) => new T.Quaternion().setFromUnitVectors(DOWN, new T.Vector3(e * 2.4, -8, 2.4).normalize())),
     arms = [-1, 1].map((e, i) => {
       const a = new T.Group(),
@@ -3189,25 +3254,25 @@ function person(o) {
       up.add(a);
       return a;
     });
+  for (const a of arms) a.children[0].receiveShadow = false;
   const h = vox(
+    // the head, its hair, two ears and a nose
+    (x, y, z) =>
+      Math.min(
+        ell(x, y, z, 0, 0, 0, 8, 7.6, 7.4),
+        hairAt(x, y, z),
+        ell(Math.abs(x), y, z, 8.1, -0.6, 0.4, 1.3, 1.9, 1.5),
+        ell(x, y, z, 0, -0.8, 7.4, 1, 0.8, 0.8),
+      ),
     (x, y, z) => {
-      let s = ell(x, y, z, 0, 0, 0, 8, 7.6, 7.4);
-      s = Math.min(
-        s,
-        Math.max(ell(x, y, z, 0, 1.2, -0.8, 9.2, 8.6, 8.8), z - 4.2 + Math.max(0, 4 - y) * 1.3),
-        HAIR[c.hs](x, y, z),
-      );
-      return Math.min(s, ell(x, y, z, 0, -0.8, 7.4, 1, 0.8, 0.8));
-    },
-    (x, y, z) => {
-      const a = Math.abs(x);
-      if (ell(x, y, z, 0, 0, 0, 8.4, 8, 7.9) < 0.6 && a < 8 && y < 3.6 && z > 2.4) {
-        if (Math.abs(a - 3.3) < 0.9 && y > -1 && y < 1.9) return c.eye;
-        if (Math.hypot(a - 5, y + 2) < 1.3) return '#eb9c86';
-        if (a < 1.3 && Math.abs(y + 3.2) < 0.6) return '#a8503f';
-        return c.skin;
+      if (hairAt(x, y, z) < 0) {
+        // a band in the shirt's colour where the hair is tied; darker strands that run down from the crown
+        const sh = ell(x, y, z, 0, 1.2, -0.8, 9.2, 8.6, 8.8);
+        if (y > LOOKS.tie[c.hs] && HAIR[c.hs](x, y, z) < 0 && sh > -0.3 && sh < 1.1) return c.top;
+        const g = S3(Math.atan2(x, z + 0.8) * 9 + y * 0.4);
+        return g > 0.6 ? hairD : c.hair;
       }
-      return c.hair;
+      return (z > 1.5 && paint[LOOKS.face(x, y)]) || c.skin;
     },
     [-15, c.hs == 'long' ? -19 : -10, -15],
     [15, 13, 12],
@@ -3238,6 +3303,25 @@ function person(o) {
           23,
         ),
       );
+  // eyelids: hidden but for a blink
+  const lids =
+      !PAPER &&
+      vox(
+        (x, y, z) => Math.max(Math.abs(Math.abs(x) - 3) - 1.1, Math.abs(y - 0.5) - 1.6, Math.abs(z - 7.5) - 0.55),
+        (x, y) => (y < 0 ? c.eye : c.skin),
+        [-5, -2, 6],
+        [5, 3, 9],
+        per,
+        25,
+      ),
+    ph = Math.random();
+  if (lids) {
+    lids.scale.z = 0.8;
+    lids.position.z = 0.9 / per;
+    lids.castShadow = lids.visible = false;
+    h.add(lids);
+  }
+  h.receiveShadow = false;
   h.position.y = 16 / per;
   up.add(h);
   g.scale.setScalar(c.s || 1);
@@ -3263,6 +3347,7 @@ function person(o) {
         up.add(brolly);
       }
       if (brolly) brolly.visible = wet && !this.busy;
+      if (lids) lids.visible = LOOKS.blink(t, ph);
       const k = this.t == null ? 1 : Math.min(1, Math.max(0, t - this.t) * 9);
       this.t = t;
       this.l = (this.l || 0) + (this.low - (this.l || 0)) * k;
@@ -12781,9 +12866,8 @@ function sight(W, { $, seg, wk }) {
       S.m = m;
       tilt = 0;
       if (m == 'top') {
-        // back to one of the four corners; a room is open on one side only
-        wk.yaw = wk.room() ? 45 : Math.round((wk.yaw - 45) / 90) * 90 + 45;
-        v.yaw = wk.yaw;
+        // back to the corner the towns and rooms are built to be seen from: from another one a roof can hide the player
+        wk.yaw = v.yaw = 45;
         v.lens = null;
         wk.me.p.head.visible = true;
       } else if (above) {
