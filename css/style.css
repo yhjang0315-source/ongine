@@ -2876,3 +2876,33 @@ i[style*='img/'],
     margin: 0;
   }
 }
+
+/* where to look from, and how near */
+#wsight label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  max-width: 420px;
+}
+#wnear {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--btn);
+}
+/* while the slider is held the game shows through, to see what it does */
+#wbar:has(#wnear:active) {
+  opacity: 0.45;
+}
+:root:not(.deep) .how.round,
+.deep .how.flat {
+  display: none;
+}
+#lost {
+  position: fixed;
+  z-index: 99;
+  inset: auto 0 40%;
+  margin: auto;
+  width: fit-content;
+}

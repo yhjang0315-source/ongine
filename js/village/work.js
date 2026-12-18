@@ -354,7 +354,7 @@ function work(W, X, { $, scene, wk, tale }) {
   return wk.job;
 }
 // The game screen. A finger put down anywhere becomes a stick; a tap still walks to the spot.
-function bigPlay({ $, wk }) {
+function bigPlay({ $, wk, tale }) {
   const el = $('play'),
     cv = $('walkc'),
     st = $('stick'),
@@ -373,6 +373,11 @@ function bigPlay({ $, wk }) {
   const fs = () => ($('wfull').textContent = document.fullscreenElement ? '전체 화면 끄기' : '전체 화면');
   fs();
   $('wfull').hidden = !document.fullscreenEnabled;
+  $('unstick').onclick = () => {
+    menu(false);
+    if (tale.talking()) tale.close();
+    wk.unstick();
+  };
   $('wfull').onclick = () =>
     document.fullscreenElement
       ? document.exitFullscreen()
@@ -389,28 +394,36 @@ function bigPlay({ $, wk }) {
       knob(0, 0);
       st.style.left = st.style.top = '';
     };
-  // two fingers or the wheel bring the camera closer
-  const look = (k) => {
-      wk.look = Math.min(1.9, Math.max(0.65, k));
-      wk.v.need = true;
-    },
+  // two fingers or the wheel bring the camera closer, whichever view is on
+  const look = (from, times) => wk.sight.closer(from + Math.log(times) * 0.93),
+    now = () => wk.sight.S[wk.sight.S.m],
     fingers = new Map(),
     span = () => {
       const [a, b] = [...fingers.values()];
       return Math.hypot(a[0] - b[0], a[1] - b[1]);
     };
-  let pinch = null;
+  let pinch = null,
+    // in the first and third person a drag with the mouse, or on the right half of a touch screen, turns the head
+    head = null;
+  const turns = (e) => {
+    head = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    cv.setPointerCapture(e.pointerId);
+  };
   cv.addEventListener(
     'wheel',
     (e) => {
       e.preventDefault();
-      look(wk.look * Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
+      look(now(), Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
     },
     { passive: false },
   );
   for (const n of ['pointerup', 'pointercancel'])
     cv.addEventListener(n, (e) => {
       fingers.delete(e.pointerId);
+      if (head?.id == e.pointerId) {
+        if (head.on) wk.slid = performance.now();
+        head = null;
+      }
       if (pinch && fingers.size < 2) {
         pinch = null;
         wk.slid = performance.now();
@@ -445,6 +458,7 @@ function bigPlay({ $, wk }) {
     menu(false);
     if (e.pointerType == 'mouse') {
       if (e.button || !wk.nav() || wk.hold || wk.play || cv.style.cursor == 'grab') return;
+      if (wk.sight.deep()) return turns(e);
       unled();
       const l = (lead = { e });
       l.t = setTimeout(() => {
@@ -459,11 +473,15 @@ function bigPlay({ $, wk }) {
       return;
     }
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (fingers.size == 2) {
+    // two fingers that have not moved yet mean near and far; one that steers leaves the other free to look around
+    if (fingers.size == 2 && !(wk.sight.deep() && (f?.on || head?.on))) {
       if (f) end({ pointerId: f.id });
-      pinch = { d: span(), k: wk.look };
+      head = null;
+      pinch = { d: span(), k: now() };
       return;
     }
+    if (wk.sight.deep() && !head && !pinch && (f || e.clientX > innerWidth / 2))
+      return f || !wk.grab?.(e) ? turns(e) : undefined;
     if (f || pinch || wk.grab?.(e)) return;
     f = { id: e.pointerId, x: e.clientX, y: e.clientY };
     cv.setPointerCapture(e.pointerId);
@@ -471,7 +489,14 @@ function bigPlay({ $, wk }) {
   cv.addEventListener('pointermove', (e) => {
     if (lead) lead.e = e;
     if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pinch && fingers.size == 2) return look((pinch.k * span()) / Math.max(20, pinch.d));
+    if (pinch && fingers.size == 2) return look(pinch.k, Math.max(20, span()) / Math.max(20, pinch.d));
+    if (head?.id == e.pointerId) {
+      const x = e.clientX - head.x,
+        y = e.clientY - head.y;
+      if (!head.on && Math.hypot(x, y) < 7) return;
+      Object.assign(head, { on: 1, x: e.clientX, y: e.clientY });
+      return wk.sight.drag(x, y);
+    }
     if (f?.id != e.pointerId) return;
     const x = e.clientX - f.x,
       y = e.clientY - f.y,

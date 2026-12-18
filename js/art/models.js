@@ -1119,6 +1119,27 @@ function interior(W, id, s = 1) {
     wl = int.wall,
     tr = 'plank:#8a5a3a';
   k.own = W.homes.some((h) => h.steps.some((p) => p[2].some((f) => f[0] == id)));
+  // the near walls and the ceiling are left out so that one can look in; they are there for whoever stands inside and looks around
+  const shell = new Kit();
+  for (const r of int.rooms) shell.box(r[0], H, r[1], r[2], 0.06, r[3], 'lit:#cdbf9f');
+  for (const e of Plan.runs(int)) {
+    if (!'se'.includes(e.kind) || (e.glass && !e.door)) continue;
+    const at = (a, y, o, l, hh, t, tx) =>
+      e.o == 'h' ? shell.box(e.x + a, y, e.z + o, l, hh, t, tx) : shell.box(e.x + o, y, e.z + a, t, hh, l, tx);
+    if (e.door) {
+      at(0, 2.1, 0, e.len, H - 2.1, 0.16, wl);
+      at(0.04, 0, 0.3, e.len - 0.08, 2.1, 0.08, 'plank:#b98552');
+      continue;
+    }
+    at(0, 0.26, 0, e.len, H - 0.26, 0.16, wl);
+    for (const [c, wide] of Plan.panes(int, { ...e, kind: 'n' })) {
+      at(c - 0.08, 1.05, -0.07, wide + 0.16, 1.2, 0.07, WH);
+      at(c, 1.13, -0.09, wide, 1.04, 0.04, 'glow:#ffd98a');
+      at(c + wide / 2 - 0.04, 1.13, -0.11, 0.08, 1.04, 0.04, WH);
+      at(c, 1.6, -0.11, wide, 0.07, 0.04, WH);
+      at(c - 0.12, 0.98, -0.16, wide + 0.24, 0.08, 0.16, tr);
+    }
+  }
   for (const r of int.rooms) k.box(r[0], -0.3, r[1], r[2], 0.3, r[3], 'plain:#6e5140', r[5]);
   for (const e of Plan.runs(int)) {
     const h = e.o == 'h',
@@ -1171,7 +1192,15 @@ function interior(W, id, s = 1) {
   for (const i of int.items) place(k, W.catalog, int.items, i);
   const S = new T.Scene();
   S.add(k.done());
-  S.userData = { w: iw, d: ih, int };
+  const near = shell.done();
+  near.visible = false;
+  // not in the way of a walker, and no shade from a ceiling nobody sees
+  for (const m of near.children) {
+    m.userData.walker = 1;
+    m.castShadow = false;
+  }
+  S.add(near);
+  S.userData = { w: iw, d: ih, int, shell: near };
   return S;
 }
 const TREES = {},

@@ -90,7 +90,7 @@ function rainOver(v) {
     v,
     c,
     draw(t) {
-      const b = v.cv.getBoundingClientRect(),
+      const b = v.box,
         w = Math.max(2, (b.width / 2) | 0),
         h = Math.max(2, (b.height / 2) | 0),
         k = AIR.kind,

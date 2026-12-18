@@ -352,7 +352,9 @@ function fun(W, { $, scene, wk, tale, still }) {
       paint();
     },
     today = () => {
-      const d = new Date().toLocaleDateString('sv');
+      const t = new Date(),
+        // the day here, as 2026-01-31; asked in every picture, so without the slow date formatter
+        d = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map((n) => `${n}`.padStart(2, '0')).join('-');
       if (data.day != d) {
         data.day = d;
         data.got = {};

@@ -523,7 +523,12 @@ function town(W, { scene, nav, still }) {
         const j = R.l.length,
           id = keys[(off + j) % keys.length],
           [x, z] = N.at(R.road[(((j + 0.5) / 8 + 0.04 * S3(day + j)) * R.road.length) | 0]),
-          root = new T.Group(),
+          pup = dog(id);
+        // the owner is made in a later picture than the dog, so that neither holds up the walk
+        setTimeout(() => pair(j, id, x, z, pup), 120);
+      },
+      pair = (j, id, x, z, pup) => {
+        const root = new T.Group(),
           way = G.ways.street[id],
           w = {
             id,
@@ -538,7 +543,7 @@ function town(W, { scene, nav, still }) {
             rest: 0,
             root,
             me: person(DRESS[(day + j) % DRESS.length]),
-            dog: dog(id),
+            dog: pup,
             D: { x: x + 0.5, z: z + 0.5, a: j * 1.7 + 0.4, y: N.y(x, z) },
             rope: new T.Mesh(
               new T.BoxGeometry(0.03, 0.03, 1),
@@ -605,6 +610,8 @@ function town(W, { scene, nav, still }) {
           if (!w) return void (e.style.display = 'none');
           const [x, y] = v.project(w.D.x, w.D.y + 0.95, w.D.z),
             Y = y - e.h;
+          if (v.lens && Math.hypot(w.D.x - v.lens.at[0], w.D.z - v.lens.at[2]) > 12)
+            return void (e.style.display = 'none');
           if (used.some((u) => Math.abs(u[0] - x) < u[2] + e.w && Math.abs(u[1] - Y) < u[3] + e.h))
             return void (e.style.display = 'none');
           e.style.display = '';

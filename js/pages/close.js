@@ -804,6 +804,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       u.grey.value = R.grey;
       u.wide.value = R.wide;
       u.dull.value = R.dull;
+      roomFor(w, h);
       gl.setRenderTarget(null);
       gl.setViewport(0, 0, w, h);
       gl.setScissor(0, 0, w, h);
@@ -811,7 +812,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       gl.render(bendS, pc);
       gl.setScissorTest(false);
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(gl.domElement, 0, MAXH - h, w, h, 0, 0, w, h);
+      ctx.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
       // where a point on the head is now
       const at = (px, py) => {
           const ox = hx,
@@ -851,7 +852,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
             og.fillRect(-D, -D, 2 * D, 2 * D);
             og.restore();
             og.globalCompositeOperation = 'source-in';
-            og.drawImage(gl.domElement, 0, MAXH - h, w, h, 0, 0, w, h);
+            og.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
             og.globalCompositeOperation = 'source-over';
             ctx.globalAlpha = ease((f - 0.5) * 2);
             ctx.drawImage(off, 0, 0);
@@ -1049,13 +1050,14 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       u.squash.value = 0;
       u.air.value = S3(t * 2.2);
       u.grey.value = u.wide.value = u.dull.value = 0;
+      roomFor(s, s);
       gl.setRenderTarget(null);
       gl.setViewport(0, 0, s, s);
       gl.setScissor(0, 0, s, s);
       gl.setScissorTest(true);
       gl.render(bendS, pc);
       gl.setScissorTest(false);
-      mc.drawImage(gl.domElement, 0, MAXH - s, s, s, 0, 0, s, s);
+      mc.drawImage(gl.domElement, 0, gl.domElement.height - s, s, s, 0, 0, s, s);
     },
   });
   const portrait = async (host, k) => {

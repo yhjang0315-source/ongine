@@ -971,7 +971,7 @@ function rainOver(v) {
     v,
     c,
     draw(t) {
-      const b = v.cv.getBoundingClientRect(),
+      const b = v.box,
         w = Math.max(2, (b.width / 2) | 0),
         h = Math.max(2, (b.height / 2) | 0),
         k = AIR.kind,
@@ -1993,7 +1993,23 @@ gl.shadowMap.type = PAPER ? T.PCFSoftShadowMap : T.BasicShadowMap;
 gl.setClearColor(0, 0);
 const MAXW = PAPER ? 2048 : 1600,
   MAXH = PAPER ? 1536 : 1200;
-gl.setSize(MAXW, MAXH, false);
+// asking the graphics driver for error texts makes every new material wait
+gl.debug.checkShaderErrors = false;
+gl.setSize(640, 480, false);
+// The drawing surface is only as big as the pictures made lately: each picture is copied out of it, and copying a big one for a small picture is slow.
+let mostW = 0,
+  mostH = 0,
+  shown = 0;
+const roomFor = (w, h) => {
+  const c = gl.domElement;
+  mostW = Math.max(mostW, w);
+  mostH = Math.max(mostH, h);
+  if (c.width < w || c.height < h) gl.setSize(Math.max(c.width, w), Math.max(c.height, h), false);
+  else if (++shown > 90) {
+    if (mostW * mostH * 1.5 < c.width * c.height) gl.setSize(mostW, mostH, false);
+    mostW = mostH = shown = 0;
+  }
+};
 const post = new T.ShaderMaterial({
   transparent: false,
   depthTest: false,
@@ -2010,14 +2026,17 @@ const post = new T.ShaderMaterial({
     foc: { value: 0 },
     fog: { value: new T.Vector2() },
     fogc: { value: new T.Vector3() },
+    eye: { value: new T.Vector4() },
   },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `varying vec2 v;uniform sampler2D tC,tN,tD;uniform vec2 px;uniform float rng,th,line,foc,bent;uniform vec2 fog;uniform vec3 fogc;
-void main(){vec4 c=texture2D(tC,v);float d=texture2D(tD,v).r*rng;vec3 n=texture2D(tN,v).xyz*2.-1.;float e=0.,h=0.;
-for(int i=0;i<4;i++){vec2 o=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);float q=texture2D(tD,v+o*px).r*rng;vec3 m=texture2D(tN,v+o*px).xyz*2.-1.;
-if(q-d>th&&(bent<.5||q+texture2D(tD,v-o*px).r*rng-2.*d>th))e=1.;if(abs(q-d)<th&&dot(n,m)<.75&&n.y>m.y+.2)h=1.;}
+  fragmentShader: `varying vec2 v;uniform sampler2D tC,tN,tD;uniform vec2 px;uniform float rng,th,line,foc,bent;uniform vec2 fog;uniform vec3 fogc;uniform vec4 eye;
+// eye: near, far, and where the distance begins and ends to fade; 0 for the view from above, which has no vanishing point
+float far(float z){return eye.x>0.?eye.x*eye.y/(eye.y-z*(eye.y-eye.x)):z*rng;}
+void main(){vec4 c=texture2D(tC,v);float z=texture2D(tD,v).r,d=far(z),J=d*d*(eye.y-eye.x)/max(eye.x*eye.y,.001),L=eye.x>0.?max(.05,d*.014):th;vec3 n=texture2D(tN,v).xyz*2.-1.;float e=0.,h=0.;
+for(int i=0;i<4;i++){vec2 o=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);float y=texture2D(tD,v+o*px).r,q=far(y);vec3 m=texture2D(tN,v+o*px).xyz*2.-1.;
+if(q-d>L&&(eye.x>0.?(y+texture2D(tD,v-o*px).r-2.*z)*J>L:bent<.5||q+far(texture2D(tD,v-o*px).r)-2.*d>L))e=1.;if(abs(q-d)<(eye.x>0.?L*4.:th)&&dot(n,m)<.75&&n.y>m.y+.2)h=1.;}
 vec3 k=c.rgb/max(c.a,.001);if(foc>0.&&d>foc&&c.a>.5){float R=min(5.,(d-foc)*3.),w=1.;for(int i=0;i<16;i++){float t=float(i)*2.4;vec2 o=vec2(cos(t),sin(t))*sqrt(float(i)+.5)/4.*R;float q=texture2D(tD,v+o*px).r*rng;if(q>foc){k+=texture2D(tC,v+o*px).rgb;w+=1.;}}k/=w;e=0.;h=0.;}${PAPER ? 'k=mix(k,vec3(.93,.86,.74)*(.35+.65*dot(k,vec3(.4))),e*line*.6);k=mix(k,k*1.12+.02,h*(1.-e)*line);' : 'k=mix(k,k*vec3(.2,.17,.26),e*line*.82);k*=1.+h*(1.-e)*.28*line;'}
-k=mix(k*12.92,1.055*pow(max(k,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,k));if(fog.x>0.){float f=fog.x*clamp((d-149.)/fog.y*.5+.5,0.,1.);k=mix(k,fogc,floor(f*9.+fract(dot(floor(v/px),vec2(.5,.25))))/9.);}${PAPER ? 'vec2 g=floor(v/px/1.5);k*=.985+.03*fract(sin(dot(g,vec2(12.99,78.23)))*43758.55);float a=c.a;' : 'float a=step(.5,c.a);'}gl_FragColor=vec4(clamp(k,0.,1.)*a,a);}`,
+k=mix(k*12.92,1.055*pow(max(k,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,k));if(fog.x>0.||eye.x>0.){float f=eye.x>0.?clamp((d-eye.z)/(eye.w-eye.z),0.,1.):fog.x*clamp((d-149.)/fog.y*.5+.5,0.,1.);k=mix(k,fogc,floor(f*9.+fract(dot(floor(v/px),vec2(.5,.25))))/9.);}${PAPER ? 'vec2 g=floor(v/px/1.5);k*=.985+.03*fract(sin(dot(g,vec2(12.99,78.23)))*43758.55);float a=c.a;' : 'float a=step(.5,c.a);'}gl_FragColor=vec4(clamp(k,0.,1.)*a,a);}`,
 });
 const ps = new T.Scene(),
   pc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -2040,6 +2059,24 @@ const MOOD = {
 };
 // phones get smaller shadow maps
 const SMALL = matchMedia('(pointer:coarse)').matches;
+// a device that cannot keep up gets bigger dots: 1 is the full picture. shortcut: never goes back before the next start, add that if dots grow on good machines
+const PACE = {
+  k: 1,
+  n: 0,
+  ms: 0,
+  // ms: from one picture to the next while the view is moving. True when the size has changed.
+  took(ms) {
+    if (ms > 400) return false;
+    this.ms += ms;
+    if (++this.n < 60) return false;
+    const slow = this.ms / this.n > 42 && this.k < 1.7;
+    this.n = this.ms = 0;
+    if (slow) this.k *= 4 / 3;
+    return slow;
+  },
+};
+// where the distance begins and ends to fade into the sky when looking along the ground
+const FADE = { clear: [34, 78], cloud: [30, 70], rain: [14, 48], snow: [12, 42], fog: [3, 24] };
 class View {
   constructor(cv, scene, o = {}) {
     Object.assign(
@@ -2047,7 +2084,7 @@ class View {
       { cv, scene, px: 2, ppm: 32, pitch: 30, yaw: 45, t: [0, 0, 0], rad: 14, outline: 1, mood: 'day', low: 1 },
       o,
     );
-    this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 400);
+    this.cam = this.flat = new T.OrthographicCamera(-1, 1, 1, -1, 1, 400);
     this.sun = new T.DirectionalLight();
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(Math.min(this.sm || 2048, SMALL ? 2048 : 4096));
@@ -2062,21 +2099,32 @@ class View {
     }
     this.ctx = cv.getContext('2d');
     this.lamps = this.lamps || [];
+    new ResizeObserver(() => {
+      this.rect = null;
+      this.need = true;
+    }).observe(cv);
+  }
+  // its size on the page, asked again only after a change: measuring in every picture makes the browser lay out the page each time
+  get box() {
+    return (this.rect ??= this.cv.getBoundingClientRect());
   }
   size() {
-    const b = this.cv.getBoundingClientRect(),
+    const b = this.box,
       // paper is drawn with a dot for each dot of the screen
-      q = PAPER ? Math.max(1 / Math.min(devicePixelRatio || 1, 2), b.width / MAXW, b.height / MAXH) : this.px;
+      q =
+        (PAPER ? Math.max(1 / Math.min(devicePixelRatio || 1, 2), b.width / MAXW, b.height / MAXH) : this.px) * PACE.k;
     this.fine = q;
     this.zoom = (this.ppm * this.px) / q;
     const w = Math.min(MAXW, Math.max(2, Math.round(b.width / q))),
       h = Math.min(MAXH, Math.max(2, Math.round(b.height / q)));
+    roomFor(w, h);
     if (w != this.w || h != this.h || !this.A) {
       this.w = w;
       this.h = h;
-      this.up = !PAPER && this.px % 1 ? 3 : 1;
-      this.cv.width = w * this.up;
-      this.cv.height = h * this.up;
+      // dots that do not fit the screen's own are enlarged here, to no more than the screen can show
+      this.up = PAPER || !(q % 1) ? 1 : Math.min(3, q * Math.max(1, devicePixelRatio || 1));
+      this.cv.width = Math.round(w * this.up);
+      this.cv.height = Math.round(h * this.up);
       this.cv.style.imageRendering = PAPER || this.up > 1 ? 'auto' : 'pixelated';
       this.A?.dispose();
       this.N?.dispose();
@@ -2103,11 +2151,28 @@ class View {
     s.map = null;
     this.need = true;
   }
+  // lens: {at, yaw, pitch, fov, fade} looks from a place in the scene, with near things big and far things small
+  peer() {
+    const { at, yaw, pitch, fov } = this.lens,
+      p = (pitch * Math.PI) / 180,
+      y = (yaw * Math.PI) / 180,
+      c = (this.cam = this.deep ||= new T.PerspectiveCamera(50, 1, 0.06, 140));
+    c.fov = fov;
+    c.aspect = this.w / this.h;
+    c.position.set(...at);
+    c.lookAt(at[0] - S3(y) * Math.cos(p), at[1] - S3(p), at[2] - Math.cos(y) * Math.cos(p));
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld();
+    this.sp = S3(p);
+    this.cp = Math.cos(p);
+    this.k = 0;
+  }
   aim() {
+    if (this.lens) return this.peer();
     const p = (this.pitch * Math.PI) / 180,
       y = (this.yaw * Math.PI) / 180,
       f = new T.Vector3(S3(y) * Math.cos(p), S3(p), Math.cos(y) * Math.cos(p)),
-      c = this.cam;
+      c = (this.cam = this.flat);
     c.up.set(0, 1, 0);
     if (this.pitch > 89) c.up.set(0, 0, -1);
     const R = new T.Vector3(Math.cos(y), 0, -S3(y)),
@@ -2133,14 +2198,27 @@ class View {
   }
   // flat: where it would be without the rolling
   project(x, y, z, flat) {
-    const v = new T.Vector3(x, y, z).applyMatrix4(this.cam.matrixWorldInverse),
-      d = flat ? 0 : (this.k || 0) * (v.y * this.sp - (v.z + 150) * this.cp) ** 2;
+    // how far the whole picture has slid by turning the head
+    if (this.lens && flat) return [(this.lens.yaw * this.h * this.fine) / this.lens.fov, 0];
+    const v = new T.Vector3(x, y, z).applyMatrix4(this.cam.matrixWorldInverse);
+    if (this.lens && v.z > -0.1) return [-9999, -9999];
+    const d = flat ? 0 : (this.k || 0) * (v.y * this.sp - (v.z + 150) * this.cp) ** 2;
     v.y -= d * this.cp;
     v.applyMatrix4(this.cam.projectionMatrix);
     return [((v.x + 1) / 2) * this.w * this.fine, ((1 - v.y) / 2) * this.h * this.fine];
   }
   // the spot on level ground of height y that shows at these canvas coordinates
   ground(X, Y, y) {
+    if (this.lens) {
+      const o = this.cam.position,
+        r = new T.Vector3((X / this.fine / this.w) * 2 - 1, 1 - (Y / this.fine / this.h) * 2, 0.5)
+          .unproject(this.cam)
+          .sub(o),
+        l = Math.hypot(r.x, r.z) || 1,
+        // above the horizon: some way off in that direction
+        d = Math.min(30, r.y * (y - o.y) > 0 ? ((y - o.y) / r.y) * l : 14);
+      return [o.x + (r.x / l) * d, o.z + (r.z / l) * d];
+    }
     const c = this.cam,
       { sp, cp, k, o } = this,
       a = ((X / this.fine / this.w) * 2 - 1) * c.right,
@@ -2174,6 +2252,8 @@ class View {
     });
   }
   draw() {
+    // without the graphics card the last picture stays up instead of an empty one
+    if (gl.getContext().isContextLost()) return;
     this.size();
     this.aim();
     const m = MOOD[this.mood],
@@ -2217,11 +2297,11 @@ class View {
     S.updateMatrixWorld();
     S.matrixWorldAutoUpdate = false;
     this.cull();
-    // while a view moves at full speed its shadows are redrawn for every other picture
+    // while a view moves at full speed its shadows are redrawn for every other picture, on a slow device some seven times a second
     const w = s.shadow,
       now = performance.now();
     w.autoUpdate = false;
-    if (!w.map || !this.tick || now - this.lit > 30) {
+    if (!w.map || !this.tick || now - this.lit > (PACE.k > 1 ? 130 : 30)) {
       w.needsUpdate = true;
       this.lit = now;
     }
@@ -2245,6 +2325,8 @@ class View {
     u.th.value = Math.max(this.minTh || 0.12, 4 / (PAPER ? this.ppm : this.zoom));
     u.line.value = this.outline;
     u.foc.value = this.foc ? 149 + this.foc : 0;
+    if (this.lens) u.eye.value.set(this.cam.near, this.cam.far, ...(A ? FADE[A.kind] : [400, 500]));
+    else u.eye.value.set(0, 0, 0, 0);
     u.fog.value.set(
       A?.kind == 'fog' ? 0.95 : A?.kind == 'rain' || A?.kind == 'snow' ? 0.3 : 0,
       Math.max(3, (0.9 * this.h) / this.zoom),
@@ -2258,9 +2340,19 @@ class View {
     gl.render(ps, pc);
     gl.setScissorTest(false);
     const U = this.up;
-    this.ctx.imageSmoothingEnabled = false;
-    this.ctx.clearRect(0, 0, this.w * U, this.h * U);
-    this.ctx.drawImage(gl.domElement, 0, MAXH - this.h, this.w, this.h, 0, 0, this.w * U, this.h * U);
+    this.ctx.imageSmoothingEnabled = U % 1 > 0;
+    this.ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+    this.ctx.drawImage(
+      gl.domElement,
+      0,
+      gl.domElement.height - this.h,
+      this.w,
+      this.h,
+      0,
+      0,
+      this.cv.width,
+      this.cv.height,
+    );
     S.remove(...this.own);
   }
 }
@@ -3154,6 +3246,7 @@ function person(o) {
     X = new T.Vector3(1, 0, 0);
   return {
     root: g,
+    head: h,
     gait: 0,
     at: [null, null],
     low: 0,
@@ -4215,7 +4308,12 @@ function town(W, { scene, nav, still }) {
         const j = R.l.length,
           id = keys[(off + j) % keys.length],
           [x, z] = N.at(R.road[(((j + 0.5) / 8 + 0.04 * S3(day + j)) * R.road.length) | 0]),
-          root = new T.Group(),
+          pup = dog(id);
+        // the owner is made in a later picture than the dog, so that neither holds up the walk
+        setTimeout(() => pair(j, id, x, z, pup), 120);
+      },
+      pair = (j, id, x, z, pup) => {
+        const root = new T.Group(),
           way = G.ways.street[id],
           w = {
             id,
@@ -4230,7 +4328,7 @@ function town(W, { scene, nav, still }) {
             rest: 0,
             root,
             me: person(DRESS[(day + j) % DRESS.length]),
-            dog: dog(id),
+            dog: pup,
             D: { x: x + 0.5, z: z + 0.5, a: j * 1.7 + 0.4, y: N.y(x, z) },
             rope: new T.Mesh(
               new T.BoxGeometry(0.03, 0.03, 1),
@@ -4297,6 +4395,8 @@ function town(W, { scene, nav, still }) {
           if (!w) return void (e.style.display = 'none');
           const [x, y] = v.project(w.D.x, w.D.y + 0.95, w.D.z),
             Y = y - e.h;
+          if (v.lens && Math.hypot(w.D.x - v.lens.at[0], w.D.z - v.lens.at[2]) > 12)
+            return void (e.style.display = 'none');
           if (used.some((u) => Math.abs(u[0] - x) < u[2] + e.w && Math.abs(u[1] - Y) < u[3] + e.h))
             return void (e.style.display = 'none');
           e.style.display = '';
@@ -5589,6 +5689,27 @@ function interior(W, id, s = 1) {
     wl = int.wall,
     tr = 'plank:#8a5a3a';
   k.own = W.homes.some((h) => h.steps.some((p) => p[2].some((f) => f[0] == id)));
+  // the near walls and the ceiling are left out so that one can look in; they are there for whoever stands inside and looks around
+  const shell = new Kit();
+  for (const r of int.rooms) shell.box(r[0], H, r[1], r[2], 0.06, r[3], 'lit:#cdbf9f');
+  for (const e of Plan.runs(int)) {
+    if (!'se'.includes(e.kind) || (e.glass && !e.door)) continue;
+    const at = (a, y, o, l, hh, t, tx) =>
+      e.o == 'h' ? shell.box(e.x + a, y, e.z + o, l, hh, t, tx) : shell.box(e.x + o, y, e.z + a, t, hh, l, tx);
+    if (e.door) {
+      at(0, 2.1, 0, e.len, H - 2.1, 0.16, wl);
+      at(0.04, 0, 0.3, e.len - 0.08, 2.1, 0.08, 'plank:#b98552');
+      continue;
+    }
+    at(0, 0.26, 0, e.len, H - 0.26, 0.16, wl);
+    for (const [c, wide] of Plan.panes(int, { ...e, kind: 'n' })) {
+      at(c - 0.08, 1.05, -0.07, wide + 0.16, 1.2, 0.07, WH);
+      at(c, 1.13, -0.09, wide, 1.04, 0.04, 'glow:#ffd98a');
+      at(c + wide / 2 - 0.04, 1.13, -0.11, 0.08, 1.04, 0.04, WH);
+      at(c, 1.6, -0.11, wide, 0.07, 0.04, WH);
+      at(c - 0.12, 0.98, -0.16, wide + 0.24, 0.08, 0.16, tr);
+    }
+  }
   for (const r of int.rooms) k.box(r[0], -0.3, r[1], r[2], 0.3, r[3], 'plain:#6e5140', r[5]);
   for (const e of Plan.runs(int)) {
     const h = e.o == 'h',
@@ -5641,7 +5762,15 @@ function interior(W, id, s = 1) {
   for (const i of int.items) place(k, W.catalog, int.items, i);
   const S = new T.Scene();
   S.add(k.done());
-  S.userData = { w: iw, d: ih, int };
+  const near = shell.done();
+  near.visible = false;
+  // not in the way of a walker, and no shade from a ceiling nobody sees
+  for (const m of near.children) {
+    m.userData.walker = 1;
+    m.castShadow = false;
+  }
+  S.add(near);
+  S.userData = { w: iw, d: ih, int, shell: near };
   return S;
 }
 const TREES = {},
@@ -11710,7 +11839,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     owns = 0,
     raced = 0,
     found = 0,
-    yaw = 45,
+    stuck = 0,
+    swing = false,
     busy = 0,
     last = 0,
     mv = 0,
@@ -11736,7 +11866,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         ppm: 40,
         minTh: 0.1,
         roll: 0.8,
-        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
+        fit: (c) =>
+          v.lens ? self.sight.ppm(c) : (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
       },
       () => {
         const t = performance.now() / 1000;
@@ -11756,13 +11887,19 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   // the walkers live in the shared region scene but show only in this view
   v.draw = () => {
     if (!nav) return draw();
+    self.sight?.around(!!room);
     const y = (v.yaw * Math.PI) / 180,
       cut = crowns.filter((m) => {
         const e = m.getWorldPosition(new T.Vector3()),
           a = e.x - P.x,
           b = e.z - P.z,
           f = a * S3(y) + b * Math.cos(y);
-        return f > -0.6 && f < 9 && Math.abs(a * Math.cos(y) - b * S3(y)) < 2.4;
+        // out of the character's eyes nothing is in the way; from behind only what is nearer than the camera
+        return (
+          f > -0.6 &&
+          f < (v.lens ? Math.hypot(v.lens.at[0] - P.x, v.lens.at[2] - P.z) + 1 : 9) &&
+          Math.abs(a * Math.cos(y) - b * S3(y)) < (v.lens ? 1.8 : 2.4)
+        );
       });
     cut.push(...(self.twins?.(solo ? '' : id) || []).filter((m) => m.visible));
     for (const m of cut) m.visible = false;
@@ -11858,6 +11995,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       v.roll = inside ? 0 : 0.8;
       v.mood = inside ? 'day' : AIR.mood;
       cv.parentNode.classList.toggle('indoor', !!inside);
+      // the evening may have come while one was in a room
+      if (!inside) cv.parentNode.style.background = skyHex();
       crowns = [];
     },
     // put the person and the dog on the ground near a point and look there
@@ -11880,6 +12019,12 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       v.need = true;
       hud();
     },
+    // where one arrives: in front of the door at home, or the spot a place far away names
+    gate = () => {
+      const h = V.buildings.find((b) => b.id == 'home'),
+        dr = h && Plan.out(Plan.bint(W, h))[0];
+      return V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8];
+    },
     leave = () => {
       self.halt?.();
       const r = room;
@@ -11899,9 +12044,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       S.traverse((o) => {
         if (o.userData.tree) crowns.push(o.children.at(-1));
       });
-      const h = V.buildings.find((b) => b.id == 'home'),
-        dr = h && Plan.out(Plan.bint(W, h))[0];
-      stand(...(at || V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+      stand(...(at || gate()));
       // a place far away has a sky of its own
       if (AIR.over != V.sky) {
         AIR.over = V.sky;
@@ -11915,7 +12058,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       V = { w: r.w, d: r.d, levels: [[0, 99, 0]] };
       nav = navOf(r.S, V);
       show(r.S, 1);
-      yaw = v.yaw = 45;
+      self.yaw = v.yaw = 45;
       stand(...r.at);
     };
   const free = (x, z, y) => {
@@ -11941,6 +12084,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const turn = (o, a, k) => {
     let e = ((((a - o.a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
     o.a += e * k;
+  };
+  // nowhere to go in any direction
+  const boxed = () => {
+    const y = nav.y(P.x, P.z);
+    for (let i = 0; i < 16; i++)
+      if (free(P.x + S3((i * Math.PI) / 8) * CELL * 1.2, P.z + Math.cos((i * Math.PI) / 8) * CELL * 1.2, y))
+        return false;
+    return true;
   };
   function tick() {
     const now = performance.now() / 1000,
@@ -12161,7 +12312,16 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       4,
     );
     const c = Math.min(1, dt * 6);
-    v.yaw += (yaw - v.yaw) * c;
+    swing = self.sight?.tick(now, dt, run ? jx : kx, mv ? (kx || ky ? 'stick' : 'path') : kx ? 'stick' : '');
+    // pushing on without moving an inch, with nothing free around: help without being asked
+    stuck = (kx || ky) && !mv && !self.hold ? stuck + dt : 0;
+    if (stuck > 1 && boxed()) self.unstick();
+    if (self.sight?.deep()) {
+      hud.n = (hud.n || 0) + 1;
+      if (mv && hud.n % 10 == 0) hud();
+      return;
+    }
+    v.yaw += (self.yaw - v.yaw) * c;
     const aim = [P.x, yo(P) + 0.8, P.z];
     if (room) {
       const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
@@ -12276,8 +12436,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   };
   crew();
   $('turn').onclick = () => {
-    if (room) return;
-    yaw += 90;
+    const deep = self.sight?.deep();
+    if (room && !deep) return;
+    self.yaw += deep ? 45 : 90;
     spin = performance.now() + 1200;
   };
   let spin = 0;
@@ -12300,6 +12461,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         self.stick[1] ||
         performance.now() / 1000 < bent + 0.1 ||
         path.length ||
+        swing ||
         performance.now() < spin ||
         performance.now() / 1000 < busy + 0.3 ||
         mv)
@@ -12318,6 +12480,22 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const was = {},
     self = {
       stick: [0, 0],
+      yaw: 45,
+      // out of a place one cannot leave: beside it when there is no way on, else back to where one came in
+      unstick() {
+        if (!nav) return;
+        self.halt?.();
+        if (self.play) self.play.stop = 1;
+        // a hold that nothing is behind any more would keep the legs still for good
+        if (!self.play) self.hold = false;
+        const lost = !(nav.main[nav.I(P.x, P.z)] >= 0);
+        stuck = 0;
+        path = [];
+        self.stick = [0, 0];
+        stand(...(lost ? [P.x, P.z] : room ? room.at : gate()));
+        $('wsay').textContent = lost ? 'You were stuck, so you were moved to the side.' : 'Moved back to where you came in.';
+        v.need = true;
+      },
       look: 1, // how near the player has pulled the camera
       dash: false,
       slid: -999,
@@ -12334,6 +12512,18 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         const a = (v.yaw * Math.PI) / 180;
         path = [];
         posed = true;
+        // seen through one's own eyes there is only the dog to look back
+        if (self.sight?.S.m == 'eye') {
+          const x = P.x - S3(a) * 1.5,
+            z = P.z - Math.cos(a) * 1.5;
+          if (!solo && free(x, z, yo(P))) {
+            D.x = x;
+            D.z = z;
+            D.a = a;
+          }
+          v.need = true;
+          return;
+        }
         const x = P.x + Math.cos(a) * 0.75,
           z = P.z - S3(a) * 0.75;
         if (!solo && free(x, z, yo(P))) {
@@ -12417,6 +12607,301 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       },
     };
   return self;
+}
+
+;
+// Where the player looks from: above, behind the character, or out of its eyes. Each of the three remembers how near it is.
+const SIGHT = {
+  MODES: [
+    ['top', 'From above'],
+    ['back', 'Third person'],
+    ['eye', 'First person'],
+  ],
+  // near: 0 far away, 1 as near as it goes
+  clean(o) {
+    const n = (v, d) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : d);
+    return {
+      m: SIGHT.MODES.some(([k]) => k == o?.m) ? o.m : 'top',
+      top: n(o?.top, 0.4),
+      back: n(o?.back, 0.5),
+      eye: n(o?.eye, 1),
+    };
+  },
+  // how big the village is drawn from above
+  scale: (k) => 0.65 * (1.9 / 0.65) ** k,
+  // metres behind the head; 0 is the character's own eyes
+  back: (m, k) => (m == 'back' ? 1.6 * (8 / 1.6) ** (1 - k) : k > 0.9 ? 0 : 0.75 + (0.9 - k) * 0.8),
+  // how much of the way from a to b is free, so that no wall comes between the camera and the character; in a room the camera stays within its walls and under the ceiling
+  free(nav, a, b, int) {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]),
+      n = Math.ceil(d / 0.1);
+    for (let i = 1; i <= n; i++) {
+      const [x, y, z] = a.map((v, j) => v + ((b[j] - v) * i) / n),
+        c = nav.I(x, z);
+      if ((c >= 0 && nav.H[c] > y - 0.08) || (int && (y > 2.55 || !Plan.at(int, x, z))))
+        return Math.max(0, (i * d) / n - 0.25) / d;
+    }
+    return 1;
+  },
+  // the shorter way round, in degrees
+  gap: (a, b) => ((((b - a + 180) % 360) + 360) % 360) - 180,
+};
+globalThis.SIGHT = SIGHT;
+function sight(W, { $, seg, wk }) {
+  const v = wk.v,
+    P = wk.P,
+    KEY = 'ongine-view',
+    deg = 180 / Math.PI,
+    S = SIGHT.clean(
+      (() => {
+        try {
+          return JSON.parse(localStorage[KEY]);
+        } catch {}
+      })(),
+    ),
+    save = () => {
+      try {
+        localStorage[KEY] = JSON.stringify(S);
+      } catch {}
+    };
+  // Seen along the ground a town would end at a sheer edge: what lies there, grass, road or sea, goes on until the distance swallows it. Made when it is first needed.
+  const beyond = (R) => {
+    const FAR = 90,
+      ray = new T.Raycaster(),
+      down = new T.Vector3(0, -1, 0),
+      b = new Map(),
+      w = R.w,
+      d = R.d,
+      top = (x, z) => {
+        ray.set(new T.Vector3(x, 60, z), down);
+        const y = lvl(R, z) + 0.12;
+        return ray
+          .intersectObjects(v.scene.children, true)
+          .find((h) => h.point.y < y && !h.object.userData.walker && h.object.material.map);
+      },
+      quad = (m, p, n) => {
+        if (!b.has(m)) b.set(m, { p: [], n: [], u: [] });
+        const q = b.get(m);
+        for (const i of [0, 1, 2, 0, 2, 3]) {
+          q.p.push(...p[i]);
+          q.n.push(...n);
+          q.u.push(p[i][0] + (n[1] ? 0 : p[i][2]), n[1] ? -p[i][2] : p[i][1]);
+        }
+      },
+      // a level piece, and the step down to the piece beside it
+      flat = (m, y, x0, x1, z0, z1) =>
+        quad(
+          m,
+          [
+            [x0, y, z1],
+            [x1, y, z1],
+            [x1, y, z0],
+            [x0, y, z0],
+          ],
+          [0, 1, 0],
+        ),
+      side = (n, put, step) => {
+        let a = 0,
+          was = null;
+        for (let i = 0; i <= n; i++) {
+          const h = i < n ? top(...step(Math.min(i + 0.5, n - 0.3))) : null,
+            k = h && [h.object.material, Math.round(h.point.y * 50) / 50];
+          if (i && was && (!k || k[0] != was[0] || k[1] != was[1])) {
+            put(was[0], was[1], a, i);
+            if (k && k[1] != was[1]) put(was[1] > k[1] ? was[0] : k[0], [was[1], k[1]], i, i);
+            a = i;
+          }
+          if (k) was = k;
+        }
+      },
+      wall = (m, y, p, q) => {
+        const [lo, hi] = [Math.min(...y), Math.max(...y)],
+          c = [
+            [p[0], lo, p[1]],
+            [q[0], lo, q[1]],
+            [q[0], hi, q[1]],
+            [p[0], hi, p[1]],
+          ];
+        quad(m, c, [0, 0, 1]);
+        quad(m, c.toReversed(), [0, 0, 1]);
+      };
+    for (const [x, x0, x1] of [
+      [0.3, -FAR, 0],
+      [w - 0.3, w, w + FAR],
+    ])
+      side(
+        d,
+        (m, y, a, e) =>
+          a == e ? wall(m, y, [x0, a], [x1, a]) : flat(m, y, x0, x1, a ? a : -FAR, e == d ? d + FAR : e),
+        (i) => [x, i],
+      );
+    for (const [z, z0, z1] of [
+      [0.3, -FAR, 0],
+      [d - 0.3, d, d + FAR],
+    ])
+      side(
+        w,
+        (m, y, a, e) => (a == e ? wall(m, y, [a, z0], [a, z1]) : flat(m, y, a, e, z0, z1)),
+        (i) => [i, z],
+      );
+    const g = new T.Group();
+    for (const [m, q] of b) {
+      const G = new T.BufferGeometry();
+      G.setAttribute('position', new T.Float32BufferAttribute(q.p, 3));
+      G.setAttribute('normal', new T.Float32BufferAttribute(q.n, 3));
+      G.setAttribute('uv', new T.Float32BufferAttribute(q.u, 2));
+      const o = new T.Mesh(G, m);
+      o.receiveShadow = true;
+      o.userData.walker = 1;
+      g.add(o);
+    }
+    v.scene.add(g);
+    return g;
+  };
+  let lean = 0, // how far the eyes draw back while the hands are busy or someone talks
+    tilt = 0, // degrees the player has tilted the head, down is positive
+    off = 0, // metres behind the head at this moment
+    turned = -9;
+  const near = $('wnear'),
+    paint = () => {
+      for (const b of $('wview').children) b.setAttribute('aria-pressed', b.dataset.k == S.m);
+      near.value = Math.round(S[S.m] * 100);
+      wk.look = SIGHT.scale(S.top);
+      document.documentElement.classList.toggle('deep', S.m != 'top');
+      v.need = true;
+    },
+    closer = (k) => {
+      S[S.m] = Math.min(1, Math.max(0, k));
+      paint();
+      save();
+    },
+    set = (m) => {
+      if (m == S.m) return;
+      const above = S.m == 'top';
+      S.m = m;
+      tilt = 0;
+      if (m == 'top') {
+        // back to one of the four corners; a room is open on one side only
+        wk.yaw = wk.room() ? 45 : Math.round((wk.yaw - 45) / 90) * 90 + 45;
+        v.yaw = wk.yaw;
+        v.lens = null;
+        wk.me.p.head.visible = true;
+      } else if (above) {
+        wk.yaw = v.yaw = P.a * deg + 180;
+        off = m == 'back' ? 3 : 0;
+      }
+      paint();
+      save();
+    };
+  seg('wview', SIGHT.MODES, S.m, set);
+  near.oninput = () => closer(near.value / 100);
+  addEventListener('keydown', (e) => {
+    if (e.code != 'KeyV' || G.at != 'play' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
+    const i = SIGHT.MODES.findIndex(([k]) => k == S.m);
+    set(SIGHT.MODES[(i + 1) % 3][0]);
+  });
+  // what the hands or the talk are about, so that the eyes rest on it
+  const about = () => {
+    const o = wk.play?.o;
+    if (o?.body) return o.body().headY();
+    const q = wk.hold && !wk.play && wk.facing;
+    return q && Math.hypot(q[0] - P.x, q[2] - P.z) < 4 ? { x: q[0], y: q[1] + (wk.small ? 0.4 : 0.9), z: q[2] } : null;
+  };
+  const tip = () => Math.max(S.m == 'eye' ? -50 : -8, Math.min(70, tilt + (S.m == 'eye' ? 6 : 17)));
+  wk.sight = {
+    S,
+    set,
+    closer,
+    deep: () => S.m != 'top',
+    // what is there only for someone who looks around from within
+    around(inside) {
+      const u = v.scene.userData;
+      if (inside) {
+        if (u.shell) u.shell.visible = !!v.lens;
+      } else {
+        if (v.lens && !u.beyond) u.beyond = beyond(W.regions[wk.rid()]);
+        if (u.beyond) u.beyond.visible = !!v.lens;
+      }
+    },
+    // a finger or the mouse turns the head, dx and dy in screen dots
+    drag(dx, dy) {
+      const k = Math.min(0.32, 120 / Math.min(innerWidth, 900));
+      wk.yaw -= dx * k;
+      const was = tip();
+      tilt += dy * k * 0.7;
+      // no winding up beyond the end
+      if (tip() == was) tilt -= dy * k * 0.7;
+      turned = performance.now() / 1000;
+      v.need = true;
+    },
+    // side: -1 to 1, how far the stick points aside. on: 'stick' or 'path' while walking
+    tick(now, dt, side, on) {
+      if (S.m == 'top') return false;
+      const me = wk.me,
+        q = about(),
+        idle = now - turned > 1.8;
+      me.root.updateMatrixWorld(true);
+      const h = me.p.head.getWorldPosition(new T.Vector3());
+      let down = tip();
+      if (q && idle) {
+        const l = Math.hypot(q.x - h.x, q.z - h.z),
+          // from behind a little aside, or the character would cover what it looks at
+          a = Math.atan2(h.x - q.x, h.z - q.z) * deg + (S.m == 'back' ? 38 : 0);
+        wk.yaw += SIGHT.gap(wk.yaw, a) * Math.min(1, dt * 3.5);
+        if (S.m == 'eye')
+          tilt +=
+            (Math.atan2(h.y + lean * 0.5 - q.y, Math.max(0.3, l + lean)) * deg - 6 - tilt) * Math.min(1, dt * 3.5);
+        down = tip();
+      } else if (on == 'path' && idle) wk.yaw += SIGHT.gap(wk.yaw, P.a * deg + 180) * Math.min(1, dt * 2.4);
+      else if (on == 'stick') wk.yaw -= side * dt * 70;
+      v.yaw += (wk.yaw - v.yaw) * Math.min(1, dt * 18);
+      // seen from its own eyes the character stands the way it looks
+      if (S.m == 'eye' && !on && !wk.hold && !wk.play && !wk.shoot) P.a = (v.yaw + 180) / deg;
+      const y = v.yaw / deg,
+        p = down / deg,
+        far = Math.min(SIGHT.back(S.m, S[S.m]), wk.room() ? 3.4 : 99),
+        // near enough for the head to fill the picture: look past the shoulder
+        aside = far ? 0.5 * Math.max(0, 1 - far / 5) : 0,
+        a = [h.x, h.y + (S.m == 'back' ? 0.12 + far * 0.05 : far ? 0.12 : 0.04), h.z],
+        b = [
+          a[0] + S3(y) * Math.cos(p) * far + Math.cos(y) * aside,
+          a[1] + S3(p) * far,
+          a[2] + Math.cos(y) * Math.cos(p) * far - S3(y) * aside,
+        ],
+        t = far ? far * SIGHT.free(wk.nav(), a, b, wk.room()?.S.userData.int) : 0;
+      off = t < off ? Math.max(t, S.m == 'eye' && !far ? off - dt * 12 : t) : Math.min(t, off + dt * 5);
+      // a hand at work wants half a step of room, and a face a metre and a half
+      const step = !q || far || S.m != 'eye' ? 0 : wk.play ? 0.5 : Math.max(0, 1.5 - Math.hypot(q.x - h.x, q.z - h.z)),
+        rear = [a[0] + S3(y) * step, a[1], a[2] + Math.cos(y) * step];
+      lean += (step * (step && SIGHT.free(wk.nav(), a, rear, wk.room()?.S.userData.int)) - lean) * Math.min(1, dt * 4);
+      // pressed against a wall the back of the head would fill the picture: look out of the eyes instead
+      const own = off < Math.max(0.2, Math.min(0.9, far / 2)),
+        k = own || !far ? 0 : off / far;
+      me.p.head.visible = !own;
+      const at = own
+        ? [a[0] + S3(y) * (lean - 0.1), a[1] + lean * 0.5, a[2] + Math.cos(y) * (lean - 0.1)]
+        : far
+          ? a.map((v, i) => v + (b[i] - v) * k)
+          : [a[0] + S3(y) * Math.cos(p) * off, a[1] + S3(p) * off, a[2] + Math.cos(y) * Math.cos(p) * off];
+      const r = v.w && v.h ? v.w / v.h : 1.6;
+      v.lens = {
+        at,
+        yaw: v.yaw,
+        pitch: down,
+        // a tall phone screen sees higher instead of too narrow
+        fov: Math.min(82, Math.max(S.m == 'eye' ? 62 : 52, 2 * Math.atan(Math.tan(27 / deg) / r) * deg)),
+      };
+      // shadows and lamps belong to what lies ahead
+      v.t = [P.x - S3(y) * 11, h.y, P.z - Math.cos(y) * 11];
+      return Math.abs(wk.yaw - v.yaw) > 0.1 || Math.abs(t - off) > 0.02 || (q && idle);
+    },
+    // dots on the screen for a metre at the place of the dog
+    ppm: (c) =>
+      c.height / (2 * Math.tan(v.lens.fov / 2 / deg)) / Math.max(1, Math.hypot(wk.D.x - P.x, wk.D.z - P.z) + off),
+  };
+  paint();
+  return wk.sight;
 }
 
 ;
@@ -12847,6 +13332,8 @@ function story(W, X, { $, scene, wk, still }) {
   };
   const meet = (x) => {
     if (talk) return;
+    wk.facing = x.p;
+    wk.small = !F[x.id] && !x.o;
     if (x.o) return x.o.go();
     if (x.id[0] == '#') return wk.job.act(x.id);
     const t = x.t,
@@ -12908,7 +13395,8 @@ function story(W, X, { $, scene, wk, still }) {
           .filter(
             (o) => !o.last && (!o.on || o.on()) && (wk.room() || Math.hypot(o.p[0] - wk.P.x, o.p[2] - wk.P.z) < 8),
           ),
-      ];
+      ].filter((o) => !v.lens || Math.hypot(o.p[0] - wk.P.x, o.p[2] - wk.P.z) < 16),
+      wide = v.box.width;
     for (let i = tags.length; i < l.length; i++) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -12942,17 +13430,19 @@ function story(W, X, { $, scene, wk, still }) {
           'aria-label',
           o.n + (o.id[0] == '#' || o.way ? ': go that way' : ': go over') + (o.stray ? ', an animal you can adopt' : ''),
         );
+        // asked once: measuring every name in every picture makes the browser lay out the page again and again
+        b.half = b.offsetWidth / 2;
       }
       const q = o.lp || o.p,
         [a, c] = v.project(q[0], q[1] + o.h, q[2]);
       /* a door's name gives way to the name of whoever stands there */ if (
         o.way &&
-        used.some((u) => Math.abs(u[0] - a) < u[2] + b.offsetWidth / 2 && Math.abs(u[1] - c + 14) < u[3] + 14)
+        used.some((u) => Math.abs(u[0] - a) < u[2] + b.half && Math.abs(u[1] - c + 14) < u[3] + 14)
       )
         return void (b.style.visibility = 'hidden');
       b.style.visibility = '';
       b.style.transform = `translate(${a | 0}px,${c | 0}px) translate(-50%,-100%)`;
-      if (v.cv.clientWidth > 0 && a > 0 && a < v.cv.clientWidth) used.push([a, c - 14, b.offsetWidth / 2, 14]);
+      if (a > 0 && a < wide) used.push([a, c - 14, b.half, 14]);
     });
     const own = wk.play && wk.things().find((o) => o.touch == wk.play.o),
       n = own ? { id: own.id, o: own, p: own.p } : near(k);
@@ -13465,7 +13955,7 @@ function work(W, X, { $, scene, wk, tale }) {
   return wk.job;
 }
 // The game screen. A finger put down anywhere becomes a stick; a tap still walks to the spot.
-function bigPlay({ $, wk }) {
+function bigPlay({ $, wk, tale }) {
   const el = $('play'),
     cv = $('walkc'),
     st = $('stick'),
@@ -13484,6 +13974,11 @@ function bigPlay({ $, wk }) {
   const fs = () => ($('wfull').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen');
   fs();
   $('wfull').hidden = !document.fullscreenEnabled;
+  $('unstick').onclick = () => {
+    menu(false);
+    if (tale.talking()) tale.close();
+    wk.unstick();
+  };
   $('wfull').onclick = () =>
     document.fullscreenElement
       ? document.exitFullscreen()
@@ -13500,28 +13995,36 @@ function bigPlay({ $, wk }) {
       knob(0, 0);
       st.style.left = st.style.top = '';
     };
-  // two fingers or the wheel bring the camera closer
-  const look = (k) => {
-      wk.look = Math.min(1.9, Math.max(0.65, k));
-      wk.v.need = true;
-    },
+  // two fingers or the wheel bring the camera closer, whichever view is on
+  const look = (from, times) => wk.sight.closer(from + Math.log(times) * 0.93),
+    now = () => wk.sight.S[wk.sight.S.m],
     fingers = new Map(),
     span = () => {
       const [a, b] = [...fingers.values()];
       return Math.hypot(a[0] - b[0], a[1] - b[1]);
     };
-  let pinch = null;
+  let pinch = null,
+    // in the first and third person a drag with the mouse, or on the right half of a touch screen, turns the head
+    head = null;
+  const turns = (e) => {
+    head = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    cv.setPointerCapture(e.pointerId);
+  };
   cv.addEventListener(
     'wheel',
     (e) => {
       e.preventDefault();
-      look(wk.look * Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
+      look(now(), Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0012)));
     },
     { passive: false },
   );
   for (const n of ['pointerup', 'pointercancel'])
     cv.addEventListener(n, (e) => {
       fingers.delete(e.pointerId);
+      if (head?.id == e.pointerId) {
+        if (head.on) wk.slid = performance.now();
+        head = null;
+      }
       if (pinch && fingers.size < 2) {
         pinch = null;
         wk.slid = performance.now();
@@ -13556,6 +14059,7 @@ function bigPlay({ $, wk }) {
     menu(false);
     if (e.pointerType == 'mouse') {
       if (e.button || !wk.nav() || wk.hold || wk.play || cv.style.cursor == 'grab') return;
+      if (wk.sight.deep()) return turns(e);
       unled();
       const l = (lead = { e });
       l.t = setTimeout(() => {
@@ -13570,11 +14074,15 @@ function bigPlay({ $, wk }) {
       return;
     }
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (fingers.size == 2) {
+    // two fingers that have not moved yet mean near and far; one that steers leaves the other free to look around
+    if (fingers.size == 2 && !(wk.sight.deep() && (f?.on || head?.on))) {
       if (f) end({ pointerId: f.id });
-      pinch = { d: span(), k: wk.look };
+      head = null;
+      pinch = { d: span(), k: now() };
       return;
     }
+    if (wk.sight.deep() && !head && !pinch && (f || e.clientX > innerWidth / 2))
+      return f || !wk.grab?.(e) ? turns(e) : undefined;
     if (f || pinch || wk.grab?.(e)) return;
     f = { id: e.pointerId, x: e.clientX, y: e.clientY };
     cv.setPointerCapture(e.pointerId);
@@ -13582,7 +14090,14 @@ function bigPlay({ $, wk }) {
   cv.addEventListener('pointermove', (e) => {
     if (lead) lead.e = e;
     if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pinch && fingers.size == 2) return look((pinch.k * span()) / Math.max(20, pinch.d));
+    if (pinch && fingers.size == 2) return look(pinch.k, Math.max(20, span()) / Math.max(20, pinch.d));
+    if (head?.id == e.pointerId) {
+      const x = e.clientX - head.x,
+        y = e.clientY - head.y;
+      if (!head.on && Math.hypot(x, y) < 7) return;
+      Object.assign(head, { on: 1, x: e.clientX, y: e.clientY });
+      return wk.sight.drag(x, y);
+    }
     if (f?.id != e.pointerId) return;
     const x = e.clientX - f.x,
       y = e.clientY - f.y,
@@ -17165,6 +17680,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       u.grey.value = R.grey;
       u.wide.value = R.wide;
       u.dull.value = R.dull;
+      roomFor(w, h);
       gl.setRenderTarget(null);
       gl.setViewport(0, 0, w, h);
       gl.setScissor(0, 0, w, h);
@@ -17172,7 +17688,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       gl.render(bendS, pc);
       gl.setScissorTest(false);
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(gl.domElement, 0, MAXH - h, w, h, 0, 0, w, h);
+      ctx.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
       // where a point on the head is now
       const at = (px, py) => {
           const ox = hx,
@@ -17212,7 +17728,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
             og.fillRect(-D, -D, 2 * D, 2 * D);
             og.restore();
             og.globalCompositeOperation = 'source-in';
-            og.drawImage(gl.domElement, 0, MAXH - h, w, h, 0, 0, w, h);
+            og.drawImage(gl.domElement, 0, gl.domElement.height - h, w, h, 0, 0, w, h);
             og.globalCompositeOperation = 'source-over';
             ctx.globalAlpha = ease((f - 0.5) * 2);
             ctx.drawImage(off, 0, 0);
@@ -17410,13 +17926,14 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       u.squash.value = 0;
       u.air.value = S3(t * 2.2);
       u.grey.value = u.wide.value = u.dull.value = 0;
+      roomFor(s, s);
       gl.setRenderTarget(null);
       gl.setViewport(0, 0, s, s);
       gl.setScissor(0, 0, s, s);
       gl.setScissorTest(true);
       gl.render(bendS, pc);
       gl.setScissorTest(false);
-      mc.drawImage(gl.domElement, 0, MAXH - s, s, s, 0, 0, s, s);
+      mc.drawImage(gl.domElement, 0, gl.domElement.height - s, s, s, 0, 0, s, s);
     },
   });
   const portrait = async (host, k) => {
@@ -19858,7 +20375,9 @@ function fun(W, { $, scene, wk, tale, still }) {
       paint();
     },
     today = () => {
-      const d = new Date().toLocaleDateString('sv');
+      const t = new Date(),
+        // the day here, as 2026-01-31; asked in every picture, so without the slow date formatter
+        d = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map((n) => `${n}`.padStart(2, '0')).join('-');
       if (data.day != d) {
         data.day = d;
         data.got = {};
@@ -20653,7 +21172,8 @@ function fun(W, { $, scene, wk, tale, still }) {
   wk.twins = (id) => [me.root, ...cast.filter((a) => a.id == id).map((a) => a.root)];
   const tale = story(W, X, { $, scene, wk, still });
   work(W, X, { $, scene, wk, tale });
-  bigPlay({ $, wk });
+  sight(W, { $, seg, wk });
+  bigPlay({ $, wk, tale });
   // animals taken in through a story join the yard
   const guests = {},
     family = () => [
@@ -21353,8 +21873,19 @@ function fun(W, { $, scene, wk, tale, still }) {
     if (G.at != 'kin') G.change();
   }, 6e4);
   let last = 0;
+  let frames = 0;
+  // a phone short of memory takes the graphics away for a while: everything is drawn again when they are back
+  gl.domElement.addEventListener('webglcontextrestored', () => {
+    $('lost').hidden = true;
+    for (const v of views) v.need = true;
+  });
+  gl.domElement.addEventListener('webglcontextlost', () =>
+    setTimeout(() => ($('lost').hidden = !gl.getContext().isContextLost()), 5000),
+  );
+  $('lost').onclick = () => location.reload();
   const frame = (now) => {
     requestAnimationFrame(frame);
+    frames++;
     const beat = !still && now - last > 1000 / 12;
     if (beat) last = now;
     for (const v of views) {
@@ -21364,10 +21895,20 @@ function fun(W, { $, scene, wk, tale, still }) {
         if (turn && v.fall && v.w) v.fall.draw(now / 1000);
         continue;
       }
-      if (v.tick) v.tick(still ? 0 : now / 1000);
-      if (v.fit) v.ppm = v.fit(v.cv.getBoundingClientRect());
-      v.draw();
+      // a fault in one picture must not keep the others from being drawn
+      const asked = v.need;
+      try {
+        if (v.tick) v.tick(still ? 0 : now / 1000);
+        if (v.fit) v.ppm = v.fit(v.box);
+        v.draw();
+      } catch (e) {
+        if (v.said != e.message) console.error(e);
+        v.said = e.message;
+      }
       v.need = false;
+      if (asked && v.at == frames - 1 && PACE.took(now - v.when)) views.forEach((v) => (v.need = true));
+      v.at = frames;
+      v.when = now;
       if (v == mv) place();
       if (turn && v.fall) v.fall.draw(still ? 0 : now / 1000);
     }

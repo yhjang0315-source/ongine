@@ -886,6 +886,7 @@ function person(o) {
     X = new T.Vector3(1, 0, 0);
   return {
     root: g,
+    head: h,
     gait: 0,
     at: [null, null],
     low: 0,

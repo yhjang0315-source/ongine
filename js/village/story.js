@@ -425,6 +425,8 @@ function story(W, X, { $, scene, wk, still }) {
   };
   const meet = (x) => {
     if (talk) return;
+    wk.facing = x.p;
+    wk.small = !F[x.id] && !x.o;
     if (x.o) return x.o.go();
     if (x.id[0] == '#') return wk.job.act(x.id);
     const t = x.t,
@@ -486,7 +488,8 @@ function story(W, X, { $, scene, wk, still }) {
           .filter(
             (o) => !o.last && (!o.on || o.on()) && (wk.room() || Math.hypot(o.p[0] - wk.P.x, o.p[2] - wk.P.z) < 8),
           ),
-      ];
+      ].filter((o) => !v.lens || Math.hypot(o.p[0] - wk.P.x, o.p[2] - wk.P.z) < 16),
+      wide = v.box.width;
     for (let i = tags.length; i < l.length; i++) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -520,17 +523,19 @@ function story(W, X, { $, scene, wk, still }) {
           'aria-label',
           o.n + (o.id[0] == '#' || o.way ? ' 쪽으로 가기' : '에게 가기') + (o.stray ? ', 데려올 수 있는 동물' : ''),
         );
+        // asked once: measuring every name in every picture makes the browser lay out the page again and again
+        b.half = b.offsetWidth / 2;
       }
       const q = o.lp || o.p,
         [a, c] = v.project(q[0], q[1] + o.h, q[2]);
       /* a door's name gives way to the name of whoever stands there */ if (
         o.way &&
-        used.some((u) => Math.abs(u[0] - a) < u[2] + b.offsetWidth / 2 && Math.abs(u[1] - c + 14) < u[3] + 14)
+        used.some((u) => Math.abs(u[0] - a) < u[2] + b.half && Math.abs(u[1] - c + 14) < u[3] + 14)
       )
         return void (b.style.visibility = 'hidden');
       b.style.visibility = '';
       b.style.transform = `translate(${a | 0}px,${c | 0}px) translate(-50%,-100%)`;
-      if (v.cv.clientWidth > 0 && a > 0 && a < v.cv.clientWidth) used.push([a, c - 14, b.offsetWidth / 2, 14]);
+      if (a > 0 && a < wide) used.push([a, c - 14, b.half, 14]);
     });
     const own = wk.play && wk.things().find((o) => o.touch == wk.play.o),
       n = own ? { id: own.id, o: own, p: own.p } : near(k);

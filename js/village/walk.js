@@ -131,7 +131,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     owns = 0,
     raced = 0,
     found = 0,
-    yaw = 45,
+    stuck = 0,
+    swing = false,
     busy = 0,
     last = 0,
     mv = 0,
@@ -157,7 +158,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         ppm: 40,
         minTh: 0.1,
         roll: 0.8,
-        fit: (c) => (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
+        fit: (c) =>
+          v.lens ? self.sight.ppm(c) : (Math.min(c.width, c.height) < 500 ? 31 : 40) * (self.zoom || 1) * self.look,
       },
       () => {
         const t = performance.now() / 1000;
@@ -177,13 +179,19 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   // the walkers live in the shared region scene but show only in this view
   v.draw = () => {
     if (!nav) return draw();
+    self.sight?.around(!!room);
     const y = (v.yaw * Math.PI) / 180,
       cut = crowns.filter((m) => {
         const e = m.getWorldPosition(new T.Vector3()),
           a = e.x - P.x,
           b = e.z - P.z,
           f = a * S3(y) + b * Math.cos(y);
-        return f > -0.6 && f < 9 && Math.abs(a * Math.cos(y) - b * S3(y)) < 2.4;
+        // out of the character's eyes nothing is in the way; from behind only what is nearer than the camera
+        return (
+          f > -0.6 &&
+          f < (v.lens ? Math.hypot(v.lens.at[0] - P.x, v.lens.at[2] - P.z) + 1 : 9) &&
+          Math.abs(a * Math.cos(y) - b * S3(y)) < (v.lens ? 1.8 : 2.4)
+        );
       });
     cut.push(...(self.twins?.(solo ? '' : id) || []).filter((m) => m.visible));
     for (const m of cut) m.visible = false;
@@ -279,6 +287,8 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       v.roll = inside ? 0 : 0.8;
       v.mood = inside ? 'day' : AIR.mood;
       cv.parentNode.classList.toggle('indoor', !!inside);
+      // the evening may have come while one was in a room
+      if (!inside) cv.parentNode.style.background = skyHex();
       crowns = [];
     },
     // put the person and the dog on the ground near a point and look there
@@ -301,6 +311,12 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       v.need = true;
       hud();
     },
+    // where one arrives: in front of the door at home, or the spot a place far away names
+    gate = () => {
+      const h = V.buildings.find((b) => b.id == 'home'),
+        dr = h && Plan.out(Plan.bint(W, h))[0];
+      return V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8];
+    },
     leave = () => {
       self.halt?.();
       const r = room;
@@ -320,9 +336,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       S.traverse((o) => {
         if (o.userData.tree) crowns.push(o.children.at(-1));
       });
-      const h = V.buildings.find((b) => b.id == 'home'),
-        dr = h && Plan.out(Plan.bint(W, h))[0];
-      stand(...(at || V.start || [h.x + dr[1] + 0.5, h.z + dr[2] + 1.8]));
+      stand(...(at || gate()));
       // a place far away has a sky of its own
       if (AIR.over != V.sky) {
         AIR.over = V.sky;
@@ -336,7 +350,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       V = { w: r.w, d: r.d, levels: [[0, 99, 0]] };
       nav = navOf(r.S, V);
       show(r.S, 1);
-      yaw = v.yaw = 45;
+      self.yaw = v.yaw = 45;
       stand(...r.at);
     };
   const free = (x, z, y) => {
@@ -362,6 +376,14 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const turn = (o, a, k) => {
     let e = ((((a - o.a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
     o.a += e * k;
+  };
+  // nowhere to go in any direction
+  const boxed = () => {
+    const y = nav.y(P.x, P.z);
+    for (let i = 0; i < 16; i++)
+      if (free(P.x + S3((i * Math.PI) / 8) * CELL * 1.2, P.z + Math.cos((i * Math.PI) / 8) * CELL * 1.2, y))
+        return false;
+    return true;
   };
   function tick() {
     const now = performance.now() / 1000,
@@ -582,7 +604,16 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       4,
     );
     const c = Math.min(1, dt * 6);
-    v.yaw += (yaw - v.yaw) * c;
+    swing = self.sight?.tick(now, dt, run ? jx : kx, mv ? (kx || ky ? 'stick' : 'path') : kx ? 'stick' : '');
+    // pushing on without moving an inch, with nothing free around: help without being asked
+    stuck = (kx || ky) && !mv && !self.hold ? stuck + dt : 0;
+    if (stuck > 1 && boxed()) self.unstick();
+    if (self.sight?.deep()) {
+      hud.n = (hud.n || 0) + 1;
+      if (mv && hud.n % 10 == 0) hud();
+      return;
+    }
+    v.yaw += (self.yaw - v.yaw) * c;
     const aim = [P.x, yo(P) + 0.8, P.z];
     if (room) {
       const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
@@ -697,8 +728,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   };
   crew();
   $('turn').onclick = () => {
-    if (room) return;
-    yaw += 90;
+    const deep = self.sight?.deep();
+    if (room && !deep) return;
+    self.yaw += deep ? 45 : 90;
     spin = performance.now() + 1200;
   };
   let spin = 0;
@@ -721,6 +753,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         self.stick[1] ||
         performance.now() / 1000 < bent + 0.1 ||
         path.length ||
+        swing ||
         performance.now() < spin ||
         performance.now() / 1000 < busy + 0.3 ||
         mv)
@@ -739,6 +772,22 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
   const was = {},
     self = {
       stick: [0, 0],
+      yaw: 45,
+      // out of a place one cannot leave: beside it when there is no way on, else back to where one came in
+      unstick() {
+        if (!nav) return;
+        self.halt?.();
+        if (self.play) self.play.stop = 1;
+        // a hold that nothing is behind any more would keep the legs still for good
+        if (!self.play) self.hold = false;
+        const lost = !(nav.main[nav.I(P.x, P.z)] >= 0);
+        stuck = 0;
+        path = [];
+        self.stick = [0, 0];
+        stand(...(lost ? [P.x, P.z] : room ? room.at : gate()));
+        $('wsay').textContent = lost ? '끼어 있어서 옆으로 빼냈어요.' : '처음 자리로 옮겼어요.';
+        v.need = true;
+      },
       look: 1, // how near the player has pulled the camera
       dash: false,
       slid: -999,
@@ -755,6 +804,18 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
         const a = (v.yaw * Math.PI) / 180;
         path = [];
         posed = true;
+        // seen through one's own eyes there is only the dog to look back
+        if (self.sight?.S.m == 'eye') {
+          const x = P.x - S3(a) * 1.5,
+            z = P.z - Math.cos(a) * 1.5;
+          if (!solo && free(x, z, yo(P))) {
+            D.x = x;
+            D.z = z;
+            D.a = a;
+          }
+          v.need = true;
+          return;
+        }
         const x = P.x + Math.cos(a) * 0.75,
           z = P.z - S3(a) * 0.75;
         if (!solo && free(x, z, yo(P))) {

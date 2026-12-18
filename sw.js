@@ -1,7 +1,7 @@
 // Keeps the game on the device, so that it opens without a connection once it has been visited or installed.
 // Code and texts are asked for again every time and come from the store only when there is no connection.
 // Pictures, sounds and libraries come from the store first: raise the number when one of them changes.
-const STORE = 'ongine-7';
+const STORE = 'ongine-8';
 const files = (folder, names) => names.split(' ').map((n) => folder + n);
 // needed to start
 const CORE = [
@@ -15,7 +15,7 @@ const CORE = [
   ...files('js/core/', 'plan.js state.js weather.js'),
   ...files('js/pages/', 'close.js family.js home.js make.js pick.js save.js start.js train.js'),
   ...files('js/sound/', 'songs.js sound.js'),
-  ...files('js/village/', 'fun.js inside.js map.js photo.js scene.js story.js touch.js walk.js work.js yard.js'),
+  ...files('js/village/', 'fun.js inside.js map.js photo.js scene.js sight.js story.js touch.js walk.js work.js yard.js'),
   ...files('lib/', 'galmuri11-bold.woff2 galmuri11.woff2 ongine-sans-semibold.woff2 ongine-sans.woff2 three.min.js'),
   ...files('', 'manifest.json'),
   ...files('snd/', 'fx.mp3 index.json'),

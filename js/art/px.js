@@ -860,7 +860,23 @@ gl.shadowMap.type = PAPER ? T.PCFSoftShadowMap : T.BasicShadowMap;
 gl.setClearColor(0, 0);
 const MAXW = PAPER ? 2048 : 1600,
   MAXH = PAPER ? 1536 : 1200;
-gl.setSize(MAXW, MAXH, false);
+// asking the graphics driver for error texts makes every new material wait
+gl.debug.checkShaderErrors = false;
+gl.setSize(640, 480, false);
+// The drawing surface is only as big as the pictures made lately: each picture is copied out of it, and copying a big one for a small picture is slow.
+let mostW = 0,
+  mostH = 0,
+  shown = 0;
+const roomFor = (w, h) => {
+  const c = gl.domElement;
+  mostW = Math.max(mostW, w);
+  mostH = Math.max(mostH, h);
+  if (c.width < w || c.height < h) gl.setSize(Math.max(c.width, w), Math.max(c.height, h), false);
+  else if (++shown > 90) {
+    if (mostW * mostH * 1.5 < c.width * c.height) gl.setSize(mostW, mostH, false);
+    mostW = mostH = shown = 0;
+  }
+};
 const post = new T.ShaderMaterial({
   transparent: false,
   depthTest: false,
@@ -877,14 +893,17 @@ const post = new T.ShaderMaterial({
     foc: { value: 0 },
     fog: { value: new T.Vector2() },
     fogc: { value: new T.Vector3() },
+    eye: { value: new T.Vector4() },
   },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `varying vec2 v;uniform sampler2D tC,tN,tD;uniform vec2 px;uniform float rng,th,line,foc,bent;uniform vec2 fog;uniform vec3 fogc;
-void main(){vec4 c=texture2D(tC,v);float d=texture2D(tD,v).r*rng;vec3 n=texture2D(tN,v).xyz*2.-1.;float e=0.,h=0.;
-for(int i=0;i<4;i++){vec2 o=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);float q=texture2D(tD,v+o*px).r*rng;vec3 m=texture2D(tN,v+o*px).xyz*2.-1.;
-if(q-d>th&&(bent<.5||q+texture2D(tD,v-o*px).r*rng-2.*d>th))e=1.;if(abs(q-d)<th&&dot(n,m)<.75&&n.y>m.y+.2)h=1.;}
+  fragmentShader: `varying vec2 v;uniform sampler2D tC,tN,tD;uniform vec2 px;uniform float rng,th,line,foc,bent;uniform vec2 fog;uniform vec3 fogc;uniform vec4 eye;
+// eye: near, far, and where the distance begins and ends to fade; 0 for the view from above, which has no vanishing point
+float far(float z){return eye.x>0.?eye.x*eye.y/(eye.y-z*(eye.y-eye.x)):z*rng;}
+void main(){vec4 c=texture2D(tC,v);float z=texture2D(tD,v).r,d=far(z),J=d*d*(eye.y-eye.x)/max(eye.x*eye.y,.001),L=eye.x>0.?max(.05,d*.014):th;vec3 n=texture2D(tN,v).xyz*2.-1.;float e=0.,h=0.;
+for(int i=0;i<4;i++){vec2 o=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);float y=texture2D(tD,v+o*px).r,q=far(y);vec3 m=texture2D(tN,v+o*px).xyz*2.-1.;
+if(q-d>L&&(eye.x>0.?(y+texture2D(tD,v-o*px).r-2.*z)*J>L:bent<.5||q+far(texture2D(tD,v-o*px).r)-2.*d>L))e=1.;if(abs(q-d)<(eye.x>0.?L*4.:th)&&dot(n,m)<.75&&n.y>m.y+.2)h=1.;}
 vec3 k=c.rgb/max(c.a,.001);if(foc>0.&&d>foc&&c.a>.5){float R=min(5.,(d-foc)*3.),w=1.;for(int i=0;i<16;i++){float t=float(i)*2.4;vec2 o=vec2(cos(t),sin(t))*sqrt(float(i)+.5)/4.*R;float q=texture2D(tD,v+o*px).r*rng;if(q>foc){k+=texture2D(tC,v+o*px).rgb;w+=1.;}}k/=w;e=0.;h=0.;}${PAPER ? 'k=mix(k,vec3(.93,.86,.74)*(.35+.65*dot(k,vec3(.4))),e*line*.6);k=mix(k,k*1.12+.02,h*(1.-e)*line);' : 'k=mix(k,k*vec3(.2,.17,.26),e*line*.82);k*=1.+h*(1.-e)*.28*line;'}
-k=mix(k*12.92,1.055*pow(max(k,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,k));if(fog.x>0.){float f=fog.x*clamp((d-149.)/fog.y*.5+.5,0.,1.);k=mix(k,fogc,floor(f*9.+fract(dot(floor(v/px),vec2(.5,.25))))/9.);}${PAPER ? 'vec2 g=floor(v/px/1.5);k*=.985+.03*fract(sin(dot(g,vec2(12.99,78.23)))*43758.55);float a=c.a;' : 'float a=step(.5,c.a);'}gl_FragColor=vec4(clamp(k,0.,1.)*a,a);}`,
+k=mix(k*12.92,1.055*pow(max(k,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,k));if(fog.x>0.||eye.x>0.){float f=eye.x>0.?clamp((d-eye.z)/(eye.w-eye.z),0.,1.):fog.x*clamp((d-149.)/fog.y*.5+.5,0.,1.);k=mix(k,fogc,floor(f*9.+fract(dot(floor(v/px),vec2(.5,.25))))/9.);}${PAPER ? 'vec2 g=floor(v/px/1.5);k*=.985+.03*fract(sin(dot(g,vec2(12.99,78.23)))*43758.55);float a=c.a;' : 'float a=step(.5,c.a);'}gl_FragColor=vec4(clamp(k,0.,1.)*a,a);}`,
 });
 const ps = new T.Scene(),
   pc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -907,6 +926,24 @@ const MOOD = {
 };
 // phones get smaller shadow maps
 const SMALL = matchMedia('(pointer:coarse)').matches;
+// a device that cannot keep up gets bigger dots: 1 is the full picture. shortcut: never goes back before the next start, add that if dots grow on good machines
+const PACE = {
+  k: 1,
+  n: 0,
+  ms: 0,
+  // ms: from one picture to the next while the view is moving. True when the size has changed.
+  took(ms) {
+    if (ms > 400) return false;
+    this.ms += ms;
+    if (++this.n < 60) return false;
+    const slow = this.ms / this.n > 42 && this.k < 1.7;
+    this.n = this.ms = 0;
+    if (slow) this.k *= 4 / 3;
+    return slow;
+  },
+};
+// where the distance begins and ends to fade into the sky when looking along the ground
+const FADE = { clear: [34, 78], cloud: [30, 70], rain: [14, 48], snow: [12, 42], fog: [3, 24] };
 class View {
   constructor(cv, scene, o = {}) {
     Object.assign(
@@ -914,7 +951,7 @@ class View {
       { cv, scene, px: 2, ppm: 32, pitch: 30, yaw: 45, t: [0, 0, 0], rad: 14, outline: 1, mood: 'day', low: 1 },
       o,
     );
-    this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 400);
+    this.cam = this.flat = new T.OrthographicCamera(-1, 1, 1, -1, 1, 400);
     this.sun = new T.DirectionalLight();
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(Math.min(this.sm || 2048, SMALL ? 2048 : 4096));
@@ -929,21 +966,32 @@ class View {
     }
     this.ctx = cv.getContext('2d');
     this.lamps = this.lamps || [];
+    new ResizeObserver(() => {
+      this.rect = null;
+      this.need = true;
+    }).observe(cv);
+  }
+  // its size on the page, asked again only after a change: measuring in every picture makes the browser lay out the page each time
+  get box() {
+    return (this.rect ??= this.cv.getBoundingClientRect());
   }
   size() {
-    const b = this.cv.getBoundingClientRect(),
+    const b = this.box,
       // paper is drawn with a dot for each dot of the screen
-      q = PAPER ? Math.max(1 / Math.min(devicePixelRatio || 1, 2), b.width / MAXW, b.height / MAXH) : this.px;
+      q =
+        (PAPER ? Math.max(1 / Math.min(devicePixelRatio || 1, 2), b.width / MAXW, b.height / MAXH) : this.px) * PACE.k;
     this.fine = q;
     this.zoom = (this.ppm * this.px) / q;
     const w = Math.min(MAXW, Math.max(2, Math.round(b.width / q))),
       h = Math.min(MAXH, Math.max(2, Math.round(b.height / q)));
+    roomFor(w, h);
     if (w != this.w || h != this.h || !this.A) {
       this.w = w;
       this.h = h;
-      this.up = !PAPER && this.px % 1 ? 3 : 1;
-      this.cv.width = w * this.up;
-      this.cv.height = h * this.up;
+      // dots that do not fit the screen's own are enlarged here, to no more than the screen can show
+      this.up = PAPER || !(q % 1) ? 1 : Math.min(3, q * Math.max(1, devicePixelRatio || 1));
+      this.cv.width = Math.round(w * this.up);
+      this.cv.height = Math.round(h * this.up);
       this.cv.style.imageRendering = PAPER || this.up > 1 ? 'auto' : 'pixelated';
       this.A?.dispose();
       this.N?.dispose();
@@ -970,11 +1018,28 @@ class View {
     s.map = null;
     this.need = true;
   }
+  // lens: {at, yaw, pitch, fov, fade} looks from a place in the scene, with near things big and far things small
+  peer() {
+    const { at, yaw, pitch, fov } = this.lens,
+      p = (pitch * Math.PI) / 180,
+      y = (yaw * Math.PI) / 180,
+      c = (this.cam = this.deep ||= new T.PerspectiveCamera(50, 1, 0.06, 140));
+    c.fov = fov;
+    c.aspect = this.w / this.h;
+    c.position.set(...at);
+    c.lookAt(at[0] - S3(y) * Math.cos(p), at[1] - S3(p), at[2] - Math.cos(y) * Math.cos(p));
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld();
+    this.sp = S3(p);
+    this.cp = Math.cos(p);
+    this.k = 0;
+  }
   aim() {
+    if (this.lens) return this.peer();
     const p = (this.pitch * Math.PI) / 180,
       y = (this.yaw * Math.PI) / 180,
       f = new T.Vector3(S3(y) * Math.cos(p), S3(p), Math.cos(y) * Math.cos(p)),
-      c = this.cam;
+      c = (this.cam = this.flat);
     c.up.set(0, 1, 0);
     if (this.pitch > 89) c.up.set(0, 0, -1);
     const R = new T.Vector3(Math.cos(y), 0, -S3(y)),
@@ -1000,14 +1065,27 @@ class View {
   }
   // flat: where it would be without the rolling
   project(x, y, z, flat) {
-    const v = new T.Vector3(x, y, z).applyMatrix4(this.cam.matrixWorldInverse),
-      d = flat ? 0 : (this.k || 0) * (v.y * this.sp - (v.z + 150) * this.cp) ** 2;
+    // how far the whole picture has slid by turning the head
+    if (this.lens && flat) return [(this.lens.yaw * this.h * this.fine) / this.lens.fov, 0];
+    const v = new T.Vector3(x, y, z).applyMatrix4(this.cam.matrixWorldInverse);
+    if (this.lens && v.z > -0.1) return [-9999, -9999];
+    const d = flat ? 0 : (this.k || 0) * (v.y * this.sp - (v.z + 150) * this.cp) ** 2;
     v.y -= d * this.cp;
     v.applyMatrix4(this.cam.projectionMatrix);
     return [((v.x + 1) / 2) * this.w * this.fine, ((1 - v.y) / 2) * this.h * this.fine];
   }
   // the spot on level ground of height y that shows at these canvas coordinates
   ground(X, Y, y) {
+    if (this.lens) {
+      const o = this.cam.position,
+        r = new T.Vector3((X / this.fine / this.w) * 2 - 1, 1 - (Y / this.fine / this.h) * 2, 0.5)
+          .unproject(this.cam)
+          .sub(o),
+        l = Math.hypot(r.x, r.z) || 1,
+        // above the horizon: some way off in that direction
+        d = Math.min(30, r.y * (y - o.y) > 0 ? ((y - o.y) / r.y) * l : 14);
+      return [o.x + (r.x / l) * d, o.z + (r.z / l) * d];
+    }
     const c = this.cam,
       { sp, cp, k, o } = this,
       a = ((X / this.fine / this.w) * 2 - 1) * c.right,
@@ -1041,6 +1119,8 @@ class View {
     });
   }
   draw() {
+    // without the graphics card the last picture stays up instead of an empty one
+    if (gl.getContext().isContextLost()) return;
     this.size();
     this.aim();
     const m = MOOD[this.mood],
@@ -1084,11 +1164,11 @@ class View {
     S.updateMatrixWorld();
     S.matrixWorldAutoUpdate = false;
     this.cull();
-    // while a view moves at full speed its shadows are redrawn for every other picture
+    // while a view moves at full speed its shadows are redrawn for every other picture, on a slow device some seven times a second
     const w = s.shadow,
       now = performance.now();
     w.autoUpdate = false;
-    if (!w.map || !this.tick || now - this.lit > 30) {
+    if (!w.map || !this.tick || now - this.lit > (PACE.k > 1 ? 130 : 30)) {
       w.needsUpdate = true;
       this.lit = now;
     }
@@ -1112,6 +1192,8 @@ class View {
     u.th.value = Math.max(this.minTh || 0.12, 4 / (PAPER ? this.ppm : this.zoom));
     u.line.value = this.outline;
     u.foc.value = this.foc ? 149 + this.foc : 0;
+    if (this.lens) u.eye.value.set(this.cam.near, this.cam.far, ...(A ? FADE[A.kind] : [400, 500]));
+    else u.eye.value.set(0, 0, 0, 0);
     u.fog.value.set(
       A?.kind == 'fog' ? 0.95 : A?.kind == 'rain' || A?.kind == 'snow' ? 0.3 : 0,
       Math.max(3, (0.9 * this.h) / this.zoom),
@@ -1125,9 +1207,19 @@ class View {
     gl.render(ps, pc);
     gl.setScissorTest(false);
     const U = this.up;
-    this.ctx.imageSmoothingEnabled = false;
-    this.ctx.clearRect(0, 0, this.w * U, this.h * U);
-    this.ctx.drawImage(gl.domElement, 0, MAXH - this.h, this.w, this.h, 0, 0, this.w * U, this.h * U);
+    this.ctx.imageSmoothingEnabled = U % 1 > 0;
+    this.ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+    this.ctx.drawImage(
+      gl.domElement,
+      0,
+      gl.domElement.height - this.h,
+      this.w,
+      this.h,
+      0,
+      0,
+      this.cv.width,
+      this.cv.height,
+    );
     S.remove(...this.own);
   }
 }

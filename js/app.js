@@ -170,7 +170,8 @@
   wk.twins = (id) => [me.root, ...cast.filter((a) => a.id == id).map((a) => a.root)];
   const tale = story(W, X, { $, scene, wk, still });
   work(W, X, { $, scene, wk, tale });
-  bigPlay({ $, wk });
+  sight(W, { $, seg, wk });
+  bigPlay({ $, wk, tale });
   // animals taken in through a story join the yard
   const guests = {},
     family = () => [
@@ -870,8 +871,19 @@
     if (G.at != 'kin') G.change();
   }, 6e4);
   let last = 0;
+  let frames = 0;
+  // a phone short of memory takes the graphics away for a while: everything is drawn again when they are back
+  gl.domElement.addEventListener('webglcontextrestored', () => {
+    $('lost').hidden = true;
+    for (const v of views) v.need = true;
+  });
+  gl.domElement.addEventListener('webglcontextlost', () =>
+    setTimeout(() => ($('lost').hidden = !gl.getContext().isContextLost()), 5000),
+  );
+  $('lost').onclick = () => location.reload();
   const frame = (now) => {
     requestAnimationFrame(frame);
+    frames++;
     const beat = !still && now - last > 1000 / 12;
     if (beat) last = now;
     for (const v of views) {
@@ -881,10 +893,20 @@
         if (turn && v.fall && v.w) v.fall.draw(now / 1000);
         continue;
       }
-      if (v.tick) v.tick(still ? 0 : now / 1000);
-      if (v.fit) v.ppm = v.fit(v.cv.getBoundingClientRect());
-      v.draw();
+      // a fault in one picture must not keep the others from being drawn
+      const asked = v.need;
+      try {
+        if (v.tick) v.tick(still ? 0 : now / 1000);
+        if (v.fit) v.ppm = v.fit(v.box);
+        v.draw();
+      } catch (e) {
+        if (v.said != e.message) console.error(e);
+        v.said = e.message;
+      }
       v.need = false;
+      if (asked && v.at == frames - 1 && PACE.took(now - v.when)) views.forEach((v) => (v.need = true));
+      v.at = frames;
+      v.when = now;
       if (v == mv) place();
       if (turn && v.fall) v.fall.draw(still ? 0 : now / 1000);
     }

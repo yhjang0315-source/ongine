@@ -146,6 +146,16 @@
           <h3>열기</h3>
           <div class="seg" id="pages"></div>
         </div>
+        <div id="wsight">
+          <h3>시점</h3>
+          <div class="seg" id="wview" role="group" aria-label="보는 시점"></div>
+          <label
+            ><span>멀리</span
+            ><input type="range" id="wnear" min="0" max="100" aria-label="캐릭터와 얼마나 가까이 볼지" /><span
+              >가까이</span
+            ></label
+          >
+        </div>
         <div>
           <h3>갈 곳</h3>
           <div class="seg" id="wreg" role="group" aria-label="산책할 지역"></div>
@@ -168,15 +178,23 @@
         <div>
           <h3>화면</h3>
           <div class="seg">
-            <button type="button" id="turn">시점 돌리기</button
+            <button type="button" id="turn">시점 돌리기</button><button type="button" id="unstick">끼임 풀기</button
             ><button type="button" id="todoon" aria-pressed="true">할 일 보기</button
             ><button type="button" id="mute">소리 끄기</button><button type="button" id="wfull">전체 화면</button>
           </div>
         </div>
-        <p class="how mouse">
-          마우스를 누르고 있으면 그쪽으로 걸어요. 방향키나 WASD도 돼요. E는 말 걸기, 숫자는 고르기, 휠은 확대예요.
+        <p class="how mouse flat">
+          마우스를 누르고 있으면 그쪽으로 걸어요. 방향키나 WASD도 돼요. E는 말 걸기, 숫자는 고르기, 휠은 확대, V는 시점
+          바꾸기예요.
         </p>
-        <p class="how touch">화면을 대고 끌면 걷고, 더 멀리 끌면 뛰어요. 두 손가락으로 벌리면 가까이 보여요.</p>
+        <p class="how mouse round">
+          WASD로 걷고, 마우스를 끌면 고개를 돌려요. 바닥을 누르면 그곳까지 걸어가요. 휠은 가까이와 멀리, V는 시점
+          바꾸기예요.
+        </p>
+        <p class="how touch flat">화면을 대고 끌면 걷고, 더 멀리 끌면 뛰어요. 두 손가락으로 벌리면 가까이 보여요.</p>
+        <p class="how touch round">
+          왼쪽 절반을 끌면 걷고, 오른쪽 절반을 끌면 고개를 돌려요. 두 손가락으로 벌리면 가까이 보여요.
+        </p>
         <p class="px">걸은 거리 <span id="wd">0 m</span>, 맡은 냄새 <span id="wf">0</span></p>
       </div>
     </section>
@@ -235,6 +253,7 @@
       </div>
     </section>
     <div id="flash" aria-hidden="true"></div>
+    <button type="button" id="lost" hidden>화면이 멈췄어요. 눌러서 다시 열기</button>
     <div hidden>
       <div class="prev" id="meprev">
         <canvas id="mec" role="img" aria-label="내 캐릭터. 좌우로 끌면 돌아봐요"></canvas>
@@ -894,6 +913,7 @@
         'js/sound/songs',
         'js/sound/sound',
         'js/village/walk',
+        'js/village/sight',
         'js/village/story',
         'js/village/work',
         'js/village/yard',
