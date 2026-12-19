@@ -40,6 +40,67 @@ globalThis.freeSpots = (N, [x, z], n, off = [], gap = 1.5) => {
     }
   return out;
 };
+// what one can do with a piece at home: [word on the button, line, how, seconds]
+const USE = {
+  bed: ['눕기', '이불 속이 아직 따뜻해요.', 'lie', 8],
+  ondol: ['눕기', '등이 뜨끈해요. 일어나기 싫어요.', 'lie', 8],
+  hamm: ['눕기', '해먹이 천천히 흔들려요.', 'lie', 8],
+  sofa: ['앉기', '소파에 앉으니 일어나기 싫어요.', 'sit', 8],
+  chair: ['앉기', '잠깐 앉아서 숨을 돌려요.', 'sit', 6],
+  tub: ['물 받기', '욕조에 따뜻한 물을 받았어요. 김이 올라와요.', 'lean', 4],
+  shower: ['씻기', '따뜻한 물로 씻고 나왔어요.', 'lean', 4],
+  sink: ['손 씻기', '손을 씻었어요. 비누 냄새가 나요.', 'lean', 3],
+  toilet: ['물 내리기', '물 내려가는 소리가 시원해요.', 'lean', 2],
+  fridge: ['열어 보기', '냉장고에 어제 사 둔 우유가 있어요.', 'lean', 3],
+  tv: ['TV 보기', 'TV에서 동물 프로그램을 해요.', 'lean', 5],
+  book: ['책 고르기', '강아지 훈련 책을 한 권 꺼냈어요.', 'lean', 4],
+  piano: ['치기', '도레미, 손가락이 아직 기억해요.', 'lean', 4],
+};
+for (const k of ['arm', 'bean']) USE[k] = USE.sofa;
+for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
+// Where a figure rests on a piece with footprint f, by the heights y(x, z) found there: the lowest part above the floor is the seat or the mattress, the highest side is the back or the pillow end. from: where one stood, hip: leg length.
+function repose(y, f, how, from, hip) {
+  const cx = f[0] + f[2] / 2,
+    cz = f[1] + f[3] / 2;
+  if (how == 'lean') return { a: Math.atan2(cx - from[0], cz - from[1]), lean: 0.3 };
+  const cells = [];
+  for (let x = f[0] + 0.125; x < f[0] + f[2]; x += 0.25)
+    for (let z = f[1] + 0.125; z < f[1] + f[3]; z += 0.25) cells.push([x - cx, z - cz, y(x, z)]);
+  const up = cells.map((c) => c[2]).filter((h) => h > 0.15),
+    top = up.length ? Math.min(...up) : 0,
+    side = ([dx, dz]) => {
+      const l = cells.filter((c) => c[0] * dx + c[1] * dz > (dx ? f[2] : f[3]) / 2 - 0.26);
+      return l.reduce((s, c) => s + c[2], 0) / l.length;
+    },
+    lie = how == 'lie',
+    // one lies along the long side
+    dirs = (
+      lie && f[2] != f[3]
+        ? f[2] > f[3]
+          ? [
+              [1, 0],
+              [-1, 0],
+            ]
+          : [
+              [0, 1],
+              [0, -1],
+            ]
+        : [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ]
+    ).toSorted((a, b) => side(b) - side(a)),
+    n = Math.hypot(cx - from[0], cz - from[1]) || 1,
+    // no side stands out (a stool): turn the back to where one came from
+    [bx, bz] = side(dirs[0]) - side(dirs.at(-1)) < 0.1 && !lie ? [(cx - from[0]) / n, (cz - from[1]) / n] : dirs[0],
+    a = Math.atan2(-bx, -bz),
+    o = lie ? (hip * 3) / 2 : 0.3 - (Math.abs(bx) > Math.abs(bz) ? f[2] : f[3]) / 2;
+  return lie
+    ? { a, lie: 1, at: [cx - bx * o, top + 0.1, cz - bz * o] }
+    : { a, sit: 1, at: [cx + bx * Math.min(0, o), top - hip, cz + bz * Math.min(0, o)] };
+}
 function indoors(W, X, { $, wk, tale, family, still }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id);
@@ -148,6 +209,28 @@ function indoors(W, X, { $, wk, tale, family, still }) {
     ])
       if (F[f + g] && mid(t))
         L.push({ id: '>' + t, n, way: 1, verb: v, p: snap(mid(t)), h: 0.9, go: () => goIn(k, b, 0, f + g, g) });
+    // at home the furniture is there to be used
+    if (b.id == 'home')
+      int.items.forEach((it, j) => {
+        const u = USE[it[0]],
+          f = Plan.foot(W.catalog, it),
+          c = [f[0] + f[2] / 2, f[1] + f[3] / 2],
+          p = snap(c);
+        // nowhere to stand beside it
+        if (!u || Math.hypot(p[0] - c[0], p[2] - c[1]) > Math.max(f[2], f[3]) / 2 + 0.8) return;
+        L.push({
+          id: 'use' + j,
+          n: W.catalog[it[0]][2],
+          p,
+          h: 0.9,
+          last: 1,
+          verb: u[0],
+          go() {
+            wk.rest = { ...repose(N.y, f, u[2], [wk.P.x, wk.P.z], wk.me.p.hip), secs: u[3] };
+            $('wsay').textContent = u[1];
+          },
+        });
+      });
     const off = [here, ...L.map((o) => [o.p[0], o.p[2]])],
       room = (n) => int.rooms.find((r) => r[4] == n),
       heart = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2],

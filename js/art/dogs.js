@@ -1008,6 +1008,8 @@ function person(o) {
     grip,
     arms,
     wave: 0,
+    sit: 0,
+    hip: (12 / per) * (c.s || 1),
     tick(t) {
       const wet = AIR.kind == 'rain' && !this.indoor;
       if (wet && !brolly && !c.dry) {
@@ -1028,7 +1030,9 @@ function person(o) {
         kn = Math.acos(1 - d / 12);
       rig.position.y = -d / per;
       up.rotation.x = this.n;
-      legs.forEach((l, i) => (l.rotation.x = this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)));
+      legs.forEach(
+        (l, i) => (l.rotation.x = this.sit ? -1.45 : this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)),
+      );
       b.position.y = (this.gait * u - 12) / per;
       h.position.y = (16 + u) / per;
       h.rotation.x = -this.n * 0.35;

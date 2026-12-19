@@ -2,7 +2,8 @@
 const CELL = 0.25,
   STEP = 0.36;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
-function navOf(S, V) {
+// e: how far a thing must reach into a cell to block it
+function navOf(S, V, e = 0.01) {
   const w = Math.ceil(V.w / CELL),
     d = Math.ceil(V.d / CELL),
     H = new Float32Array(w * d).fill(-99),
@@ -30,8 +31,7 @@ function navOf(S, V) {
       }
       const y = lvl(V, (lo[2] + hi[2]) / 2);
       if (lo[1] > y + 1.7 || hi[1] < -1 || (hi[0] - lo[0] < 0.36 && hi[2] - lo[2] < 0.36 && hi[1] < y + 0.42)) continue;
-      const e = 0.01,
-        x0 = Math.max(0, Math.floor((lo[0] + e) / CELL)),
+      const x0 = Math.max(0, Math.floor((lo[0] + e) / CELL)),
         x1 = Math.min(w - 1, Math.floor((hi[0] - e) / CELL)),
         z0 = Math.max(0, Math.floor((lo[2] + e) / CELL)),
         z1 = Math.min(d - 1, Math.floor((hi[2] - e) / CELL)),
@@ -392,7 +392,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       leave();
       room = r;
       V = { w: r.w, d: r.d, levels: [[0, 99, 0]] };
-      nav = navOf(r.S, V);
+      // inner walls with their caps are 18 cm thick and stand on the lines between rooms: where one meets a doorway it must not take a whole cell of it
+      nav = navOf(r.S, V, 0.1);
+      self.rest = null;
       show(r.S, 1);
       self.yaw = v.yaw = 45;
       stand(...r.at);
@@ -598,13 +600,18 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     d.gait = own2 ? own2.gait : gait;
     me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
     leash.visible = !solo && !own2;
-    me.root.position.set(P.x, yo(P), P.z);
-    me.root.rotation.y = P.a;
+    // on a bed or a seat: the figure rests there until the next step, while the feet stay where they stood
+    let u = self.rest;
+    if (u && (mv || act || !room || now > (u.until ??= now + u.secs))) u = self.rest = null;
+    me.root.rotation.order = 'YXZ';
+    me.root.position.set(...(u?.at || [P.x, yo(P), P.z]));
+    me.root.rotation.set(u?.lie ? -Math.PI / 2 : 0, u ? u.a : P.a, 0);
+    me.p.sit = u?.sit ? 1 : 0;
     me.p.indoor = !!room;
     if (!act && !self.touch?.handing?.()) {
       const k = now < bent;
       me.p.low = k ? 0.8 : 0;
-      me.p.lean = k ? 0.55 : 0;
+      me.p.lean = k ? 0.55 : u?.lean || 0;
       me.p.at = k
         ? [1, -1].map(
             (s) =>

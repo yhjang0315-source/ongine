@@ -3368,6 +3368,8 @@ function person(o) {
     grip,
     arms,
     wave: 0,
+    sit: 0,
+    hip: (12 / per) * (c.s || 1),
     tick(t) {
       const wet = AIR.kind == 'rain' && !this.indoor;
       if (wet && !brolly && !c.dry) {
@@ -3388,7 +3390,9 @@ function person(o) {
         kn = Math.acos(1 - d / 12);
       rig.position.y = -d / per;
       up.rotation.x = this.n;
-      legs.forEach((l, i) => (l.rotation.x = this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)));
+      legs.forEach(
+        (l, i) => (l.rotation.x = this.sit ? -1.45 : this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)),
+      );
       b.position.y = (this.gait * u - 12) / per;
       h.position.y = (16 + u) / per;
       h.rotation.x = -this.n * 0.35;
@@ -11825,7 +11829,8 @@ function soundRoom({ $, seg }) {
 const CELL = 0.25,
   STEP = 0.36;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
-function navOf(S, V) {
+// e: how far a thing must reach into a cell to block it
+function navOf(S, V, e = 0.01) {
   const w = Math.ceil(V.w / CELL),
     d = Math.ceil(V.d / CELL),
     H = new Float32Array(w * d).fill(-99),
@@ -11853,8 +11858,7 @@ function navOf(S, V) {
       }
       const y = lvl(V, (lo[2] + hi[2]) / 2);
       if (lo[1] > y + 1.7 || hi[1] < -1 || (hi[0] - lo[0] < 0.36 && hi[2] - lo[2] < 0.36 && hi[1] < y + 0.42)) continue;
-      const e = 0.01,
-        x0 = Math.max(0, Math.floor((lo[0] + e) / CELL)),
+      const x0 = Math.max(0, Math.floor((lo[0] + e) / CELL)),
         x1 = Math.min(w - 1, Math.floor((hi[0] - e) / CELL)),
         z0 = Math.max(0, Math.floor((lo[2] + e) / CELL)),
         z1 = Math.min(d - 1, Math.floor((hi[2] - e) / CELL)),
@@ -12215,7 +12219,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       leave();
       room = r;
       V = { w: r.w, d: r.d, levels: [[0, 99, 0]] };
-      nav = navOf(r.S, V);
+      // inner walls with their caps are 18 cm thick and stand on the lines between rooms: where one meets a doorway it must not take a whole cell of it
+      nav = navOf(r.S, V, 0.1);
+      self.rest = null;
       show(r.S, 1);
       self.yaw = v.yaw = 45;
       stand(...r.at);
@@ -12421,13 +12427,18 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     d.gait = own2 ? own2.gait : gait;
     me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
     leash.visible = !solo && !own2;
-    me.root.position.set(P.x, yo(P), P.z);
-    me.root.rotation.y = P.a;
+    // on a bed or a seat: the figure rests there until the next step, while the feet stay where they stood
+    let u = self.rest;
+    if (u && (mv || act || !room || now > (u.until ??= now + u.secs))) u = self.rest = null;
+    me.root.rotation.order = 'YXZ';
+    me.root.position.set(...(u?.at || [P.x, yo(P), P.z]));
+    me.root.rotation.set(u?.lie ? -Math.PI / 2 : 0, u ? u.a : P.a, 0);
+    me.p.sit = u?.sit ? 1 : 0;
     me.p.indoor = !!room;
     if (!act && !self.touch?.handing?.()) {
       const k = now < bent;
       me.p.low = k ? 0.8 : 0;
-      me.p.lean = k ? 0.55 : 0;
+      me.p.lean = k ? 0.55 : u?.lean || 0;
       me.p.at = k
         ? [1, -1].map(
             (s) =>
@@ -19489,6 +19500,67 @@ globalThis.freeSpots = (N, [x, z], n, off = [], gap = 1.5) => {
     }
   return out;
 };
+// what one can do with a piece at home: [word on the button, line, how, seconds]
+const USE = {
+  bed: ['横になる', '布団の中がまだあたたかいです。', 'lie', 8],
+  ondol: ['横になる', '背中がぽかぽかします。起きたくないです。', 'lie', 8],
+  hamm: ['横になる', 'ハンモックがゆっくり揺れます。', 'lie', 8],
+  sofa: ['座る', 'ソファに座ると、立ちたくなくなります。', 'sit', 8],
+  chair: ['座る', '少し座ってひと息つきます。', 'sit', 6],
+  tub: ['お湯をためる', '浴槽にお湯をためました。湯気が上がります。', 'lean', 4],
+  shower: ['体を洗う', 'あたたかいお湯で洗って出てきました。', 'lean', 4],
+  sink: ['手を洗う', '手を洗いました。せっけんの匂いがします。', 'lean', 3],
+  toilet: ['水を流す', '水の流れる音がすっきりします。', 'lean', 2],
+  fridge: ['開けてみる', '冷蔵庫に昨日買った牛乳があります。', 'lean', 3],
+  tv: ['テレビを見る', 'テレビで動物番組をやっています。', 'lean', 5],
+  book: ['本を選ぶ', '犬のしつけの本を一冊取り出しました。', 'lean', 4],
+  piano: ['弾く', 'ドレミ、指がまだ覚えています。', 'lean', 4],
+};
+for (const k of ['arm', 'bean']) USE[k] = USE.sofa;
+for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
+// Where a figure rests on a piece with footprint f, by the heights y(x, z) found there: the lowest part above the floor is the seat or the mattress, the highest side is the back or the pillow end. from: where one stood, hip: leg length.
+function repose(y, f, how, from, hip) {
+  const cx = f[0] + f[2] / 2,
+    cz = f[1] + f[3] / 2;
+  if (how == 'lean') return { a: Math.atan2(cx - from[0], cz - from[1]), lean: 0.3 };
+  const cells = [];
+  for (let x = f[0] + 0.125; x < f[0] + f[2]; x += 0.25)
+    for (let z = f[1] + 0.125; z < f[1] + f[3]; z += 0.25) cells.push([x - cx, z - cz, y(x, z)]);
+  const up = cells.map((c) => c[2]).filter((h) => h > 0.15),
+    top = up.length ? Math.min(...up) : 0,
+    side = ([dx, dz]) => {
+      const l = cells.filter((c) => c[0] * dx + c[1] * dz > (dx ? f[2] : f[3]) / 2 - 0.26);
+      return l.reduce((s, c) => s + c[2], 0) / l.length;
+    },
+    lie = how == 'lie',
+    // one lies along the long side
+    dirs = (
+      lie && f[2] != f[3]
+        ? f[2] > f[3]
+          ? [
+              [1, 0],
+              [-1, 0],
+            ]
+          : [
+              [0, 1],
+              [0, -1],
+            ]
+        : [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ]
+    ).toSorted((a, b) => side(b) - side(a)),
+    n = Math.hypot(cx - from[0], cz - from[1]) || 1,
+    // no side stands out (a stool): turn the back to where one came from
+    [bx, bz] = side(dirs[0]) - side(dirs.at(-1)) < 0.1 && !lie ? [(cx - from[0]) / n, (cz - from[1]) / n] : dirs[0],
+    a = Math.atan2(-bx, -bz),
+    o = lie ? (hip * 3) / 2 : 0.3 - (Math.abs(bx) > Math.abs(bz) ? f[2] : f[3]) / 2;
+  return lie
+    ? { a, lie: 1, at: [cx - bx * o, top + 0.1, cz - bz * o] }
+    : { a, sit: 1, at: [cx + bx * Math.min(0, o), top - hip, cz + bz * Math.min(0, o)] };
+}
 function indoors(W, X, { $, wk, tale, family, still }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id);
@@ -19597,6 +19669,28 @@ function indoors(W, X, { $, wk, tale, family, still }) {
     ])
       if (F[f + g] && mid(t))
         L.push({ id: '>' + t, n, way: 1, verb: v, p: snap(mid(t)), h: 0.9, go: () => goIn(k, b, 0, f + g, g) });
+    // at home the furniture is there to be used
+    if (b.id == 'home')
+      int.items.forEach((it, j) => {
+        const u = USE[it[0]],
+          f = Plan.foot(W.catalog, it),
+          c = [f[0] + f[2] / 2, f[1] + f[3] / 2],
+          p = snap(c);
+        // nowhere to stand beside it
+        if (!u || Math.hypot(p[0] - c[0], p[2] - c[1]) > Math.max(f[2], f[3]) / 2 + 0.8) return;
+        L.push({
+          id: 'use' + j,
+          n: W.catalog[it[0]][2],
+          p,
+          h: 0.9,
+          last: 1,
+          verb: u[0],
+          go() {
+            wk.rest = { ...repose(N.y, f, u[2], [wk.P.x, wk.P.z], wk.me.p.hip), secs: u[3] };
+            $('wsay').textContent = u[1];
+          },
+        });
+      });
     const off = [here, ...L.map((o) => [o.p[0], o.p[2]])],
       room = (n) => int.rooms.find((r) => r[4] == n),
       heart = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2],
