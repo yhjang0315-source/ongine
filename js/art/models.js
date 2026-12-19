@@ -1821,7 +1821,7 @@ function village(W) {
   prop(k, 'stall', 61.8, 1, 32.4, 0, 0);
   prop(k, 'stall', 75, 1, 33.2, 0, 1);
   prop(k, 'bench', 27, 0, 50.9);
-  prop(k, 'well', 32.6, 2, 18.6);
+  prop(k, 'well', 31.4, 2, 19.7);
   for (const [x, q] of [
     [12.3, 20.7],
     [5, 20.7],
