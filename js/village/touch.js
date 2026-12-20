@@ -8,7 +8,7 @@ const TOUCH = (globalThis.TOUCH = {
     snake: ['pet', 'meal', 'perch', 'sit'],
     small: ['pet', 'belly', 'zoom', 'snack', 'meal', 'sit'],
     turtle: ['pet', 'snack', 'meal', 'sit'],
-    amphibian: ['meal', 'sit'],
+    amphibian: ['mist', 'meal', 'sit'],
     fish: ['meal', 'sit'],
     bug: ['meal', 'perch', 'sit'],
   }),
@@ -26,9 +26,10 @@ const TOUCH = (globalThis.TOUCH = {
     sit: '옆에 앉기',
     wand: '낚싯대 흔들기',
     perch: '손 내밀기',
+    mist: '물 뿌려 주기',
   }),
   // which act of the bond each one counts as
-  TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play' }),
+  TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play', mist: 'bath' }),
   TOUCHTIME = (globalThis.TOUCHTIME = {
     pet: 3.6,
     belly: 7,
@@ -43,6 +44,7 @@ const TOUCH = (globalThis.TOUCH = {
     sit: 5,
     wand: 6,
     perch: 5.4,
+    mist: 4.2,
     paw: 2.8,
   }),
   TOUCHSAY = (globalThis.TOUCHSAY = {
@@ -60,6 +62,7 @@ const TOUCH = (globalThis.TOUCH = {
     wand: '{이} 깃털을 덮쳤어요. 잡은 줄 알았는데 없네요.',
     perch: '{이} 손 냄새부터 맡아 봐요.',
     paw: '{이} 앞발을 손에 척 올려요.',
+    mist: '{이} 물방울을 맞고 눈을 끔뻑여요. 등이 반짝반짝해졌어요.',
   }),
   PERCH = {
     bird: '{이} 손가락에 폴짝 올라왔어요. 발톱이 간질간질해요.',
@@ -70,6 +73,13 @@ const TOUCH = (globalThis.TOUCH = {
   // some kinds do the same thing in their own way
   KINDSAY = {
     perch: PERCH,
+    pet: {
+      bird: '{이} 눈을 반쯤 감고 목을 쭉 빼요. 깃털이 동그랗게 부풀었어요.',
+      lizard: '{이} 눈을 감고 납작 엎드려요. 등이 따뜻해요.',
+      snake: '{이} 혀를 몇 번 날름거리더니 손 밑에서 느긋해졌어요.',
+      turtle: '{이} 목을 쏙 넣었다가 천천히 다시 내밀어요.',
+      small: '{이} 손안에서 눈을 가늘게 떠요. 심장이 콩콩 뛰어요.',
+    },
     meal: {
       turtle: '{이} 입을 크게 벌리고 덥석 물어요. 먹는 건 빨라요.',
       amphibian: '{이} 혀를 쏙 내밀어서 한입에 삼켰어요.',
@@ -90,6 +100,14 @@ const TOUCH = (globalThis.TOUCH = {
       rabbit: '{이} 뛰다가 공중에서 몸을 휙 틀었어요. 기분이 아주 좋다는 거예요.',
       bird: '{이} 머리 위를 빙빙 돌다가 제자리에 내려앉았어요.',
     },
+  },
+  // how a hand strokes each kind: strokes a second (in radians), how far along the body in head lengths, and the least reach in metres. A bird gets one finger at the neck, a snake a long slow hand down its back
+  PETWAY = {
+    bird: [10, 0.1, 0.02],
+    small: [6.5, 0.4, 0.05],
+    lizard: [2.6, 1.1, 0.2],
+    turtle: [3, 0.9, 0.15],
+    snake: [2, 1.7, 0.3],
   },
   TREATS = { cat: '#c98a5a', rabbit: '#a9b86a', bird: '#4a4038', lizard: '#7fae5a', dog: '#a8693a' };
 // small cubes that fly, fall and fade: crumbs, foam, drops, loose fur, dust
@@ -600,7 +618,7 @@ function hands(W, X, { $, wk, tale, still }) {
       b = o.body(),
       joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
-    wk.me.p.low = wk.me.p.lean = 0;
+    wk.me.p.low = wk.me.p.lean = wk.me.p.floor = 0;
     b.gait = 0;
     b.act(null, 0);
     if (kindOf(o.id) == 'bird' || pl.lift) o.put(pl.from[0], pl.from[2]);
@@ -671,8 +689,9 @@ function hands(W, X, { $, wk, tale, still }) {
         b.act('pet', now);
         SND.act('pet', o.id);
       }
-      let s = 0.5 - 0.5 * Math.cos(e * 4.6),
-        up = S3(e * 4.6) < 0 ? 0.035 : 0;
+      const [w, far, least] = PETWAY[sortOf(o.id)] || [4.6, 0.75, 0.12];
+      let s = 0.5 - 0.5 * Math.cos(e * w),
+        up = S3(e * w) < 0 ? 0.035 : 0;
       const r = pl.rub;
       if (r && now - r[2] < 1.2) {
         const a = v.project(H.x, H.y, H.z),
@@ -688,11 +707,36 @@ function hands(W, X, { $, wk, tale, still }) {
         pl.dur = Math.min(16, Math.max(pl.dur, e + 1.4));
       }
       m.q = (m.q ?? s) + (s - (m.q ?? s)) * 0.35;
-      const x = H.x + bx * m.q * Math.max(0.12, hl * 0.75),
-        z = H.z + bz * m.q * Math.max(0.12, hl * 0.75),
+      const x = H.x + bx * m.q * Math.max(least, hl * far),
+        z = H.z + bz * m.q * Math.max(least, hl * far),
         y = (skin(x, z, H.y) ?? H.y) + 0.015 + up;
       wk.me.p.at = [V3(x, y, z), null];
       kneel(H.y);
+    },
+    // a fine rain from a hand held over it: what a frog or a newt likes better than being touched
+    mist(e, now) {
+      const { o, mem: m } = pl,
+        H = o.body().headY();
+      wk.me.p.at = [V3(H.x, H.y + 0.32 + 0.02 * S3(e * 9), H.z), null];
+      kneel(H.y + 0.3);
+      if (e > 0.6 && e < 3.6 && now - (m.d || 0) > 0.12) {
+        m.d = now;
+        dust.at(
+          H.x + (Math.random() - 0.5) * 0.16,
+          H.y + 0.28,
+          H.z + (Math.random() - 0.5) * 0.16,
+          '#9fd8ec',
+          2,
+          0.25,
+          2,
+          0.03,
+        );
+        if (!m.on) {
+          m.on = 1;
+          o.body().act('pet', now);
+          SND.fx('brush', { v: 0.18, rate: 1.7 });
+        }
+      }
     },
     // over on its back, with a hand on the belly
     belly(e, now) {
@@ -1065,6 +1109,7 @@ function hands(W, X, { $, wk, tale, still }) {
       wk.me.p.at = [null, null];
       wk.me.p.at[pl.best.q > 0 ? 0 : 1] = e > 0.8 ? V3(x, (skin(x, z, H.y) ?? H.y) + 0.01 + 0.01 * S3(e * 3), z) : null;
       wk.me.p.low = 1;
+      wk.me.p.floor = 1;
       wk.me.p.lean = 0.12;
     },
     perch(e, now) {

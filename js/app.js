@@ -805,15 +805,29 @@
   };
   const meet = (k, then = care2) => {
     if (family().includes(k)) return care2(k);
-    const a = G.all.find((d) => d.id == k);
+    const a = G.known(k);
     $('adname').textContent = a.name;
-    $('adkind').textContent = `${a.kind}, ${a.age}, ${a.size}`;
+    $('adkind').textContent = `${a.kind}${a.hue ? ' ' + a.hue : ''}, ${a.age}, ${a.size}`;
+    // a breed that comes in several colours: the one who takes it home says which
+    const plain = k.replace(/c\d$/, ''),
+      hs = a.more >= 0 ? huesOf(a.kind) : [];
+    $('adhue').hidden = !hs.length;
+    $('adhue').innerHTML = [['', '그림 그대로'], ...hs.map((h, i) => ['c' + i, h[0], h[1]])]
+      .map(
+        ([s, n, c]) =>
+          `<button type="button" data-k="${s}" aria-pressed="${plain + s == k}">${c ? `<i style="background:#${c}"></i>` : ''}${n}</button>`,
+      )
+      .join('');
+    $('adhue').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b && G.known(plain + b.dataset.k)) meet(plain + b.dataset.k, then);
+    };
     $('adpast').textContent = a.past;
     $('adfirst').textContent = a.first;
     $('adneed').textContent = a.need;
     $('adpic').style = '';
     cl.portrait($('adpic'), k);
-    $('adopt').showModal();
+    if (!$('adopt').open) $('adopt').showModal();
     $('adok').onclick = () => {
       $('adopt').close();
       SND.fx('family', { v: 0.5, at: 0.2 });
@@ -934,6 +948,7 @@
   )
     setTimeout(drills, 4000);
   window.book = {
+    meet,
     kr,
     ins,
     map,

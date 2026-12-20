@@ -49,6 +49,7 @@ globalThis.readDog = (s, kg) => {
 globalThis.CARE = {
   bath: { clean: 100, mood: -4 },
   brush: { clean: 18, mood: 6 },
+  mist: { clean: 12, mood: 6 },
   med: { health: 25 },
   water: { health: 3, energy: 4 },
   ball: { weight: -3, energy: -14, clean: -6, mood: 12 },
@@ -253,9 +254,9 @@ globalThis.cleanFood = (q) =>
       .map(([k, n]) => [k, Math.min(n, 999)]),
   );
 globalThis.cleanMore = (l) =>
-  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,4}x\d{1,5}$/.test(id)).slice(0, 500);
+  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,4}x\d{1,5}(c\d)?$/.test(id)).slice(0, 500);
 // a newcomer's age and the shape it arrives in, both settled by the number in its id
-const numOf = (id) => +id.split('x')[1];
+const numOf = (id) => parseInt(id.split('x')[1]);
 globalThis.yearsOf = (id) => 1 + (numOf(id) % (id[0] == 'd' ? 13 : 8));
 globalThis.newState = (id, n = numOf(id)) => ({
   age: yearsOf(id),

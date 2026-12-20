@@ -3015,3 +3015,17 @@ dialog > .x,
 #wsongs {
   margin-top: 8px;
 }
+
+/* colours to choose from when an animal comes home: a dot of the colour before its name */
+#adhue {
+  margin-bottom: 10px;
+}
+#adhue i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  vertical-align: -1px;
+}

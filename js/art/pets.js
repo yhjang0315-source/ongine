@@ -125,7 +125,7 @@ function bird(p = {}) {
   body.add(head);
   body.add(
     V(
-      (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.7, 5.2, 3.6), ell(x, y, z, 0, 3.6, 1.2, 2.9, 3.2, 2.9), 2),
+      (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.4, 5.4, 3.5), ell(x, y, z, 0, 3.6, 1.2, 2.8, 3.2, 2.9), 2),
       (x, y, z) => (z > 1.6 && y < 0 ? li : g),
       [-6, -7, -6],
       [6, 9, 7],
@@ -133,9 +133,10 @@ function bird(p = {}) {
     ),
   );
   const tail = V(
-    (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -8, -7.5], 1.9, 0.7), Math.abs(x) - 1.7),
-    (x, y) => (y < -6 ? tip : dk),
-    [-4, -11, -11],
+    // a parrot's tail is about as long as its body and runs to a point
+    (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -11.5, -9.5], 1.9, 0.6), Math.abs(x) - 1.7),
+    (x, y) => (y < -8.5 ? tip : dk),
+    [-4, -14, -13],
     [4, 3, 3],
     32,
   );
@@ -143,9 +144,10 @@ function bird(p = {}) {
   body.add(tail);
   const wings = [-1, 1].map((s) => {
     const w = V(
-      (x, y, z) => ell(x, y, z, 0, -3.6, -0.6, 1, 5.6, 3),
-      (x, y, z) => (z > 0.5 && y < -0.5 ? bar : dk),
-      [-3, -11, -5],
+      // folded wings reach down past the rump, their tips over the root of the tail
+      (x, y, z) => ell(x, y, z, 0, -4.2, -0.6 - Math.max(0, -y - 4) * 0.25, 1, 6.6, 3),
+      (x, y, z) => (z > 0.5 && y < -0.5 && y > -7 ? bar : dk),
+      [-3, -13, -7],
       [3, 3, 4],
       33,
     );
@@ -199,7 +201,8 @@ function bird(p = {}) {
     f.position.set((s * 1.5) / per, 0, 0);
     root.add(f);
   }
-  const at = { n: null, t: 0 };
+  const at = { n: null, t: 0 },
+    M = { puff: 0, hx: 0.1, hy: 0, hz: 0, crest: -0.35 };
   return {
     root,
     gait: 0,
@@ -212,21 +215,32 @@ function bird(p = {}) {
     },
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
-      const a = at.n && t - at.t < 2.4,
-        sing = a || S3(t * 0.5) > 0.55,
-        hop = a ? Math.abs(S3(t * 7)) * 2 : 0;
-      body.position.y = (7.4 + hop + (S3(t * 2) > 0.4 ? 0.35 : 0)) / per;
-      body.rotation.x = -0.12;
+      const dt = Math.min(0.1, Math.max(0, t - (this.last ?? t))),
+        to = (k, v, r) => (M[k] += (v - M[k]) * Math.min(1, dt * r));
+      this.last = t;
+      const on = at.n && t - at.t < 2.4,
+        // a finger at the neck: it holds still, fluffs up and half closes its eyes. Food: it pecks. Anything else: wings out
+        pet = on && at.n == 'pet',
+        eat = on && (at.n == 'eat' || at.n == 'nibble'),
+        a = on && !pet && !eat,
+        sing = a || (!on && S3(t * 0.5) > 0.55),
+        hop = a ? Math.abs(S3(t * 7)) * 2 : 0,
+        peck = eat ? Math.max(0, S3(t * 11)) : 0;
+      to('puff', pet ? 1 : 0, 4);
+      body.scale.setScalar(1 + M.puff * 0.1 + 0.012 * S3(t * 3.1));
+      body.position.y = (7.4 + hop + (!on && S3(t * 2) > 0.4 ? 0.35 : 0) - M.puff * 0.5) / per;
+      body.rotation.x = -0.12 + peck * 0.45;
       head.position.set(0, 7.2 / per, 1.8 / per);
+      // a bird turns its head in jerks, but not from one picture to the next
       head.rotation.set(
-        0.1 + (sing ? 0.16 * S3(t * 9) : 0),
-        S3(t * 0.7) > 0.5 ? 0.5 : S3(t * 0.7) < -0.6 ? -0.5 : 0,
-        S3(t * 0.43) > 0.8 ? 0.3 : 0,
+        to('hx', pet ? 0.32 : 0.1 + peck * 0.5 + (sing ? 0.16 * S3(t * 9) : 0), eat ? 30 : 14),
+        to('hy', pet || eat ? 0 : S3(t * 0.7) > 0.5 ? 0.5 : S3(t * 0.7) < -0.6 ? -0.5 : 0, 16),
+        to('hz', pet ? 0.42 : S3(t * 0.43) > 0.8 ? 0.3 : 0, 9),
       );
-      crest.rotation.x = sing ? 0.25 : -0.35;
-      wings.forEach((w, i) => (w.rotation.z = (i ? 1 : -1) * (a ? 0.5 + 0.4 * S3(t * 22) : 0.04)));
+      crest.rotation.x = to('crest', pet ? -0.6 : sing ? 0.25 : -0.35, 8);
+      wings.forEach((w, i) => (w.rotation.z = (i ? 1 : -1) * (a ? 0.5 + 0.4 * S3(t * 22) : 0.04 + M.puff * 0.1)));
       const b = S3(t * 0.9) > 0.985;
-      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1));
+      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1 - M.puff * 0.7));
     },
   };
 }
@@ -282,8 +296,9 @@ function lizard(p = {}) {
     V(
       (x, y, z) =>
         Math.min(
-          smin(ell(x, y, z, 0, 0.5, 1.4, 2.7, 1.9, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.2),
-          Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.4, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
+          // a wide, flat, three-cornered head: broad at the jaw hinges, narrow at the nose
+          smin(ell(x, y, z, 0, 0.4, 1.2, 3.2, 1.8, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.4),
+          Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.9, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
         ),
       (x, y, z) => (y < -1.2 && z < 3.4 ? beard : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : top),
       [-5, -4, -3],
@@ -293,7 +308,7 @@ function lizard(p = {}) {
   );
   const eyes = [-1, 1].map((s) => {
     const e = eyeball(0.62, 0.62, per, '#c98a2f', 1);
-    e.position.set((s * 2.2) / per, 1 / per, 2.5 / per);
+    e.position.set((s * 2.5) / per, 1 / per, 2.4 / per);
     e.rotation.y = s * 0.9;
     head.add(e);
     return e;
@@ -343,7 +358,8 @@ function lizard(p = {}) {
     tail.push(t);
     at = t;
   }
-  const A = { n: null, t: 0 };
+  const A = { n: null, t: 0 },
+    M = { calm: 0, y: 3, in: 0, hx: -0.22, hy: 0 };
   return {
     root,
     gait: 0,
@@ -357,21 +373,36 @@ function lizard(p = {}) {
     },
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
+      const dt = Math.min(0.1, Math.max(0, t - (this.last ?? t))),
+        to = (k, v, r) => (M[k] += (v - M[k]) * Math.min(1, dt * r));
+      this.last = t;
       const go = this.gait,
-        a = A.n && t - A.t < 2.6,
-        low = this.p == 'lie' && !go;
-      rig.position.y = ((low ? 2.3 : 3) + (go ? Math.abs(S3(t * 9)) * hop : S3(t * 1.6) > 0 ? 0.3 : 0)) / per;
+        on = A.n && t - A.t < 2.6,
+        // under a hand it lies flat with its eyes shut, and one with a shell pulls its head in first; food is snapped up
+        pet = on && A.n == 'pet',
+        eat = on && (A.n == 'eat' || A.n == 'nibble'),
+        a = on && !pet && !eat,
+        low = (this.p == 'lie' || pet) && !go,
+        snap = eat ? Math.max(0, S3((t - A.t) * 9)) : 0,
+        shy = pet && shell ? Math.max(0, 1 - (t - A.t) / 1.3) : 0;
+      to('calm', pet ? 1 : 0, 4);
+      rig.position.y =
+        (to('y', low ? 2.3 : 3, 6) + (go ? Math.abs(S3(t * 9)) * hop : 0.15 + 0.15 * S3(t * 1.6) * (1 - M.calm))) / per;
       rig.rotation.y = go ? S3(t * 9) * 0.1 : 0;
-      const nod = !go && (a || S3(t * 0.6) > 0.86) ? Math.abs(S3(t * 8)) : 0;
-      head.position.set(0, (1 + nod * 1.4) / per, 7 / per);
-      head.rotation.set(low ? 0.05 : -0.22 - nod * 0.12, S3(t * 0.5) > 0.75 ? 0.45 : S3(t * 0.5) < -0.8 ? -0.4 : 0, 0);
+      const nod = !go && (a || (!on && S3(t * 0.6) > 0.86)) ? Math.abs(S3(t * 8)) : 0;
+      head.position.set(0, (1 + nod * 1.4 - snap * 0.6) / per, (7 + snap * 1.8 - to('in', shy, 7) * 2.6) / per);
+      head.rotation.set(
+        to('hx', low ? 0.05 : -0.22, 6) - nod * 0.12 + snap * 0.25,
+        to('hy', on ? 0 : S3(t * 0.5) > 0.75 ? 0.45 : S3(t * 0.5) < -0.8 ? -0.4 : 0, 5),
+        0,
+      );
       legs.forEach((l, i) => {
         l.rotation.set(0, go ? S3(t * 9 + (i == 0 || i == 3 ? 0 : Math.PI)) * 0.5 : 0, 0);
       });
-      if (a || (!go && S3(t * 0.37) > 0.95)) legs[0].rotation.z = -0.75 - 0.25 * S3(t * 4);
+      if (a || (!go && !on && S3(t * 0.37) > 0.95)) legs[0].rotation.z = -0.75 - 0.25 * S3(t * 4);
       tail.forEach((l, i) => (l.rotation.y = go ? S3(t * 9 - i * 0.8) * 0.2 : 0.22 + 0.05 * S3(t * 0.8 + i)));
       const b = S3(t * 0.8) > 0.985;
-      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1));
+      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1 - M.calm * 0.8));
     },
   };
 }
@@ -385,6 +416,8 @@ function snake(c = {}) {
     head = new T.Group(),
     { base: or = '#e0813a', mark: rd = '#b23a24', edge: bk = '#3a211c', li = '#f6e6cf' } = c;
   let k = 0,
+    sway = 0.9,
+    ph = 0,
     last = 0;
   const link = [or, rd].map((c, j) =>
       vox(
@@ -436,12 +469,13 @@ function snake(c = {}) {
   const p = new T.Vector3(),
     q = new T.Vector3(),
     A = { n: null, t: 0 };
-  // the coil, link by link from the neck inwards, each turn lying just inside the last
+  // the coil, link by link from the neck outwards: the turns lie on each other, the head on top in the middle
+  // and the tail on the ground outside, the way a resting snake piles itself up
   const coil = [];
-  for (let i = 0, a = 1.15; i <= N + 1; i++) {
-    const r = 8.4 - (1.15 - a) * 0.56;
-    coil.push([Math.cos(a) * r, S3(a) * r]);
+  for (let i = 0, a = 1.15, r = 2.2; i <= N + 1; i++) {
+    coil.push([Math.cos(a) * r, S3(a) * r, Math.max(0, 7.6 - r) * 1.05]);
     a -= GAP / r;
+    r += (GAP / r) * 0.36;
   }
   // where the body is at `s` links behind the head: k blends the coil into the crawl
   const on = (s, t, o) => {
@@ -450,11 +484,12 @@ function snake(c = {}) {
       up = Math.max(0, 1 - s / 6),
       cx = coil[i][0] + (coil[i + 1][0] - coil[i][0]) * f - up * 2,
       cz = coil[i][1] + (coil[i + 1][1] - coil[i][1]) * f + up * 1.5,
+      cy = coil[i][2] + (coil[i + 1][2] - coil[i][2]) * f,
       wx = S3(s * 0.5 - t * 6) * 3 * Math.min(1, s / 4),
       wz = 16 - s * GAP * 0.9;
     return o.set(
       (cx + (wx - cx) * k) / per,
-      (1.6 + (1 - k) * up * up * (3 - 2 * up) * 9 + k * up * 1.2) / per,
+      (1.6 + (1 - k) * (cy + up * up * (3 - 2 * up) * 4.5) + k * up * 1.2) / per,
       (cz + (wz - cz) * k) / per,
     );
   };
@@ -471,8 +506,15 @@ function snake(c = {}) {
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
       const dt = Math.min(0.2, Math.max(0, t - last)),
-        a = A.n && t - A.t < 2.6;
+        act = A.n && t - A.t < 2.6,
+        // a hand on its back slows it down to a slow sway; at food it strikes once and holds on
+        pet = act && A.n == 'pet',
+        eat = act && (A.n == 'eat' || A.n == 'nibble'),
+        a = act && !pet && !eat,
+        hit = eat ? Math.min(1, (t - A.t) * 7) * Math.max(0, 1 - (t - A.t - 1.6) * 2) : 0;
       last = t;
+      sway += ((pet ? 0.35 : a ? 3 : 0.9) - sway) * Math.min(1, dt * 3);
+      ph += dt * sway;
       k += ((this.gait ? 1 : 0) - k) * Math.min(1, dt * 5);
       body.forEach((m, i) => {
         on(i + 0.6, t, p);
@@ -482,9 +524,11 @@ function snake(c = {}) {
       });
       on(0, t, p);
       head.position.copy(p);
-      head.position.x += ((1 - k) * S3(t * (a ? 3 : 0.9)) * 0.7) / per;
-      head.rotation.set(k ? 0 : 0.06, (1 - k) * S3(t * 0.6) * 0.35, 0);
-      tongue.visible = (S3(t * 2.1) > 0.55 && S3(t * 23) > -0.3) || (a && S3(t * 20) > 0);
+      head.position.x += ((1 - k) * S3(ph) * (pet ? 0.3 : 0.7)) / per;
+      head.position.y -= ((1 - k) * (pet ? 1.2 : 0) + hit * 1.5) / per;
+      head.position.z += (hit * 4) / per;
+      head.rotation.set(k ? 0 : 0.06 + hit * 0.2, (1 - k) * S3(ph * 0.66) * (pet ? 0.12 : 0.35), 0);
+      tongue.visible = !hit && ((S3(t * 2.1) > 0.55 && S3(t * 23) > -0.3) || ((a || pet) && S3(t * 20) > 0));
     },
   };
 }

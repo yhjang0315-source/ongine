@@ -496,11 +496,17 @@ function dog(id, pose = 'stand', st) {
       g.add(
         V(
           (x, y, z) => {
-            let s = smin(
-              cap(x, y, z, [0, 1, hind ? -0.6 : 0], [0, -H + 2, 0], hind ? r2 + 1.2 : r2 + 0.4, r2 - 0.3),
-              Math.max(ell(x, y, z, 0, -H + 1.7, 1.1, r2 + 0.4, 2.2, r2 + 1.3), -H - y),
-              1.5,
-            );
+            // a front leg is a straight column that thins to the wrist; a hind leg has a full thigh that runs
+            // forward to the knee, a shank that runs back to the hock, and a thin part from there down
+            const thin = Math.max(1.1, r2 - 0.8),
+              limb = hind
+                ? Math.min(
+                    cap(x, y, z, [0, 1, -0.6], [0, -H * 0.42, 0.9], r2 + 1.3, r2 + 0.1),
+                    cap(x, y, z, [0, -H * 0.42, 0.9], [0, -H * 0.72, -0.9], r2 + 0.1, thin),
+                    cap(x, y, z, [0, -H * 0.72, -0.9], [0, -H + 2, 0], thin, thin),
+                  )
+                : cap(x, y, z, [0, 1, 0], [0, -H + 2, 0], r2 + 0.5, thin);
+            let s = smin(limb, Math.max(ell(x, y, z, 0, -H + 1.7, 1.1, r2 + 0.4, 2.2, r2 + 1.3), -H - y), 1.2);
             if (d.feather)
               s = smin(s, ell(x, y, z, 0, hind ? -H * 0.3 : -H * 0.45, -r2 - 0.3, 1.2, H * 0.36, 1.6), 1.5);
             return s + fz(x, y, z) * 0.35;
@@ -823,11 +829,12 @@ function person(o) {
     ovD = css2(shade(c.ov, 0.74)),
     ovL = trim(c.ov, 1.22),
     topL = trim(c.top),
+    // a leg is a thigh with a shin hung on it at the knee, 5 below the hip: it bends to walk, to kneel and to sit
+    shins = [],
     legs = [-1, 1].map((e) => {
-      const m = vox(
-        (x, y, z) =>
+      const leg = (x, y, z) =>
           Math.min(cap(x, y, z, [0, -10, 0], [-0.2 * e, 0, 0], 2.3), ell(x, y, z, 0.1 * e, -10.5, 1, 2.6, 1.9, 3.6)),
-        (x, y, z) => {
+        paint = (x, y, z) => {
           // boots with a sole, a cuff and laces
           if (y < -8)
             return y < -11.4
@@ -841,13 +848,20 @@ function person(o) {
           if (c.bot == 'skirt' || (c.bot == 'short' && y < -3.5)) return y < -6 ? '#f4efe2' : c.skin;
           return y < -7 || (c.bot == 'short' && y < -2.5) ? ovL : c.ov;
         },
-        [-5, -13, -5],
-        [5, 4, 7],
-        per,
-        21,
-      );
+        m = vox(leg, paint, [-5, -5, -5], [5, 4, 7], per, 21),
+        s = vox(
+          (x, y, z) => leg(x, y - 5, z),
+          (x, y, z) => paint(x, y - 5, z),
+          [-5, -8, -5],
+          [5, 1, 7],
+          per,
+          21,
+        );
+      s.position.y = -5 / per;
+      m.add(s);
+      shins.push(s);
       m.position.set((e * 2.6) / per, 12 / per, 0);
-      m.receiveShadow = false;
+      m.receiveShadow = s.receiveShadow = false;
       rig.add(m);
       return m;
     }),
@@ -1009,6 +1023,8 @@ function person(o) {
     arms,
     wave: 0,
     sit: 0,
+    // 1 while sitting on the ground with the legs out in front
+    floor: 0,
     hip: (12 / per) * (c.s || 1),
     tick(t) {
       const wet = AIR.kind == 'rain' && !this.indoor;
@@ -1026,13 +1042,24 @@ function person(o) {
       this.n = (this.n || 0) + (this.lean - (this.n || 0)) * k;
       const f = t * 8.5,
         u = this.gait ? Math.abs(S3(f)) * 0.8 : S3(t * (this.say ? 15 : 2)) > 0 ? (this.say ? 0.9 : 0.5) : 0,
-        d = this.l * 6.4,
-        kn = Math.acos(1 - d / 12);
+        // down on one knee: the rear shin folds back until the knee is on the ground, the front foot stays where it stood
+        B = this.l * 1.5,
+        fl = (this.fl = (this.fl || 0) + ((this.floor ? 1 : 0) - (this.fl || 0)) * k),
+        d = 7 * (1 - Math.cos(B)) * (1 - fl) + 9.6 * fl,
+        A = Math.acos(Math.max(-0.2, (5 - 7 * (1 - Math.cos(B))) / 5));
       rig.position.y = -d / per;
       up.rotation.x = this.n;
-      legs.forEach(
-        (l, i) => (l.rotation.x = this.sit ? -1.45 : this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)),
-      );
+      legs.forEach((l, i) => {
+        const sw = this.gait * S3(f + i * Math.PI),
+          // on the way forward the foot is lifted: the knee bends most just after the leg starts its swing
+          lift = this.gait * Math.max(0, S3(f + i * Math.PI + 1.9)),
+          th = this.sit
+            ? -1.45
+            : (sw * 0.55 - lift * 0.25 + (i ? -A : 0.12 * this.l)) * (1 - fl) + (-1.38 + 0.1 * i) * fl,
+          sh = this.sit ? 1.4 : (lift * 0.95 + (i ? A : B)) * (1 - fl) + (0.22 + 0.2 * i) * fl;
+        l.rotation.set(th, 0, (i ? 1 : -1) * 0.14 * fl);
+        shins[i].rotation.x = sh;
+      });
       b.position.y = (this.gait * u - 12) / per;
       h.position.y = (16 + u) / per;
       h.rotation.x = -this.n * 0.35;

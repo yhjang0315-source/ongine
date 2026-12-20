@@ -387,6 +387,15 @@ function doors({ $, seg, wk, enter }) {
       G.page('play');
     });
   };
+  // the look was changed in the middle of a walk: the page had to load again, so walk straight back in
+  if (sessionStorage.getItem('ongine-back')) {
+    sessionStorage.removeItem('ongine-back');
+    if (W2())
+      veil('집에 가는 중', () => {
+        enter(G.who.region);
+        G.page('play');
+      });
+  }
   let all = false;
   const ask = (a) => {
     all = a;
@@ -413,6 +422,8 @@ function doors({ $, seg, wk, enter }) {
       (k) => {
         if ((k == 'paper') == PAPER) return;
         localStorage.setItem('ongine-art', k);
+        // changed in the middle of a walk: come back to the walk, not to the first screen
+        if (G.at == 'play') sessionStorage.setItem('ongine-back', '1');
         location.reload();
       },
     );

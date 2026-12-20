@@ -171,10 +171,185 @@ const comers = (N) =>
         .map((i) => [bookKind(N, i), i]),
     ),
   ]);
+// Colours a breed really comes in, for the one who takes it home to choose from: [name, [[what it is called, base, light, dark, coat], ...]].
+// An id that ends in c and a number wears that one; without it the animal wears the colours of its picture in the guide.
+const COATHUES = (globalThis.COATHUES = [
+  [
+    /래브라도/,
+    [
+      ['옐로', 'e8c98a', 'f6e6c0', 'c9a063'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+      ['초콜릿', '6b4631', '8a6248', '4a2f20'],
+    ],
+  ],
+  [
+    /푸들/,
+    [
+      ['화이트', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+      ['브라운', '7a4f35', '9a6c4e', '553523'],
+      ['애프리콧', 'e3a86c', 'f3cfa2', 'c1854a'],
+      ['실버', 'a8a8ae', 'c9c9cf', '7f7f86'],
+    ],
+  ],
+  [
+    /시바|진돗/,
+    [
+      ['적색', 'd98b4a', 'f6e8cf', 'b0672e'],
+      ['흰색', 'f3ecde', 'ffffff', 'd9cdb8'],
+      ['검은색', '2f2a27', 'e9d9b8', '1b1817', 'tux'],
+      ['참깨색', 'b98a5c', 'f1e3c8', '5a4433'],
+    ],
+  ],
+  [
+    /닥스훈트/,
+    [
+      ['레드', 'b5652f', 'd08a4e', '8a4720'],
+      ['블랙탄', '2b2624', 'b5763c', '191615'],
+      ['초콜릿탄', '5e3b28', 'c08a55', '40281b'],
+      ['크림', 'e6cfa1', 'f5e8c9', 'c9ab75'],
+    ],
+  ],
+  [
+    /포메라니안/,
+    [
+      ['오렌지', 'e39a4f', 'f6d6a4', 'c0752f'],
+      ['화이트', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+      ['크림', 'efdcb4', 'fbf1da', 'd4bb88'],
+    ],
+  ],
+  [
+    /치와와/,
+    [
+      ['폰', 'd9a56a', 'f1d9b0', 'b07f48'],
+      ['크림', 'efdcb4', 'fbf1da', 'd4bb88'],
+      ['초콜릿', '6b4631', '8a6248', '4a2f20'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+    ],
+  ],
+  [
+    /코커스패니얼/,
+    [
+      ['버프', 'd9a868', 'f0d3a3', 'b58446'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+      ['초콜릿', '6b4631', '8a6248', '4a2f20'],
+    ],
+  ],
+  [
+    /슈나우저$/,
+    [
+      ['솔트앤페퍼', '8d8d8f', 'd9d9d6', '5a5a5e'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+      ['화이트', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /퍼그/,
+    [
+      ['폰', 'dcc09a', 'f0e0c4', '3a302b'],
+      ['블랙', '2e2a28', '4a4441', '1b1817'],
+    ],
+  ],
+  [
+    /불도그/,
+    [
+      ['폰', 'd9a56a', 'f1d9b0', 'b07f48'],
+      ['화이트', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['브린들', '5a4636', '8a6a4e', '33261c'],
+    ],
+  ],
+  [
+    /보더 콜리|허스키/,
+    [
+      ['블랙', '2e2a28', 'f4f0e8', '1b1817'],
+      ['레드', 'a5633a', 'f4f0e8', '7a4525'],
+      ['그레이', '8c8c90', 'f4f0e8', '5c5c62'],
+    ],
+  ],
+  [
+    /^코리안숏헤어$|코리안 밥테일/,
+    [
+      ['치즈', 'e5a04c', 'f8e6c4', 'c07a2a'],
+      ['고등어', '8a8378', 'd9d2c4', '4a443c'],
+      ['턱시도', '2a2725', 'f6f2ea', '171514', 'tux'],
+      ['삼색', 'f1ece2', 'f6f2ea', '2e2a28', 'calico'],
+      ['올블랙', '2e2a28', '4a4441', '1b1817'],
+      ['흰색', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /햄스터/,
+    [
+      ['골든', 'd99b55', 'f6ead2', 'a8703a'],
+      ['크림', 'efdcb4', 'fbf1da', 'd4bb88'],
+      ['세이블', '5c4a40', 'c9b8a8', '3a2e28'],
+      ['흰색', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /사랑앵무/,
+    [
+      ['초록', '7bbf4a', 'f2e36a', '3a3a34'],
+      ['파랑', '5aa6dc', 'f4f4f0', '3a3a44'],
+      ['노랑', 'f2d84a', 'fbf0a0', 'd0b030'],
+      ['흰색', 'f4f4f0', 'ffffff', 'cfd6dc'],
+    ],
+  ],
+  [
+    /왕관앵무/,
+    [
+      ['노멀 그레이', '8f9296', 'f2dc5a', '5c5f64'],
+      ['루티노', 'f6eeb8', 'f6dc50', 'e0d090'],
+      ['화이트페이스', '8f9296', 'f4f4f0', '5c5f64'],
+      ['펄', 'b9b6a8', 'f2dc5a', '7a776c'],
+    ],
+  ],
+  [
+    /^콘스네이크$/,
+    [
+      ['노멀', 'd9743a', 'f0c9a0', '7a2e1c'],
+      ['아멜라니스틱', 'f08a4a', 'fbe9d8', 'e0452e'],
+      ['아네리스리스틱', '8a8684', 'd9d5d0', '3e3a38'],
+      ['스노우', 'f6dfe0', 'ffffff', 'f0b8c0'],
+    ],
+  ],
+  [
+    /^레오파드 게코$/,
+    [
+      ['노멀', 'd9c15a', 'f4ecd0', '3e342a'],
+      ['하이옐로', 'f2d43a', 'fbf2c0', '8a6a2a'],
+      ['탠저린', 'f08a2e', 'fbd9a8', 'b5561a'],
+      ['블리자드', 'e9e6e0', 'ffffff', 'c9c4bc'],
+    ],
+  ],
+  [
+    /금붕어/,
+    [
+      ['주황', 'f08a3c', 'fbe3c0', 'c9632a'],
+      ['홍백', 'f4f0e8', 'ffffff', 'e0452e'],
+      ['검정', '33302e', '5a5552', '1b1817'],
+      ['캘리코', 'e9d9c8', 'f6f2ea', 'd9743a'],
+    ],
+  ],
+  [
+    /베타$/,
+    [
+      ['빨강', 'c9302e', 'f06a5a', '7a1a1c'],
+      ['파랑', '2e5cc9', '6aa0f0', '1a2e7a'],
+      ['흰색', 'f0eef0', 'ffffff', 'd0cdd6'],
+      ['보라', '7a3ec9', 'b98af0', '45207a'],
+    ],
+  ],
+]);
+globalThis.COATS = COATS;
+globalThis.huesOf = (name) => COATHUES.find(([r]) => r.test(name))?.[1] || [];
 globalThis.newOf = (N, id) => {
-  const [i, s] = id.slice(1).split('x').map(Number),
-    q = i >= BOOKAT ? bookKind(N, i) : N.kinds[i];
-  return q && (q[1] == 'dog') == (id[0] == 'd') ? { i, s, q } : null;
+  const m = /^(\d+)x(\d+)(?:c(\d))?$/.exec(id.slice(1)) || [],
+    [i, s] = [+m[1], +m[2]],
+    q = i >= BOOKAT ? bookKind(N, i) : N.kinds[i],
+    hue = q && m[3] ? huesOf(q[0])[m[3]] : null;
+  return q && (q[1] == 'dog') == (id[0] == 'd') && (!m[3] || hue) ? { i, s, q, hue } : null;
 };
 // n animals nobody has met yet, all of different breeds as long as there are enough
 globalThis.rollNew = (N, kind, n, taste = {}, r = Math.random) => {
@@ -199,8 +374,26 @@ function newcomers(W, X, N) {
     if (old) return old;
     const e = newOf(N, id);
     if (!e) return null;
-    const { i, s, q } = e,
-      [n, kind, sheet, kg, t, c, p, pic] = q,
+    const { i, s, q, hue } = e,
+      [n, kind, sheet, kg, t, c0, p0, pic] = q,
+      // a chosen colour goes to whatever names this body gives its base, its light parts and its dark ones
+      tone = hue && {
+        base: 1,
+        g: 1,
+        cheek: 1,
+        top: 1,
+        light: 2,
+        li: 2,
+        ye: 2,
+        bar: 2,
+        beard: 2,
+        dark: 3,
+        dk: 3,
+        tip: 3,
+        shell: 3,
+      },
+      p = hue ? Object.fromEntries(Object.entries(p0).map(([k, v]) => [k, tone[k] && v ? '#' + hue[tone[k]] : v])) : p0,
+      c = hue?.[4] || c0,
       // a steady number from 0 to m - 1 for question k
       h = (k, m) => {
         let a = Math.imul(s * 37 + k + 1, 0x9e3779b1);
@@ -216,6 +409,7 @@ function newcomers(W, X, N) {
         more: i,
         pic,
         kind: n,
+        hue: hue?.[0],
         get name() {
           return NAMES[id] || n;
         },

@@ -1,6 +1,10 @@
 // Walk: steer a person with a leashed dog through the region scenes. Sniff spots bring them closer, distance improves the dog's state.
 const CELL = 0.25,
-  STEP = 0.36;
+  STEP = 0.36,
+  // how deep the feet go into water
+  DIP = 0.3,
+  // a bank may be this much higher than the water beside it and still be stepped down from, or climbed
+  BANK = 0.95;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
 // e: how far a thing must reach into a cell to block it
 function navOf(S, V, e = 0.01) {
@@ -40,6 +44,13 @@ function navOf(S, V, e = 0.01) {
         for (let x = x0; x <= Math.max(x0, x1) && x < w; x++) if (hi[1] > F[x + z * w]) F[x + z * w] = hi[1];
     }
   });
+  // water can be waded: where it stands over the ground the feet are DIP under its surface, or on the bed where that is nearer
+  const pool = new Uint8Array(w * d);
+  for (let i = 0; i < w * d; i++)
+    if (wet[i] > -1 && wet[i] >= H[i]) {
+      pool[i] = 1;
+      H[i] = Math.max(H[i], wet[i] - DIP);
+    }
   const ok = new Uint8Array(w * d),
     near = [
       [0, 0],
@@ -57,9 +68,14 @@ function navOf(S, V, e = 0.01) {
       const h = H[x + z * w];
       ok[x + z * w] = near.every(([p, q]) => {
         const i = x + p + (z + q) * w;
-        return H[i] > -1 && wet[i] < H[i] && Math.abs(H[i] - h) <= STEP;
+        return H[i] > -1 && Math.abs(H[i] - h) <= (pool[i] != pool[x + z * w] ? BANK : STEP);
       });
     }
+  // land right beside water: from the water it is climbed, however high the bank
+  const shore = new Uint8Array(w * d);
+  for (let z = 1; z < d - 1; z++)
+    for (let x = 1; x < w - 1; x++)
+      shore[x + z * w] = !pool[x + z * w] && near.some(([p, q]) => pool[x + p + (z + q) * w]) ? 1 : 0;
   const I = (x, z) => (x < 0 || z < 0 || x >= V.w || z >= V.d ? -1 : ((x / CELL) | 0) + ((z / CELL) | 0) * w),
     at = (i) => [((i % w) + 0.5) * CELL, (((i / w) | 0) + 0.5) * CELL];
   // breadth-first from a cell; `stop` ends early. Returns the parent table.
@@ -71,7 +87,7 @@ function navOf(S, V, e = 0.01) {
       const c = q[i];
       if (c == stop) break;
       for (const n of [c + 1, c - 1, c + w, c - w, c + w + 1, c + w - 1, c - w + 1, c - w - 1])
-        if (ok[n] && from[n] < 0 && Math.abs(H[n] - H[c]) <= STEP) {
+        if (ok[n] && from[n] < 0 && Math.abs(H[n] - H[c]) <= (pool[n] != pool[c] ? BANK : STEP)) {
           from[n] = c;
           q.push(n);
         }
@@ -105,7 +121,7 @@ function navOf(S, V, e = 0.01) {
         main = f.from;
       }
     }
-  return { main, ok, H, I, at, flood, snap, y: (x, z) => H[I(x, z)] };
+  return { main, ok, H, I, at, flood, snap, pool, shore, y: (x, z) => H[I(x, z)] };
 }
 function walk(W, { $, view, seg, scene, live, first, street }) {
   const cv = $('walkc'),
@@ -479,7 +495,13 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     };
   const free = (x, z, y) => {
     const i = nav.I(x, z);
-    return i >= 0 && nav.ok[i] && Math.abs(nav.H[i] - y) <= STEP;
+    return (
+      i >= 0 &&
+      nav.ok[i] &&
+      // nothing on wheels goes into the water
+      !(nav.pool[i] && riding()) &&
+      Math.abs(nav.H[i] - y) <= (nav.pool[i] || (nav.shore[i] && y < nav.H[i]) ? BANK : STEP)
+    );
   };
   const move = (o, dx, dz) => {
     const y = nav.y(o.x, o.z);
@@ -573,7 +595,15 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       worn = rush && !room && !solo && weary(G.st[id]);
     if (worn && l > 0.01 && worn != was.w) self.tired(id);
     was.w = worn;
-    const sp = PACE_ME * dt * (run ? Math.max(0.4, run) : 1) * paceOf(rush, room, worn) * (riding() ? FAST[veh] : 1);
+    const wade = !room && nav.pool[nav.I(P.x, P.z)],
+      sp =
+        PACE_ME *
+        dt *
+        (run ? Math.max(0.4, run) : 1) *
+        paceOf(rush, room, worn) *
+        (riding() ? FAST[veh] : 1) *
+        // water holds the legs back
+        (wade ? 0.6 : 1);
     mv = 0;
     if (l > 0.01) {
       const ox = P.x,
@@ -586,7 +616,10 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       const s = Math.hypot(P.x - ox, P.z - oz);
       const stride = rush ? 1.3 : 0.8;
       if (!riding() && Math.floor(dist / stride) != Math.floor((dist + s) / stride))
-        SND.step(room ? 'wood' : groundOf(V, rid, P.x, P.z));
+        SND.step(room ? 'wood' : wade ? 'puddle' : groundOf(V, rid, P.x, P.z));
+      // rings on the water behind someone who wades
+      if (wade && Math.floor(dist / 0.45) != Math.floor((dist + s) / 0.45))
+        self.touch?.dust.at(P.x, nav.y(P.x, P.z) + DIP + 0.02, P.z, '#d9f0f7', 3, 0.5, 1.2, 0.05);
       dist += s;
       if (!room && !solo) {
         if (rush && !worn) raced += s;
@@ -808,11 +841,21 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       return;
     }
     v.yaw += (self.yaw - v.yaw) * c;
-    const aim = [P.x, yo(P) + 0.8, P.z];
+    const aim = [P.x, yo(P) + 0.8, P.z],
+      // brought closer for a moment with an animal, the picture is about the two of them and nothing else
+      near = Math.min(1, ((self.zoom || 1) - 1) / 0.8),
+      w = near && self.play?.o?.p;
+    // indoors the low walls stand between the eye and the two of them: look from higher up for as long as it lasts
+    v.pitch += (30 + (room ? 26 * near : 0) - v.pitch) * c;
+    if (w) {
+      aim[0] += ((w[0] - P.x) / 2) * near;
+      aim[2] += ((w[2] - P.z) / 2) * near;
+    }
     if (room) {
-      const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
-      aim[0] = V.w / 2 + (P.x - V.w / 2) * f;
-      aim[2] = V.d / 2 + (P.z - V.d / 2) * f;
+      const f0 = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4,
+        f = f0 + (1 - f0) * near;
+      aim[0] = V.w / 2 + (aim[0] - V.w / 2) * f;
+      aim[2] = V.d / 2 + (aim[2] - V.d / 2) * f;
     }
     v.t = v.t.map((q, i) => q + (aim[i] - q) * c);
     hud.n = (hud.n || 0) + 1;

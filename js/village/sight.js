@@ -151,6 +151,8 @@ function sight(W, { $, seg, wk }) {
   let lean = 0, // how far the eyes draw back while the hands are busy or someone talks
     tilt = 0, // degrees the player has tilted the head, down is positive
     off = 0, // metres behind the head at this moment
+    watch = 0, // 0 to 1: how far the camera has stepped aside to show the hands at work on an animal
+    side = 0, // which side it stepped to: 1 or -1, 0 while nothing is going on
     turned = -9;
   const near = $('wnear'),
     paint = () => {
@@ -235,12 +237,32 @@ function sight(W, { $, seg, wk }) {
       me.root.updateMatrixWorld(true);
       const h = me.p.head.getWorldPosition(new T.Vector3());
       let down = tip();
+      // from behind, the character's own back hides the animal, and from its eyes an arm fills the picture: step aside and look at the two of them
+      const busy = q && wk.play?.o?.body && wk.touch?.playing()?.phase ? 1 : 0;
+      if (!busy) side = 0;
+      else if (!side) {
+        // the side with more room: a wall right behind the camera would push it back into the character's head
+        const room = (s) => {
+          const w = (P.a * deg + 180 + 100 * s) / deg,
+            m = [(h.x + q.x) / 2, (h.y + q.y) / 2, (h.z + q.z) / 2];
+          return SIGHT.free(
+            wk.nav(),
+            m,
+            [m[0] + S3(w) * 2.5, m[1] + 0.9, m[2] + Math.cos(w) * 2.5],
+            wk.room()?.S.userData.int,
+          );
+        };
+        side = room(1) >= room(-1) ? 1 : -1;
+      }
+      watch += (busy - watch) * Math.min(1, dt * 4);
+      if (Math.abs(busy - watch) < 0.005) watch = busy;
       if (q && idle) {
         const l = Math.hypot(q.x - h.x, q.z - h.z),
           // from behind a little aside, or the character would cover what it looks at
-          a = Math.atan2(h.x - q.x, h.z - q.z) * deg + (S.m == 'back' ? 38 : 0);
+          // at work the character faces the animal's flank, not its head: seen across that line both show
+          a = busy ? P.a * deg + 180 + 100 * side : Math.atan2(h.x - q.x, h.z - q.z) * deg + (S.m == 'back' ? 38 : 0);
         wk.yaw += SIGHT.gap(wk.yaw, a) * Math.min(1, dt * 3.5);
-        if (S.m == 'eye')
+        if (S.m == 'eye' && !busy)
           tilt +=
             (Math.atan2(h.y + lean * 0.5 - q.y, Math.max(0.3, l + lean)) * deg - 6 - tilt) * Math.min(1, dt * 3.5);
         down = tip();
@@ -249,12 +271,15 @@ function sight(W, { $, seg, wk }) {
       v.yaw += (wk.yaw - v.yaw) * Math.min(1, dt * 18);
       // seen from its own eyes the character stands the way it looks
       if (S.m == 'eye' && !on && !wk.hold && !wk.play && !wk.shoot) P.a = (v.yaw + 180) / deg;
+      down += (20 - down) * watch;
       const y = v.yaw / deg,
         p = down / deg,
-        far = Math.min(SIGHT.back(S.m, S[S.m]), wk.room() ? 3.4 : 99),
+        far0 = SIGHT.back(S.m, S[S.m]),
+        far = Math.min(far0 + (2.7 - far0) * watch, wk.room() ? 3.4 : 99),
         // near enough for the head to fill the picture: look past the shoulder
         aside = far ? 0.5 * Math.max(0, 1 - far / 5) : 0,
-        a = [h.x, h.y + (S.m == 'back' ? 0.12 + far * 0.05 : far ? 0.12 : 0.04), h.z],
+        mid = q && watch ? [(q.x - h.x) / 2, (q.y - h.y) / 2 - 0.1, (q.z - h.z) / 2].map((d) => d * watch) : [0, 0, 0],
+        a = [h.x + mid[0], h.y + mid[1] + (S.m == 'back' ? 0.12 + far * 0.05 : far ? 0.12 : 0.04), h.z + mid[2]],
         b = [
           a[0] + S3(y) * Math.cos(p) * far + Math.cos(y) * aside,
           a[1] + S3(p) * far,
@@ -285,7 +310,7 @@ function sight(W, { $, seg, wk }) {
       };
       // shadows and lamps belong to what lies ahead
       v.t = [P.x - S3(y) * 11, h.y, P.z - Math.cos(y) * 11];
-      return Math.abs(wk.yaw - v.yaw) > 0.1 || Math.abs(t - off) > 0.02 || (q && idle);
+      return Math.abs(wk.yaw - v.yaw) > 0.1 || Math.abs(t - off) > 0.02 || (q && idle) || watch % 1 != 0;
     },
     // dots on the screen for a metre at the place of the dog
     ppm: (c) =>

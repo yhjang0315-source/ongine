@@ -309,6 +309,7 @@ globalThis.readDog = (s, kg) => {
 globalThis.CARE = {
   bath: { clean: 100, mood: -4 },
   brush: { clean: 18, mood: 6 },
+  mist: { clean: 12, mood: 6 },
   med: { health: 25 },
   water: { health: 3, energy: 4 },
   ball: { weight: -3, energy: -14, clean: -6, mood: 12 },
@@ -513,9 +514,9 @@ globalThis.cleanFood = (q) =>
       .map(([k, n]) => [k, Math.min(n, 999)]),
   );
 globalThis.cleanMore = (l) =>
-  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,4}x\d{1,5}$/.test(id)).slice(0, 500);
+  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,4}x\d{1,5}(c\d)?$/.test(id)).slice(0, 500);
 // a newcomer's age and the shape it arrives in, both settled by the number in its id
-const numOf = (id) => +id.split('x')[1];
+const numOf = (id) => parseInt(id.split('x')[1]);
 globalThis.yearsOf = (id) => 1 + (numOf(id) % (id[0] == 'd' ? 13 : 8));
 globalThis.newState = (id, n = numOf(id)) => ({
   age: yearsOf(id),
@@ -1197,7 +1198,8 @@ ${
   // paper: a fold line every half metre, each panel between the folds a shade lighter or darker as if creased, and a fine grain
   PAPER
     ? `{vec3 wn=abs((vec4(normal,0.)*viewMatrix).xyz),q=abs(fract(vW*2.+.5)-.5),e=smoothstep(vec3(0.),vec3(.014)+fwidth(vW)*1.5,q)+step(.5,wn);
-diffuseColor.rgb*=(1.+(h1(floor(vW*2.+.01))-.5)*.08)*mix(.88,1.,clamp(min(min(e.x,e.y),e.z),0.,1.))*(.97+.06*vn((vW.xz+vW.yy)*70.));}`
+float dg=abs(fract((vW.x+vW.y*.7+vW.z)*1.3+h1(floor(vW*2.+.01))*.5)-.5),cr=smoothstep(0.,.02+fwidth(vW.x+vW.z)*2.,dg);
+diffuseColor.rgb*=(1.+(h1(floor(vW*2.+.01))-.5)*.2)*(1.+(step(.5,fract((vW.x+vW.y*.7+vW.z)*.65))-.5)*.07)*mix(.8,1.,clamp(min(min(e.x,e.y),e.z),0.,1.))*mix(.86,1.,cr)*(.95+.1*vn((vW.xz+vW.yy)*70.));}`
     : ''
 }
 if(uSnow>0.){float q=h1(g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.86,.96)*(.95+.05*q),step(.42+.2*q,up)*step(q*.3+vn(g.xz*.07)*.7,uSnow));}
@@ -1756,7 +1758,11 @@ const FACE = [
 ];
 // the same shape folded from paper: the surface on a coarse grid (one corner per cell the surface passes, pulled onto it), each face flat and of one colour
 function fold(sdf, col, lo, hi, per, seed) {
-  const r = rng(seed),
+  const h3 = (n) => {
+      const x = Math.sin(n * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    },
+    r = rng(seed),
     size = hi.map((v, i) => v - lo[i]),
     s = Math.max(1, Math.min(2.2, Math.min(...size) / 5)),
     n = size.map((v) => Math.ceil(v / s) + 3),
@@ -1786,7 +1792,8 @@ function fold(sdf, col, lo, hi, per, seed) {
       for (let i = 0; i < 3; i++) p[i] += A[i] + (B[i] - A[i]) * t;
       m++;
     }
-    const q = p.map((v, i) => o[i] + (v / m) * s);
+    // crumpled: every corner is pushed a little off its place, so no two faces lie in one plane and the folds stand up sharp
+    const q = p.map((v, i) => o[i] + (v / m) * s + (h3(k * 3 + i + seed * 7.13) - 0.5) * s * 0.62);
     V.set(k, q);
     return q;
   };
@@ -1814,11 +1821,13 @@ function fold(sdf, col, lo, hi, per, seed) {
   };
   const put = (t, n, c) => {
     const raw = c[0] == '!',
-      w = (RGB[c] ||= hex(raw ? c.slice(1) : c));
+      w = (RGB[c] ||= hex(raw ? c.slice(1) : c)),
+      // each face a shade of its own, as paper catches the light differently on every fold; eyes and other marks keep theirs
+      k = raw ? 1 : 0.86 + 0.24 * h3(t[0][0] * 3.1 + t[1][1] * 5.7 + t[2][2] * 7.3 + seed);
     for (const p of t) {
       P.push(p[0] / per, p[1] / per, p[2] / per);
       N.push(...n);
-      C.push(...w.map((u) => LIN[u]));
+      C.push(...w.map((u) => Math.min(1, LIN[u] * k)));
     }
   };
   // faces that carry a pattern, such as eyes, are cut finer but stay flat
@@ -2866,11 +2875,17 @@ function dog(id, pose = 'stand', st) {
       g.add(
         V(
           (x, y, z) => {
-            let s = smin(
-              cap(x, y, z, [0, 1, hind ? -0.6 : 0], [0, -H + 2, 0], hind ? r2 + 1.2 : r2 + 0.4, r2 - 0.3),
-              Math.max(ell(x, y, z, 0, -H + 1.7, 1.1, r2 + 0.4, 2.2, r2 + 1.3), -H - y),
-              1.5,
-            );
+            // a front leg is a straight column that thins to the wrist; a hind leg has a full thigh that runs
+            // forward to the knee, a shank that runs back to the hock, and a thin part from there down
+            const thin = Math.max(1.1, r2 - 0.8),
+              limb = hind
+                ? Math.min(
+                    cap(x, y, z, [0, 1, -0.6], [0, -H * 0.42, 0.9], r2 + 1.3, r2 + 0.1),
+                    cap(x, y, z, [0, -H * 0.42, 0.9], [0, -H * 0.72, -0.9], r2 + 0.1, thin),
+                    cap(x, y, z, [0, -H * 0.72, -0.9], [0, -H + 2, 0], thin, thin),
+                  )
+                : cap(x, y, z, [0, 1, 0], [0, -H + 2, 0], r2 + 0.5, thin);
+            let s = smin(limb, Math.max(ell(x, y, z, 0, -H + 1.7, 1.1, r2 + 0.4, 2.2, r2 + 1.3), -H - y), 1.2);
             if (d.feather)
               s = smin(s, ell(x, y, z, 0, hind ? -H * 0.3 : -H * 0.45, -r2 - 0.3, 1.2, H * 0.36, 1.6), 1.5);
             return s + fz(x, y, z) * 0.35;
@@ -3193,11 +3208,12 @@ function person(o) {
     ovD = css2(shade(c.ov, 0.74)),
     ovL = trim(c.ov, 1.22),
     topL = trim(c.top),
+    // a leg is a thigh with a shin hung on it at the knee, 5 below the hip: it bends to walk, to kneel and to sit
+    shins = [],
     legs = [-1, 1].map((e) => {
-      const m = vox(
-        (x, y, z) =>
+      const leg = (x, y, z) =>
           Math.min(cap(x, y, z, [0, -10, 0], [-0.2 * e, 0, 0], 2.3), ell(x, y, z, 0.1 * e, -10.5, 1, 2.6, 1.9, 3.6)),
-        (x, y, z) => {
+        paint = (x, y, z) => {
           // boots with a sole, a cuff and laces
           if (y < -8)
             return y < -11.4
@@ -3211,13 +3227,20 @@ function person(o) {
           if (c.bot == 'skirt' || (c.bot == 'short' && y < -3.5)) return y < -6 ? '#f4efe2' : c.skin;
           return y < -7 || (c.bot == 'short' && y < -2.5) ? ovL : c.ov;
         },
-        [-5, -13, -5],
-        [5, 4, 7],
-        per,
-        21,
-      );
+        m = vox(leg, paint, [-5, -5, -5], [5, 4, 7], per, 21),
+        s = vox(
+          (x, y, z) => leg(x, y - 5, z),
+          (x, y, z) => paint(x, y - 5, z),
+          [-5, -8, -5],
+          [5, 1, 7],
+          per,
+          21,
+        );
+      s.position.y = -5 / per;
+      m.add(s);
+      shins.push(s);
       m.position.set((e * 2.6) / per, 12 / per, 0);
-      m.receiveShadow = false;
+      m.receiveShadow = s.receiveShadow = false;
       rig.add(m);
       return m;
     }),
@@ -3379,6 +3402,8 @@ function person(o) {
     arms,
     wave: 0,
     sit: 0,
+    // 1 while sitting on the ground with the legs out in front
+    floor: 0,
     hip: (12 / per) * (c.s || 1),
     tick(t) {
       const wet = AIR.kind == 'rain' && !this.indoor;
@@ -3396,13 +3421,24 @@ function person(o) {
       this.n = (this.n || 0) + (this.lean - (this.n || 0)) * k;
       const f = t * 8.5,
         u = this.gait ? Math.abs(S3(f)) * 0.8 : S3(t * (this.say ? 15 : 2)) > 0 ? (this.say ? 0.9 : 0.5) : 0,
-        d = this.l * 6.4,
-        kn = Math.acos(1 - d / 12);
+        // down on one knee: the rear shin folds back until the knee is on the ground, the front foot stays where it stood
+        B = this.l * 1.5,
+        fl = (this.fl = (this.fl || 0) + ((this.floor ? 1 : 0) - (this.fl || 0)) * k),
+        d = 7 * (1 - Math.cos(B)) * (1 - fl) + 9.6 * fl,
+        A = Math.acos(Math.max(-0.2, (5 - 7 * (1 - Math.cos(B))) / 5));
       rig.position.y = -d / per;
       up.rotation.x = this.n;
-      legs.forEach(
-        (l, i) => (l.rotation.x = this.sit ? -1.45 : this.gait * S3(f + i * Math.PI) * 0.6 + (i ? -kn : kn)),
-      );
+      legs.forEach((l, i) => {
+        const sw = this.gait * S3(f + i * Math.PI),
+          // on the way forward the foot is lifted: the knee bends most just after the leg starts its swing
+          lift = this.gait * Math.max(0, S3(f + i * Math.PI + 1.9)),
+          th = this.sit
+            ? -1.45
+            : (sw * 0.55 - lift * 0.25 + (i ? -A : 0.12 * this.l)) * (1 - fl) + (-1.38 + 0.1 * i) * fl,
+          sh = this.sit ? 1.4 : (lift * 0.95 + (i ? A : B)) * (1 - fl) + (0.22 + 0.2 * i) * fl;
+        l.rotation.set(th, 0, (i ? 1 : -1) * 0.14 * fl);
+        shins[i].rotation.x = sh;
+      });
       b.position.y = (this.gait * u - 12) / per;
       h.position.y = (16 + u) / per;
       h.rotation.x = -this.n * 0.35;
@@ -3558,7 +3594,7 @@ function bird(p = {}) {
   body.add(head);
   body.add(
     V(
-      (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.7, 5.2, 3.6), ell(x, y, z, 0, 3.6, 1.2, 2.9, 3.2, 2.9), 2),
+      (x, y, z) => smin(ell(x, y, z, 0, 0, 0, 3.4, 5.4, 3.5), ell(x, y, z, 0, 3.6, 1.2, 2.8, 3.2, 2.9), 2),
       (x, y, z) => (z > 1.6 && y < 0 ? li : g),
       [-6, -7, -6],
       [6, 9, 7],
@@ -3566,9 +3602,10 @@ function bird(p = {}) {
     ),
   );
   const tail = V(
-    (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -8, -7.5], 1.9, 0.7), Math.abs(x) - 1.7),
-    (x, y) => (y < -6 ? tip : dk),
-    [-4, -11, -11],
+    // a parrot's tail is about as long as its body and runs to a point
+    (x, y, z) => Math.max(cap(x, y, z, [0, 0, 0], [0, -11.5, -9.5], 1.9, 0.6), Math.abs(x) - 1.7),
+    (x, y) => (y < -8.5 ? tip : dk),
+    [-4, -14, -13],
     [4, 3, 3],
     32,
   );
@@ -3576,9 +3613,10 @@ function bird(p = {}) {
   body.add(tail);
   const wings = [-1, 1].map((s) => {
     const w = V(
-      (x, y, z) => ell(x, y, z, 0, -3.6, -0.6, 1, 5.6, 3),
-      (x, y, z) => (z > 0.5 && y < -0.5 ? bar : dk),
-      [-3, -11, -5],
+      // folded wings reach down past the rump, their tips over the root of the tail
+      (x, y, z) => ell(x, y, z, 0, -4.2, -0.6 - Math.max(0, -y - 4) * 0.25, 1, 6.6, 3),
+      (x, y, z) => (z > 0.5 && y < -0.5 && y > -7 ? bar : dk),
+      [-3, -13, -7],
       [3, 3, 4],
       33,
     );
@@ -3632,7 +3670,8 @@ function bird(p = {}) {
     f.position.set((s * 1.5) / per, 0, 0);
     root.add(f);
   }
-  const at = { n: null, t: 0 };
+  const at = { n: null, t: 0 },
+    M = { puff: 0, hx: 0.1, hy: 0, hz: 0, crest: -0.35 };
   return {
     root,
     gait: 0,
@@ -3645,21 +3684,32 @@ function bird(p = {}) {
     },
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
-      const a = at.n && t - at.t < 2.4,
-        sing = a || S3(t * 0.5) > 0.55,
-        hop = a ? Math.abs(S3(t * 7)) * 2 : 0;
-      body.position.y = (7.4 + hop + (S3(t * 2) > 0.4 ? 0.35 : 0)) / per;
-      body.rotation.x = -0.12;
+      const dt = Math.min(0.1, Math.max(0, t - (this.last ?? t))),
+        to = (k, v, r) => (M[k] += (v - M[k]) * Math.min(1, dt * r));
+      this.last = t;
+      const on = at.n && t - at.t < 2.4,
+        // a finger at the neck: it holds still, fluffs up and half closes its eyes. Food: it pecks. Anything else: wings out
+        pet = on && at.n == 'pet',
+        eat = on && (at.n == 'eat' || at.n == 'nibble'),
+        a = on && !pet && !eat,
+        sing = a || (!on && S3(t * 0.5) > 0.55),
+        hop = a ? Math.abs(S3(t * 7)) * 2 : 0,
+        peck = eat ? Math.max(0, S3(t * 11)) : 0;
+      to('puff', pet ? 1 : 0, 4);
+      body.scale.setScalar(1 + M.puff * 0.1 + 0.012 * S3(t * 3.1));
+      body.position.y = (7.4 + hop + (!on && S3(t * 2) > 0.4 ? 0.35 : 0) - M.puff * 0.5) / per;
+      body.rotation.x = -0.12 + peck * 0.45;
       head.position.set(0, 7.2 / per, 1.8 / per);
+      // a bird turns its head in jerks, but not from one picture to the next
       head.rotation.set(
-        0.1 + (sing ? 0.16 * S3(t * 9) : 0),
-        S3(t * 0.7) > 0.5 ? 0.5 : S3(t * 0.7) < -0.6 ? -0.5 : 0,
-        S3(t * 0.43) > 0.8 ? 0.3 : 0,
+        to('hx', pet ? 0.32 : 0.1 + peck * 0.5 + (sing ? 0.16 * S3(t * 9) : 0), eat ? 30 : 14),
+        to('hy', pet || eat ? 0 : S3(t * 0.7) > 0.5 ? 0.5 : S3(t * 0.7) < -0.6 ? -0.5 : 0, 16),
+        to('hz', pet ? 0.42 : S3(t * 0.43) > 0.8 ? 0.3 : 0, 9),
       );
-      crest.rotation.x = sing ? 0.25 : -0.35;
-      wings.forEach((w, i) => (w.rotation.z = (i ? 1 : -1) * (a ? 0.5 + 0.4 * S3(t * 22) : 0.04)));
+      crest.rotation.x = to('crest', pet ? -0.6 : sing ? 0.25 : -0.35, 8);
+      wings.forEach((w, i) => (w.rotation.z = (i ? 1 : -1) * (a ? 0.5 + 0.4 * S3(t * 22) : 0.04 + M.puff * 0.1)));
       const b = S3(t * 0.9) > 0.985;
-      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1));
+      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1 - M.puff * 0.7));
     },
   };
 }
@@ -3715,8 +3765,9 @@ function lizard(p = {}) {
     V(
       (x, y, z) =>
         Math.min(
-          smin(ell(x, y, z, 0, 0.5, 1.4, 2.7, 1.9, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.2),
-          Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.4, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
+          // a wide, flat, three-cornered head: broad at the jaw hinges, narrow at the nose
+          smin(ell(x, y, z, 0, 0.4, 1.2, 3.2, 1.8, 2.6), ell(x, y, z, 0, 0, 4, 1.6, 1.2, 2), 1.4),
+          Math.max(ell(x, y, z, 0, -1.1, 0.8, 3.9, 1.5, 2.4), S3(x * 3.1) * S3(z * 3.1) - 0.2),
         ),
       (x, y, z) => (y < -1.2 && z < 3.4 ? beard : y < -0.1 ? li : y > 1.5 && S3(z * 2) > 0.5 ? dk : top),
       [-5, -4, -3],
@@ -3726,7 +3777,7 @@ function lizard(p = {}) {
   );
   const eyes = [-1, 1].map((s) => {
     const e = eyeball(0.62, 0.62, per, '#c98a2f', 1);
-    e.position.set((s * 2.2) / per, 1 / per, 2.5 / per);
+    e.position.set((s * 2.5) / per, 1 / per, 2.4 / per);
     e.rotation.y = s * 0.9;
     head.add(e);
     return e;
@@ -3776,7 +3827,8 @@ function lizard(p = {}) {
     tail.push(t);
     at = t;
   }
-  const A = { n: null, t: 0 };
+  const A = { n: null, t: 0 },
+    M = { calm: 0, y: 3, in: 0, hx: -0.22, hy: 0 };
   return {
     root,
     gait: 0,
@@ -3790,21 +3842,36 @@ function lizard(p = {}) {
     },
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
+      const dt = Math.min(0.1, Math.max(0, t - (this.last ?? t))),
+        to = (k, v, r) => (M[k] += (v - M[k]) * Math.min(1, dt * r));
+      this.last = t;
       const go = this.gait,
-        a = A.n && t - A.t < 2.6,
-        low = this.p == 'lie' && !go;
-      rig.position.y = ((low ? 2.3 : 3) + (go ? Math.abs(S3(t * 9)) * hop : S3(t * 1.6) > 0 ? 0.3 : 0)) / per;
+        on = A.n && t - A.t < 2.6,
+        // under a hand it lies flat with its eyes shut, and one with a shell pulls its head in first; food is snapped up
+        pet = on && A.n == 'pet',
+        eat = on && (A.n == 'eat' || A.n == 'nibble'),
+        a = on && !pet && !eat,
+        low = (this.p == 'lie' || pet) && !go,
+        snap = eat ? Math.max(0, S3((t - A.t) * 9)) : 0,
+        shy = pet && shell ? Math.max(0, 1 - (t - A.t) / 1.3) : 0;
+      to('calm', pet ? 1 : 0, 4);
+      rig.position.y =
+        (to('y', low ? 2.3 : 3, 6) + (go ? Math.abs(S3(t * 9)) * hop : 0.15 + 0.15 * S3(t * 1.6) * (1 - M.calm))) / per;
       rig.rotation.y = go ? S3(t * 9) * 0.1 : 0;
-      const nod = !go && (a || S3(t * 0.6) > 0.86) ? Math.abs(S3(t * 8)) : 0;
-      head.position.set(0, (1 + nod * 1.4) / per, 7 / per);
-      head.rotation.set(low ? 0.05 : -0.22 - nod * 0.12, S3(t * 0.5) > 0.75 ? 0.45 : S3(t * 0.5) < -0.8 ? -0.4 : 0, 0);
+      const nod = !go && (a || (!on && S3(t * 0.6) > 0.86)) ? Math.abs(S3(t * 8)) : 0;
+      head.position.set(0, (1 + nod * 1.4 - snap * 0.6) / per, (7 + snap * 1.8 - to('in', shy, 7) * 2.6) / per);
+      head.rotation.set(
+        to('hx', low ? 0.05 : -0.22, 6) - nod * 0.12 + snap * 0.25,
+        to('hy', on ? 0 : S3(t * 0.5) > 0.75 ? 0.45 : S3(t * 0.5) < -0.8 ? -0.4 : 0, 5),
+        0,
+      );
       legs.forEach((l, i) => {
         l.rotation.set(0, go ? S3(t * 9 + (i == 0 || i == 3 ? 0 : Math.PI)) * 0.5 : 0, 0);
       });
-      if (a || (!go && S3(t * 0.37) > 0.95)) legs[0].rotation.z = -0.75 - 0.25 * S3(t * 4);
+      if (a || (!go && !on && S3(t * 0.37) > 0.95)) legs[0].rotation.z = -0.75 - 0.25 * S3(t * 4);
       tail.forEach((l, i) => (l.rotation.y = go ? S3(t * 9 - i * 0.8) * 0.2 : 0.22 + 0.05 * S3(t * 0.8 + i)));
       const b = S3(t * 0.8) > 0.985;
-      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1));
+      eyes.forEach((e) => (e.scale.y = b ? 0.2 : 1 - M.calm * 0.8));
     },
   };
 }
@@ -3818,6 +3885,8 @@ function snake(c = {}) {
     head = new T.Group(),
     { base: or = '#e0813a', mark: rd = '#b23a24', edge: bk = '#3a211c', li = '#f6e6cf' } = c;
   let k = 0,
+    sway = 0.9,
+    ph = 0,
     last = 0;
   const link = [or, rd].map((c, j) =>
       vox(
@@ -3869,12 +3938,13 @@ function snake(c = {}) {
   const p = new T.Vector3(),
     q = new T.Vector3(),
     A = { n: null, t: 0 };
-  // the coil, link by link from the neck inwards, each turn lying just inside the last
+  // the coil, link by link from the neck outwards: the turns lie on each other, the head on top in the middle
+  // and the tail on the ground outside, the way a resting snake piles itself up
   const coil = [];
-  for (let i = 0, a = 1.15; i <= N + 1; i++) {
-    const r = 8.4 - (1.15 - a) * 0.56;
-    coil.push([Math.cos(a) * r, S3(a) * r]);
+  for (let i = 0, a = 1.15, r = 2.2; i <= N + 1; i++) {
+    coil.push([Math.cos(a) * r, S3(a) * r, Math.max(0, 7.6 - r) * 1.05]);
     a -= GAP / r;
+    r += (GAP / r) * 0.36;
   }
   // where the body is at `s` links behind the head: k blends the coil into the crawl
   const on = (s, t, o) => {
@@ -3883,11 +3953,12 @@ function snake(c = {}) {
       up = Math.max(0, 1 - s / 6),
       cx = coil[i][0] + (coil[i + 1][0] - coil[i][0]) * f - up * 2,
       cz = coil[i][1] + (coil[i + 1][1] - coil[i][1]) * f + up * 1.5,
+      cy = coil[i][2] + (coil[i + 1][2] - coil[i][2]) * f,
       wx = S3(s * 0.5 - t * 6) * 3 * Math.min(1, s / 4),
       wz = 16 - s * GAP * 0.9;
     return o.set(
       (cx + (wx - cx) * k) / per,
-      (1.6 + (1 - k) * up * up * (3 - 2 * up) * 9 + k * up * 1.2) / per,
+      (1.6 + (1 - k) * (cy + up * up * (3 - 2 * up) * 4.5) + k * up * 1.2) / per,
       (cz + (wz - cz) * k) / per,
     );
   };
@@ -3904,8 +3975,15 @@ function snake(c = {}) {
     headY: () => new T.Vector3().setFromMatrixPosition(head.matrixWorld),
     tick(t) {
       const dt = Math.min(0.2, Math.max(0, t - last)),
-        a = A.n && t - A.t < 2.6;
+        act = A.n && t - A.t < 2.6,
+        // a hand on its back slows it down to a slow sway; at food it strikes once and holds on
+        pet = act && A.n == 'pet',
+        eat = act && (A.n == 'eat' || A.n == 'nibble'),
+        a = act && !pet && !eat,
+        hit = eat ? Math.min(1, (t - A.t) * 7) * Math.max(0, 1 - (t - A.t - 1.6) * 2) : 0;
       last = t;
+      sway += ((pet ? 0.35 : a ? 3 : 0.9) - sway) * Math.min(1, dt * 3);
+      ph += dt * sway;
       k += ((this.gait ? 1 : 0) - k) * Math.min(1, dt * 5);
       body.forEach((m, i) => {
         on(i + 0.6, t, p);
@@ -3915,9 +3993,11 @@ function snake(c = {}) {
       });
       on(0, t, p);
       head.position.copy(p);
-      head.position.x += ((1 - k) * S3(t * (a ? 3 : 0.9)) * 0.7) / per;
-      head.rotation.set(k ? 0 : 0.06, (1 - k) * S3(t * 0.6) * 0.35, 0);
-      tongue.visible = (S3(t * 2.1) > 0.55 && S3(t * 23) > -0.3) || (a && S3(t * 20) > 0);
+      head.position.x += ((1 - k) * S3(ph) * (pet ? 0.3 : 0.7)) / per;
+      head.position.y -= ((1 - k) * (pet ? 1.2 : 0) + hit * 1.5) / per;
+      head.position.z += (hit * 4) / per;
+      head.rotation.set(k ? 0 : 0.06 + hit * 0.2, (1 - k) * S3(ph * 0.66) * (pet ? 0.12 : 0.35), 0);
+      tongue.visible = !hit && ((S3(t * 2.1) > 0.55 && S3(t * 23) > -0.3) || ((a || pet) && S3(t * 20) > 0));
     },
   };
 }
@@ -4786,10 +4866,185 @@ const comers = (N) =>
         .map((i) => [bookKind(N, i), i]),
     ),
   ]);
+// Colours a breed really comes in, for the one who takes it home to choose from: [name, [[what it is called, base, light, dark, coat], ...]].
+// An id that ends in c and a number wears that one; without it the animal wears the colours of its picture in the guide.
+const COATHUES = (globalThis.COATHUES = [
+  [
+    /래브라도/,
+    [
+      ['イエロー', 'e8c98a', 'f6e6c0', 'c9a063'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+      ['チョコレート', '6b4631', '8a6248', '4a2f20'],
+    ],
+  ],
+  [
+    /푸들/,
+    [
+      ['ホワイト', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+      ['ブラウン', '7a4f35', '9a6c4e', '553523'],
+      ['アプリコット', 'e3a86c', 'f3cfa2', 'c1854a'],
+      ['シルバー', 'a8a8ae', 'c9c9cf', '7f7f86'],
+    ],
+  ],
+  [
+    /시바|진돗/,
+    [
+      ['赤', 'd98b4a', 'f6e8cf', 'b0672e'],
+      ['白', 'f3ecde', 'ffffff', 'd9cdb8'],
+      ['黒', '2f2a27', 'e9d9b8', '1b1817', 'tux'],
+      ['胡麻', 'b98a5c', 'f1e3c8', '5a4433'],
+    ],
+  ],
+  [
+    /닥스훈트/,
+    [
+      ['レッド', 'b5652f', 'd08a4e', '8a4720'],
+      ['ブラックタン', '2b2624', 'b5763c', '191615'],
+      ['チョコレートタン', '5e3b28', 'c08a55', '40281b'],
+      ['クリーム', 'e6cfa1', 'f5e8c9', 'c9ab75'],
+    ],
+  ],
+  [
+    /포메라니안/,
+    [
+      ['オレンジ', 'e39a4f', 'f6d6a4', 'c0752f'],
+      ['ホワイト', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+      ['クリーム', 'efdcb4', 'fbf1da', 'd4bb88'],
+    ],
+  ],
+  [
+    /치와와/,
+    [
+      ['フォーン', 'd9a56a', 'f1d9b0', 'b07f48'],
+      ['クリーム', 'efdcb4', 'fbf1da', 'd4bb88'],
+      ['チョコレート', '6b4631', '8a6248', '4a2f20'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+    ],
+  ],
+  [
+    /코커스패니얼/,
+    [
+      ['バフ', 'd9a868', 'f0d3a3', 'b58446'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+      ['チョコレート', '6b4631', '8a6248', '4a2f20'],
+    ],
+  ],
+  [
+    /슈나우저$/,
+    [
+      ['ソルト＆ペッパー', '8d8d8f', 'd9d9d6', '5a5a5e'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+      ['ホワイト', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /퍼그/,
+    [
+      ['フォーン', 'dcc09a', 'f0e0c4', '3a302b'],
+      ['ブラック', '2e2a28', '4a4441', '1b1817'],
+    ],
+  ],
+  [
+    /불도그/,
+    [
+      ['フォーン', 'd9a56a', 'f1d9b0', 'b07f48'],
+      ['ホワイト', 'f4efe6', 'ffffff', 'd8cfc0'],
+      ['ブリンドル', '5a4636', '8a6a4e', '33261c'],
+    ],
+  ],
+  [
+    /보더 콜리|허스키/,
+    [
+      ['ブラック', '2e2a28', 'f4f0e8', '1b1817'],
+      ['レッド', 'a5633a', 'f4f0e8', '7a4525'],
+      ['グレー', '8c8c90', 'f4f0e8', '5c5c62'],
+    ],
+  ],
+  [
+    /^코리안숏헤어$|코리안 밥테일/,
+    [
+      ['茶トラ', 'e5a04c', 'f8e6c4', 'c07a2a'],
+      ['サバトラ', '8a8378', 'd9d2c4', '4a443c'],
+      ['ハチワレ', '2a2725', 'f6f2ea', '171514', 'tux'],
+      ['三毛', 'f1ece2', 'f6f2ea', '2e2a28', 'calico'],
+      ['黒猫', '2e2a28', '4a4441', '1b1817'],
+      ['白', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /햄스터/,
+    [
+      ['ゴールデン', 'd99b55', 'f6ead2', 'a8703a'],
+      ['クリーム', 'efdcb4', 'fbf1da', 'd4bb88'],
+      ['セーブル', '5c4a40', 'c9b8a8', '3a2e28'],
+      ['白', 'f4efe6', 'ffffff', 'd8cfc0'],
+    ],
+  ],
+  [
+    /사랑앵무/,
+    [
+      ['グリーン', '7bbf4a', 'f2e36a', '3a3a34'],
+      ['ブルー', '5aa6dc', 'f4f4f0', '3a3a44'],
+      ['イエロー', 'f2d84a', 'fbf0a0', 'd0b030'],
+      ['白', 'f4f4f0', 'ffffff', 'cfd6dc'],
+    ],
+  ],
+  [
+    /왕관앵무/,
+    [
+      ['ノーマルグレー', '8f9296', 'f2dc5a', '5c5f64'],
+      ['ルチノー', 'f6eeb8', 'f6dc50', 'e0d090'],
+      ['ホワイトフェイス', '8f9296', 'f4f4f0', '5c5f64'],
+      ['パール', 'b9b6a8', 'f2dc5a', '7a776c'],
+    ],
+  ],
+  [
+    /^콘스네이크$/,
+    [
+      ['ノーマル', 'd9743a', 'f0c9a0', '7a2e1c'],
+      ['アメラニスティック', 'f08a4a', 'fbe9d8', 'e0452e'],
+      ['アネリスリスティック', '8a8684', 'd9d5d0', '3e3a38'],
+      ['スノー', 'f6dfe0', 'ffffff', 'f0b8c0'],
+    ],
+  ],
+  [
+    /^레오파드 게코$/,
+    [
+      ['ノーマル', 'd9c15a', 'f4ecd0', '3e342a'],
+      ['ハイイエロー', 'f2d43a', 'fbf2c0', '8a6a2a'],
+      ['タンジェリン', 'f08a2e', 'fbd9a8', 'b5561a'],
+      ['ブリザード', 'e9e6e0', 'ffffff', 'c9c4bc'],
+    ],
+  ],
+  [
+    /금붕어/,
+    [
+      ['オレンジ', 'f08a3c', 'fbe3c0', 'c9632a'],
+      ['紅白', 'f4f0e8', 'ffffff', 'e0452e'],
+      ['黒', '33302e', '5a5552', '1b1817'],
+      ['キャリコ', 'e9d9c8', 'f6f2ea', 'd9743a'],
+    ],
+  ],
+  [
+    /베타$/,
+    [
+      ['赤', 'c9302e', 'f06a5a', '7a1a1c'],
+      ['ブルー', '2e5cc9', '6aa0f0', '1a2e7a'],
+      ['白', 'f0eef0', 'ffffff', 'd0cdd6'],
+      ['紫', '7a3ec9', 'b98af0', '45207a'],
+    ],
+  ],
+]);
+globalThis.COATS = COATS;
+globalThis.huesOf = (name) => COATHUES.find(([r]) => r.test(name))?.[1] || [];
 globalThis.newOf = (N, id) => {
-  const [i, s] = id.slice(1).split('x').map(Number),
-    q = i >= BOOKAT ? bookKind(N, i) : N.kinds[i];
-  return q && (q[1] == 'dog') == (id[0] == 'd') ? { i, s, q } : null;
+  const m = /^(\d+)x(\d+)(?:c(\d))?$/.exec(id.slice(1)) || [],
+    [i, s] = [+m[1], +m[2]],
+    q = i >= BOOKAT ? bookKind(N, i) : N.kinds[i],
+    hue = q && m[3] ? huesOf(q[0])[m[3]] : null;
+  return q && (q[1] == 'dog') == (id[0] == 'd') && (!m[3] || hue) ? { i, s, q, hue } : null;
 };
 // n animals nobody has met yet, all of different breeds as long as there are enough
 globalThis.rollNew = (N, kind, n, taste = {}, r = Math.random) => {
@@ -4814,8 +5069,26 @@ function newcomers(W, X, N) {
     if (old) return old;
     const e = newOf(N, id);
     if (!e) return null;
-    const { i, s, q } = e,
-      [n, kind, sheet, kg, t, c, p, pic] = q,
+    const { i, s, q, hue } = e,
+      [n, kind, sheet, kg, t, c0, p0, pic] = q,
+      // a chosen colour goes to whatever names this body gives its base, its light parts and its dark ones
+      tone = hue && {
+        base: 1,
+        g: 1,
+        cheek: 1,
+        top: 1,
+        light: 2,
+        li: 2,
+        ye: 2,
+        bar: 2,
+        beard: 2,
+        dark: 3,
+        dk: 3,
+        tip: 3,
+        shell: 3,
+      },
+      p = hue ? Object.fromEntries(Object.entries(p0).map(([k, v]) => [k, tone[k] && v ? '#' + hue[tone[k]] : v])) : p0,
+      c = hue?.[4] || c0,
       // a steady number from 0 to m - 1 for question k
       h = (k, m) => {
         let a = Math.imul(s * 37 + k + 1, 0x9e3779b1);
@@ -4831,6 +5104,7 @@ function newcomers(W, X, N) {
         more: i,
         pic,
         kind: n,
+        hue: hue?.[0],
         get name() {
           return NAMES[id] || n;
         },
@@ -12065,7 +12339,11 @@ function soundRoom({ $, seg }) {
 ;
 // Walk: steer a person with a leashed dog through the region scenes. Sniff spots bring them closer, distance improves the dog's state.
 const CELL = 0.25,
-  STEP = 0.36;
+  STEP = 0.36,
+  // how deep the feet go into water
+  DIP = 0.3,
+  // a bank may be this much higher than the water beside it and still be stepped down from, or climbed
+  BANK = 0.95;
 // Height field from the scene itself, so every prop blocks exactly where it stands. Things that start above head height are ignored.
 // e: how far a thing must reach into a cell to block it
 function navOf(S, V, e = 0.01) {
@@ -12105,6 +12383,13 @@ function navOf(S, V, e = 0.01) {
         for (let x = x0; x <= Math.max(x0, x1) && x < w; x++) if (hi[1] > F[x + z * w]) F[x + z * w] = hi[1];
     }
   });
+  // water can be waded: where it stands over the ground the feet are DIP under its surface, or on the bed where that is nearer
+  const pool = new Uint8Array(w * d);
+  for (let i = 0; i < w * d; i++)
+    if (wet[i] > -1 && wet[i] >= H[i]) {
+      pool[i] = 1;
+      H[i] = Math.max(H[i], wet[i] - DIP);
+    }
   const ok = new Uint8Array(w * d),
     near = [
       [0, 0],
@@ -12122,9 +12407,14 @@ function navOf(S, V, e = 0.01) {
       const h = H[x + z * w];
       ok[x + z * w] = near.every(([p, q]) => {
         const i = x + p + (z + q) * w;
-        return H[i] > -1 && wet[i] < H[i] && Math.abs(H[i] - h) <= STEP;
+        return H[i] > -1 && Math.abs(H[i] - h) <= (pool[i] != pool[x + z * w] ? BANK : STEP);
       });
     }
+  // land right beside water: from the water it is climbed, however high the bank
+  const shore = new Uint8Array(w * d);
+  for (let z = 1; z < d - 1; z++)
+    for (let x = 1; x < w - 1; x++)
+      shore[x + z * w] = !pool[x + z * w] && near.some(([p, q]) => pool[x + p + (z + q) * w]) ? 1 : 0;
   const I = (x, z) => (x < 0 || z < 0 || x >= V.w || z >= V.d ? -1 : ((x / CELL) | 0) + ((z / CELL) | 0) * w),
     at = (i) => [((i % w) + 0.5) * CELL, (((i / w) | 0) + 0.5) * CELL];
   // breadth-first from a cell; `stop` ends early. Returns the parent table.
@@ -12136,7 +12426,7 @@ function navOf(S, V, e = 0.01) {
       const c = q[i];
       if (c == stop) break;
       for (const n of [c + 1, c - 1, c + w, c - w, c + w + 1, c + w - 1, c - w + 1, c - w - 1])
-        if (ok[n] && from[n] < 0 && Math.abs(H[n] - H[c]) <= STEP) {
+        if (ok[n] && from[n] < 0 && Math.abs(H[n] - H[c]) <= (pool[n] != pool[c] ? BANK : STEP)) {
           from[n] = c;
           q.push(n);
         }
@@ -12170,7 +12460,7 @@ function navOf(S, V, e = 0.01) {
         main = f.from;
       }
     }
-  return { main, ok, H, I, at, flood, snap, y: (x, z) => H[I(x, z)] };
+  return { main, ok, H, I, at, flood, snap, pool, shore, y: (x, z) => H[I(x, z)] };
 }
 function walk(W, { $, view, seg, scene, live, first, street }) {
   const cv = $('walkc'),
@@ -12544,7 +12834,13 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     };
   const free = (x, z, y) => {
     const i = nav.I(x, z);
-    return i >= 0 && nav.ok[i] && Math.abs(nav.H[i] - y) <= STEP;
+    return (
+      i >= 0 &&
+      nav.ok[i] &&
+      // nothing on wheels goes into the water
+      !(nav.pool[i] && riding()) &&
+      Math.abs(nav.H[i] - y) <= (nav.pool[i] || (nav.shore[i] && y < nav.H[i]) ? BANK : STEP)
+    );
   };
   const move = (o, dx, dz) => {
     const y = nav.y(o.x, o.z);
@@ -12638,7 +12934,15 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       worn = rush && !room && !solo && weary(G.st[id]);
     if (worn && l > 0.01 && worn != was.w) self.tired(id);
     was.w = worn;
-    const sp = PACE_ME * dt * (run ? Math.max(0.4, run) : 1) * paceOf(rush, room, worn) * (riding() ? FAST[veh] : 1);
+    const wade = !room && nav.pool[nav.I(P.x, P.z)],
+      sp =
+        PACE_ME *
+        dt *
+        (run ? Math.max(0.4, run) : 1) *
+        paceOf(rush, room, worn) *
+        (riding() ? FAST[veh] : 1) *
+        // water holds the legs back
+        (wade ? 0.6 : 1);
     mv = 0;
     if (l > 0.01) {
       const ox = P.x,
@@ -12651,7 +12955,10 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       const s = Math.hypot(P.x - ox, P.z - oz);
       const stride = rush ? 1.3 : 0.8;
       if (!riding() && Math.floor(dist / stride) != Math.floor((dist + s) / stride))
-        SND.step(room ? 'wood' : groundOf(V, rid, P.x, P.z));
+        SND.step(room ? 'wood' : wade ? 'puddle' : groundOf(V, rid, P.x, P.z));
+      // rings on the water behind someone who wades
+      if (wade && Math.floor(dist / 0.45) != Math.floor((dist + s) / 0.45))
+        self.touch?.dust.at(P.x, nav.y(P.x, P.z) + DIP + 0.02, P.z, '#d9f0f7', 3, 0.5, 1.2, 0.05);
       dist += s;
       if (!room && !solo) {
         if (rush && !worn) raced += s;
@@ -12873,11 +13180,21 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       return;
     }
     v.yaw += (self.yaw - v.yaw) * c;
-    const aim = [P.x, yo(P) + 0.8, P.z];
+    const aim = [P.x, yo(P) + 0.8, P.z],
+      // brought closer for a moment with an animal, the picture is about the two of them and nothing else
+      near = Math.min(1, ((self.zoom || 1) - 1) / 0.8),
+      w = near && self.play?.o?.p;
+    // indoors the low walls stand between the eye and the two of them: look from higher up for as long as it lasts
+    v.pitch += (30 + (room ? 26 * near : 0) - v.pitch) * c;
+    if (w) {
+      aim[0] += ((w[0] - P.x) / 2) * near;
+      aim[2] += ((w[2] - P.z) / 2) * near;
+    }
     if (room) {
-      const f = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4;
-      aim[0] = V.w / 2 + (P.x - V.w / 2) * f;
-      aim[2] = V.d / 2 + (P.z - V.d / 2) * f;
+      const f0 = Math.min(innerWidth, innerHeight) < 500 ? 0.75 : 0.4,
+        f = f0 + (1 - f0) * near;
+      aim[0] = V.w / 2 + (aim[0] - V.w / 2) * f;
+      aim[2] = V.d / 2 + (aim[2] - V.d / 2) * f;
     }
     v.t = v.t.map((q, i) => q + (aim[i] - q) * c);
     hud.n = (hud.n || 0) + 1;
@@ -13319,6 +13636,8 @@ function sight(W, { $, seg, wk }) {
   let lean = 0, // how far the eyes draw back while the hands are busy or someone talks
     tilt = 0, // degrees the player has tilted the head, down is positive
     off = 0, // metres behind the head at this moment
+    watch = 0, // 0 to 1: how far the camera has stepped aside to show the hands at work on an animal
+    side = 0, // which side it stepped to: 1 or -1, 0 while nothing is going on
     turned = -9;
   const near = $('wnear'),
     paint = () => {
@@ -13403,12 +13722,32 @@ function sight(W, { $, seg, wk }) {
       me.root.updateMatrixWorld(true);
       const h = me.p.head.getWorldPosition(new T.Vector3());
       let down = tip();
+      // from behind, the character's own back hides the animal, and from its eyes an arm fills the picture: step aside and look at the two of them
+      const busy = q && wk.play?.o?.body && wk.touch?.playing()?.phase ? 1 : 0;
+      if (!busy) side = 0;
+      else if (!side) {
+        // the side with more room: a wall right behind the camera would push it back into the character's head
+        const room = (s) => {
+          const w = (P.a * deg + 180 + 100 * s) / deg,
+            m = [(h.x + q.x) / 2, (h.y + q.y) / 2, (h.z + q.z) / 2];
+          return SIGHT.free(
+            wk.nav(),
+            m,
+            [m[0] + S3(w) * 2.5, m[1] + 0.9, m[2] + Math.cos(w) * 2.5],
+            wk.room()?.S.userData.int,
+          );
+        };
+        side = room(1) >= room(-1) ? 1 : -1;
+      }
+      watch += (busy - watch) * Math.min(1, dt * 4);
+      if (Math.abs(busy - watch) < 0.005) watch = busy;
       if (q && idle) {
         const l = Math.hypot(q.x - h.x, q.z - h.z),
           // from behind a little aside, or the character would cover what it looks at
-          a = Math.atan2(h.x - q.x, h.z - q.z) * deg + (S.m == 'back' ? 38 : 0);
+          // at work the character faces the animal's flank, not its head: seen across that line both show
+          a = busy ? P.a * deg + 180 + 100 * side : Math.atan2(h.x - q.x, h.z - q.z) * deg + (S.m == 'back' ? 38 : 0);
         wk.yaw += SIGHT.gap(wk.yaw, a) * Math.min(1, dt * 3.5);
-        if (S.m == 'eye')
+        if (S.m == 'eye' && !busy)
           tilt +=
             (Math.atan2(h.y + lean * 0.5 - q.y, Math.max(0.3, l + lean)) * deg - 6 - tilt) * Math.min(1, dt * 3.5);
         down = tip();
@@ -13417,12 +13756,15 @@ function sight(W, { $, seg, wk }) {
       v.yaw += (wk.yaw - v.yaw) * Math.min(1, dt * 18);
       // seen from its own eyes the character stands the way it looks
       if (S.m == 'eye' && !on && !wk.hold && !wk.play && !wk.shoot) P.a = (v.yaw + 180) / deg;
+      down += (20 - down) * watch;
       const y = v.yaw / deg,
         p = down / deg,
-        far = Math.min(SIGHT.back(S.m, S[S.m]), wk.room() ? 3.4 : 99),
+        far0 = SIGHT.back(S.m, S[S.m]),
+        far = Math.min(far0 + (2.7 - far0) * watch, wk.room() ? 3.4 : 99),
         // near enough for the head to fill the picture: look past the shoulder
         aside = far ? 0.5 * Math.max(0, 1 - far / 5) : 0,
-        a = [h.x, h.y + (S.m == 'back' ? 0.12 + far * 0.05 : far ? 0.12 : 0.04), h.z],
+        mid = q && watch ? [(q.x - h.x) / 2, (q.y - h.y) / 2 - 0.1, (q.z - h.z) / 2].map((d) => d * watch) : [0, 0, 0],
+        a = [h.x + mid[0], h.y + mid[1] + (S.m == 'back' ? 0.12 + far * 0.05 : far ? 0.12 : 0.04), h.z + mid[2]],
         b = [
           a[0] + S3(y) * Math.cos(p) * far + Math.cos(y) * aside,
           a[1] + S3(p) * far,
@@ -13453,7 +13795,7 @@ function sight(W, { $, seg, wk }) {
       };
       // shadows and lamps belong to what lies ahead
       v.t = [P.x - S3(y) * 11, h.y, P.z - Math.cos(y) * 11];
-      return Math.abs(wk.yaw - v.yaw) > 0.1 || Math.abs(t - off) > 0.02 || (q && idle);
+      return Math.abs(wk.yaw - v.yaw) > 0.1 || Math.abs(t - off) > 0.02 || (q && idle) || watch % 1 != 0;
     },
     // dots on the screen for a metre at the place of the dog
     ppm: (c) =>
@@ -15366,7 +15708,7 @@ const TOUCH = (globalThis.TOUCH = {
     snake: ['pet', 'meal', 'perch', 'sit'],
     small: ['pet', 'belly', 'zoom', 'snack', 'meal', 'sit'],
     turtle: ['pet', 'snack', 'meal', 'sit'],
-    amphibian: ['meal', 'sit'],
+    amphibian: ['mist', 'meal', 'sit'],
     fish: ['meal', 'sit'],
     bug: ['meal', 'perch', 'sit'],
   }),
@@ -15384,9 +15726,10 @@ const TOUCH = (globalThis.TOUCH = {
     sit: 'となりに座る',
     wand: '猫じゃらしを振る',
     perch: '手を出す',
+    mist: '水をかける',
   }),
   // which act of the bond each one counts as
-  TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play' }),
+  TOUCHTIE = (globalThis.TOUCHTIE = { wand: 'play', sit: 'rest', perch: 'play', mist: 'bath' }),
   TOUCHTIME = (globalThis.TOUCHTIME = {
     pet: 3.6,
     belly: 7,
@@ -15401,6 +15744,7 @@ const TOUCH = (globalThis.TOUCH = {
     sit: 5,
     wand: 6,
     perch: 5.4,
+    mist: 4.2,
     paw: 2.8,
   }),
   TOUCHSAY = (globalThis.TOUCHSAY = {
@@ -15418,6 +15762,7 @@ const TOUCH = (globalThis.TOUCH = {
     wand: '{}が羽根に飛びつきました。つかまえたつもりが、いません。',
     perch: '{}がまず手のにおいをかいでいます。',
     paw: '{}が前足を手にぽんとのせます。',
+    mist: '{}がしずくを浴びて目をぱちぱちさせます。背中がつやつやになりました。',
   }),
   PERCH = {
     bird: '{}が指にぴょんと乗りました。爪がくすぐったいです。',
@@ -15428,6 +15773,13 @@ const TOUCH = (globalThis.TOUCH = {
   // some kinds do the same thing in their own way
   KINDSAY = {
     perch: PERCH,
+    pet: {
+      bird: '{}が目を半分閉じて首をぐっと伸ばします。羽が丸くふくらみました。',
+      lizard: '{}が目を閉じてぺたんと伏せます。背中があたたかいです。',
+      snake: '{}が舌を何度かちろちろさせて、手の下でゆったりしました。',
+      turtle: '{}が首をすっと引っこめて、ゆっくりまた出します。',
+      small: '{}が手の中で目を細めます。心臓がとくとく鳴っています。',
+    },
     meal: {
       turtle: '{}が口を大きく開けてぱくっと食べました。食べるのは速いです。',
       amphibian: '{}が舌をぴゅっと出して、ひと口で飲みこみました。',
@@ -15448,6 +15800,14 @@ const TOUCH = (globalThis.TOUCH = {
       rabbit: '{}が走りながら空中でくるっと体をひねりました。ごきげんなしるしです。',
       bird: '{}が頭の上をくるくる回って、元の場所に降りました。',
     },
+  },
+  // how a hand strokes each kind: strokes a second (in radians), how far along the body in head lengths, and the least reach in metres. A bird gets one finger at the neck, a snake a long slow hand down its back
+  PETWAY = {
+    bird: [10, 0.1, 0.02],
+    small: [6.5, 0.4, 0.05],
+    lizard: [2.6, 1.1, 0.2],
+    turtle: [3, 0.9, 0.15],
+    snake: [2, 1.7, 0.3],
   },
   TREATS = { cat: '#c98a5a', rabbit: '#a9b86a', bird: '#4a4038', lizard: '#7fae5a', dog: '#a8693a' };
 // small cubes that fly, fall and fade: crumbs, foam, drops, loose fur, dust
@@ -15958,7 +16318,7 @@ function hands(W, X, { $, wk, tale, still }) {
       b = o.body(),
       joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
-    wk.me.p.low = wk.me.p.lean = 0;
+    wk.me.p.low = wk.me.p.lean = wk.me.p.floor = 0;
     b.gait = 0;
     b.act(null, 0);
     if (kindOf(o.id) == 'bird' || pl.lift) o.put(pl.from[0], pl.from[2]);
@@ -16029,8 +16389,9 @@ function hands(W, X, { $, wk, tale, still }) {
         b.act('pet', now);
         SND.act('pet', o.id);
       }
-      let s = 0.5 - 0.5 * Math.cos(e * 4.6),
-        up = S3(e * 4.6) < 0 ? 0.035 : 0;
+      const [w, far, least] = PETWAY[sortOf(o.id)] || [4.6, 0.75, 0.12];
+      let s = 0.5 - 0.5 * Math.cos(e * w),
+        up = S3(e * w) < 0 ? 0.035 : 0;
       const r = pl.rub;
       if (r && now - r[2] < 1.2) {
         const a = v.project(H.x, H.y, H.z),
@@ -16046,11 +16407,36 @@ function hands(W, X, { $, wk, tale, still }) {
         pl.dur = Math.min(16, Math.max(pl.dur, e + 1.4));
       }
       m.q = (m.q ?? s) + (s - (m.q ?? s)) * 0.35;
-      const x = H.x + bx * m.q * Math.max(0.12, hl * 0.75),
-        z = H.z + bz * m.q * Math.max(0.12, hl * 0.75),
+      const x = H.x + bx * m.q * Math.max(least, hl * far),
+        z = H.z + bz * m.q * Math.max(least, hl * far),
         y = (skin(x, z, H.y) ?? H.y) + 0.015 + up;
       wk.me.p.at = [V3(x, y, z), null];
       kneel(H.y);
+    },
+    // a fine rain from a hand held over it: what a frog or a newt likes better than being touched
+    mist(e, now) {
+      const { o, mem: m } = pl,
+        H = o.body().headY();
+      wk.me.p.at = [V3(H.x, H.y + 0.32 + 0.02 * S3(e * 9), H.z), null];
+      kneel(H.y + 0.3);
+      if (e > 0.6 && e < 3.6 && now - (m.d || 0) > 0.12) {
+        m.d = now;
+        dust.at(
+          H.x + (Math.random() - 0.5) * 0.16,
+          H.y + 0.28,
+          H.z + (Math.random() - 0.5) * 0.16,
+          '#9fd8ec',
+          2,
+          0.25,
+          2,
+          0.03,
+        );
+        if (!m.on) {
+          m.on = 1;
+          o.body().act('pet', now);
+          SND.fx('brush', { v: 0.18, rate: 1.7 });
+        }
+      }
     },
     // over on its back, with a hand on the belly
     belly(e, now) {
@@ -16423,6 +16809,7 @@ function hands(W, X, { $, wk, tale, still }) {
       wk.me.p.at = [null, null];
       wk.me.p.at[pl.best.q > 0 ? 0 : 1] = e > 0.8 ? V3(x, (skin(x, z, H.y) ?? H.y) + 0.01 + 0.01 * S3(e * 3), z) : null;
       wk.me.p.low = 1;
+      wk.me.p.floor = 1;
       wk.me.p.lean = 0.12;
     },
     perch(e, now) {
@@ -19351,6 +19738,15 @@ function doors({ $, seg, wk, enter }) {
       G.page('play');
     });
   };
+  // the look was changed in the middle of a walk: the page had to load again, so walk straight back in
+  if (sessionStorage.getItem('ongine-back')) {
+    sessionStorage.removeItem('ongine-back');
+    if (W2())
+      veil('家に向かっています', () => {
+        enter(G.who.region);
+        G.page('play');
+      });
+  }
   let all = false;
   const ask = (a) => {
     all = a;
@@ -19377,6 +19773,8 @@ function doors({ $, seg, wk, enter }) {
       (k) => {
         if ((k == 'paper') == PAPER) return;
         localStorage.setItem('ongine-art', k);
+        // changed in the middle of a walk: come back to the walk, not to the first screen
+        if (G.at == 'play') sessionStorage.setItem('ongine-back', '1');
         location.reload();
       },
     );
@@ -20967,7 +21365,7 @@ globalThis.FINDS = {
   minnow: ['オイカワ', 'long', '#9fb6c2', '#dfeaf0', '#5f7f92'],
   loach: ['ドジョウ', 'long', '#8a6a48', '#b9946a', '#5a4330'],
   catfish: ['ナマズ', 'fish', '#5a5f58', '#8a8f84', '#3a3e3a'],
-  mackerel: ['サバ', 'fish', '#4f7f9c', '#a9cfe0', '#2c5570'],
+  mackerel: ['サバトラ', 'fish', '#4f7f9c', '#a9cfe0', '#2c5570'],
   rockfish: ['クロソイ', 'fish', '#6b5a50', '#978474', '#453830'],
   bream: ['クロダイ', 'fish', '#8f99a3', '#d3dae0', '#4c5660'],
   crucian: ['フナ', 'fish', '#b59a5a', '#e0cb8a', '#7a6636'],
@@ -22708,15 +23106,29 @@ function fun(W, { $, scene, wk, tale, still }) {
   };
   const meet = (k, then = care2) => {
     if (family().includes(k)) return care2(k);
-    const a = G.all.find((d) => d.id == k);
+    const a = G.known(k);
     $('adname').textContent = a.name;
-    $('adkind').textContent = `${a.kind}, ${a.age}, ${a.size}`;
+    $('adkind').textContent = `${a.kind}${a.hue ? ' ' + a.hue : ''}, ${a.age}, ${a.size}`;
+    // a breed that comes in several colours: the one who takes it home says which
+    const plain = k.replace(/c\d$/, ''),
+      hs = a.more >= 0 ? huesOf(a.kind) : [];
+    $('adhue').hidden = !hs.length;
+    $('adhue').innerHTML = [['', '絵のまま'], ...hs.map((h, i) => ['c' + i, h[0], h[1]])]
+      .map(
+        ([s, n, c]) =>
+          `<button type="button" data-k="${s}" aria-pressed="${plain + s == k}">${c ? `<i style="background:#${c}"></i>` : ''}${n}</button>`,
+      )
+      .join('');
+    $('adhue').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b && G.known(plain + b.dataset.k)) meet(plain + b.dataset.k, then);
+    };
     $('adpast').textContent = a.past;
     $('adfirst').textContent = a.first;
     $('adneed').textContent = a.need;
     $('adpic').style = '';
     cl.portrait($('adpic'), k);
-    $('adopt').showModal();
+    if (!$('adopt').open) $('adopt').showModal();
     $('adok').onclick = () => {
       $('adopt').close();
       SND.fx('family', { v: 0.5, at: 0.2 });
@@ -22837,6 +23249,7 @@ function fun(W, { $, scene, wk, tale, still }) {
   )
     setTimeout(drills, 4000);
   window.book = {
+    meet,
     kr,
     ins,
     map,

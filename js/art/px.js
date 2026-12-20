@@ -61,7 +61,8 @@ ${
   // paper: a fold line every half metre, each panel between the folds a shade lighter or darker as if creased, and a fine grain
   PAPER
     ? `{vec3 wn=abs((vec4(normal,0.)*viewMatrix).xyz),q=abs(fract(vW*2.+.5)-.5),e=smoothstep(vec3(0.),vec3(.014)+fwidth(vW)*1.5,q)+step(.5,wn);
-diffuseColor.rgb*=(1.+(h1(floor(vW*2.+.01))-.5)*.08)*mix(.88,1.,clamp(min(min(e.x,e.y),e.z),0.,1.))*(.97+.06*vn((vW.xz+vW.yy)*70.));}`
+float dg=abs(fract((vW.x+vW.y*.7+vW.z)*1.3+h1(floor(vW*2.+.01))*.5)-.5),cr=smoothstep(0.,.02+fwidth(vW.x+vW.z)*2.,dg);
+diffuseColor.rgb*=(1.+(h1(floor(vW*2.+.01))-.5)*.2)*(1.+(step(.5,fract((vW.x+vW.y*.7+vW.z)*.65))-.5)*.07)*mix(.8,1.,clamp(min(min(e.x,e.y),e.z),0.,1.))*mix(.86,1.,cr)*(.95+.1*vn((vW.xz+vW.yy)*70.));}`
     : ''
 }
 if(uSnow>0.){float q=h1(g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.86,.96)*(.95+.05*q),step(.42+.2*q,up)*step(q*.3+vn(g.xz*.07)*.7,uSnow));}
@@ -620,7 +621,11 @@ const FACE = [
 ];
 // the same shape folded from paper: the surface on a coarse grid (one corner per cell the surface passes, pulled onto it), each face flat and of one colour
 function fold(sdf, col, lo, hi, per, seed) {
-  const r = rng(seed),
+  const h3 = (n) => {
+      const x = Math.sin(n * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    },
+    r = rng(seed),
     size = hi.map((v, i) => v - lo[i]),
     s = Math.max(1, Math.min(2.2, Math.min(...size) / 5)),
     n = size.map((v) => Math.ceil(v / s) + 3),
@@ -650,7 +655,8 @@ function fold(sdf, col, lo, hi, per, seed) {
       for (let i = 0; i < 3; i++) p[i] += A[i] + (B[i] - A[i]) * t;
       m++;
     }
-    const q = p.map((v, i) => o[i] + (v / m) * s);
+    // crumpled: every corner is pushed a little off its place, so no two faces lie in one plane and the folds stand up sharp
+    const q = p.map((v, i) => o[i] + (v / m) * s + (h3(k * 3 + i + seed * 7.13) - 0.5) * s * 0.62);
     V.set(k, q);
     return q;
   };
@@ -678,11 +684,13 @@ function fold(sdf, col, lo, hi, per, seed) {
   };
   const put = (t, n, c) => {
     const raw = c[0] == '!',
-      w = (RGB[c] ||= hex(raw ? c.slice(1) : c));
+      w = (RGB[c] ||= hex(raw ? c.slice(1) : c)),
+      // each face a shade of its own, as paper catches the light differently on every fold; eyes and other marks keep theirs
+      k = raw ? 1 : 0.86 + 0.24 * h3(t[0][0] * 3.1 + t[1][1] * 5.7 + t[2][2] * 7.3 + seed);
     for (const p of t) {
       P.push(p[0] / per, p[1] / per, p[2] / per);
       N.push(...n);
-      C.push(...w.map((u) => LIN[u]));
+      C.push(...w.map((u) => Math.min(1, LIN[u] * k)));
     }
   };
   // faces that carry a pattern, such as eyes, are cut finer but stay flat
