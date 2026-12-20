@@ -138,8 +138,23 @@ function craftRoom(W, { $, view, seg, again }) {
   const THING = {
     cloth: ['강아지 옷', '산책, 마당, 돌보기에서 다 입고 나와요. 그림 윗변이 등줄기예요.'],
     bed: ['방석', '우리 집 방석이 전부 이 무늬가 돼요.'],
-    roof: ['강아지 집 지붕', '시골 마을 마당의 강아지 집 지붕이에요.'],
+    roof: ['강아지 집 지붕', '마당과 집 안의 강아지 집 지붕이에요.'],
+    tent: ['동물 텐트', '집에 놓은 텐트 천이 이 무늬가 돼요.'],
+    mat: ['놀이 매트', '놀이 매트 한 칸 한 칸에 이 그림이 들어가요.'],
+    tray: ['밥그릇 받침', '밥그릇 밑에 까는 받침이에요.'],
+    tunnel: ['놀이 터널', '터널 겉천이에요. 옆에서 보면 잘 보여요.'],
   };
+  // the piece of furniture each drawing goes on, how close the camera stands and how high it looks
+  const PIECE = { bed: 'dogbed', tent: 'tent', mat: 'mat', tray: 'bowls', tunnel: 'tunnel' },
+    FITS = { cloth: 1.75, bed: 1.5, roof: 3.2, tent: 2.6, mat: 2.9, tray: 1.4, tunnel: 3.4 },
+    HIGH = { cloth: 0.27, bed: 0.1, roof: 0.9, tent: 0.7, mat: 0.1, tray: 0.1, tunnel: 0.4 },
+    piece = (t) => () => {
+      const q = new Kit(),
+        [w, d] = W.catalog[t];
+      q.own = true;
+      furnish(q, W.catalog, [t, -w / 2, -d / 2, 0]);
+      return [{ root: q.done() }, lawn()];
+    };
   let k = 'cloth',
     c = '2',
     tool = 'pen',
@@ -160,12 +175,7 @@ function craftRoom(W, { $, view, seg, again }) {
         d.root.rotation.y = 1.95;
         return [d, lawn()];
       },
-      bed: () => {
-        const q = new Kit();
-        q.own = true;
-        furnish(q, W.catalog, ['dogbed', -0.5, -0.5, 0]);
-        return [{ root: q.done() }, lawn()];
-      },
+      ...Object.fromEntries(Object.entries(PIECE).map(([t, p]) => [t, piece(p)])),
       roof: () => {
         const q = new Kit();
         q.box(-0.75, 0, -0.7, 1.5, 0.95, 1.4, 'plank:#d98a5b');
@@ -186,7 +196,7 @@ function craftRoom(W, { $, view, seg, again }) {
         sm: 1024,
         minTh: 0.04,
         pitch: 30,
-        fit: (c) => Math.min(c.width, c.height) / { cloth: 1.75, bed: 1.5, roof: 3.2 }[k] / 1.5,
+        fit: (c) => Math.min(c.width, c.height) / FITS[k] / 1.5,
       },
       (t) => o?.tick?.(t),
     );
@@ -199,7 +209,7 @@ function craftRoom(W, { $, view, seg, again }) {
     o.k = k;
     if (y != null) o.root.rotation.y = y;
     S.add(a.root, ...rest);
-    v.t = [0, { cloth: 0.27, bed: 0.1, roof: 0.9 }[k], 0];
+    v.t = [0, HIGH[k], 0];
     v.need = true;
   };
   const draw = () => {

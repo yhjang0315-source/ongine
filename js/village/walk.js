@@ -144,7 +144,43 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     posed = false,
     room = null,
     // the rest of the family walks along too
-    all = stored('ongine-pack') == '1';
+    all = stored('ongine-pack') == '1',
+    // the ones told to stay behind while the rest walk along
+    out = new Set();
+  // a bike or a car to ride outdoors: how much faster it goes, how high one sits, and its model once it is first used
+  let veh = '';
+  const FAST = { bike: 2.2, car: 3.2 },
+    SEAT = { bike: 0.7, car: 0.6 },
+    rides = {},
+    riding = () => veh && !room && !self.play && !self.fun?.playing(),
+    ride = (k) => {
+      if (rides[k]) return rides[k];
+      const q = new Kit(),
+        b = (...a) => q.box(...a),
+        DK = 'plain:#2d2a33';
+      if (k == 'bike') {
+        for (const z of [-0.85, 0.35]) b(-0.03, 0, z, 0.06, 0.5, 0.5, DK);
+        b(-0.03, 0.3, -0.6, 0.06, 0.08, 1.1, 'plain:#d9532c');
+        b(-0.03, 0.3, -0.42, 0.06, 0.34, 0.06, 'plain:#d9532c');
+        b(-0.1, 0.62, -0.5, 0.2, 0.06, 0.3, 'plain:#4a2d25');
+        b(-0.03, 0.3, 0.45, 0.06, 0.6, 0.06, 'plain:#d9532c');
+        b(-0.25, 0.86, 0.43, 0.5, 0.05, 0.06, 'plain:#4a2d25');
+        b(-0.2, 0.58, 0.55, 0.4, 0.22, 0.3, 'plain:#e0c79a');
+      } else {
+        b(-0.7, 0.22, -1.25, 1.4, 0.34, 2.5, 'plain:#e8b53a');
+        for (const x of [-0.7, 0.62]) b(x, 0.56, -1.25, 0.08, 0.2, 1.7, 'plain:#e8b53a');
+        b(-0.7, 0.56, -1.25, 1.4, 0.2, 0.08, 'plain:#e8b53a');
+        b(-0.7, 0.56, 0.45, 1.4, 0.12, 0.8, 'plain:#e8b53a');
+        b(-0.6, 0.68, 0.42, 1.2, 0.42, 0.05, 'plain:#bfe0e6');
+        for (const x of [-0.78, 0.62]) for (const z of [-0.95, 0.5]) b(x, 0, z, 0.16, 0.46, 0.46, DK);
+        for (const x of [-0.6, 0.38]) b(x, 0.34, 1.25, 0.22, 0.14, 0.03, 'plain:#fffaf0');
+        for (const x of [-0.6, 0.38]) b(x, 0.34, -1.28, 0.22, 0.1, 0.03, 'plain:#d8434f');
+      }
+      const m = (rides[k] = q.done());
+      m.traverse((o) => (o.userData.walker = 1));
+      team.add(m);
+      return m;
+    };
   // where each of those is, and its leash
   const F = {};
   const foot = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 0.12), new T.MeshBasicMaterial({ color: '#e8b53a' }));
@@ -156,7 +192,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       ? []
       : G.dogs()
           .map((a) => a.id)
-          .filter((k) => k != id)
+          .filter((k) => k != id && !out.has(k))
           .slice(0, 3);
   const shown = () => {
     const l = along();
@@ -285,8 +321,32 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     $('wall').hidden = G.dogs().length < 2;
     $('wall').setAttribute('aria-pressed', all);
   };
+  $('wride').innerHTML = [
+    ['', '걷기'],
+    ['bike', '자전거'],
+    ['car', '차'],
+  ]
+    .map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k == veh}">${n}</button>`)
+    .join('');
+  $('wride').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    veh = b.dataset.k;
+    for (const c of $('wride').children) c.setAttribute('aria-pressed', c == b);
+    $('wsay').textContent =
+      veh && room
+        ? '밖에 나가면 탈 수 있어요.'
+        : veh == 'bike'
+          ? '자전거에 올랐어요.'
+          : veh == 'car'
+            ? '차에 탔어요. 천천히 가요.'
+            : '내려서 걸어요.';
+    self.menu?.(false);
+    v.need = true;
+  };
   $('wall').onclick = () => {
     all = !all;
+    out.clear();
     try {
       localStorage['ongine-pack'] = all ? '1' : '';
     } catch {}
@@ -294,6 +354,24 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     shown();
     v.need = true;
   };
+  // one animal joins the walk or stays behind, without touching the others
+  const going = (k) => !solo && (k == id || along().includes(k)),
+    take = (k) => {
+      if (solo) return mate(k);
+      if (!all) for (const a of G.dogs()) if (a.id != id) out.add(a.id);
+      all = true;
+      out.delete(k);
+      shown();
+      $('wall').setAttribute('aria-pressed', along().length == G.dogs().length - 1);
+      v.need = true;
+    },
+    stay = (k) => {
+      const next = along()[0];
+      out.add(k);
+      if (k == id) mate(next || '');
+      shown();
+      v.need = true;
+    };
   // '' walks alone: the dog, its leash and the smells are put away
   const mate = (k) => {
     solo = !k;
@@ -417,6 +495,22 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       o.z += dz;
       m = Math.abs(dz) > 1e-4;
     }
+    // walking into the wall beside an opening slides the walker towards it, so a door catches from 0.75 m to each side
+    const s = Math.hypot(dx, dz);
+    if (!m && s > 1e-4) {
+      const ax = Math.abs(dx) < Math.abs(dz),
+        fx = ax ? 0 : Math.sign(dx) * CELL,
+        fz = ax ? Math.sign(dz) * CELL : 0;
+      for (const k of [1, -1, 2, -2, 3, -3]) {
+        const at = (j) => [o.x + (ax ? j * CELL : 0), o.z + (ax ? 0 : j * CELL)];
+        let way = free(at(k)[0] + fx, at(k)[1] + fz, y);
+        for (let j = Math.sign(k); way && j != k + Math.sign(k); j += Math.sign(k)) way = free(...at(j), y);
+        if (!way) continue;
+        if (ax) o.x += Math.sign(k) * s;
+        else o.z += Math.sign(k) * s;
+        return 1;
+      }
+    }
     return m;
   };
   const turn = (o, a, k) => {
@@ -479,7 +573,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       worn = rush && !room && !solo && weary(G.st[id]);
     if (worn && l > 0.01 && worn != was.w) self.tired(id);
     was.w = worn;
-    const sp = PACE_ME * dt * (run ? Math.max(0.4, run) : 1) * paceOf(rush, room, worn);
+    const sp = PACE_ME * dt * (run ? Math.max(0.4, run) : 1) * paceOf(rush, room, worn) * (riding() ? FAST[veh] : 1);
     mv = 0;
     if (l > 0.01) {
       const ox = P.x,
@@ -491,7 +585,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       );
       const s = Math.hypot(P.x - ox, P.z - oz);
       const stride = rush ? 1.3 : 0.8;
-      if (Math.floor(dist / stride) != Math.floor((dist + s) / stride))
+      if (!riding() && Math.floor(dist / stride) != Math.floor((dist + s) / stride))
         SND.step(room ? 'wood' : groundOf(V, rid, P.x, P.z));
       dist += s;
       if (!room && !solo) {
@@ -575,7 +669,10 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     let gait = 0;
     if (now < busy);
     else if (e > stop) {
-      const q = Math.min(e - stop * 0.5, (e > 1.6 ? 5.6 : 3.7) * (mv && rush ? 1.8 : 1) * dt);
+      const q = Math.min(
+        e - stop * 0.5,
+        (e > 1.6 ? 5.6 : 3.7) * (mv && rush ? 1.8 : 1) * (riding() ? FAST[veh] : 1) * dt,
+      );
       if (move(D, (ex / e) * q, (ez / e) * q)) gait = mv && rush ? 1.3 : e > 1.6 ? 1 : 0.75;
       else if (e > 3.5) {
         D.x = P.x;
@@ -594,12 +691,19 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       hud();
     }
     const act = self.play,
-      own2 = act?.o.mate && act;
-    pp.root.position.set(D.x, yo(D) + (own2 ? own2.lift : 0), D.z);
+      own2 = act?.o.mate && act,
+      // in the car the animal sits on the back seat
+      carried = riding() && veh == 'car' && !solo && !own2;
+    if (carried) {
+      D.x = P.x - S3(P.a) * 0.8;
+      D.z = P.z - Math.cos(P.a) * 0.8;
+      D.a = P.a;
+    }
+    pp.root.position.set(D.x, carried ? yo(P) + 0.62 : yo(D) + (own2 ? own2.lift : 0), D.z);
     pp.root.rotation.y = D.a;
     d.gait = own2 ? own2.gait : gait;
     me.gait = act ? (act.walk ? 1 : 0) : mv ? (rush ? 1.35 : 1) : 0;
-    leash.visible = !solo && !own2;
+    leash.visible = !solo && !own2 && !carried;
     // on a bed or a seat: the figure rests there until the next step, while the feet stay where they stood
     let u = self.rest;
     if (u && (mv || act || !room || now > (u.until ??= now + u.secs))) u = self.rest = null;
@@ -607,6 +711,16 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     me.root.position.set(...(u?.at || [P.x, yo(P), P.z]));
     me.root.rotation.set(u?.lie ? -Math.PI / 2 : 0, u ? u.a : P.a, 0);
     me.p.sit = u?.sit ? 1 : 0;
+    // on a bike or in a car: seated on it, and it goes where the feet would
+    const rd = riding() && !u ? ride(veh) : null;
+    for (const k in rides) rides[k].visible = rides[k] == rd;
+    if (rd) {
+      rd.position.set(P.x, yo(P), P.z);
+      rd.rotation.y = P.a;
+      me.root.position.y += SEAT[veh] - me.p.hip;
+      me.p.sit = 1;
+      me.gait = 0;
+    }
     me.p.indoor = !!room;
     if (!act && !self.touch?.handing?.()) {
       const k = now < bent;
@@ -625,6 +739,7 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
     }
     if (gait || now < busy) rest = now;
     const ps =
+      (carried && 'sit') ||
       own2?.pose ||
       self.still ||
       { sit: 'sit', stay: 'sit', paw: 'sit', down: 'lie' }[told] ||
@@ -941,6 +1056,9 @@ function walk(W, { $, view, seg, scene, live, first, street }) {
       run: false,
       tie,
       with: mate,
+      going,
+      take,
+      leave: stay,
       mate: () => (solo ? '' : id),
       along,
       one: (k) => dogs[k],

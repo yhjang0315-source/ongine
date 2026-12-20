@@ -565,20 +565,21 @@ globalThis.PAINT = [
 globalThis.BLANK = '0'.repeat(256);
 globalThis.cleanCraft = (s) => (/^[0-9a-f]{256}$/.test(s) ? s : null);
 globalThis.dotOf = (s, x, y) => PAINT[parseInt(s[(((y % 16) + 16) % 16) * 16 + (((x % 16) + 16) % 16)], 16)];
+// what can be drawn on at the workshop; each is shown by a 'mine:<key>:…' texture, the cloth by the dog itself
+globalThis.CRAFTS = ['cloth', 'bed', 'roof', 'tent', 'mat', 'tray', 'tunnel'];
 G.craft = (() => {
   let c = {};
   try {
     c = JSON.parse(localStorage['ongine-craft']) || {};
   } catch {}
-  return { cloth: cleanCraft(c.cloth), bed: cleanCraft(c.bed), roof: cleanCraft(c.roof), v: 0 };
+  return { ...Object.fromEntries(CRAFTS.map((k) => [k, cleanCraft(c[k])])), v: 0 };
 })();
 G.hex.mine = PAINT[0];
 G.draw = (k, s) => {
   G.craft[k] = cleanCraft(s);
   G.craft.v++;
-  const { cloth, bed, roof } = G.craft;
   try {
-    localStorage['ongine-craft'] = JSON.stringify({ cloth, bed, roof });
+    localStorage['ongine-craft'] = JSON.stringify(Object.fromEntries(CRAFTS.map((k) => [k, G.craft[k]])));
   } catch {}
 };
 // the dots a fill reaches from one dot: neighbours of the same colour

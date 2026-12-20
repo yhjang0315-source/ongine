@@ -142,6 +142,7 @@
         </div>
       </div>
       <div id="wbar">
+        <button type="button" class="x" id="wbarx" aria-label="닫기">×</button>
         <div>
           <h3>열기</h3>
           <div class="seg" id="pages"></div>
@@ -165,6 +166,10 @@
           <div class="seg" id="wdog" role="group" aria-label="함께 갈 강아지"></div>
           <button type="button" id="wall" aria-pressed="false" hidden>다 같이</button>
         </div>
+        <div>
+          <h3>탈것</h3>
+          <div class="seg" id="wride" role="group" aria-label="탈것"></div>
+        </div>
         <div class="need d">
           <h3>같이 하기</h3>
           <div class="seg" id="wouts">
@@ -175,6 +180,10 @@
         <div>
           <h3>일 돕기 <small>끝내면 32코인</small></h3>
           <div class="seg" id="wjobs" role="group" aria-label="이 동네 일거리"></div>
+        </div>
+        <div>
+          <h3>소리 크기</h3>
+          <div id="wvol"></div>
         </div>
         <div>
           <h3>화면</h3>
@@ -862,6 +871,11 @@
       </div>
       <input type="file" id="savefile" accept=".json,application/json" aria-label="기록 파일" hidden />
       <p id="carrysay" role="status"></p>
+    </dialog>
+    <dialog id="store" aria-labelledby="storeh">
+      <h3 id="storeh"></h3>
+      <p id="storesay"></p>
+      <div id="storel" class="inv" role="list"></div>
     </dialog>
     <dialog id="photo" aria-label="사진 크게 보기">
       <img id="phimg" alt="" />

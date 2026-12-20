@@ -93,18 +93,24 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
     });
   // the list on the walking screen
   let on = true,
+    fold = false,
     was = '';
   try {
     on = localStorage['ongine-todo'] != '0';
+    fold = localStorage['ongine-todo'] == '2';
   } catch {}
   const todo = () => {
       const h = on && wk.nav() ? rows(todoShort(quests(here()), metOf)) : '';
-      if (h == was) return;
-      was = h;
-      $('wtodo').innerHTML = h && `<div><b>할 일</b><button type="button" data-a="all">모두 보기</button></div>` + h;
+      if (h + fold == was) return;
+      was = h + fold;
+      $('wtodo').innerHTML =
+        h &&
+        `<div><b>할 일</b><button type="button" data-a="fold" aria-expanded="${!fold}">${fold ? '펴기' : '접기'}</button><button type="button" data-a="all">모두 보기</button></div>` +
+          (fold ? '' : h);
     },
     flip = (v) => {
       on = v;
+      fold = false;
       try {
         localStorage['ongine-todo'] = v ? '1' : '0';
       } catch {}
@@ -117,7 +123,13 @@ function atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf }) {
   $('wtodo').onclick = (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (a == 'all') open();
-    else goQuest(e);
+    else if (a == 'fold') {
+      fold = !fold;
+      try {
+        localStorage['ongine-todo'] = fold ? '2' : '1';
+      } catch {}
+      todo();
+    } else goQuest(e);
   };
   const old = wk.job.paint;
   wk.job.paint = () => {

@@ -116,7 +116,7 @@ function story(W, X, { $, scene, wk, still }) {
   const near = (k) => {
     const R = reg[k];
     let best = null,
-      bd = 2.1;
+      bd = 9;
     const see = (id, p, t, o) => {
       const r = Math.hypot(p[0] - wk.P.x, p[2] - wk.P.z),
         e =
@@ -125,7 +125,7 @@ function story(W, X, { $, scene, wk, still }) {
             : /* the one on the leash is always near, so anyone else comes first, unless it was the one tapped */ o?.rank
               ? o.rank(r)
               : r;
-      /* whoever the player set out for comes before a door beside them */ if (r < 2.1 && e < bd) {
+      /* whoever the player set out for comes before a door beside them */ if (r < (o?.reach || 2.1) && e < bd) {
         bd = e;
         best = { id, t, p, o };
       }

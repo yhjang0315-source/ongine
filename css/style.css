@@ -2565,30 +2565,30 @@ body:is(:not([data-at]), [data-at='title'], [data-at='setup'], [data-at='play'])
   max-width: 640px;
   margin-bottom: 34px;
 }
-#svol {
+:is(#svol, #wvol) {
   display: grid;
   gap: 14px;
 }
-#svol label {
+:is(#svol, #wvol) label {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 12px;
   font-weight: 600;
 }
-#svol label span {
+:is(#svol, #wvol) label span {
   grid-column: 1/-1;
 }
-#svol small {
+:is(#svol, #wvol) small {
   color: var(--soft);
   margin-inline-start: 6px;
 }
-#svol input {
+:is(#svol, #wvol) input {
   min-height: 44px;
   width: 100%;
   margin: 0;
   accent-color: var(--btn);
 }
-#svol output {
+:is(#svol, #wvol) output {
   align-self: center;
   min-width: 2.4em;
   text-align: end;
@@ -2599,7 +2599,7 @@ body:is(:not([data-at]), [data-at='title'], [data-at='setup'], [data-at='play'])
 }
 #sound.off .cards,
 #sound.off .ctl,
-#sound.off #svol {
+#sound.off :is(#svol, #wvol) {
   opacity: 0.5;
 }
 #songs .card {
@@ -2905,4 +2905,82 @@ i[style*='img/'],
   inset: auto 0 40%;
   margin: auto;
   width: fit-content;
+}
+
+/* every window: a close button in its corner */
+dialog > .x,
+#wbar > .x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+#wbar > .x {
+  position: sticky;
+  top: -14px;
+  justify-self: end;
+  margin: -14px -10px -30px 0;
+  z-index: 1;
+}
+
+/* name and affection tags over heads: small, plain letters, see-through, lifted clear of the face */
+.lab {
+  font-family: var(--text), sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 4px 7px;
+  margin-top: -16px;
+  opacity: 0.7;
+}
+.lab .hearts {
+  font-size: 10px;
+}
+
+/* what a fridge or a drawer holds: a grid that scrolls */
+.inv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 12px;
+}
+.inv div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 2px solid #4a2d25;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+.inv i {
+  display: block;
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.inv span {
+  color: var(--soft);
+}
+
+/* the heart that pops up when an animal likes something: small, plain, see-through and above the heads */
+.pop {
+  translate: -50% -78px;
+  background: #fffaf0cc;
+  border-width: 1px;
+  font:
+    600 12px/1 var(--text),
+    sans-serif;
+  padding: 5px 9px;
 }

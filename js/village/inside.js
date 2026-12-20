@@ -52,13 +52,17 @@ const USE = {
   shower: ['씻기', '따뜻한 물로 씻고 나왔어요.', 'lean', 4],
   sink: ['손 씻기', '손을 씻었어요. 비누 냄새가 나요.', 'lean', 3],
   toilet: ['물 내리기', '물 내려가는 소리가 시원해요.', 'lean', 2],
-  fridge: ['열어 보기', '냉장고에 어제 사 둔 우유가 있어요.', 'lean', 3],
+  fridge: ['열어 보기', '냉장고 문을 열었어요.', 'lean', 3, 'food'],
+  drawer: ['열어 보기', '서랍을 열었어요.', 'lean', 3, 'goods'],
+  ward: ['열어 보기', '옷장을 열었어요.', 'lean', 3, 'wear'],
+  shoe: ['열어 보기', '신발장을 열었어요.', 'lean', 3, 'walk'],
   tv: ['TV 보기', 'TV에서 동물 프로그램을 해요.', 'lean', 5],
   book: ['책 고르기', '강아지 훈련 책을 한 권 꺼냈어요.', 'lean', 4],
   piano: ['치기', '도레미, 손가락이 아직 기억해요.', 'lean', 4],
 };
 for (const k of ['arm', 'bean']) USE[k] = USE.sofa;
-for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
+for (const k of ['night', 'jagae']) USE[k] = USE.drawer;
+USE.jang = USE.ward;
 // Where a figure rests on a piece with footprint f, by the heights y(x, z) found there: the lowest part above the floor is the seat or the mattress, the highest side is the back or the pillow end. from: where one stood, hip: leg length.
 function repose(y, f, how, from, hip) {
   const cx = f[0] + f[2] / 2,
@@ -102,6 +106,16 @@ function repose(y, f, how, from, hip) {
     ? { a, lie: 1, at: [cx - bx * o, top + 0.1, cz - bz * o] }
     : { a, sit: 1, at: [cx + bx * Math.min(0, o), top - hip, cz + bz * Math.min(0, o)] };
 }
+// what a store at home holds, from what was bought: [name, how many or '', icon style, icon class]
+const HELD = {
+  food: (W) => W.foods.filter((f) => G.food[f[0]] > 0).map((f) => [f[1], G.food[f[0]], toolAt(f[7]), 'tool']),
+  wear: (W) => W.shop.filter((s) => s.length > 6 && G.own.includes(s[0])),
+  walk: (W) => W.shop.filter((s) => s.length <= 6 && s[2] == '산책' && G.own.includes(s[0])),
+  goods: (W) => W.shop.filter((s) => s.length <= 6 && s[2] != '산책' && G.own.includes(s[0])),
+};
+globalThis.storedIn = (W, k) =>
+  HELD[k](W).map((s) => (k == 'food' ? s : [s[1], '', cellCss('img/goods.webp', 8, 8, s[5]), '']));
+for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
 function indoors(W, X, { $, wk, tale, family, still }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id);
@@ -119,6 +133,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
             i,
             n: b.name || W.interiors[b.id].name,
             way: 1,
+            reach: 3,
             verb: '들어가기',
             p: [x, N.y(x, z), z],
             h: 2.1,
@@ -153,6 +168,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
       moving = [],
       pack = [];
     let life = null,
+      each = null,
       lt = 0;
     wk.into({
       S,
@@ -171,6 +187,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
           if (m.on) m.root.visible = m.on();
           m.tick(t);
         }
+        each?.();
       },
       done() {
         S.traverse((m) => m.geometry?.dispose());
@@ -192,6 +209,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         id: '>out' + i,
         n: '밖으로',
         way: 1,
+        reach: 3,
         verb: '밖으로 나가기',
         p: snap(dp(q)),
         lp: [q[1] + q[3] / 2, 0, q[2] + 0.5],
@@ -229,13 +247,30 @@ function indoors(W, X, { $, wk, tale, family, still }) {
           go() {
             wk.rest = { ...repose(N.y, f, u[2], [wk.P.x, wk.P.z], wk.me.p.hip), secs: u[3] };
             $('wsay').textContent = u[1];
+            if (!u[4]) return;
+            const l = storedIn(W, u[4]);
+            $('storeh').textContent = W.catalog[it[0]][2];
+            $('storesay').textContent = l.length
+              ? `${l.length}가지 들어 있어요.`
+              : u[4] == 'food'
+                ? '비어 있어요. 사료와 간식은 가게에서 사요.'
+                : '비어 있어요. 용품은 가게에서 사요.';
+            $('storel').innerHTML = l
+              .map(
+                ([n, c, css, cl]) =>
+                  `<div role="listitem"><i class="${cl}" style="${css}"></i><b>${n}</b>${c ? `<span>${c}번</span>` : ''}</div>`,
+              )
+              .join('');
+            $('store').showModal();
           },
         });
       });
     const off = [here, ...L.map((o) => [o.p[0], o.p[2]])],
       room = (n) => int.rooms.find((r) => r[4] == n),
       heart = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2],
-      big = heart(int.rooms.toSorted((a, b) => b[2] * b[3] - a[2] * a[3])[0]);
+      // in a block of flats the rooms named after a flat number belong to someone, the rest is shared
+      flat = (r) => (b.apt && /^\d+호/.test(r[4]) ? r[4].match(/^\d+/)[0] : ''),
+      big = heart(int.rooms.filter((r) => !flat(r)).toSorted((a, b) => b[2] * b[3] - a[2] * a[3])[0]);
     const I = INSIDE[b.id];
     if (I) {
       const [sp] = freeSpots(N, mid('counter') || mid('desk') || big, 1, off),
@@ -307,7 +342,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
           ? family()
               .filter((a, i) => i % F.length == f)
               .slice(0, 6)
-              .map((a) => [a, { home: 1, on: () => a != wk.mate() && family().includes(a) }])
+              .map((a) => [a, { home: 1, on: () => !wk.going(a) && family().includes(a) }])
           : [];
     freeSpots(N, b.id == 'shelter' ? heart(room('교감방')) : big, folk.length, off).forEach((sp, i) => {
       const [a, o] = folk[i],
@@ -356,6 +391,67 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         },
         noise: () => SND.fx('brush', { v: 0.2 }),
       });
+    }
+    if (b.apt) {
+      // someone else's flat stays shut away until one steps in: only its door shows. The lift and the stairs go to the other floors,
+      // which look like this one, and nobody walks into a flat up there
+      let lvl = 1,
+        ok = [wk.P.x, wk.P.z];
+      const tops = b.fl || 2,
+        nos = [...new Set(int.rooms.map(flat).filter(Boolean))],
+        inFlat = (x, z) =>
+          flat(int.rooms.find((r) => x >= r[0] && x < r[0] + r[2] && z >= r[1] && z < r[1] + r[3]) || []),
+        lids = nos.map((n) => {
+          const R = int.rooms.filter((r) => flat(r) == n),
+            x0 = Math.min(...R.map((r) => r[0])) + 0.1,
+            z0 = Math.min(...R.map((r) => r[1])) + 0.1,
+            x1 = Math.max(...R.map((r) => r[0] + r[2])) - 0.1,
+            z1 = Math.max(...R.map((r) => r[1] + r[3])) - 0.1,
+            m = new T.Mesh(new T.BoxGeometry(x1 - x0, 2.2, z1 - z0), new T.MeshBasicMaterial({ color: '#3b2e2a' }));
+          m.position.set((x0 + x1) / 2, 1.1, (z0 + z1) / 2);
+          m.userData.walker = true;
+          S.add(m);
+          return m;
+        }),
+        to = (n) => {
+          lvl = n;
+          SND.fx('door', { v: 0.3 });
+          $('wsay').textContent = `${n}층이에요.`;
+          wk.v.need = true;
+        },
+        way = (t, n, verb, menu) => {
+          const c = mid(t);
+          if (c) L.push({ id: '>' + t, n, way: 1, verb, p: snap(c), h: 1.6, menu, key: () => t + lvl, go() {} });
+        };
+      for (const o of L) if (o.id.startsWith('>out')) o.on = () => lvl == 1;
+      for (const m of moving) {
+        const on = m.on;
+        m.on = () =>
+          lvl == 1 && (!on || on()) && inFlat(m.root.position.x, m.root.position.z) == inFlat(wk.P.x, wk.P.z);
+      }
+      for (const o of L)
+        if (!o.way) {
+          const on = o.on;
+          o.on = () => lvl == 1 && (!on || on()) && inFlat(o.p[0], o.p[2]) == inFlat(wk.P.x, wk.P.z);
+        }
+      way('elev', '엘리베이터', '엘리베이터 타기', () =>
+        Array.from({ length: tops }, (_, i) => i + 1)
+          .filter((n) => n != lvl)
+          .map((n) => [`${n}층`, () => to(n)]),
+      );
+      way('stair', '계단', '계단으로 가기', () => [
+        ...(lvl < tops ? [['위층으로', () => to(lvl + 1)]] : []),
+        ...(lvl > 1 ? [['아래층으로', () => to(lvl - 1)]] : []),
+      ]);
+      each = () => {
+        const at = inFlat(wk.P.x, wk.P.z);
+        if (at && lvl > 1) {
+          [wk.P.x, wk.P.z] = ok;
+          $('wsay').textContent = `${lvl}${at.slice(1)}호는 남의 집이에요. 문 앞에서 돌아섰어요.`;
+        } else ok = [wk.P.x, wk.P.z];
+        lids.forEach((m, i) => (m.visible = lvl > 1 || nos[i] != at));
+      };
+      each();
     }
     tale.hush(from ? (from > 0 ? '>well' : '>wstair') : '>out' + door);
     if (!at) {

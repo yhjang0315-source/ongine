@@ -963,6 +963,21 @@
       mapFit();
     },
   };
+  // every window closes from its corner button and from a press outside it
+  for (const d of document.querySelectorAll('dialog')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'x';
+    b.textContent = '×';
+    b.setAttribute('aria-label', '닫기');
+    b.onclick = () => d.close();
+    d.prepend(b);
+    d.addEventListener('click', (e) => {
+      const r = d.getBoundingClientRect();
+      if (e.target == d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))
+        d.close();
+    });
+  }
 })().catch((e) => {
   const w = document.getElementById('wait');
   if (w) w.textContent = '장면을 못 불러왔어요. 새로고침해 주세요.';

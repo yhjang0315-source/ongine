@@ -439,12 +439,14 @@ function soundRoom({ $, seg }) {
       ['fx', '효과음', '발소리, 물건, 단추'],
       ['voice', '말소리', '이웃과 동물의 목소리'],
     ];
-  $('svol').innerHTML = BAR.map(
+  // the same sliders on the sound page and in the menu of the walking screen
+  const vols = [$('svol'), $('wvol')];
+  vols[0].innerHTML = vols[1].innerHTML = BAR.map(
     ([k, n, d]) =>
       `<label><span>${n}${d ? ` <small>${d}</small>` : ''}</span><input type="range" min="0" max="100" step="5" data-k="${k}"><output></output></label>`,
   ).join('');
   const paint = () => {
-    for (const i of $('svol').querySelectorAll('input')) {
+    for (const i of document.querySelectorAll('#svol input, #wvol input')) {
       i.value = Math.round(s[i.dataset.k] * 100);
       i.nextElementSibling.value = i.value;
     }
@@ -466,12 +468,12 @@ function soundRoom({ $, seg }) {
           ? `지금 나오는 곡: ${SONGS.find((q) => q.id == SND.now).n}`
           : '';
   };
-  $('svol').oninput = (e) => {
+  vols[0].oninput = vols[1].oninput = (e) => {
     s[e.target.dataset.k] = e.target.value / 100;
-    e.target.nextElementSibling.value = e.target.value;
+    paint();
     SND.level();
   };
-  $('svol').onchange = (e) => {
+  vols[0].onchange = vols[1].onchange = (e) => {
     const k = e.target.dataset.k;
     SND.save();
     if (k == 'fx') SND.fx('coin', { v: 0.5 });

@@ -551,7 +551,13 @@ function fun(W, { $, scene, wk, tale, still }) {
       const h = new T.Vector3(P.x + S3(P.a) * 0.32, nyp() + 0.6, P.z + Math.cos(P.a) * 0.32),
         up = pl.step == 'done' ? 0.5 : 0,
         tip = new T.Vector3(P.x + S3(P.a) * 1.15, nyp() + 1.5 + up, P.z + Math.cos(P.a) * 1.15),
-        end = pl.step == 'done' ? new T.Vector3(tip.x, tip.y - 0.75, tip.z) : new T.Vector3(x, y - sunk, z),
+        // while reeling the float comes in along the line, and jerks about when the fish runs
+        near = pl.step == 'reel' ? 1 - pl.far : 0,
+        tug = pl.step == 'reel' && pl.run ? 0.12 * S3(now * 19) : 0,
+        end =
+          pl.step == 'done'
+            ? new T.Vector3(tip.x, tip.y - 0.75, tip.z)
+            : new T.Vector3(x + (P.x - x) * near * 0.8 + tug, y - sunk, z + (P.z - z) * near * 0.8 - tug),
         [rod, line, bob, got] = gear.children;
       for (const [m, a, b] of [
         [rod, h, tip],
@@ -580,6 +586,25 @@ function fun(W, { $, scene, wk, tale, still }) {
       } else if (pl.step == 'bite' && pl.t > pl.until) {
         say(pick(['미끼만 먹고 갔어요.', '한발 늦었어요.', '물속에서 누가 웃은 것 같아요.']));
         cast();
+      } else if (pl.step == 'reel') {
+        // the line slackens by itself and tightens while the fish runs; reeling in against a run is what snaps it
+        const dt = Math.min(0.1, pl.t - pl.lt),
+          run = S3(pl.t * 1.9 + pl.ph) > 0.45;
+        pl.lt = pl.t;
+        if (run && !pl.run) {
+          SND.fx('splash', { v: 0.2 });
+          navigator.vibrate?.(30);
+        }
+        pl.run = run;
+        pl.tens = Math.max(0, pl.tens + dt * (run ? 0.3 : -0.5));
+        if (pl.tens >= 1) {
+          say(tell('줄이 탁 풀렸어요. {이} 달아났어요.', FINDS[pl.got[0]][0]));
+          cast();
+        } else {
+          const n = Math.min(5, Math.ceil(pl.tens * 5)),
+            l = `${run ? '버텨요! 지금 감으면 줄이 끊어져요.' : '지금 감아요!'} 줄 ${'■'.repeat(n)}${'□'.repeat(5 - n)} 남은 거리 ${Math.ceil(pl.far * 8)}m`;
+          if (l != pl.said) say((pl.said = l));
+        }
       }
     },
   };
@@ -595,7 +620,21 @@ function fun(W, { $, scene, wk, tale, still }) {
       say('아직 아무것도 안 물었어요. 찌가 들어갈 때 당겨요.');
       return cast();
     }
-    const [id, cm] = bite(pl.f.id, Math.random(), Math.random()),
+    if (pl.step == 'reel') {
+      pl.far -= 0.12;
+      pl.tens += pl.run ? 0.36 : 0.13;
+      SND.fx('brush', { v: 0.15 });
+      if (pl.far > 0) return;
+    } else {
+      // something took the bait: a fish has to be reeled in, a boot just comes up
+      pl.got = bite(pl.f.id, Math.random(), Math.random());
+      if (/fish|long/.test(FINDS[pl.got[0]][1])) {
+        Object.assign(pl, { step: 'reel', far: 1, tens: 0.2, lt: pl.t, ph: Math.random() * 6, run: false, said: '' });
+        SND.fx('splash', { v: 0.35 });
+        return;
+      }
+    }
+    const [id, cm] = pl.got,
       best = count(id, cm),
       n = FINDS[id][0];
     pl.step = 'done';
@@ -835,7 +874,10 @@ function fun(W, { $, scene, wk, tale, still }) {
     const k = wk.rid();
     if (wk.room() || !wk.nav()) return [];
     if (pl) {
-      const M = { wait: [['당기기', pull]], bite: [['당기기!', pull]], done: [['또 던지기', cast]] }[pl.step] || [],
+      const M =
+          { wait: [['당기기', pull]], bite: [['당기기!', pull]], reel: [['감기', pull]], done: [['또 던지기', cast]] }[
+            pl.step
+          ] || [],
         quit = [pl.f.k == 'ride' ? '내리기' : pl.f.k == 'rest' ? '일어나기' : '그만하기', end];
       return [
         {

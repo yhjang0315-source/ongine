@@ -57,6 +57,13 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(ve
           '#include <normal_fragment_maps>',
           `#include <normal_fragment_maps>
 {float up=(vec4(normal,0.)*viewMatrix).y;vec3 g=floor(vW*${PAPER ? '4.' : '16.'}+.01);
+${
+  // paper: a fold line every half metre, each panel between the folds a shade lighter or darker as if creased, and a fine grain
+  PAPER
+    ? `{vec3 wn=abs((vec4(normal,0.)*viewMatrix).xyz),q=abs(fract(vW*2.+.5)-.5),e=smoothstep(vec3(0.),vec3(.014)+fwidth(vW)*1.5,q)+step(.5,wn);
+diffuseColor.rgb*=(1.+(h1(floor(vW*2.+.01))-.5)*.08)*mix(.88,1.,clamp(min(min(e.x,e.y),e.z),0.,1.))*(.97+.06*vn((vW.xz+vW.yy)*70.));}`
+    : ''
+}
 if(uSnow>0.){float q=h1(g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.86,.96)*(.95+.05*q),step(.42+.2*q,up)*step(q*.3+vn(g.xz*.07)*.7,uSnow));}
 if(uWet>0.){diffuseColor.rgb*=mix(1.,.66,uWet*smoothstep(-.2,.6,up));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.5,.6),step(.97,up)*step(.66,vn(g.xz*.035))*uPud*uWet*.6);}}`,
         );
@@ -443,7 +450,7 @@ class Kit {
         [x, Y, z],
       ],
       [0, 1, 0],
-      tex.startsWith('mine:bed') ? (p) => [(p[0] - x) / w, (Z - p[2]) / d] : (p) => [p[0], -p[2]],
+      /^mine:(bed|mat):/.test(tex) ? (p) => [(p[0] - x) / w, (Z - p[2]) / d] : (p) => [p[0], -p[2]],
       top || tex,
     );
     q(

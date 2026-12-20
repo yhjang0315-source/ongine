@@ -271,6 +271,14 @@ function hands(W, X, { $, wk, tale, still }) {
       k = kindOf(id),
       L = TOUCH[k],
       to = (a, f) => () => run(o, a, f),
+      // a member of the family can be taken along or left behind right here
+      go = !G.kin.includes(id)
+        ? []
+        : [
+            wk.going(id)
+              ? ['두고 가기', () => (wk.leave(id), say(tell('{은} 여기 두고 가요.', who(id).name)))]
+              : ['데리고 가기', () => (wk.take(id), say(tell('{이} 따라나서요.', who(id).name)))],
+          ],
       turn = (p) => () => {
         page = p;
       };
@@ -295,6 +303,7 @@ function hands(W, X, { $, wk, tale, still }) {
             page = '';
           },
         ],
+        ...go,
       ];
     if (page == 'snack' || page == 'meal') {
       const l = foodsOf(W, k).filter((f) => (f[2] == '사료') == (page == 'meal'));
@@ -312,6 +321,7 @@ function hands(W, X, { $, wk, tale, still }) {
           ...up,
           ...L.slice(0, n).map(b),
           ...(L.length > n ? [['더 보기', turn('more')]] : []),
+          ...go,
           ...(o.mate
             ? [
                 [
@@ -491,19 +501,22 @@ function hands(W, X, { $, wk, tale, still }) {
       flank = act == 'sit' || act == 'nap';
     // in front of its nose, or at its far side so that the animal stays in view
     let best = null;
-    for (const q of [1, -1]) {
-      const x = side
-          ? ax - C[0] * 0.42
+    // behind it first, then behind and to one side, then beside it: never between the animal and the eye
+    for (const q of side ? [0, 1, -1, 2, -2] : [1, -1]) {
+      const far = Math.abs(q) < 2 ? 0.42 : 0,
+        off = q ? Math.sign(q) * (far ? 0.35 : 0.55) : 0,
+        x = side
+          ? ax - C[0] * far + R[0] * off
           : flank
             ? ax - R[0] * q * 0.5
             : ax + R[0] * q * (hl + (act == 'ball' || act == 'wand' ? 0.85 : 0.4)),
         z = side
-          ? az - C[1] * 0.42
+          ? az - C[1] * far + R[1] * off
           : flank
             ? az - R[1] * q * 0.5
             : az + R[1] * q * (hl + (act == 'ball' || act == 'wand' ? 0.85 : 0.4));
-      if (wk.free(x, z, ay) && (!best || Math.hypot(x - P.x, z - P.z) < best.d))
-        best = { x, z, q, d: Math.hypot(x - P.x, z - P.z) };
+      if (wk.free(x, z, ay) && (!best || (!side && Math.hypot(x - P.x, z - P.z) < best.d)))
+        best = { x, z, q: Math.sign(q) || 1, d: Math.hypot(x - P.x, z - P.z) };
     }
     if (!best) {
       const d = Math.hypot(P.x - ax, P.z - az) || 1;
@@ -1287,8 +1300,10 @@ function hands(W, X, { $, wk, tale, still }) {
       const some = [handing(dt), dust.tick(dt)].some(Boolean),
         // closer for the small ones
         z = !pl || !pl.phase ? 1 : /ball|wand|zoom/.test(pl.act) ? (pl.hl < 0.3 ? 2.5 : 1.75) : pl.hl < 0.3 ? 3.2 : 2.4;
-      zoom += (z - zoom) * Math.min(1, dt * 4);
-      if (Math.abs(zoom - z) < 0.004) zoom = z;
+      // a phone held upright shows little of the scene sideways, so the moment is brought closer still
+      const tight = z > 1 && v.cv.clientWidth < 560 ? 1.3 : 1;
+      zoom += (z * tight - zoom) * Math.min(1, dt * 4);
+      if (Math.abs(zoom - z * tight) < 0.004) zoom = z * tight;
       wk.zoom = zoom;
       if (!pl) {
         if (open && open != wk.mate() && !wk.things().some((t) => t.touch?.id == open && near(t.touch))) open = '';

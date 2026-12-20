@@ -149,7 +149,7 @@ const FURN = {
     b(3, 2, 3, 10, 1.5, 12, 'mine:bed:plain:#f4e6cb');
   },
   bowls(b) {
-    b(0, 0, 0, 16, 0.6, 8, 'plain:#d9c9a0');
+    b(0, 0, 0, 16, 0.6, 8, 'mine:tray:plain:#d9c9a0');
     for (const [x, c] of [
       [1.5, '#8a5430'],
       [9, '#7fc3d4'],
@@ -245,7 +245,15 @@ const FURN = {
   mat(b) {
     for (let i = 0; i < 4; i++)
       for (let j = 0; j < 4; j++)
-        b(i * 8, 0, j * 8, 8, 0.7, 8, 'plain:' + ['#8fc0b4', '#f0d68a', '#e59f7d', '#f2ecdd'][(i + j * 3) % 4]);
+        b(
+          i * 8,
+          0,
+          j * 8,
+          8,
+          0.7,
+          8,
+          'mine:mat:plain:' + ['#8fc0b4', '#f0d68a', '#e59f7d', '#f2ecdd'][(i + j * 3) % 4],
+        );
   },
   washer(b) {
     b(1, 0, 1, 14, 15, 14, WH);
@@ -1019,7 +1027,7 @@ Object.assign(FURN, {
   },
   tunnel(b) {
     for (let i = 0; i < 10; i++) {
-      const c = i % 2 ? BLU : YEL;
+      const c = 'mine:tunnel:' + (i % 2 ? BLU : YEL);
       b(i * 4, 0, 1, 4, 10, 2.4, c);
       b(i * 4, 0, 12.6, 4, 10, 2.4, c);
       b(i * 4, 9, 2.6, 4, 3.4, 10.8, c);

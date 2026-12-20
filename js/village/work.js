@@ -366,6 +366,18 @@ function bigPlay({ $, wk, tale }) {
     $('wmenu').setAttribute('aria-expanded', on);
   });
   $('wmenu').onclick = () => menu(!el.classList.contains('menu'));
+  $('wbarx').onclick = () => menu(false);
+  // a press on the town behind the open menu closes it, and is not a step
+  $('walkc').parentNode.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!el.classList.contains('menu') || e.target.closest('#whud')) return;
+      e.stopPropagation();
+      e.preventDefault();
+      menu(false);
+    },
+    true,
+  );
   addEventListener('keydown', (e) => {
     if (e.key == 'Escape' && G.at == 'play' && !document.querySelector('dialog[open]'))
       menu(!el.classList.contains('menu'));

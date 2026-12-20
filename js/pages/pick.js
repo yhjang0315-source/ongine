@@ -167,7 +167,7 @@ function shop(W, { $, seg }, dog) {
   const icon = (s, more = '') =>
     isFood(s)
       ? `<i class="tool" style="${toolAt(s[7])}"${more}></i>`
-      : `<i style="${cellCss('img/goods.webp', 8, 7, s[5])}"${more}></i>`;
+      : `<i style="${cellCss('img/goods.webp', 8, 8, s[5])}"${more}></i>`;
   const list = () => {
     $('goods').innerHTML = S.filter((s) => s[2] == cat)
       .map(
