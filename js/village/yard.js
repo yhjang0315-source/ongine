@@ -1,6 +1,9 @@
 // Life in the yard. The family wanders, pairs up by itself or when asked, and gets used to each other; a villager who has become a friend drops by.
 const SORT = { gyul: 'cat', bam: 'cat', chorong: 'bird', mochi: 'rabbit', draco: 'lizard', corn: 'snake' },
   kindOf = (globalThis.kindOf = (id) => SORT[id] || 'dog'),
+  // what it really is, where it only follows the ways of another kind: a turtle moves like a lizard
+  REAL = {},
+  sortOf = (globalThis.sortOf = (id) => REAL[id] || kindOf(id)),
   pairKey = (globalThis.pairKey = (a, b) => 'p:' + [a, b].sort().join('+'));
 // hunters and small prey never share a spot, however well they get on: they keep each other company from a distance
 const apart = (globalThis.apart = (a, b) => {
@@ -29,7 +32,7 @@ const mingleSay = (globalThis.mingleSay = (M, act, a, b, n, name) => {
 });
 // what an animal does next by itself, from ways.json: p against how lively its kind is now decides between rest and one of its habits
 const habitOf = (globalThis.habitOf = (Y, id, up, p, q, sky, mood) => {
-  const k = Y[kindOf(id)];
+  const k = Y[sortOf(id)];
   if (p >= up) return ['', 'lie', '', (p * 10) % 1 < 0.5 ? k.rest : Y.rest[id]];
   const l = [...Y[id], ...(k.do || [])].filter((h) => !h[4] || h[4] == sky || h[4] == mood);
   return l[(q * l.length) | 0];
@@ -119,6 +122,8 @@ function herd(X, name, Z) {
   };
   const ok = (x, z) => Z.area.has(Z.N.I(x, z)),
     route = (a, x, z) => {
+      // a fish stays where its bowl stands
+      if (G.indoor.has(a.id)) return;
       const s = Z.N.snap(a.o.root.position.x, a.o.root.position.z, Z.N.main),
         t = Z.N.I(x, z),
         f = Z.N.flood(s, t).from,

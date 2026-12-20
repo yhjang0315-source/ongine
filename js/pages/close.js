@@ -75,6 +75,31 @@ const PETACT = {
     ['tilt', '두리번'],
     ['nap', '쉬기'],
   ],
+  small: [
+    ['pet', '쓰다듬기'],
+    ['sniff', '킁킁'],
+    ['tilt', '갸우뚱'],
+    ['shake', '털기'],
+    ['nap', '낮잠'],
+  ],
+  turtle: [
+    ['pet', '쓰다듬기'],
+    ['bow', '끄덕'],
+    ['tilt', '갸우뚱'],
+    ['nap', '볕 쬐기'],
+  ],
+  amphibian: [
+    ['tilt', '두리번'],
+    ['nap', '쉬기'],
+  ],
+  fish: [
+    ['tilt', '두리번'],
+    ['nap', '쉬기'],
+  ],
+  bug: [
+    ['tilt', '두리번'],
+    ['nap', '쉬기'],
+  ],
 };
 const PETDID = {
   cat: {
@@ -107,6 +132,20 @@ const PETDID = {
     tilt: '고개를 천천히 돌려요.',
     nap: '눈 뜨고 쉬는 중이에요. 뱀은 눈꺼풀이 없거든요.',
   },
+  small: {
+    sniff: '코랑 수염이 같이 씰룩여요.',
+    tilt: '뒷발로 서서 이쪽을 봐요.',
+    shake: '온몸을 부르르 털고 세수해요.',
+    nap: '몸을 말고 잠들었어요.',
+  },
+  turtle: {
+    bow: '목을 넣었다 뺐다 해요.',
+    tilt: '목을 길게 빼고 올려다봐요.',
+    nap: '다리를 쭉 펴고 볕을 쬐어요.',
+  },
+  amphibian: { tilt: '눈을 번갈아 끔뻑여요.', nap: '턱 밑만 불룩불룩 움직여요.' },
+  fish: { tilt: '몸을 돌려서 한쪽 눈으로 봐요.', nap: '물 가운데 가만히 떠 있어요.' },
+  bug: { tilt: '더듬이를 이쪽으로 돌려요.', nap: '다리를 모으고 가만히 있어요.' },
 };
 const PETSAY = {
   gyul: { hi: ['문 닫지 마. 안 나가. 그냥 열어 둬.', '창가는 내 자리야. 비켜.'], pet: '거기 말고 턱 밑. 조금 왼쪽.' },
@@ -341,19 +380,21 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
   const pts = (m) => [0, 1, 2, 3, 4].map((i) => new T.Vector2(m[2 * i] / 100, m[2 * i + 1] / 100)),
     petPic = async (k) => {
       const n = who(k).more ?? -1,
-        i = n < 0 ? X.pets.findIndex((p) => p.id == k) : n,
-        [cols, rows] = n < 0 ? [2, 3] : [8, 7],
-        p = n < 0 ? PETPIC[k] : N.marks[n];
+        // a breed of the guide has its picture there, and no marks: its eyes stay open
+        b = who(k).pic,
+        i = b ? b[3] : n < 0 ? X.pets.findIndex((p) => p.id == k) : n,
+        [cols, rows] = b ? [b[1], b[2]] : n < 0 ? [2, 3] : [8, 7],
+        p = b ? [30, 35, 45, 35, 37, 45, 70, 60, 80, 50, 0, 0] : n < 0 ? PETPIC[k] : N.marks[n];
       return {
         id: k,
-        t: await tex(n < 0 ? 'img/pets.webp' : 'img/new.webp'),
+        t: await tex(b ? `img/breeds/${b[0]}.webp` : n < 0 ? 'img/pets.webp' : 'img/new.webp'),
         look: 'adult',
         w: -1,
         own: 0,
         c: [(i % cols) / cols, ((i / cols) | 0) / rows, 1 / cols, 1 / rows],
         m: pts(p),
         eye: p[11] == null ? [1, 1] : p.slice(10),
-        still: /lizard|snake|rabbit/.test(kindOf(k)),
+        still: !!b || /lizard|snake|rabbit/.test(kindOf(k)),
         near: 0.64, // any closer and a dot of the picture is larger than a dot of the canvas
       };
     };
@@ -505,7 +546,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       );
     } else if (!isDog()) {
       if (n == 'purr') love = now + 0.6;
-      start(n, does ?? PETDID[kindOf(id)][n] ?? DID[n]);
+      start(n, does ?? PETDID[sortOf(id)][n] ?? DID[n]);
     } else if (CARE[n]) {
       start(n, does ?? DID[n]);
       const s = st(),
@@ -557,7 +598,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
     };
   // what this animal can eat, with the servings left
   const larder = () => {
-    const l = foodsOf(W, kindOf(id));
+    const l = foodsOf(W, sortOf(id));
     $('foods').innerHTML = ['사료', '간식']
       .filter((t) => l.some((f) => f[2] == t))
       .map(
@@ -1106,7 +1147,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
   const set = (k) => {
     id = k;
     if (isDog()) pup = k;
-    keys('cact', PETACT[kindOf(k)] || TRICK);
+    keys('cact', PETACT[sortOf(k)] || TRICK);
     act = null;
     love = -9;
     crew();

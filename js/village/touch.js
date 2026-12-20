@@ -6,6 +6,11 @@ const TOUCH = (globalThis.TOUCH = {
     bird: ['pet', 'perch', 'zoom', 'snack', 'meal', 'sit'],
     lizard: ['pet', 'snack', 'meal', 'perch', 'sit'],
     snake: ['pet', 'meal', 'perch', 'sit'],
+    small: ['pet', 'belly', 'zoom', 'snack', 'meal', 'sit'],
+    turtle: ['pet', 'snack', 'meal', 'sit'],
+    amphibian: ['meal', 'sit'],
+    fish: ['meal', 'sit'],
+    bug: ['meal', 'perch', 'sit'],
   }),
   TOUCHNAME = (globalThis.TOUCHNAME = {
     pet: '쓰다듬기',
@@ -60,10 +65,23 @@ const TOUCH = (globalThis.TOUCH = {
     bird: '{이} 손가락에 폴짝 올라왔어요. 발톱이 간질간질해요.',
     lizard: '{이} 손등 위로 기어 올라와요. 따뜻한가 봐요.',
     snake: '{이} 손목을 스르르 감고 가만히 있어요.',
+    bug: '{이} 손가락 위로 천천히 올라와요. 발끝이 간질간질해요.',
   },
   // some kinds do the same thing in their own way
   KINDSAY = {
     perch: PERCH,
+    meal: {
+      turtle: '{이} 입을 크게 벌리고 덥석 물어요. 먹는 건 빨라요.',
+      amphibian: '{이} 혀를 쏙 내밀어서 한입에 삼켰어요.',
+      fish: '{이} 수면까지 올라와서 알갱이를 하나씩 받아먹어요.',
+      bug: '{이} 젤리에 얼굴을 대고 꼼짝도 안 해요.',
+    },
+    sit: {
+      turtle: '{이} 발등에 턱을 올려놓고 쉬어요.',
+      amphibian: '{이} 옆에서 눈만 끔뻑여요. 같이 있는 거 맞아요.',
+      fish: '{이} 유리 앞까지 와서 이쪽을 봐요.',
+      bug: '{이} 무릎 옆 바닥에서 더듬이만 움직여요.',
+    },
     belly: {
       cat: '{이} 배를 보여 주고는 손을 덥석 잡아요. 보라고 했지 만지라곤 안 했대요.',
       rabbit: '{이} 옆으로 풀썩 쓰러졌어요. 토끼는 마음이 놓이면 이래요.',
@@ -268,7 +286,7 @@ function hands(W, X, { $, wk, tale, still }) {
   // the choices beside an animal, a page at a time
   const choices = (o) => {
     const id = o.id,
-      k = kindOf(id),
+      k = sortOf(id),
       L = TOUCH[k],
       to = (a, f) => () => run(o, a, f),
       // a member of the family can be taken along or left behind right here
@@ -573,7 +591,7 @@ function hands(W, X, { $, wk, tale, still }) {
   const joyOf = (id, act, p, q) => {
     const k = kindOf(id),
       s = G.st[id];
-    if (!['pet', 'brush', 'snack'].includes(act) || !TOUCH[k].includes('belly') || p > 0.35) return '';
+    if (!['pet', 'brush', 'snack'].includes(act) || !TOUCH[sortOf(id)].includes('belly') || p > 0.35) return '';
     if (bondOf((s || G.tieOf('a:' + id)).bond).i < 1 || (s && readDog(s, G.KG[id]).look == 'ill')) return '';
     return q < G.mind(id)[0] / 6 && !(s && weary(s)) ? 'zoom' : 'belly';
   };
@@ -621,7 +639,7 @@ function hands(W, X, { $, wk, tale, still }) {
     say(
       (line
         ? `${name}: “${line}”`
-        : tell((own.line && own.line.replace(/^>/, '')) || KINDSAY[act]?.[kindOf(id)] || TOUCHSAY[act], name)) +
+        : tell((own.line && own.line.replace(/^>/, '')) || KINDSAY[act]?.[sortOf(id)] || TOUCHSAY[act], name)) +
         (r.up ? ' ' + tieText(r) : ''),
     );
     wk.scenes?.count(id);
@@ -895,6 +913,8 @@ function hands(W, X, { $, wk, tale, still }) {
           seed: '#d8b878',
           greens: '#6f9a4a',
           link: '#8a4038',
+          pellet: '#b98a5a',
+          jelly: '#e0a03a',
         }[pl.f?.[0]] || '#a8693a',
         'eat',
       );

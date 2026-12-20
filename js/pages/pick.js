@@ -154,7 +154,6 @@ async function picker(W, { $, seg }, choose) {
   ).observe($('pick'));
   return { L, draw };
 }
-const FEEDS = { dog: '강아지', cat: '고양이', rabbit: '토끼', bird: '새', lizard: '도마뱀', snake: '뱀' };
 function shop(W, { $, seg }, dog) {
   // food runs out and is bought again and again, goods are bought once
   const S = [...W.foods, ...W.shop],
@@ -190,7 +189,7 @@ function shop(W, { $, seg }, dog) {
       w = id && by[st.wear];
     $('coin').textContent = G.coin;
     $('item').innerHTML =
-      `${icon(s, ` role="img" aria-label="${s[1]}"`)}<h3>${s[1]}</h3><p>${food ? `${s[6].map((k) => FEEDS[k]).join(', ')} 먹이. ${s[3]}` : s[4]}.</p>${food ? `<p>${G.food[s[0]] || 0}번 먹일 만큼 있어요.</p>` : ''}<p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>벌써 샀어요.</span>' : can ? `<button type="button" data-a="wear">${on ? '벗기기' : d.name + '에게 입히기'}</button>` : '<span>집이랑 산책에서 쓰고 있어요.</span>') : `<button type="button" data-a="buy"${G.coin < c ? ' disabled' : ''}>${c}코인에 사기</button>${G.coin < c ? `<span>${c - G.coin}코인 모자라요.</span><button type="button" data-a="work">일하러 가기</button>` : ''}`}</div>`;
+      `${icon(s, ` role="img" aria-label="${s[1]}"`)}<h3>${s[1]}</h3><p>${food ? `${s[6].map((k) => KINDS[k][0]).join(', ')} 먹이. ${s[3]}` : s[4]}.</p>${food ? `<p>${G.food[s[0]] || 0}번 먹일 만큼 있어요.</p>` : ''}<p aria-live="polite">${gift}</p><div class="seg">${own ? (!id ? '<span>벌써 샀어요.</span>' : can ? `<button type="button" data-a="wear">${on ? '벗기기' : d.name + '에게 입히기'}</button>` : '<span>집이랑 산책에서 쓰고 있어요.</span>') : `<button type="button" data-a="buy"${G.coin < c ? ' disabled' : ''}>${c}코인에 사기</button>${G.coin < c ? `<span>${c - G.coin}코인 모자라요.</span><button type="button" data-a="work">일하러 가기</button>` : ''}`}</div>`;
     $('model').hidden = !id || food;
     if (!id || food) return;
     const i = can ? s[6] : w ? w[6] : -1;

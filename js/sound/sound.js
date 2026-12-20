@@ -461,6 +461,13 @@ function soundRoom({ $, seg }) {
           `<button type="button" class="card" data-k="${k}" aria-pressed="${k == s.song}"><b>${n}</b><span>${d}</span></button>`,
       )
       .join('');
+    // in the menu of the walk only the song that plays shows, until the list is unfolded
+    const pick = s.song == 'auto' ? '알아서 고르기' : SONGS.find((q) => q.id == s.song).n,
+      on = SONGS.find((q) => q.id == SND.now)?.n;
+    $('wnow').textContent = !s.on || !s.music ? '음악이 꺼져 있어요.' : on && on != pick ? `${pick}: ${on}` : pick;
+    $('wsongs').innerHTML = [['auto', '알아서 고르기'], ...SONGS.map((q) => [q.id, q.n])]
+      .map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k == s.song}">${n}</button>`)
+      .join('');
     $('snow').textContent =
       !s.on || !s.music
         ? '음악이 꺼져 있어요.'
@@ -479,12 +486,12 @@ function soundRoom({ $, seg }) {
     if (k == 'fx') SND.fx('coin', { v: 0.5 });
     if (k == 'voice') [...'안녕하세요'].forEach((c, i) => setTimeout(() => VOICE.say(c, 230), i * 90));
   };
-  $('songs').onclick = (e) => {
+  $('songs').onclick = $('wsongs').onclick = (e) => {
     const k = e.target.closest('button')?.dataset.k;
     if (!k) return;
     s.song = k;
     SND.save();
-    $('songs').querySelector(`[data-k=${k}]`).focus({ preventScroll: true });
+    e.currentTarget.querySelector(`[data-k=${k}]`).focus({ preventScroll: true });
   };
   seg('slead', LEADS, s.lead, (k) => {
     s.lead = k;

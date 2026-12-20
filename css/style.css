@@ -2984,3 +2984,34 @@ dialog > .x,
     sans-serif;
   padding: 5px 9px;
 }
+
+/* the song in the menu of the walk: one line, and the list only when it is unfolded */
+#wsong summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#wsong summary::-webkit-details-marker {
+  display: none;
+}
+#wsong summary b {
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--key);
+  white-space: nowrap;
+}
+#wsong[open] .o,
+#wsong:not([open]) .c {
+  display: none;
+}
+#wsongs {
+  margin-top: 8px;
+}

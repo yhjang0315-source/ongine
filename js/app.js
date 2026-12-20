@@ -1,9 +1,14 @@
 (async () => {
   const $ = (id) => document.getElementById(id),
-    [W, X, ways, SC, N] = await Promise.all(
-      ['data/world.json', 'data/tales.json', 'data/ways.json', 'data/scenes.json', 'data/new.json'].map(
-        async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json(),
-      ),
+    [W, X, ways, SC, N, B] = await Promise.all(
+      [
+        'data/world.json',
+        'data/tales.json',
+        'data/ways.json',
+        'data/scenes.json',
+        'data/new.json',
+        'data/breeds.json',
+      ].map(async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json()),
     ),
     still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   G.nature = X.nature;
@@ -15,6 +20,7 @@
     Object.defineProperty(a, 'name', { get: () => NAMES[a.id] || call });
   }
   // from here on G.all has every animal the game knows, also those that come to the shelter later
+  N.B = B;
   newcomers(W, X, N);
   G.ask = (id, done) => {
     const d = $('namer'),
@@ -183,7 +189,7 @@
     YARD = 14,
     yd = yard(W, X, { $, view, scene, wk, cast, guests, still });
   const settle = () => {
-    const L = family(),
+    const L = family().filter((id) => !G.indoor.has(id)),
       k = L + '';
     if (settle.k == k) return;
     // whoever came last is always there

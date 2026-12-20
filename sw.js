@@ -1,7 +1,7 @@
 // Keeps the game on the device, so that it opens without a connection once it has been visited or installed.
 // Code and texts are asked for again every time and come from the store only when there is no connection.
 // Pictures, sounds and libraries come from the store first: raise the number when one of them changes.
-const STORE = 'ongine-13';
+const STORE = 'ongine-14';
 const files = (folder, names) => names.split(' ').map((n) => folder + n);
 // needed to start
 const CORE = [

@@ -231,7 +231,7 @@ function bird(p = {}) {
   };
 }
 // Bearded dragon, 50 cm with its tail. It nods, and lifts one front foot to wave: that is how the real ones say they mean no harm.
-// p: colours of another lizard; spike 0 has smooth sides
+// p: colours of another lizard; spike 0 has smooth sides, tail is its number of links, shell the colour of a turtle's shell or a beetle's wing cases, hop how high a step lifts it
 function lizard(p = {}) {
   const per = 60,
     V = (f, c, lo, hi, sd) => vox(f, c, lo, hi, per, sd),
@@ -245,6 +245,9 @@ function lizard(p = {}) {
       top = '#e9bd7c',
       beard = '#8a5a38',
       spike: thorn = 1,
+      tail: links = 3,
+      shell,
+      hop = 0.4,
       s: size = 1,
     } = p;
   rig.scale.setScalar(size);
@@ -265,6 +268,16 @@ function lizard(p = {}) {
       41,
     ),
   );
+  if (shell)
+    rig.add(
+      V(
+        (x, y, z) => Math.max(ell(x, y, z, 0, 0.4, -0.4, 4.9, 3.7, 6.3), 0.3 - y),
+        (x, y, z) => (y < 1 || S3(x * 1.5) * S3(z * 1.5) > 0.55 ? dk : shell),
+        [-6, 0, -8],
+        [6, 5, 7],
+        47,
+      ),
+    );
   head.add(
     V(
       (x, y, z) =>
@@ -313,7 +326,7 @@ function lizard(p = {}) {
   // the tail is three links, so it can trail behind a turn
   const tail = [];
   let at = rig;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < links; i++) {
     const t = new T.Group(),
       r = 2 - i * 0.6;
     t.add(
@@ -347,7 +360,7 @@ function lizard(p = {}) {
       const go = this.gait,
         a = A.n && t - A.t < 2.6,
         low = this.p == 'lie' && !go;
-      rig.position.y = ((low ? 2.3 : 3) + (go ? Math.abs(S3(t * 9)) * 0.4 : S3(t * 1.6) > 0 ? 0.3 : 0)) / per;
+      rig.position.y = ((low ? 2.3 : 3) + (go ? Math.abs(S3(t * 9)) * hop : S3(t * 1.6) > 0 ? 0.3 : 0)) / per;
       rig.rotation.y = go ? S3(t * 9) * 0.1 : 0;
       const nod = !go && (a || S3(t * 0.6) > 0.86) ? Math.abs(S3(t * 8)) : 0;
       head.position.set(0, (1 + nod * 1.4) / per, 7 / per);
@@ -472,6 +485,68 @@ function snake(c = {}) {
       head.position.x += ((1 - k) * S3(t * (a ? 3 : 0.9)) * 0.7) / per;
       head.rotation.set(k ? 0 : 0.06, (1 - k) * S3(t * 0.6) * 0.35, 0);
       tongue.visible = (S3(t * 2.1) > 0.55 && S3(t * 23) > -0.3) || (a && S3(t * 20) > 0);
+    },
+  };
+}
+// A fish in its round bowl. It circles, and comes to the middle fast when it is fed or looked at.
+// p: g the body, li fins and belly, dk the back
+function fish(p = {}) {
+  const per = 60,
+    root = new T.Group(),
+    swim = new T.Group(),
+    { g = '#f08a3c', li = '#fbe3c0', dk = '#c9632a' } = p,
+    bowl = new T.Mesh(
+      new T.SphereGeometry(9 / per, 12, 8),
+      new T.MeshToonMaterial({
+        color: '#bfe3ee',
+        transparent: true,
+        opacity: 0.38,
+        gradientMap: ramp,
+        depthWrite: false,
+      }),
+    ),
+    body = vox(
+      (x, y, z) =>
+        Math.min(
+          ell(x, y, z, 0, 0, 0.6, 1.3, 2, 3),
+          Math.max(ell(x, y, z, 0, 0, -3.4, 0.5, 2.6, 2), z + 2.2),
+          ell(x, y, z, 0, 2.1, 0, 0.4, 1.1, 1.6),
+        ),
+      (x, y, z) => (z < -2.4 || y > 1.9 || y < -0.8 ? li : y > 1 ? dk : g),
+      [-2, -3, -6],
+      [2, 4, 4],
+      per,
+      53,
+    ),
+    at = { n: null, t: 0 };
+  bowl.position.y = 8 / per;
+  bowl.scale.y = 0.85;
+  for (const s of [-1, 1]) {
+    const e = eyeball(0.3, 0.3, per, '#17100f');
+    e.position.set((s * 1.15) / per, 0.5 / per, 2.3 / per);
+    e.rotation.y = s * 1.2;
+    body.add(e);
+  }
+  swim.add(body);
+  root.add(swim, bowl);
+  return {
+    root,
+    gait: 0,
+    pose() {
+      return this;
+    },
+    act(n, t) {
+      at.n = n;
+      at.t = t;
+    },
+    headY: () => new T.Vector3().setFromMatrixPosition(swim.matrixWorld),
+    tick(t) {
+      const a = at.n && t - at.t < 2.6,
+        w = t * (a ? 2.6 : 0.8),
+        r = a ? 2 : 4.4;
+      swim.position.set((S3(w) * r) / per, (7.6 + S3(t * 0.7) * 1.4) / per, (Math.cos(w) * r) / per);
+      swim.rotation.y = w + Math.PI / 2;
+      body.rotation.y = S3(t * (a ? 14 : 7)) * 0.3;
     },
   };
 }

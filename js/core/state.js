@@ -78,6 +78,8 @@ globalThis.CARE = {
   seed: {},
   greens: {},
   link: {},
+  pellet: {},
+  jelly: {},
   carrot: {},
   millet: {},
 };
@@ -251,7 +253,7 @@ globalThis.cleanFood = (q) =>
       .map(([k, n]) => [k, Math.min(n, 999)]),
   );
 globalThis.cleanMore = (l) =>
-  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,3}x\d{1,5}$/.test(id)).slice(0, 500);
+  [...new Set(Array.isArray(l) ? l : [])].filter((id) => /^[dp]\d{1,4}x\d{1,5}$/.test(id)).slice(0, 500);
 // a newcomer's age and the shape it arrives in, both settled by the number in its id
 const numOf = (id) => +id.split('x')[1];
 globalThis.yearsOf = (id) => 1 + (numOf(id) % (id[0] == 'd' ? 13 : 8));
@@ -270,7 +272,7 @@ globalThis.G = {
   coin: 120,
   own: [],
   // servings left; everybody starts with one plain bag for each kind of animal
-  food: { dry: 3, jerky: 3, kibble: 3, hay: 3, seed: 3, greens: 3, link: 3 },
+  food: { dry: 3, jerky: 3, kibble: 3, hay: 3, seed: 3, greens: 3, link: 3, pellet: 3, jelly: 3 },
   st: {
     bori: { age: 3, weight: 97, clean: 72, energy: 80, health: 90, mood: 50, bond: 0 },
     dubu: { age: 6, weight: 95, clean: 80, energy: 70, health: 84, mood: 40, bond: 0 },
