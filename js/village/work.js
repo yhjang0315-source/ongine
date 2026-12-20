@@ -415,7 +415,7 @@ function bigPlay({ $, wk, tale }) {
       return Math.hypot(a[0] - b[0], a[1] - b[1]);
     };
   let pinch = null,
-    // in the first and third person a drag with the mouse, or on the right half of a touch screen, turns the head
+    // a drag on the right half of a touch screen turns the view, and so does the mouse in the first and third person
     head = null;
   const turns = (e) => {
     head = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -486,14 +486,14 @@ function bigPlay({ $, wk, tale }) {
     }
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
     // two fingers that have not moved yet mean near and far; one that steers leaves the other free to look around
-    if (fingers.size == 2 && !(wk.sight.deep() && (f?.on || head?.on))) {
+    const turny = SIGHT.turns(wk.sight.deep(), wk.room());
+    if (fingers.size == 2 && !(turny && (f?.on || head?.on))) {
       if (f) end({ pointerId: f.id });
       head = null;
       pinch = { d: span(), k: now() };
       return;
     }
-    if (wk.sight.deep() && !head && !pinch && (f || e.clientX > innerWidth / 2))
-      return f || !wk.grab?.(e) ? turns(e) : undefined;
+    if (turny && !head && !pinch && (f || e.clientX > innerWidth / 2)) return f || !wk.grab?.(e) ? turns(e) : undefined;
     if (f || pinch || wk.grab?.(e)) return;
     f = { id: e.pointerId, x: e.clientX, y: e.clientY };
     cv.setPointerCapture(e.pointerId);

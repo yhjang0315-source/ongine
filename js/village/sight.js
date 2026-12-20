@@ -33,6 +33,8 @@ const SIGHT = {
   },
   // the shorter way round, in degrees
   gap: (a, b) => ((((b - a + 180) % 360) + 360) % 360) - 180,
+  // a finger on the right half turns the view; a room seen from above is open on two sides only, so there it stays
+  turns: (deep, room) => !!(deep || !room),
 };
 globalThis.SIGHT = SIGHT;
 function sight(W, { $, seg, wk }) {
@@ -215,6 +217,8 @@ function sight(W, { $, seg, wk }) {
     drag(dx, dy) {
       const k = Math.min(0.32, 120 / Math.min(innerWidth, 900));
       wk.yaw -= dx * k;
+      // from above only the side turns, and at once: nothing else redraws the picture while the finger rests
+      if (S.m == 'top') return void ((v.yaw = wk.yaw), (v.need = true));
       const was = tip();
       tilt += dy * k * 0.7;
       // no winding up beyond the end
