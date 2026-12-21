@@ -749,7 +749,7 @@ dialog #nameok {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pop {
+  html:not(.moves) .pop {
     animation: none;
   }
 }
@@ -2821,7 +2821,7 @@ i[style*='img/'],
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #flash.on {
+  html:not(.moves) #flash.on {
     animation: none;
   }
 }

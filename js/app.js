@@ -10,8 +10,10 @@
         'data/breeds.json',
       ].map(async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json()),
     ),
-    // asks for less motion: lines appear at once and the rain stands. The people and animals always move: they are the game
-    still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    // asks for less motion: lines appear at once and the rain stands. The people and animals always move: they are the game.
+    // 'all' in the settings ignores the phone's setting (Android's "remove animations") for this game only
+    still = matchMedia('(prefers-reduced-motion:reduce)').matches && stored('ongine-move') != 'all';
+  document.documentElement.classList.toggle('moves', !still);
   G.nature = X.nature;
   G.ways = ways;
   // until the player names an animal it goes by what it looks like (the name in the data)

@@ -427,6 +427,21 @@ function doors({ $, seg, wk, enter }) {
         location.reload();
       },
     );
+  // the phone may ask for less motion (Android: remove animations); the game can ignore that for itself
+  for (const e of document.querySelectorAll('[data-move]'))
+    seg(
+      e,
+      [
+        ['phone', '폰 설정 따르기'],
+        ['all', '다 움직이기'],
+      ],
+      stored('ongine-move') == 'all' ? 'all' : 'phone',
+      (k) => {
+        localStorage.setItem('ongine-move', k);
+        if (G.at == 'play') sessionStorage.setItem('ongine-back', '1');
+        location.reload();
+      },
+    );
   for (const e of document.querySelectorAll('[data-lang]'))
     seg(
       e,
