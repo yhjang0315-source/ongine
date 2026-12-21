@@ -333,7 +333,7 @@ const HOST = {
   ],
 };
 const WAYTO = { hill: 'bus', sea: 'dock', city: 'subway' };
-function fun(W, { $, scene, wk, tale, still }) {
+function fun(W, { $, scene, wk, tale }) {
   const { v, P, D } = wk,
     who = (id) => G.all.find((a) => a.id == id),
     say = (t) => ($('wsay').textContent = t),
@@ -915,16 +915,14 @@ function fun(W, { $, scene, wk, tale, still }) {
       }
       if (reg[k].l) {
         lay(reg[k]);
-        if (!still) {
-          for (const f of reg[k].folk) f.tick(now);
-          for (const f of reg[k].lie)
-            f.left.forEach((o, i) => {
-              o.m.rotation.y = now * 1.2 + i;
-              o.m.position.y = o.p[1] + 0.06 + 0.05 * S3(now * 2.6 + i);
-            });
-        }
+        for (const f of reg[k].folk) f.tick(now);
+        for (const f of reg[k].lie)
+          f.left.forEach((o, i) => {
+            o.m.rotation.y = now * 1.2 + i;
+            o.m.position.y = o.p[1] + 0.06 + 0.05 * S3(now * 2.6 + i);
+          });
       }
-      if (!still || pl) for (const f of S.userData.move || []) f(now);
+      for (const f of S.userData.move || []) f(now);
       if (!pl) return;
       pl.t += dt;
       if (pl.stop) return end();

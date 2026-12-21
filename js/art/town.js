@@ -384,7 +384,7 @@ const DRESS = [
   { top: '#8fc0b4', ov: '#7a4a2c', hair: '#c9c2b8', rain: '#3f8a86', hs: 'curl', glass: 'round' },
   { top: '#c43c35', ov: '#39505c', hair: '#5a3a28', rain: '#f2ecdd', hs: 'short', hat: 'beanie', hatc: '#e8b53a' },
 ];
-function town(W, { scene, nav, still }) {
+function town(W, { scene, nav }) {
   Object.assign(DOGS, KIN);
   const out = {},
     day = Math.floor(Date.now() / 864e5),
@@ -574,7 +574,7 @@ function town(W, { scene, nav, still }) {
         dt = Math.min(0.15, t - R.t);
       if (!R.nav || dt < 0.012) return;
       R.t = t;
-      if (!still) for (const w of here(k)) step(R, w, dt, t);
+      for (const w of here(k)) step(R, w, dt, t);
     },
     // the pair your dog has just run into, at most once a minute each
     near(k, x, z, t) {

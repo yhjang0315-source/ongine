@@ -54,7 +54,7 @@ const HOMEAT = {
   draco: [23.2, 15.4, 0.4],
   corn: [22.6, 18.4, 0.6],
 };
-// Animals living together in one place: they wander, rest, follow their habits, pair up, play and tussle. Z: {here, N, area, T0, S, ready, say, paid, redraw, still}
+// Animals living together in one place: they wander, rest, follow their habits, pair up, play and tussle. Z: {here, N, area, T0, S, ready, say, paid}
 // A play fight, as dogs and cats really have them: a bow first, then they take turns to pounce, swat and roll over, and nobody wins.
 const BOUT = [
   [0, 'bow', 'bow'],
@@ -227,16 +227,6 @@ function herd(X, name, Z) {
     if (mine) SND.cry(a.id, 0.35);
     meet = { a, b, act, mine, at, t: 0 };
     const [x, z, h] = at;
-    if (Z.still) {
-      put(a, x - h, z + h);
-      put(b, x + h, z - h);
-      face(a, x, z);
-      face(b, x, z);
-      pay();
-      meet = null;
-      Z.redraw?.();
-      return;
-    }
     route(a, x - h, z + h);
     route(b, x + h, z - h);
   };
@@ -388,7 +378,7 @@ const MINGLE = [
   ['tussle', '투닥거리기'],
   ['rest', '같이 쉬기'],
 ];
-function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
+function yard(W, X, { $, view, scene, wk, cast, guests }) {
   const all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     acts = {},
@@ -488,11 +478,7 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
       get S() {
         return S;
       },
-      still,
       ready,
-      redraw() {
-        yv.need = true;
-      },
       say(l) {
         say.setAttribute('aria-live', 'off');
         say.textContent = l;
@@ -509,9 +495,9 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
     { step, start } = H;
   const tick = (t) => {
     const dt = Math.min(0.15, t - last);
-    if (dt > 0.012 || still) {
+    if (dt > 0.012) {
       last = t;
-      if (!still && area) step(t, dt);
+      if (area) step(t, dt);
       for (const a of here()) a.o.tick(t);
       mate?.me.tick(t);
     }
@@ -630,10 +616,8 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
     const [a, c] = sel.map((s) => here().find((o) => o.id == s));
     if (meet) meet.a.path = meet.b.path = [];
     start(a, c, b.dataset.k, true);
-    if (!still) {
-      say.setAttribute('aria-live', 'polite');
-      say.textContent = `${jo(name(a.id), '과', '와')} ${jo(name(c.id), '이', '가')} 다가가는 중`;
-    }
+    say.setAttribute('aria-live', 'polite');
+    say.textContent = `${jo(name(a.id), '과', '와')} ${jo(name(c.id), '이', '가')} 다가가는 중`;
     yv.need = true;
   };
   at(G.who?.region || 'hill');

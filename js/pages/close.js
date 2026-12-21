@@ -309,7 +309,7 @@ const pic = (u) =>
     i.onerror = n;
     i.src = u;
   });
-async function closeup(W, X, N, { $, view, seg, still, family }) {
+async function closeup(W, X, N, { $, view, seg, family }) {
   const marks = await (await fetch('img/dog/marks.json')).json(),
     cv = $('close'),
     ctx = cv.getContext('2d'),
@@ -345,7 +345,6 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
     const el = $('say');
     clearInterval(el.tm);
     el.setAttribute('aria-label', t);
-    if (still) return void (el.textContent = t);
     let n = 0;
     el.textContent = '';
     el.tm = setInterval(() => {
@@ -408,7 +407,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       if (me != run) return;
       A = B;
       B = n;
-      mix = A && !still ? 0 : 1;
+      mix = A ? 0 : 1;
       $('brew').hidden = true;
       v.need = true;
       return;
@@ -426,7 +425,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       if (me != run) return;
       A = B;
       B = n;
-      mix = A && !still ? 0 : 1;
+      mix = A ? 0 : 1;
       $('brew').hidden = true;
       v.need = true;
       return;
@@ -447,7 +446,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       };
     A = B;
     B = n;
-    mix = A && !still ? 0 : 1;
+    mix = A ? 0 : 1;
     $('brew').hidden = true;
     v.need = true;
   };
@@ -472,7 +471,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       pop(cv.parentNode, r);
       if (r.up) {
         love = now + 0.3;
-        setTimeout(() => me == id && say(tieText(r), n), still ? 0 : 2200);
+        setTimeout(() => me == id && say(tieText(r), n), 2200);
       }
     }
   };
@@ -551,14 +550,11 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       start(n, does ?? DID[n]);
       const s = st(),
         me = id;
-      setTimeout(
-        () => {
-          care(G.st[me], n, G.mind(me));
-          tie(n, me);
-          G.change();
-        },
-        still ? 0 : SECS[n] * 550,
-      );
+      setTimeout(() => {
+        care(G.st[me], n, G.mind(me));
+        tie(n, me);
+        G.change();
+      }, SECS[n] * 550);
     } else start(n, does ?? DID[n]);
   };
   const feed = (f) => {
@@ -580,13 +576,10 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
         : tell(fav ? '{이} 그릇 앞에 먼저 와 있어요. 이건 못 참죠.' : '{이} 남기지 않고 다 먹었어요.', info().name),
     );
     G.change();
-    setTimeout(
-      () => {
-        tie(fav ? 'fav' : f[2] == '사료' ? 'meal' : 'snack', me);
-        G.change();
-      },
-      still ? 0 : 2600,
-    );
+    setTimeout(() => {
+      tie(fav ? 'fav' : f[2] == '사료' ? 'meal' : 'snack', me);
+      G.change();
+    }, 2600);
   };
   const keys = (el, l) =>
     ($(el).innerHTML = l.map(([n, t]) => `<button type="button" data-k="${n}">${t}</button>`).join(''));
@@ -690,7 +683,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
         full = Math.max(1.22, (Math.abs(tb.x - hx) + d * 5) / asp),
         near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp, B.near || 0),
         vh = wide ? full : near,
-        k = (x) => (still ? 1 : 1 - Math.exp(-dt * x));
+        k = (x) => 1 - Math.exp(-dt * x);
       const C = wide
         ? [0.52, vh * 0.5 - 0.05, vh]
         : [hx + d * 0.35, Math.min(hy + d * (ill ? 0.7 : 1.15), vh * 0.5 + Math.max(0, hy - d * 3.4)), vh];

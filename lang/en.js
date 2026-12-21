@@ -4453,7 +4453,7 @@ const DRESS = [
   { top: '#8fc0b4', ov: '#7a4a2c', hair: '#c9c2b8', rain: '#3f8a86', hs: 'curl', glass: 'round' },
   { top: '#c43c35', ov: '#39505c', hair: '#5a3a28', rain: '#f2ecdd', hs: 'short', hat: 'beanie', hatc: '#e8b53a' },
 ];
-function town(W, { scene, nav, still }) {
+function town(W, { scene, nav }) {
   Object.assign(DOGS, KIN);
   const out = {},
     day = Math.floor(Date.now() / 864e5),
@@ -4643,7 +4643,7 @@ function town(W, { scene, nav, still }) {
         dt = Math.min(0.15, t - R.t);
       if (!R.nav || dt < 0.012) return;
       R.t = t;
-      if (!still) for (const w of here(k)) step(R, w, dt, t);
+      for (const w of here(k)) step(R, w, dt, t);
     },
     // the pair your dog has just run into, at most once a minute each
     near(k, x, z, t) {
@@ -14391,8 +14391,6 @@ function story(W, X, { $, scene, wk, still }) {
       reg[k] = 0;
       return void setTimeout(build, 900, k);
     }
-    if (still && R.drawn) return;
-    R.drawn = 1;
     for (const f of R.folk) f.me.tick(t);
     for (const id in R.pets) if (R.pets[id].root.visible) R.pets[id].tick(t);
   };
@@ -15095,7 +15093,7 @@ const HOMEAT = {
   draco: [23.2, 15.4, 0.4],
   corn: [22.6, 18.4, 0.6],
 };
-// Animals living together in one place: they wander, rest, follow their habits, pair up, play and tussle. Z: {here, N, area, T0, S, ready, say, paid, redraw, still}
+// Animals living together in one place: they wander, rest, follow their habits, pair up, play and tussle. Z: {here, N, area, T0, S, ready, say, paid}
 // A play fight, as dogs and cats really have them: a bow first, then they take turns to pounce, swat and roll over, and nobody wins.
 const BOUT = [
   [0, 'bow', 'bow'],
@@ -15268,16 +15266,6 @@ function herd(X, name, Z) {
     if (mine) SND.cry(a.id, 0.35);
     meet = { a, b, act, mine, at, t: 0 };
     const [x, z, h] = at;
-    if (Z.still) {
-      put(a, x - h, z + h);
-      put(b, x + h, z - h);
-      face(a, x, z);
-      face(b, x, z);
-      pay();
-      meet = null;
-      Z.redraw?.();
-      return;
-    }
     route(a, x - h, z + h);
     route(b, x + h, z - h);
   };
@@ -15429,7 +15417,7 @@ const MINGLE = [
   ['tussle', 'Play-fight'],
   ['rest', 'Rest together'],
 ];
-function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
+function yard(W, X, { $, view, scene, wk, cast, guests }) {
   const all = G.all,
     name = (id) => all.find((a) => a.id == id).name,
     acts = {},
@@ -15529,11 +15517,7 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
       get S() {
         return S;
       },
-      still,
       ready,
-      redraw() {
-        yv.need = true;
-      },
       say(l) {
         say.setAttribute('aria-live', 'off');
         say.textContent = l;
@@ -15550,9 +15534,9 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
     { step, start } = H;
   const tick = (t) => {
     const dt = Math.min(0.15, t - last);
-    if (dt > 0.012 || still) {
+    if (dt > 0.012) {
       last = t;
-      if (!still && area) step(t, dt);
+      if (area) step(t, dt);
       for (const a of here()) a.o.tick(t);
       mate?.me.tick(t);
     }
@@ -15671,10 +15655,8 @@ function yard(W, X, { $, view, scene, wk, cast, guests, still }) {
     const [a, c] = sel.map((s) => here().find((o) => o.id == s));
     if (meet) meet.a.path = meet.b.path = [];
     start(a, c, b.dataset.k, true);
-    if (!still) {
-      say.setAttribute('aria-live', 'polite');
-      say.textContent = `${jo(name(a.id), '과', '와')} and ${jo(name(c.id), '이', '가')} walk up to each other`;
-    }
+    say.setAttribute('aria-live', 'polite');
+    say.textContent = `${jo(name(a.id), '과', '와')} and ${jo(name(c.id), '이', '가')} walk up to each other`;
     yv.need = true;
   };
   at(G.who?.region || 'hill');
@@ -15951,7 +15933,7 @@ const THING = {
   },
   rod: () => new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshToonMaterial({ color: '#7a4c2e', gradientMap: ramp })),
 };
-function hands(W, X, { $, wk, tale, still }) {
+function hands(W, X, { $, wk, tale }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     P = wk.P,
@@ -16300,10 +16282,6 @@ function hands(W, X, { $, wk, tale, still }) {
     wk.me.p.busy = true;
     v.cv.parentNode.classList.add('hands');
     v.need = true;
-    if (still) {
-      award();
-      finish();
-    }
   };
   // a pleased animal that knows the player sometimes goes on by itself: over on its back, or off at a run
   const joyOf = (id, act, p, q) => {
@@ -16316,7 +16294,7 @@ function hands(W, X, { $, wk, tale, still }) {
   const finish = () => {
     const o = pl.o,
       b = o.body(),
-      joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
+      joy = !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
     wk.me.p.low = wk.me.p.lean = wk.me.p.floor = 0;
     b.gait = 0;
@@ -17018,7 +16996,7 @@ function hands(W, X, { $, wk, tale, still }) {
   // something handed to a villager: both reach out, and it goes from one hand to the other
   let hand = null;
   const pass = (you, c) => {
-    if (still || !you) return;
+    if (!you) return;
     const m = THING.treat(c);
     m.scale.setScalar(2.4);
     m.traverse((q) => (q.userData.walker = 1));
@@ -17166,7 +17144,7 @@ globalThis.sceneDue = (list, seen, n, level) => {
   const i = list.findIndex((s, i) => s.at && !seen.includes(i) && level >= s.at);
   return i >= 0 ? i : n >= (seen.length ? 5 : 2) ? list.findIndex((s, i) => !s.at && !seen.includes(i)) : -1;
 };
-function scenes(W, X, SC, { $, wk, tale, still }) {
+function scenes(W, X, SC, { $, wk, tale }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     touch = wk.touch,
@@ -17231,7 +17209,6 @@ function scenes(W, X, SC, { $, wk, tale, still }) {
       );
     };
     if (s.at) SND.scene = 'lamp';
-    if (still) return show();
     touch.run(o, 'scene', show);
   };
   // the moves themselves, once a picture
@@ -17508,7 +17485,7 @@ globalThis.cleanSkill = (s, ids) =>
 globalThis.stepOf = (p) => Math.min(3, (p / 3) | 0);
 // when the click came, against the moment it should name
 globalThis.judge = (e, T, win) => (e < T - 0.05 ? 'early' : e <= T + win ? 'good' : 'late');
-function training(W, { $, view, live, seg, still, wk }) {
+function training(W, { $, view, live, seg, wk }) {
   const ids = Object.keys(G.st),
     by = Object.fromEntries(CUES.map((c) => [c.id, c]));
   let raw = null;
@@ -17668,7 +17645,7 @@ function training(W, { $, view, live, seg, still, wk }) {
         T: T0,
         st,
         win: [1.5, 1.3, 1.15, 1][st] * (slow ? 2 : 1) * (easy ? 1.5 : 1),
-        decoy: !still && /sit|down|paw/.test(c.id) && Math.random() < strays(G.mind(id), st == 3),
+        decoy: /sit|down|paw/.test(c.id) && Math.random() < strays(G.mind(id), st == 3),
       };
       if (c.id == 'leave') act('eat');
       say((easy ? "Let's go one step easier. " : '') + c.pre + (c.id == 'stay' ? ` Goal: ${c.steps[st]}.` : ''));
@@ -17693,14 +17670,11 @@ function training(W, { $, view, live, seg, still, wk }) {
     );
   };
   const settle = (p, ms) => {
-    back = setTimeout(
-      () => {
-        back = 0;
-        home(p);
-        paint();
-      },
-      still ? 0 : ms,
-    );
+    back = setTimeout(() => {
+      back = 0;
+      home(p);
+      paint();
+    }, ms);
   };
   const end = (k) => {
     const st = rep.st;
@@ -17803,17 +17777,14 @@ function training(W, { $, view, live, seg, still, wk }) {
     pet().pose('lie');
     v.need = true;
     say('Sitting side by side, resting');
-    back = setTimeout(
-      () => {
-        back = 0;
-        reps = 0;
-        miss = 0;
-        home();
-        say('{} looks your way again.');
-        paint();
-      },
-      still ? 0 : 3500,
-    );
+    back = setTimeout(() => {
+      back = 0;
+      reps = 0;
+      miss = 0;
+      home();
+      say('{} looks your way again.');
+      paint();
+    }, 3500);
     paint();
   };
   $('tslow').onclick = () => {
@@ -18199,7 +18170,7 @@ const pic = (u) =>
     i.onerror = n;
     i.src = u;
   });
-async function closeup(W, X, N, { $, view, seg, still, family }) {
+async function closeup(W, X, N, { $, view, seg, family }) {
   const marks = await (await fetch('img/dog/marks.json')).json(),
     cv = $('close'),
     ctx = cv.getContext('2d'),
@@ -18235,7 +18206,6 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
     const el = $('say');
     clearInterval(el.tm);
     el.setAttribute('aria-label', t);
-    if (still) return void (el.textContent = t);
     let n = 0;
     el.textContent = '';
     el.tm = setInterval(() => {
@@ -18298,7 +18268,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       if (me != run) return;
       A = B;
       B = n;
-      mix = A && !still ? 0 : 1;
+      mix = A ? 0 : 1;
       $('brew').hidden = true;
       v.need = true;
       return;
@@ -18316,7 +18286,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       if (me != run) return;
       A = B;
       B = n;
-      mix = A && !still ? 0 : 1;
+      mix = A ? 0 : 1;
       $('brew').hidden = true;
       v.need = true;
       return;
@@ -18337,7 +18307,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       };
     A = B;
     B = n;
-    mix = A && !still ? 0 : 1;
+    mix = A ? 0 : 1;
     $('brew').hidden = true;
     v.need = true;
   };
@@ -18362,7 +18332,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       pop(cv.parentNode, r);
       if (r.up) {
         love = now + 0.3;
-        setTimeout(() => me == id && say(tieText(r), n), still ? 0 : 2200);
+        setTimeout(() => me == id && say(tieText(r), n), 2200);
       }
     }
   };
@@ -18441,14 +18411,11 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
       start(n, does ?? DID[n]);
       const s = st(),
         me = id;
-      setTimeout(
-        () => {
-          care(G.st[me], n, G.mind(me));
-          tie(n, me);
-          G.change();
-        },
-        still ? 0 : SECS[n] * 550,
-      );
+      setTimeout(() => {
+        care(G.st[me], n, G.mind(me));
+        tie(n, me);
+        G.change();
+      }, SECS[n] * 550);
     } else start(n, does ?? DID[n]);
   };
   const feed = (f) => {
@@ -18470,13 +18437,10 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
         : tell(fav ? '{} got to the bowl first. Nobody can resist this one.' : '{} ate every last bit.', info().name),
     );
     G.change();
-    setTimeout(
-      () => {
-        tie(fav ? 'fav' : f[2] == 'Food' ? 'meal' : 'snack', me);
-        G.change();
-      },
-      still ? 0 : 2600,
-    );
+    setTimeout(() => {
+      tie(fav ? 'fav' : f[2] == 'Food' ? 'meal' : 'snack', me);
+      G.change();
+    }, 2600);
   };
   const keys = (el, l) =>
     ($(el).innerHTML = l.map(([n, t]) => `<button type="button" data-k="${n}">${t}</button>`).join(''));
@@ -18580,7 +18544,7 @@ async function closeup(W, X, N, { $, view, seg, still, family }) {
         full = Math.max(1.22, (Math.abs(tb.x - hx) + d * 5) / asp),
         near = Math.max(d * (B.w < 0 ? 6.2 : 7.6), (d * 5.2) / asp, B.near || 0),
         vh = wide ? full : near,
-        k = (x) => (still ? 1 : 1 - Math.exp(-dt * x));
+        k = (x) => 1 - Math.exp(-dt * x);
       const C = wide
         ? [0.52, vh * 0.5 - 0.05, vh]
         : [hx + d * 0.35, Math.min(hy + d * (ill ? 0.7 : 1.15), vh * 0.5 + Math.max(0, hy - d * 3.4)), vh];
@@ -20426,7 +20390,7 @@ const HELD = {
 globalThis.storedIn = (W, k) =>
   HELD[k](W).map((s) => (k == 'food' ? s : [s[1], '', cellCss('img/goods.webp', 8, 8, s[5]), '']));
 for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
-function indoors(W, X, { $, wk, tale, family, still }) {
+function indoors(W, X, { $, wk, tale, family }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id);
   let memo = null;
@@ -20492,7 +20456,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
       tick: (t) => {
         const dt = Math.min(0.15, t - lt);
         lt = t;
-        if (life && !still && dt > 0) life.step(t, dt);
+        if (life && dt > 0) life.step(t, dt);
         for (const m of moving) {
           if (m.on) m.root.visible = m.on();
           m.tick(t);
@@ -20691,7 +20655,6 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         area,
         T0: [big[0], 0, big[1]],
         S,
-        still,
         say: (l) => {
           if (!wk.play) $('wsay').textContent = l;
         },
@@ -21613,7 +21576,7 @@ const HOST = {
   ],
 };
 const WAYTO = { hill: 'bus', sea: 'dock', city: 'subway' };
-function fun(W, { $, scene, wk, tale, still }) {
+function fun(W, { $, scene, wk, tale }) {
   const { v, P, D } = wk,
     who = (id) => G.all.find((a) => a.id == id),
     say = (t) => ($('wsay').textContent = t),
@@ -22195,16 +22158,14 @@ function fun(W, { $, scene, wk, tale, still }) {
       }
       if (reg[k].l) {
         lay(reg[k]);
-        if (!still) {
-          for (const f of reg[k].folk) f.tick(now);
-          for (const f of reg[k].lie)
-            f.left.forEach((o, i) => {
-              o.m.rotation.y = now * 1.2 + i;
-              o.m.position.y = o.p[1] + 0.06 + 0.05 * S3(now * 2.6 + i);
-            });
-        }
+        for (const f of reg[k].folk) f.tick(now);
+        for (const f of reg[k].lie)
+          f.left.forEach((o, i) => {
+            o.m.rotation.y = now * 1.2 + i;
+            o.m.position.y = o.p[1] + 0.06 + 0.05 * S3(now * 2.6 + i);
+          });
       }
-      if (!still || pl) for (const f of S.userData.move || []) f(now);
+      for (const f of S.userData.move || []) f(now);
       if (!pl) return;
       pl.t += dt;
       if (pl.stop) return end();
@@ -22311,6 +22272,7 @@ function fun(W, { $, scene, wk, tale, still }) {
         'data/breeds.json',
       ].map(async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json()),
     ),
+    // asks for less motion: lines appear at once and the rain stands. The people and animals always move: they are the game
     still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   G.nature = X.nature;
   G.ways = ways;
@@ -22468,7 +22430,7 @@ function fun(W, { $, scene, wk, tale, still }) {
   ].map(([id, p]) => live(id, p, vs, () => {}, G.kin.includes(id)));
   const me = player();
   me.root.rotation.y = 0.7;
-  const street = town(W, { scene, nav: (k) => wk.navFor(k), still }),
+  const street = town(W, { scene, nav: (k) => wk.navFor(k) }),
     wk = walk(W, { $, view, seg, scene, live, first: G.kin[0] || '', street });
   wk.herd = (r) => (r == yd.rid() ? yd.here() : []);
   wk.yard = (r, t) => {
@@ -22488,7 +22450,7 @@ function fun(W, { $, scene, wk, tale, still }) {
     ],
     // shortcut: at most 14 are outside at once, another set each day; raise it once the animals are drawn as one mesh
     YARD = 14,
-    yd = yard(W, X, { $, view, scene, wk, cast, guests, still });
+    yd = yard(W, X, { $, view, scene, wk, cast, guests });
   const settle = () => {
     const L = family().filter((id) => !G.indoor.has(id)),
       k = L + '';
@@ -23076,12 +23038,12 @@ function fun(W, { $, scene, wk, tale, still }) {
     .map(([n, t, w]) => `<div><span class="px">${n}</span><i style="width:${w / 38.4}%">${t}</i></div>`)
     .join('');
 
-  const cl = await closeup(W, X, N, { $, view, seg, still, family }),
+  const cl = await closeup(W, X, N, { $, view, seg, family }),
     sh = shop(W, { $, seg }, cl.dog);
   $('cdog').addEventListener('click', () => sh.all());
   let tr;
   const drills = later('train', () => {
-    tr = training(W, { $, view, live, seg, still, wk });
+    tr = training(W, { $, view, live, seg, wk });
   });
   later('craft', () => craftRoom(W, { $, view, seg, again: () => sh.all() }));
   const moved = (r) => {
@@ -23168,10 +23130,10 @@ function fun(W, { $, scene, wk, tale, still }) {
   carry({ $ });
   tastes(W, X, { $, view });
   const kr = kinRoom(W, X, { $, wk, tale, care: care2, family }),
-    ins = indoors(W, X, { $, wk, tale, family, still }),
-    touch = hands(W, X, { $, wk, tale, still }),
-    outing = fun(W, { $, scene, wk, tale, still }),
-    acts = scenes(W, X, SC, { $, wk, tale, still }),
+    ins = indoors(W, X, { $, wk, tale, family }),
+    touch = hands(W, X, { $, wk, tale }),
+    outing = fun(W, { $, scene, wk, tale }),
+    acts = scenes(W, X, SC, { $, wk, tale }),
     map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf }),
     snaps = album(W, { $, seg, wk, cl, family });
   let rz;
@@ -23205,19 +23167,19 @@ function fun(W, { $, scene, wk, tale, still }) {
   const frame = (now) => {
     requestAnimationFrame(frame);
     frames++;
-    const beat = !still && now - last > 1000 / 12;
+    const beat = now - last > 1000 / 12;
     if (beat) last = now;
     for (const v of views) {
       if (!seen.has(v.cv)) continue;
       const turn = beat || v.need;
-      if (!(v.need || ((beat || (v.fast && !still)) && v.tick))) {
-        if (turn && v.fall && v.w) v.fall.draw(now / 1000);
+      if (!(v.need || ((beat || v.fast) && v.tick))) {
+        if (turn && v.fall && v.w) v.fall.draw(still ? 0 : now / 1000);
         continue;
       }
       // a fault in one picture must not keep the others from being drawn
       const asked = v.need;
       try {
-        if (v.tick) v.tick(still ? 0 : now / 1000);
+        if (v.tick) v.tick(now / 1000);
         if (v.fit) v.ppm = v.fit(v.box);
         v.draw();
       } catch (e) {

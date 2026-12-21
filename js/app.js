@@ -10,6 +10,7 @@
         'data/breeds.json',
       ].map(async (f) => globalThis.TEXTS?.[f] ?? (await fetch(f)).json()),
     ),
+    // asks for less motion: lines appear at once and the rain stands. The people and animals always move: they are the game
     still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   G.nature = X.nature;
   G.ways = ways;
@@ -167,7 +168,7 @@
   ].map(([id, p]) => live(id, p, vs, () => {}, G.kin.includes(id)));
   const me = player();
   me.root.rotation.y = 0.7;
-  const street = town(W, { scene, nav: (k) => wk.navFor(k), still }),
+  const street = town(W, { scene, nav: (k) => wk.navFor(k) }),
     wk = walk(W, { $, view, seg, scene, live, first: G.kin[0] || '', street });
   wk.herd = (r) => (r == yd.rid() ? yd.here() : []);
   wk.yard = (r, t) => {
@@ -187,7 +188,7 @@
     ],
     // shortcut: at most 14 are outside at once, another set each day; raise it once the animals are drawn as one mesh
     YARD = 14,
-    yd = yard(W, X, { $, view, scene, wk, cast, guests, still });
+    yd = yard(W, X, { $, view, scene, wk, cast, guests });
   const settle = () => {
     const L = family().filter((id) => !G.indoor.has(id)),
       k = L + '';
@@ -775,12 +776,12 @@
     .map(([n, t, w]) => `<div><span class="px">${n}</span><i style="width:${w / 38.4}%">${t}</i></div>`)
     .join('');
 
-  const cl = await closeup(W, X, N, { $, view, seg, still, family }),
+  const cl = await closeup(W, X, N, { $, view, seg, family }),
     sh = shop(W, { $, seg }, cl.dog);
   $('cdog').addEventListener('click', () => sh.all());
   let tr;
   const drills = later('train', () => {
-    tr = training(W, { $, view, live, seg, still, wk });
+    tr = training(W, { $, view, live, seg, wk });
   });
   later('craft', () => craftRoom(W, { $, view, seg, again: () => sh.all() }));
   const moved = (r) => {
@@ -867,10 +868,10 @@
   carry({ $ });
   tastes(W, X, { $, view });
   const kr = kinRoom(W, X, { $, wk, tale, care: care2, family }),
-    ins = indoors(W, X, { $, wk, tale, family, still }),
-    touch = hands(W, X, { $, wk, tale, still }),
-    outing = fun(W, { $, scene, wk, tale, still }),
-    acts = scenes(W, X, SC, { $, wk, tale, still }),
+    ins = indoors(W, X, { $, wk, tale, family }),
+    touch = hands(W, X, { $, wk, tale }),
+    outing = fun(W, { $, scene, wk, tale }),
+    acts = scenes(W, X, SC, { $, wk, tale }),
     map = atlas(W, X, { $, view, seg, scene, wk, tale, doorsOf: ins.doorsOf }),
     snaps = album(W, { $, seg, wk, cl, family });
   let rz;
@@ -904,19 +905,19 @@
   const frame = (now) => {
     requestAnimationFrame(frame);
     frames++;
-    const beat = !still && now - last > 1000 / 12;
+    const beat = now - last > 1000 / 12;
     if (beat) last = now;
     for (const v of views) {
       if (!seen.has(v.cv)) continue;
       const turn = beat || v.need;
-      if (!(v.need || ((beat || (v.fast && !still)) && v.tick))) {
-        if (turn && v.fall && v.w) v.fall.draw(now / 1000);
+      if (!(v.need || ((beat || v.fast) && v.tick))) {
+        if (turn && v.fall && v.w) v.fall.draw(still ? 0 : now / 1000);
         continue;
       }
       // a fault in one picture must not keep the others from being drawn
       const asked = v.need;
       try {
-        if (v.tick) v.tick(still ? 0 : now / 1000);
+        if (v.tick) v.tick(now / 1000);
         if (v.fit) v.ppm = v.fit(v.box);
         v.draw();
       } catch (e) {

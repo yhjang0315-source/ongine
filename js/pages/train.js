@@ -105,7 +105,7 @@ globalThis.cleanSkill = (s, ids) =>
 globalThis.stepOf = (p) => Math.min(3, (p / 3) | 0);
 // when the click came, against the moment it should name
 globalThis.judge = (e, T, win) => (e < T - 0.05 ? 'early' : e <= T + win ? 'good' : 'late');
-function training(W, { $, view, live, seg, still, wk }) {
+function training(W, { $, view, live, seg, wk }) {
   const ids = Object.keys(G.st),
     by = Object.fromEntries(CUES.map((c) => [c.id, c]));
   let raw = null;
@@ -265,7 +265,7 @@ function training(W, { $, view, live, seg, still, wk }) {
         T: T0,
         st,
         win: [1.5, 1.3, 1.15, 1][st] * (slow ? 2 : 1) * (easy ? 1.5 : 1),
-        decoy: !still && /sit|down|paw/.test(c.id) && Math.random() < strays(G.mind(id), st == 3),
+        decoy: /sit|down|paw/.test(c.id) && Math.random() < strays(G.mind(id), st == 3),
       };
       if (c.id == 'leave') act('eat');
       say((easy ? '한 단계 쉽게 갈게요. ' : '') + c.pre + (c.id == 'stay' ? ` 목표 ${c.steps[st]}.` : ''));
@@ -290,14 +290,11 @@ function training(W, { $, view, live, seg, still, wk }) {
     );
   };
   const settle = (p, ms) => {
-    back = setTimeout(
-      () => {
-        back = 0;
-        home(p);
-        paint();
-      },
-      still ? 0 : ms,
-    );
+    back = setTimeout(() => {
+      back = 0;
+      home(p);
+      paint();
+    }, ms);
   };
   const end = (k) => {
     const st = rep.st;
@@ -400,17 +397,14 @@ function training(W, { $, view, live, seg, still, wk }) {
     pet().pose('lie');
     v.need = true;
     say('나란히 앉아서 쉬는 중');
-    back = setTimeout(
-      () => {
-        back = 0;
-        reps = 0;
-        miss = 0;
-        home();
-        say('{이} 다시 이쪽을 봐요.');
-        paint();
-      },
-      still ? 0 : 3500,
-    );
+    back = setTimeout(() => {
+      back = 0;
+      reps = 0;
+      miss = 0;
+      home();
+      say('{이} 다시 이쪽을 봐요.');
+      paint();
+    }, 3500);
     paint();
   };
   $('tslow').onclick = () => {

@@ -116,7 +116,7 @@ const HELD = {
 globalThis.storedIn = (W, k) =>
   HELD[k](W).map((s) => (k == 'food' ? s : [s[1], '', cellCss('img/goods.webp', 8, 8, s[5]), '']));
 for (const k of ['stool', 'seat', 'rocker', 'mass']) USE[k] = USE.chair;
-function indoors(W, X, { $, wk, tale, family, still }) {
+function indoors(W, X, { $, wk, tale, family }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id);
   let memo = null;
@@ -182,7 +182,7 @@ function indoors(W, X, { $, wk, tale, family, still }) {
       tick: (t) => {
         const dt = Math.min(0.15, t - lt);
         lt = t;
-        if (life && !still && dt > 0) life.step(t, dt);
+        if (life && dt > 0) life.step(t, dt);
         for (const m of moving) {
           if (m.on) m.root.visible = m.on();
           m.tick(t);
@@ -381,7 +381,6 @@ function indoors(W, X, { $, wk, tale, family, still }) {
         area,
         T0: [big[0], 0, big[1]],
         S,
-        still,
         say: (l) => {
           if (!wk.play) $('wsay').textContent = l;
         },

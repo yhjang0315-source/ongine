@@ -251,7 +251,7 @@ const THING = {
   },
   rod: () => new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshToonMaterial({ color: '#7a4c2e', gradientMap: ramp })),
 };
-function hands(W, X, { $, wk, tale, still }) {
+function hands(W, X, { $, wk, tale }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     P = wk.P,
@@ -600,10 +600,6 @@ function hands(W, X, { $, wk, tale, still }) {
     wk.me.p.busy = true;
     v.cv.parentNode.classList.add('hands');
     v.need = true;
-    if (still) {
-      award();
-      finish();
-    }
   };
   // a pleased animal that knows the player sometimes goes on by itself: over on its back, or off at a run
   const joyOf = (id, act, p, q) => {
@@ -616,7 +612,7 @@ function hands(W, X, { $, wk, tale, still }) {
   const finish = () => {
     const o = pl.o,
       b = o.body(),
-      joy = !still && !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
+      joy = !pl.stop && joyOf(o.id, pl.act, Math.random(), Math.random());
     wk.me.p.at = [null, null];
     wk.me.p.low = wk.me.p.lean = wk.me.p.floor = 0;
     b.gait = 0;
@@ -1318,7 +1314,7 @@ function hands(W, X, { $, wk, tale, still }) {
   // something handed to a villager: both reach out, and it goes from one hand to the other
   let hand = null;
   const pass = (you, c) => {
-    if (still || !you) return;
+    if (!you) return;
     const m = THING.treat(c);
     m.scale.setScalar(2.4);
     m.traverse((q) => (q.userData.walker = 1));

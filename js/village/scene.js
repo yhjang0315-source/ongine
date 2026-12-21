@@ -34,7 +34,7 @@ globalThis.sceneDue = (list, seen, n, level) => {
   const i = list.findIndex((s, i) => s.at && !seen.includes(i) && level >= s.at);
   return i >= 0 ? i : n >= (seen.length ? 5 : 2) ? list.findIndex((s, i) => !s.at && !seen.includes(i)) : -1;
 };
-function scenes(W, X, SC, { $, wk, tale, still }) {
+function scenes(W, X, SC, { $, wk, tale }) {
   const all = G.all,
     who = (id) => all.find((a) => a.id == id),
     touch = wk.touch,
@@ -99,7 +99,6 @@ function scenes(W, X, SC, { $, wk, tale, still }) {
       );
     };
     if (s.at) SND.scene = 'lamp';
-    if (still) return show();
     touch.run(o, 'scene', show);
   };
   // the moves themselves, once a picture

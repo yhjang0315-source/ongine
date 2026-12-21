@@ -583,8 +583,6 @@ function story(W, X, { $, scene, wk, still }) {
       reg[k] = 0;
       return void setTimeout(build, 900, k);
     }
-    if (still && R.drawn) return;
-    R.drawn = 1;
     for (const f of R.folk) f.me.tick(t);
     for (const id in R.pets) if (R.pets[id].root.visible) R.pets[id].tick(t);
   };
