@@ -439,6 +439,7 @@ function doors({ $, seg, wk, enter }) {
       (k) => {
         if (k == LANG) return;
         localStorage.setItem('ongine-lang', k);
+        if (G.at == 'play') sessionStorage.setItem('ongine-back', '1');
         location.reload();
       },
     );

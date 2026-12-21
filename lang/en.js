@@ -14861,11 +14861,17 @@ function bigPlay({ $, wk, tale }) {
     say = $('wsay');
   let f = null,
     tm = 0;
-  const menu = (wk.menu = (on) => {
+  // set: the same window with only the settings rows, one tap from the game
+  const menu = (wk.menu = (on, set = false) => {
     el.classList.toggle('menu', on);
-    $('wmenu').setAttribute('aria-expanded', on);
+    el.classList.toggle('sets', on && set);
+    $('wmenu').setAttribute('aria-expanded', on && !set);
+    $('wsetb').setAttribute('aria-expanded', on && set);
+    if (on) $('wbar').scrollTop = 0;
   });
-  $('wmenu').onclick = () => menu(!el.classList.contains('menu'));
+  const flip = (set) => menu(!(el.classList.contains('menu') && el.classList.contains('sets') == set), set);
+  $('wmenu').onclick = () => flip(false);
+  $('wsetb').onclick = () => flip(true);
   $('wbarx').onclick = () => menu(false);
   // a press on the town behind the open menu closes it, and is not a step
   $('walkc').parentNode.addEventListener(
@@ -19754,6 +19760,7 @@ function doors({ $, seg, wk, enter }) {
       (k) => {
         if (k == LANG) return;
         localStorage.setItem('ongine-lang', k);
+        if (G.at == 'play') sessionStorage.setItem('ongine-back', '1');
         location.reload();
       },
     );

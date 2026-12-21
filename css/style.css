@@ -1189,6 +1189,8 @@ dialog #nameok {
 }
 .full #whud {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   width: 100%;
   gap: 8px;
   align-items: center;
@@ -1203,6 +1205,7 @@ dialog #nameok {
   line-height: 1;
 }
 #whud button {
+  white-space: nowrap;
   background: #fffaf0;
   color: #2d2a33;
   border-color: #4a2d25;
@@ -1240,6 +1243,10 @@ dialog #nameok {
 .full.menu #wbar {
   display: grid;
   gap: 16px;
+}
+.full.sets #wbar > div:not(.set),
+.full.sets #wbar > .how {
+  display: none;
 }
 .full .chat {
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -2857,7 +2864,7 @@ i[style*='img/'],
 }
 @media (max-width: 480px) {
   #whud button {
-    padding-inline: 11px;
+    padding-inline: 8px;
   }
   #whud b {
     padding-inline: 10px;
